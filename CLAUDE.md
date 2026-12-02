@@ -23,13 +23,14 @@ src/app/                    Routes only: thin pages that call features
 src/features/admin/         Admin actions (refresh catalog and plan caches)
 src/features/auth/          requireUser / requireAdminUser, auth forms, captcha
 src/features/billing/       Plans, subscriptions, credits, manual bKash payments
-src/features/content/       Subject topic lists (schema) for the new content pipeline
+src/features/content/       Topic lists and the question template format (defineTemplate, generateQuestion)
 src/features/gamification/  XP, levels, badges, challenges, streaks, leaderboard
+src/features/marking/       Marking engine: answer types, part marking, feedback (pure, no DB)
 src/features/notifications/ In-app notifications and payment emails
 src/features/practice/      Question bank, set creation, attempt form, grading
 src/features/profile/       Profile dashboard and data
 src/shared/layout/          Navbar and footer
-src/shared/lib/             Small utilities (rate limiting)
+src/shared/lib/             Small utilities (rate limiting, seeded RNG)
 src/shared/supabase/        Supabase clients (browser, server, public, admin)
 src/shared/ui/              Generic UI components
 content/<subject>/          Source list and topic lists per subject
@@ -50,6 +51,8 @@ docs/backlog.md             Restructure backlog and sprint plan
 - **Credits:** every set creation calls `consumeWorksheetCredit(userId, "static")` before doing work and `refundWorksheetCredit` if it fails afterwards. Keep that pairing. The `"ai"` credit kind and AI/hybrid plans still exist in billing until E14.
 - **One attempt per set:** `submitAttemptAction` rejects a second submission.
 - **Grading:** answers are checked against the stored key (`src/features/practice/grading.ts` + `answer-matching/`). Deterministic, no AI. To be replaced by the marking engine (M-1, M-2).
+- **Marking engine** (`src/features/marking/`, not wired into pages yet): `checkAnswer(spec, input)` for one box, `markPart`/`markQuestion` for marks. Answer types: number (exact/dp/sf/range, units, standard form), exact (fractions, surds, π; simplest-form rules), expression (equivalence by seeded sampling; expanded/factorised/simplified), equation, inequality, set, tuple, matrix, text. Mark rules: `all`, `each`, `final` (correct final answer = full marks, else method marks capped below full). Keep it pure (no DB, no React); coverage must stay ≥ 95% (enforced in CI).
+- **Question templates** (`src/features/content/template.ts`): `defineTemplate({ pick, build, ... })` with a seeded RNG, so the same seed gives the same question. `generateQuestion` validates every question: schema, mark rules, specs parse, each box's own answer marks correct, each common error marks wrong. A failing check throws `ContentError` with the reasons.
 - **Difficulty `auto`:** per-topic `user_topic_mastery.recommended_difficulty` (default easy).
 - **Curated variants:** each topic/difficulty has several bank variants; `user_static_topic_progress.next_variant_index` rotates through them.
 - **Rate limiting** (`assertRateLimit`) is an in-memory map, so limits apply per server instance only.

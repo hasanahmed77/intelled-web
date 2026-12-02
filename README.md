@@ -30,6 +30,7 @@ npm run dev
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript, no emit |
 | `npm test` | Unit tests (Vitest), `*.test.ts` next to the code |
+| `npm run test:coverage` | Unit tests with coverage; fails if `src/features/marking` drops below 95% (CI runs this) |
 | `npm run test:e2e` | End-to-end smoke tests (Playwright) against the local Supabase; starts a dev server on port 3100 and creates a fresh test user each run |
 | `npm run db:start` / `db:stop` / `db:status` | Local Supabase (database, auth and API only) |
 | `npm run db:reset` | Rebuild the local database from the migrations |
@@ -122,13 +123,14 @@ src/app/                    Routes only: thin pages that call features
 src/features/admin/         Admin actions (refresh catalog and plan caches)
 src/features/auth/          requireUser / requireAdminUser, auth forms, captcha
 src/features/billing/       Plans, subscriptions, credits, manual bKash payments
-src/features/content/       Subject topic lists (schema) for the new content pipeline
+src/features/content/       Topic lists and question template format
 src/features/gamification/  XP, levels, badges, challenges, streaks, leaderboard
+src/features/marking/       Marking engine: answer types, part marking, feedback (pure, no DB)
 src/features/notifications/ In-app notifications and payment emails
 src/features/practice/      Question bank, set creation, attempt form, grading
 src/features/profile/       Profile dashboard and data
 src/shared/layout/          Navbar and footer
-src/shared/lib/             Small utilities (rate limiting)
+src/shared/lib/             Small utilities (rate limiting, seeded RNG)
 src/shared/supabase/        Supabase clients (browser, server, public, admin)
 src/shared/ui/              Generic UI components
 content/<subject>/          Source list and topic lists per subject
