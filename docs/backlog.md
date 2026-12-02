@@ -1,0 +1,331 @@
+# intellED restructure: product backlog
+
+**Product goal:** O Level students practise Pearson Edexcel IGCSE subjects topic by topic, on worksheets that look and mark like real papers, with feedback that tells them exactly what went wrong. No AI at runtime.
+
+**First release:** Maths B (4MB1) Paper 1 and Paper 2, live on staging, with a pilot topic in each paper.
+
+Last updated: 2026-12-02
+
+---
+
+## How we work
+
+- **Sprints:** one week each. Each sprint has one goal, a fixed set of stories pulled from the top of the backlog, and ends with a demo on staging plus a short review of this file.
+- **Branch:** all work on `restructure` (branched from `main`). Each story is its own PR into `restructure`. `main` stays as the current live site until launch.
+- **Priority:** P0 = needed for the first release · P1 = needed before production launch · P2 = later.
+- **Size:** S (≤ half a day) · M (1–2 days) · L (3+ days, split before starting).
+
+### Definition of Done (every story)
+
+1. Acceptance criteria met.
+2. Tests written at the right level (see below) and passing.
+3. `npm run lint`, `npm run typecheck`, `npm run test` and `npm run build` pass in CI.
+4. Docs updated if behaviour or setup changed (README, CLAUDE.md, this file).
+5. Reviewed and merged into `restructure`.
+
+### Test levels
+
+| Level | Tool | What it covers |
+|---|---|---|
+| Unit | Vitest | Marking engine, template output, validators, pure helpers |
+| Content | Vitest + scripts | Every template: schema, spec refs, answers recomputed, wrong answers marked wrong, no near-copies of past papers |
+| Integration | Vitest + local Supabase (`supabase start`) | Migrations apply cleanly, RLS (students can't read answer keys), publish script is repeatable |
+| End-to-end | Playwright | Real user flows in a browser: sign in, pick worksheet, answer, see results |
+
+Each sprint below lists the tests that must pass before it closes.
+
+---
+
+## Epics
+
+| ID | Epic | Priority |
+|---|---|---|
+| E1 | Engineering foundation (tests, CI, migrations) | P0 |
+| E2 | Codebase restructure | P0 |
+| E3 | Remove AI practice | P0 |
+| E4 | Source material and syllabus | P0 |
+| E5 | Marking engine | P0 |
+| E6 | Content format and tooling | P0 |
+| E7 | New data model | P0 |
+| E8 | Student practice flow | P0 |
+| E9 | Content review tool | P0 |
+| E10 | Pilot content | P0 |
+| E11 | Progress, mastery and gamification | P1 |
+| E12 | Existing users and launch | P1 |
+| E13 | Full Maths B content | P1 |
+| E14 | Billing simplification | P2 |
+| E15 | Further subjects (Physics, Chemistry, Biology, then A Level) | P2 |
+| E16 | Content production automation | P0 |
+
+---
+
+## Backlog (ordered, highest first)
+
+### E1 Engineering foundation
+
+**F-1 · Test and CI setup** · P0 · M
+As a developer, I want automated checks on every PR, so that changes can't silently break the app.
+- Vitest and Playwright installed and configured; `test`, `test:e2e`, `typecheck` scripts.
+- GitHub Actions runs lint, typecheck, unit tests and build on every PR.
+- `tsconfig.tsbuildinfo` removed from git and ignored; package renamed from `worksheet-generator` to `intelled`.
+
+**F-2 · Smoke tests for the current app** · P0 · M
+As a developer, I want end-to-end tests of today's main pages before moving code, so that the restructure can be proven not to break anything.
+- Playwright smoke tests: landing, sign in, `/practice`, solve and submit a curated set, `/profile`, `/leaderboard`, `/pricing`.
+- Runs against a local Supabase with seed data.
+
+**F-3 · Supabase migrations baseline** · P0 · L (split: baseline / seed)
+As a developer, I want one ordered migration history, so that any database can be rebuilt from scratch.
+- Supabase CLI set up; the 22 root `supabase-*.sql` files consolidated into `supabase/migrations/` in a working order.
+- `supabase db reset` builds a working local database; seed file for test users.
+- Root SQL files deleted; README updated.
+
+### E2 Codebase restructure
+
+**R-1 · Feature-based folder layout** · P0 · L (split per feature)
+As a developer, I want code grouped by feature, so that I can find and change one area without touching others.
+Target layout:
+```
+src/
+  app/                  routes only: thin pages that call features
+  features/
+    auth/               forms, requireUser, admin check
+    practice/           catalogue, worksheet pages, solve form, results
+    marking/            pure marking engine (no DB, no React)
+    content/            template types, defineTemplate, generators
+    progress/           mastery, difficulty, stats
+    gamification/       XP, levels, badges, streaks, leaderboard
+    notifications/
+    billing/
+    profile/
+  shared/
+    ui/                 generic components (loading bar, math text, confetti…)
+    supabase/           clients
+    lib/                small utilities, rate limit
+content/                templates and topic lists (per subject)
+scripts/                content:check, content:publish
+supabase/migrations/
+tests/e2e/
+```
+- Moves only, no behaviour change. F-2 smoke tests pass before and after.
+
+**R-2 · One way to reach the database** · P0 · M
+As a developer, I want all queries inside feature `queries`/`actions` files, so that data access is easy to audit.
+- Direct queries in `navbar-client.tsx` and `app/actions/profile.ts` moved into their features.
+- Large files split: `billing/data.ts` (927 lines), `profile-dashboard.tsx` (763), `navbar-client.tsx` (601).
+
+**R-3 · Persistent rate limiting** · P1 · S
+As the owner, I want rate limits that hold across server instances, so that they actually limit abuse.
+- Counter stored in Postgres (or Upstash), replacing the in-memory map.
+
+### E3 Remove AI practice
+
+**A-1 · Delete AI practice** · P0 · M
+As the owner, I want all AI generation and grading removed, so that the product has no runtime AI cost or unpredictability.
+- Deleted: `lib/openai.ts`, generator, `/ai-practice` routes and form, AI generate action, OpenAI fallback in grading, `OPENAI_*` env vars, Bengali language option.
+- Test: build passes; a CI check fails if `openai` appears in `src/`.
+
+### E4 Source material and syllabus
+
+**S-1 · Download Maths B source pack** · P0 · S
+As the content author, I want the latest papers, mark schemes and examiner reports locally, so that questions can follow the real style.
+- Into git-ignored `sources/maths-b/`: specification, sample assessments, May 2026 / Nov 2025 / May 2025 / Nov 2024 P1, P1R, P2, P2R question papers and mark schemes, Nov 2026 question papers, examiner reports for the same series.
+- Files on paperlords: `archive.paperlords.org/library/IGCSE/Mathematics B/<series>/…` (found 2026-12-02).
+- If AU-2 (`sources:fetch`) has been pulled into the sprint, use it; otherwise download directly.
+- Check: every file is a valid PDF; the manifest lists file, source URL, size and checksum.
+
+**S-2 · Topic lists from the specification** · P0 · M
+As a student, I want topics named the way my syllabus names them, so that I can find what I'm studying.
+- `content/maths-b/topics.json`: topics for Paper 1 and Paper 2, each with its spec points and sort order.
+- Every spec point belongs to at least one topic; a topic is only listed under a paper if recent past papers test it there.
+- Test: schema validation; coverage check that no spec point is unassigned.
+
+**S-3 · Pattern catalogue** · P0 · M per topic
+As the content author, I want every past-paper question type per topic recorded, so that templates cover what students will actually face.
+- `content/maths-b/analysis/patterns/<topic>.md`: type, paper, marks, part structure, answer kind, mark scheme logic, common mistakes from examiner reports. Own words only.
+- Written by following the `analyze-topic` skill (AU-5), in a fixed format the template step reads.
+
+**S-4 · Sample questions for style sign-off** · P0 · M
+As the owner, I want to see about 10 real sample questions before any tooling is built, so that style and difficulty problems surface early.
+- About 10 questions for the pilot topic (Paper 1 and Paper 2), hand-written in `content/maths-b/samples/<topic>.md`, each with answer, mark scheme points, explanation and common wrong answers.
+- Owner reviews and signs off; feedback is recorded in the file and drives the template format (C-1).
+
+### E5 Marking engine
+
+**M-1 · Core answer types** · P0 · L (split per type)
+As a student, I want my answer accepted when it's mathematically right however I write it, so that I'm not marked wrong for formatting.
+- Types: `number` (exact, s.f., d.p., accepted range), `exact` (fractions, surds, π), `expression` (equivalence + optional form checks), `equation`, `inequality`, `set`, `pair`, `vector`, `matrix`.
+- Pure TypeScript in `features/marking`, no DB or React.
+- Test: unit tests per type with right, wrong and edge-case inputs (target ≥ 95% line coverage for this module).
+
+**M-2 · Marks per part and feedback** · P0 · M
+As a student, I want marks per part and a specific message for known mistakes, so that I know exactly where I lost marks.
+- Marks per part summed to a worksheet score; method marks via intermediate answer boxes; `commonErrors` matched to targeted feedback.
+- Test: unit tests for partial marks and common-error matching.
+
+### E6 Content format and tooling
+
+**C-1 · Template format** · P0 · M
+As the content author, I want a typed `defineTemplate` format, so that each question type is written once and generates many questions.
+- Seeded random number choice, so the same seed always gives the same question.
+- Hand-written questions use the same format with fixed values.
+
+**C-2 · Content checks** · P0 · M
+As the owner, I want every question checked automatically, so that wrong answers or off-syllabus questions never reach students.
+- `npm run content:check`: schema, spec refs belong to the topic, marks add up, LaTeX renders, answer recomputed by an independent check, known wrong answers rejected by the marker, similarity check against past-paper text.
+- Runs in CI.
+
+**C-3 · Worksheet builder** · P0 · M
+As a student, I want 10 distinct worksheets per difficulty, so that I can keep practising without repeats.
+- Builds 10 worksheets × 3 difficulties per topic per paper (P1: 10 questions, P2: 5), no duplicate questions within a topic.
+- Test: deterministic output; no duplicates; correct counts.
+
+**C-4 · Diagram generation** · P1 · M
+As a student, I want geometry questions to have clear diagrams, so that I can answer them like on the real paper.
+- SVG drawn from the question's numbers, labelled "Diagram NOT accurately drawn".
+
+### E7 New data model
+
+**D-1 · Practice schema** · P0 · M
+As a developer, I want tables for subjects → papers → topics → worksheets → questions, so that the catalogue and attempts are stored cleanly.
+- Tables: `subjects`, `papers`, `topics`, `worksheets`, `questions`, `answer_keys`, `attempts`.
+- RLS: students read catalogue and their own attempts; `answer_keys` readable only by the service role.
+- Test: integration tests for migrations and RLS (a signed-in student querying `answer_keys` gets nothing).
+
+**D-2 · Publish script** · P0 · M
+As the owner, I want one command to load approved content into a database, so that publishing is safe and repeatable.
+- `npm run content:publish -- --subject maths-b --env staging`: runs checks, shows a diff, upserts by stable id, uploads diagrams, retires removed questions instead of deleting.
+- Test: integration test that publishing twice changes nothing; retired questions keep old attempts valid.
+
+### E8 Student practice flow
+
+**P-1 · Browse the catalogue** · P0 · M
+As a student, I want to pick O Level → Maths B Paper 1/2 → topic → difficulty → worksheet 1–10, so that I can go straight to what I need.
+- Worksheets show done / score / not started.
+
+**P-2 · Solve a worksheet** · P0 · L
+As a student, I want answer boxes that fit the question (number with units, fraction, expression via MathLive, coordinates, matrix), so that I can enter answers the way I'd write them.
+- One submission per worksheet attempt; answers saved on submit.
+
+**P-3 · Results and explanations** · P0 · M
+As a student, I want marks per part, the mark-scheme point I missed, and a worked explanation, so that I learn from mistakes.
+- Test (P-1 to P-3): Playwright end-to-end: sign in → pick worksheet → submit mixed right/wrong answers → see correct marks and feedback.
+
+**P-4 · Retry a worksheet** · P1 · S
+As a student, I want to retry a worksheet, so that I can check I've fixed my mistakes. Best and latest scores both shown.
+
+### E9 Content review tool
+
+**V-1 · Review page** · P0 · M
+As the reviewer, I want to see draft templates rendered with several sample versions, and approve or reject each with a note, so that only checked content is published.
+- Local/dev only, admin only. Approval writes `status: approved` into the template file.
+
+### E10 Pilot content
+
+**T-1 · Pilot topic, Paper 1** · P0 · L
+One Paper 1 topic: templates for all question types in its pattern catalogue, 30 worksheets × 10 questions, reviewed and published to staging.
+
+**T-2 · Pilot topic, Paper 2** · P0 · L
+Same for Paper 2: 30 worksheets × 5 questions.
+
+### E11 Progress, mastery and gamification
+
+**G-1 · Topic mastery and next step** · P1 · M
+As a student, I want to see my mastery per topic and a suggested next worksheet or difficulty, so that I know what to do next.
+
+**G-2 · Keep XP, levels, streaks, badges, leaderboard** · P1 · M
+Rewired to new attempts; badges updated for the new structure.
+
+### E12 Existing users and launch
+
+**L-1 · Migrate existing users** · P1 · M
+As an existing student, I want to keep my account, XP and streak, so that the change doesn't reset my progress. Old AI/curated attempts archived, not deleted.
+
+**L-2 · Production launch** · P1 · M
+Staging sign-off, production migration run, content published, `restructure` merged into `main`, rollback plan written.
+
+### E13 Full Maths B content
+
+**T-3 … · Remaining topics** · P1 · repeated
+3–5 topics per content sprint, each through patterns → templates → checks → review → publish.
+
+### E14 Billing simplification (P2)
+- **B-1** One credit type; remove AI and hybrid plans; decide free allowance (e.g. Easy worksheets free).
+- **B-2** Re-enable payments when ready.
+
+### E15 Further subjects (P2)
+- Physics 4PH1 (needs diagram work and the "explain" marking decision), Chemistry 4CH1, Biology 4BI1, then A Level.
+- With E16 in place, adding a subject means: a subject config, `sources:fetch`, then the same skills and commands as Maths B.
+
+### E16 Content production automation
+
+Goal: after the pilot, producing a topic is a short, repeatable sequence of commands and skills, with people only reviewing, not doing manual steps. Everything we do by hand during the pilot gets turned into a script or skill before Sprint 8.
+
+**AU-1 · Subject config** · P0 · S
+As the owner, I want each subject described in one file, so that adding Physics or a new series doesn't need code changes.
+- `content/<subject>/subject.json`: qualification, Pearson code, papers, questions per worksheet per paper, worksheets per difficulty, source locations (paperlords path, Pearson spec URL).
+- Test: schema validation; every script reads its settings from here.
+
+**AU-2 · Source fetch script** · P0 · M
+As the content author, I want one command to fetch papers, mark schemes, examiner reports and the specification, so that sources are never gathered by hand.
+- `npm run sources:fetch -- --subject maths-b [--series "May 2026"]`: downloads into `sources/<subject>/<series>/` with consistent file names (e.g. `2026-may_p1_qp.pdf`), skips files already present, writes `manifest.json` (source URL, size, checksum).
+- Test: unit tests for URL building and file naming; a dry-run mode that lists what it would fetch.
+
+**AU-3 · Text extraction** · P0 · S
+As the content author, I want each PDF turned into text and page images, so that analysis and the similarity check can read them.
+- `npm run sources:extract -- --subject maths-b`: `pdftotext` per file, page images for diagrams, stored next to the PDFs.
+- Test: extraction of a fixture PDF.
+
+**AU-4 · Scaffolding commands** · P0 · S
+As the content author, I want new topics and templates created from a starter file, so that every one has the same structure.
+- `npm run content:new -- topic|template …` creates the files with all required fields stubbed and the right spec refs pre-filled from `topics.json`.
+
+**AU-5 · Authoring skills for Claude Code** · P0 · M
+As the owner, I want the whole question-making process written down as project skills, so that any future session (or person) follows exactly the same steps.
+- `.claude/skills/analyze-topic`: read spec points and extracted past papers for a topic → write the pattern catalogue in the fixed format.
+- `.claude/skills/author-topic`: read the pattern catalogue → write templates covering every pattern at all three difficulties → run `content:check` until clean → hand off to review.
+- `.claude/skills/new-subject`: subject config → fetch → extract → topic lists.
+- Each skill names its inputs, outputs, checks and the point where a person must review. Updated whenever the pilot teaches us something.
+
+**AU-6 · One-command topic pipeline** · P1 · M
+As the owner, I want a single command that takes a topic from approved templates to staging, so that publishing never needs manual steps.
+- `npm run content:pipeline -- --subject maths-b --topic sets`: check → build worksheets → publish to staging → run the e2e spot check for that topic.
+- Production publish stays a separate, explicit command.
+
+**AU-7 · Content status report** · P1 · S
+As the owner, I want to see where every topic is, so that I can plan content sprints.
+- `npm run content:status`: per topic, stage (patterns / templates / approved / published), template and worksheet counts, spec points not yet covered.
+
+**AU-8 · New exam series watch** · P2 · S
+As the owner, I want to know when a new series is released, so that patterns stay current.
+- Scheduled check (monthly) for new sessions on the source sites; opens a GitHub issue listing what's new for each subject.
+
+---
+
+## Sprint plan
+
+| Sprint | Goal | Stories | Tests that must pass to close |
+|---|---|---|---|
+| Sprint | Goal | Stories | Tests that must pass to close |
+|---|---|---|---|
+| **1** | Safe to change the code | F-1, F-2, F-3, A-1 | CI green; smoke e2e green on local Supabase built only from migrations; no `openai` in `src/` |
+| **2** | Clean structure + syllabus | R-1, R-2, S-1, S-2 | Smoke e2e still green after the move; topics schema + spec coverage tests; source manifest check |
+| **3** | Marking works | M-1, M-2, C-1 | Marking unit tests (≥ 95% coverage of `features/marking`); template determinism tests |
+| **4** | Content pipeline end to end | C-2, C-3, D-1, D-2, S-3 (pilot topic) | Content checks in CI; RLS + migration integration tests; publish-twice test |
+| **5** | First worksheet in a student's hands | P-1, P-2, P-3, V-1, T-1 | Full Playwright flow on staging with pilot Paper 1 content; all previous suites |
+| **6** | Both papers piloted | T-2, C-4, P-4 | Paper 2 e2e flow; diagram snapshot tests; all previous suites |
+| **7** | Ready to launch | G-1, G-2, L-1, R-3 | Migration rehearsal on a copy of production data; gamification unit tests; full regression |
+| **8+** | Content sprints | T-3… (3–5 topics each), L-2 when enough topics are live | Content checks + review sign-off per topic; e2e spot check per published topic |
+
+S-4 (sample questions) and the E16 automation stories are in the backlog but not yet assigned to a sprint; they get pulled in at sprint planning.
+
+Every sprint ends with: demo on staging → update this file (move done stories, re-order the backlog, adjust next sprint).
+
+---
+
+## Open decisions
+
+- Pilot topic for Paper 1 and Paper 2 (suggestion: Sets for P1, a common Paper 2 topic from the pattern catalogue).
+- Staging environment: a second Supabase project and a Vercel preview deployment.
+- Free allowance under the new structure (E14).
+- Whether the live site stays up unchanged until launch (assumed yes).

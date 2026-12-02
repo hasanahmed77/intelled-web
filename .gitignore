@@ -3,3 +3,6 @@ node_modules
 .env.local
 .env
 .DS_Store
+
+# Pearson reference material (copyrighted, never commit)
+/sources/
