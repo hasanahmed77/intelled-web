@@ -360,7 +360,7 @@ Goal met: marking works. M-1, M-2, C-1 merged into `restructure`.
 - **M-1** (`src/features/marking`): `checkAnswer(spec, input)` for number, exact, expression, equation, inequality, set, tuple, matrix and text answers, each returning correct or a reason (empty, unreadable, wrong, not-exact, form, standard-form, units, unknown-variable, count). Reads plain text, Unicode and LaTeX. Uses mathjs (Apache-2.0).
 - **M-2:** mark rules `all`, `each`, `final` (Pearson's "correct answer scores full marks", else method marks capped below full), known-mistake feedback, general feedback by reason.
 - **C-1** (`src/features/content/template.ts`): `defineTemplate`/`defineQuestion`, seeded RNG, `generateQuestion` with a self-check on every question. The self-check caught a real mistake in the test template (a "common error" equal to the right answer).
-- Tests: 173 unit ✓ · marking coverage 99.2% statements / 97.2% branches (CI now fails below 95%) · lint ✓ · typecheck ✓ · build ✓ · 14 e2e ✓.
+- Tests: 173 unit ✓ · marking coverage 99.2% statements / 97.2% branches (CI now fails below 95%) · lint ✓ · typecheck ✓ · build ✓ · 14 e2e ✓. CI green on `08f939f` (checks with coverage thresholds + e2e).
 - Known limits, recorded so they aren't surprises later:
   - Method marks come only from intermediate answer boxes; follow-through between parts isn't supported yet (new story M-3).
   - "Simplified" means no more complex than the expected answer and no unfinished number operations; a heuristic, not a full algebra system.
