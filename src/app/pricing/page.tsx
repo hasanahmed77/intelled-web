@@ -33,7 +33,7 @@ const tierGroups: {
         family: "Curated",
         cadence: "/ month",
         primaryAllowance: "80 curated practice sets",
-        secondaryAllowance: "AI-assisted evaluation included",
+        secondaryAllowance: "Instant marking with feedback",
         description: "A focused monthly plan for consistent syllabus-based practice at the most accessible paid entry point.",
         badge: null,
         highlighted: false,
@@ -49,14 +49,14 @@ const tierGroups: {
         family: "Curated",
         cadence: "/ month",
         primaryAllowance: "200 curated practice sets",
-        secondaryAllowance: "AI-assisted evaluation included",
+        secondaryAllowance: "Instant marking with feedback",
         description: "A stronger curated plan for learners who want more volume, more revision, and noticeably better value than the entry tier.",
         badge: "Best For Revision",
         highlighted: false,
         features: [
           "More depth for topic-by-topic improvement",
           "Ideal during mocks, exam season, or catch-up phases",
-          "Built for learners who want guided volume without AI generation"
+          "Built for learners who want guided practice volume"
         ]
       },
       {
@@ -65,14 +65,14 @@ const tierGroups: {
         family: "Curated",
         cadence: "/ month",
         primaryAllowance: "360 curated practice sets",
-        secondaryAllowance: "AI-assisted evaluation included",
+        secondaryAllowance: "Instant marking with feedback",
         description: "Our highest curated tier for learners who want large-volume syllabus practice with no compromise on pace.",
         badge: null,
         highlighted: false,
         features: [
           "Large monthly runway for relentless practice",
           "Best for high-frequency learners and academic centers",
-          "Premium curated access without paying for AI generation"
+          "Our largest curated practice allowance"
         ]
       }
     ]
@@ -217,15 +217,10 @@ export default async function PricingPage() {
   const currentPlan = planById.get(currentPlanId) ?? planById.get("free") ?? null;
 
   const freeStaticUsed = billing.usage?.free_static_problem_sets_used_lifetime ?? 0;
-  const freeAiUsed = billing.usage?.free_ai_problem_sets_used_lifetime ?? 0;
   const freeStaticLimit = currentPlan?.free_static_problem_sets_lifetime_limit ?? 5;
-  const freeAiLimit = currentPlan?.free_ai_problem_sets_lifetime_limit ?? 2;
   const curatedUsed = billing.usage?.period_static_problem_sets_used ?? 0;
-  const aiUsed = billing.usage?.period_ai_problem_sets_used ?? 0;
   const curatedLimit =
     currentPlanId === "free" ? null : (currentPlan?.static_problem_sets_per_period ?? null);
-  const aiLimit =
-    currentPlanId === "free" ? null : (currentPlan?.ai_problem_sets_per_period ?? null);
 
   return (
     <ViewportSection center>
@@ -233,11 +228,11 @@ export default async function PricingPage() {
         <div className="space-y-4 text-center">
           <h1 className="text-4xl font-semibold">Choose the practice plan that fits how you learn.</h1>
           <p className="mx-auto max-w-3xl text-muted">
-            Start free, then upgrade based on whether you want guided curated practice, flexible AI practice, or both together in one premium monthly plan.
+            Start free, then upgrade when you want more curated practice each month.
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2">
           <div className="card p-6">
             <p className="text-sm text-muted">Current plan</p>
             <p className="mt-3 text-2xl font-semibold uppercase">
@@ -255,20 +250,10 @@ export default async function PricingPage() {
                   : ""}
             </p>
           </div>
-          <div className="card p-6">
-            <p className="text-sm text-muted">AI sets used</p>
-            <p className="mt-3 text-2xl font-semibold">
-              {currentPlanId === "free" ? freeAiUsed : aiUsed}
-              {currentPlanId === "free"
-                ? ` / ${freeAiLimit}`
-                : aiLimit !== null
-                  ? ` / ${aiLimit}`
-                  : ""}
-            </p>
-          </div>
         </div>
 
-        {tierGroups.map((group) => (
+        {/* AI practice was retired; AI and hybrid plans stay in the data until billing is simplified (E14). */}
+        {tierGroups.filter((group) => group.tiers.every((tier) => tier.family === "Curated")).map((group) => (
           <section key={group.title} className="space-y-6">
             <div className="space-y-2">
               <p className="text-sm uppercase tracking-[0.22em] text-accent">{group.title}</p>

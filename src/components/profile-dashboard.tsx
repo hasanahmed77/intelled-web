@@ -260,7 +260,7 @@ function ProblemSetsTab({
               <Link
                 key={ws.id}
                 className="card group p-4 transition hover:border-accent sm:p-5"
-                href={ws.source === "static" ? `/practice/${ws.id}` : `/ai-practice/${ws.id}`}
+                href={`/practice/${ws.id}`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <h3 className="min-w-0 text-sm font-semibold leading-snug transition group-hover:text-accent sm:text-base">

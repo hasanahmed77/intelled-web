@@ -7,7 +7,7 @@ export function Footer() {
         <div>
           <p className="text-white">intellED</p>
           <p className="mt-2 text-xs text-zinc-400">
-            Student-focused problem set generation and AI evaluation.
+            Syllabus-based practice with instant marking.
           </p>
         </div>
 
@@ -20,7 +20,6 @@ export function Footer() {
         <div className="space-y-2">
           <p className="text-xs uppercase tracking-[0.16em] text-zinc-400">Product</p>
           <Link className="block hover:text-accent" href="/practice">Practice</Link>
-          <Link className="block hover:text-accent" href="/ai-practice">AI Practice</Link>
           <Link className="block hover:text-accent" href="/pricing">Pricing</Link>
           <Link className="block hover:text-accent" href="/profile">Profile</Link>
         </div>

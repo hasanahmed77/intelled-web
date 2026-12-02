@@ -1,4 +1,14 @@
 /** @type {import('next').NextConfig} */
+// Allow the configured Supabase origin too (e.g. http://127.0.0.1:54321 for local dev and e2e tests).
+const supabaseOrigin = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").origin;
+  } catch {
+    return "";
+  }
+})();
+const isLocalSupabase = /^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(supabaseOrigin);
+
 const contentSecurityPolicy = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -8,16 +18,25 @@ const contentSecurityPolicy = [
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
   "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com",
-  "connect-src 'self' https://*.supabase.co https://api.openai.com https://cdn.jsdelivr.net https://challenges.cloudflare.com",
+  `connect-src 'self' https://*.supabase.co ${supabaseOrigin} https://cdn.jsdelivr.net https://challenges.cloudflare.com`,
   "frame-src 'self' https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
   "form-action 'self'",
-  "upgrade-insecure-requests",
-].join("; ");
+  isLocalSupabase ? "" : "upgrade-insecure-requests",
+]
+  .filter(Boolean)
+  .join("; ");
 
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    // AI practice was retired; send old links to curated practice.
+    return [
+      { source: "/ai-practice", destination: "/practice", permanent: true },
+      { source: "/ai-practice/:id", destination: "/practice/:id", permanent: true }
+    ];
+  },
   async headers() {
     return [
       {

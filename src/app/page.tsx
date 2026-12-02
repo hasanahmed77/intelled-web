@@ -61,7 +61,7 @@ export default function HomePage() {
 
             <p className="animate-hero-rise-delayed mx-auto mt-5 max-w-3xl text-base text-zinc-300 drop-shadow-[0_8px_22px_rgba(0,0,0,0.7)] sm:mt-6 sm:text-lg md:text-2xl">
               One platform for O/A Levels, SSC, HSC, IELTS, GRE, SAT, and school topics.
-              Generate focused problem sets in English or Bangla, submit once, and get AI evaluation.
+              Practise exam topics with focused problem sets, submit once, and get every answer marked instantly.
             </p>
 
             <div className="animate-hero-rise-soft mt-6 flex flex-wrap items-center justify-center gap-2 sm:mt-8 sm:gap-3">
@@ -113,7 +113,7 @@ export default function HomePage() {
               Two clear ways to practice on intellED.
             </h2>
             <p className="mt-4 max-w-xl text-sm text-zinc-300 sm:text-base">
-              intellED combines syllabus-based practice with open-topic AI generation in one workflow.
+              intellED gives you syllabus-based practice with instant marking in one workflow.
             </p>
           </div>
 
@@ -138,19 +138,19 @@ export default function HomePage() {
 
             <div className="card card-cracked flex min-h-0 flex-col justify-between border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(10,10,10,0.92))] p-4 sm:p-5 shadow-[0_18px_40px_rgba(255,255,255,0.03)]">
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-accent">AI Practice</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-accent">Instant Marking</p>
                 <p className="mt-2 text-sm font-medium text-zinc-200 sm:text-base">
-                  Open-ended AI practice when you want to learn anything else.
+                  Know straight away where you lost marks.
                 </p>
-                <h3 className="mt-2 text-lg font-semibold sm:text-xl">Generate practice on almost any topic instantly.</h3>
+                <h3 className="mt-2 text-lg font-semibold sm:text-xl">Every answer marked, every mistake explained.</h3>
                 <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-300">
-                  Ask for a concept, skill, or topic, and intellED generates a fresh set for focused learning on demand.
+                  Submit a set and see which answers were right, the correct answer for the rest, and feedback on what to fix.
                 </p>
               </div>
 
               <div className="mt-5 flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.14em] text-zinc-300">
-                <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-2">Any topic</span>
-                <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-2">Generated on demand</span>
+                <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-2">Marked instantly</span>
+                <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-2">Feedback on mistakes</span>
               </div>
             </div>
           </div>
@@ -174,8 +174,8 @@ export default function HomePage() {
               </h2>
               <p className="mt-3 max-w-2xl text-sm text-zinc-300 sm:text-base">
                 Today, intellED is focused on O Level Math and Physics learners. Students can
-                practice by topic and difficulty inside curated sets, or switch to AI Practice for
-                custom learning on any concept they want to improve.
+                practice by topic and difficulty inside curated sets and get every answer marked
+                straight away.
               </p>
             </div>
 
@@ -207,9 +207,9 @@ export default function HomePage() {
 
             <div className="card p-4 md:col-span-2 xl:col-span-1">
               <p className="text-xs uppercase tracking-[0.16em] text-muted">Why it matters</p>
-              <p className="mt-2 text-base font-semibold">One platform for syllabus practice and open-topic learning</p>
+              <p className="mt-2 text-base font-semibold">Practice that follows your syllabus</p>
               <p className="mt-2 text-sm leading-6 text-zinc-300">
-                Use curated practice for structured prep. Use AI Practice when the topic goes beyond the syllabus.
+                Every set is built around your exam topics, so the time you spend practising counts.
               </p>
             </div>
           </div>

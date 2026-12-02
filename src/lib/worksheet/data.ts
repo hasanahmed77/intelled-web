@@ -3,7 +3,6 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type {
   Difficulty,
-  GeneratedWorksheet,
   StaticQuestionBankItem
 } from "@/lib/worksheet/types";
 
@@ -54,28 +53,6 @@ export type UserTopicMasteryRow = {
   mastery_rank: number;
 };
 
-export async function getPerformanceDifficulty(userId: string): Promise<Difficulty> {
-  const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase
-    .from("user_learning_stats")
-    .select("avg_score, attempt_count")
-    .eq("user_id", userId)
-    .maybeSingle();
-
-  if (error) {
-    throw new Error(error.message);
-  }
-
-  if (!data || (data.attempt_count ?? 0) === 0) {
-    return "medium";
-  }
-
-  const avg = Number(data.avg_score ?? 0);
-  if (avg >= 80) return "hard";
-  if (avg >= 50) return "medium";
-  return "easy";
-}
-
 export async function getStaticTopicDifficulty(params: {
   userId: string;
   educationType: string;
@@ -117,35 +94,6 @@ export async function fetchUserTopicMastery(userId: string): Promise<UserTopicMa
   }
 
   return (data ?? []) as UserTopicMasteryRow[];
-}
-
-export async function insertWorksheet(userId: string, worksheet: GeneratedWorksheet) {
-  const supabase = await createSupabaseServerClient();
-
-  const { data: worksheetRow, error } = await supabase
-    .from("worksheets")
-    .insert({
-      user_id: userId,
-      title: worksheet.title,
-      topic: worksheet.topic,
-      difficulty: worksheet.difficulty,
-      language: worksheet.language,
-      source: worksheet.source,
-      questions: worksheet.questions.map((q) => ({
-        id: q.id,
-        prompt: q.prompt,
-        order: q.order,
-        grading: q.grading ?? null
-      }))
-    })
-    .select("id, title, topic, difficulty, language, questions")
-    .single();
-
-  if (error || !worksheetRow) {
-    throw new Error(error?.message ?? "Failed to create problem set");
-  }
-
-  return worksheetRow;
 }
 
 const getCachedStaticQuestionBankOptions = unstable_cache(

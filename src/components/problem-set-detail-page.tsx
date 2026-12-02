@@ -32,11 +32,9 @@ function getDisplayTitle(params: {
 
 export async function ProblemSetDetailPage({
   worksheetId,
-  expectedSource,
   redirectBasePath
 }: {
   worksheetId: string;
-  expectedSource: WorksheetSource;
   redirectBasePath: string;
 }) {
   const user = await requireUser(redirectBasePath);
@@ -48,9 +46,13 @@ export async function ProblemSetDetailPage({
   ]);
   const displayName = profile?.full_name?.trim() || fallbackName;
 
-  if (!worksheet || worksheet.source !== expectedSource) {
+  if (!worksheet) {
     notFound();
   }
+
+  // Old AI-generated sets stay viewable, but AI marking is gone, so unsubmitted ones are closed.
+  const source = (worksheet.source ?? "ai") as WorksheetSource;
+  const retired = source === "ai" && !attempt;
 
   const questions =
     (worksheet.questions as { id: string; prompt: string; order: number; diagram?: QuestionDiagram | null }[] | null) ?? [];
@@ -87,7 +89,7 @@ export async function ProblemSetDetailPage({
     : null;
 
   const badgeLabel =
-    expectedSource === "static"
+    source === "static"
       ? `${worksheet.subject ?? "Static"} • ${worksheet.education_type ?? "Problem Set"}`
       : `${worksheet.difficulty} difficulty`;
 
@@ -97,17 +99,23 @@ export async function ProblemSetDetailPage({
         <span className="tag">{badgeLabel}</span>
         <h1 className="text-3xl font-semibold">
           {getDisplayTitle({
-            expectedSource,
+            expectedSource: source,
             title: worksheet.title,
             topic: worksheet.topic
           })}
         </h1>
       </div>
+      {retired ? (
+        <p className="rounded-lg border border-white/10 p-4 text-sm text-muted">
+          AI practice has been retired, so this problem set can no longer be submitted. Head to
+          Practice for curated problem sets.
+        </p>
+      ) : null}
       <WorksheetAttemptForm
         worksheetId={worksheet.id}
         username={displayName}
         questions={sortedQuestions}
-        submitted={Boolean(attempt)}
+        submitted={Boolean(attempt) || retired}
         initialAnswers={initialAnswers}
         initialResult={initialResult}
       />

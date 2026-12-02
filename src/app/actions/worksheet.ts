@@ -13,7 +13,6 @@ import {
   getMaxTotalAnswerCharacters,
   MAX_ANSWER_CHARACTERS
 } from "@/lib/worksheet/limits";
-import { generateWorksheet } from "@/lib/worksheet/generator";
 import type { DifficultySelection } from "@/lib/worksheet/types";
 import {
   createStaticWorksheetFromBank,
@@ -22,68 +21,9 @@ import {
   fetchAttempts,
   fetchWorksheetAnswerKey,
   fetchWorksheetWithQuestions,
-  getPerformanceDifficulty,
-  getStaticTopicDifficulty,
-  insertWorksheet
+  getStaticTopicDifficulty
 } from "@/lib/worksheet/data";
-import { gradeAnswers, gradeStaticAnswers } from "@/lib/worksheet/grading";
-
-const generateSchema = z.object({
-  topic: z.string().min(4, "Add a more specific topic."),
-  difficulty: z.enum(["easy", "medium", "hard", "auto"]),
-  language: z.enum(["english", "bengali"])
-});
-
-export async function generateWorksheetsAction(formData: FormData) {
-  const user = await requireUser();
-  assertRateLimit({
-    key: `ai-generate:${user.id}`,
-    limit: 8,
-    windowMs: 60_000,
-    message: "Too many AI generation requests. Please wait a minute and try again."
-  });
-  const parsed = generateSchema.safeParse({
-    topic: formData.get("topic"),
-    difficulty: formData.get("difficulty"),
-    language: formData.get("language")
-  });
-
-  if (!parsed.success) {
-    return { ok: false, error: parsed.error.errors[0]?.message ?? "Invalid input." };
-  }
-
-  const { topic, difficulty, language } = parsed.data;
-  const resolvedDifficulty =
-    difficulty === "auto"
-      ? await getPerformanceDifficulty(user.id)
-      : (difficulty as Exclude<DifficultySelection, "auto">);
-
-  let creditConsumed = false;
-
-  try {
-    const credit = await consumeWorksheetCredit(user.id, "ai");
-    if (!credit.ok) {
-      return {
-        ok: false,
-        error: credit.message ?? "Unable to generate worksheet."
-      };
-    }
-
-    creditConsumed = true;
-    const worksheet = await generateWorksheet(topic, resolvedDifficulty, language);
-    const inserted = await insertWorksheet(user.id, worksheet);
-    return { ok: true, worksheetId: inserted.id };
-  } catch (error) {
-    if (creditConsumed) {
-      await refundWorksheetCredit(user.id, "ai");
-    }
-
-    return {
-      ok: false,
-      error: error instanceof Error ? error.message : "Failed to generate worksheet."
-    };
-  }
-}
+import { gradeStaticAnswers } from "@/lib/worksheet/grading";
 
 const generateStaticSchema = z.object({
   educationType: z.string().min(1, "Choose an education type."),
@@ -257,47 +197,39 @@ export async function submitAttemptAction(payload: {
     });
   }
 
-  let graded;
-  try {
-    if (worksheet.source === "static") {
-      const answerKey = await fetchWorksheetAnswerKey(parsed.data.worksheetId);
-
-      if (!answerKey || answerKey.length !== mergedQuestions.length) {
-        return {
-          ok: false,
-          error: "The answer key for this problem set is missing."
-        };
-      }
-
-      const indexedKey = new Map(answerKey.map((item) => [item.order, item]));
-      graded = await gradeStaticAnswers({
-        language: (worksheet.language as "english" | "bengali") ?? "english",
-        questions: mergedQuestions.map((question) => {
-          const answer = indexedKey.get(question.index);
-          if (!answer) {
-            throw new Error("The answer key for this problem set is incomplete.");
-          }
-
-          return {
-            ...question,
-            correctAnswer: answer.correctAnswer,
-            feedback: answer.feedback
-          };
-        })
-      });
-    } else {
-      graded = await gradeAnswers({
-        language: (worksheet.language as "english" | "bengali") ?? "english",
-        questions: mergedQuestions
-      });
-    }
-  } catch (error) {
+  if (worksheet.source !== "static") {
     return {
       ok: false,
-      error:
-        error instanceof Error ? error.message : "AI grading failed. Please try again."
+      error: "AI practice has been retired, so this problem set can no longer be submitted."
     };
   }
+
+  const answerKey = await fetchWorksheetAnswerKey(parsed.data.worksheetId);
+  if (!answerKey || answerKey.length !== mergedQuestions.length) {
+    return {
+      ok: false,
+      error: "The answer key for this problem set is missing."
+    };
+  }
+
+  const indexedKey = new Map(answerKey.map((item) => [item.order, item]));
+  const keyedQuestions = [];
+  for (const question of mergedQuestions) {
+    const answer = indexedKey.get(question.index);
+    if (!answer) {
+      return {
+        ok: false,
+        error: "The answer key for this problem set is incomplete."
+      };
+    }
+    keyedQuestions.push({
+      ...question,
+      correctAnswer: answer.correctAnswer,
+      feedback: answer.feedback
+    });
+  }
+
+  const graded = gradeStaticAnswers({ questions: keyedQuestions });
 
   const correctCount = graded.filter((item) => item.isCorrect).length;
   const score = Math.round((correctCount / graded.length) * 100);

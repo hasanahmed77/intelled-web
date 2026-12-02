@@ -10,7 +10,6 @@ export default async function StaticProblemSetDetailPage({
   return (
     <ProblemSetDetailPage
       worksheetId={id}
-      expectedSource="static"
       redirectBasePath={`/practice/${id}`}
     />
   );
