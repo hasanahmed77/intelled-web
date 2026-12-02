@@ -1,0 +1,127 @@
+import { describe, expect, it } from "vitest";
+import { parseMath } from "@/features/marking/expr";
+import {
+  canonicalAlgebra,
+  checkEquation,
+  checkExpression,
+  isExpanded,
+  isFullyFactorised,
+  isSimplified
+} from "@/features/marking/answers/algebra";
+import type { EquationSpec, ExpressionSpec } from "@/features/marking/types";
+
+const p = (s: string) => parseMath(s)!;
+
+describe("isExpanded", () => {
+  it("spots brackets left to expand", () => {
+    expect(isExpanded(p("x^2 + 3x + 2"))).toBe(true);
+    expect(isExpanded(p("(x+1)(x+2)"))).toBe(false);
+    expect(isExpanded(p("2(x+1)"))).toBe(false);
+    expect(isExpanded(p("(x+1)^2"))).toBe(false);
+  });
+});
+
+describe("isFullyFactorised", () => {
+  it.each([
+    ["(x+1)(x+2)", ["x"], true],
+    ["2(x+3)", ["x"], true],
+    ["x(x+3)", ["x"], true],
+    ["(x+1)^2", ["x"], true],
+    ["(2x-1)(x+3)", ["x"], true],
+    ["(x-2)(x^2+2x+4)", ["x"], true],
+    ["x^2 + 3x + 2", ["x"], false],
+    ["2(2x+6)", ["x"], false],
+    ["(x^2-4)(x+1)", ["x"], false],
+    ["x(x^2+3x)", ["x"], false],
+    ["(x^3-1)(x+5)", ["x"], false],
+    ["(x^3-x)(x+5)", ["x"], false],
+    ["(x^2-4)^2", ["x"], false],
+    ["3a(b+2c)", ["a", "b", "c"], true],
+    ["a(ab+ac)", ["a", "b", "c"], false],
+    ["5", ["x"], false],
+    ["2x", ["x"], false]
+  ])("%s -> %s", (input, vars, expected) => {
+    expect(isFullyFactorised(p(input), vars as string[])).toBe(expected);
+  });
+});
+
+describe("isSimplified", () => {
+  it("compares against the expected simplest form", () => {
+    expect(isSimplified(p("5x"), p("5x"))).toBe(true);
+    expect(isSimplified(p("2x + 3x"), p("5x"))).toBe(false);
+    expect(isSimplified(p("2*3x"), p("6x"))).toBe(false);
+    expect(isSimplified(p("(x+2)/(x-3)"), p("(x+2)/(x-3)"))).toBe(true);
+    expect(isSimplified(p("3/4 x"), p("3x/4"))).toBe(true);
+  });
+});
+
+describe("checkExpression", () => {
+  const spec: ExpressionSpec = { type: "expression", value: "x^2 - x - 2", variables: ["x"] };
+
+  it("accepts any equivalent form by default", () => {
+    expect(checkExpression(spec, "x² − x − 2")).toEqual({ correct: true });
+    expect(checkExpression(spec, "(x+1)(x-2)")).toEqual({ correct: true });
+  });
+
+  it("checks the form when asked", () => {
+    const factorise: ExpressionSpec = { ...spec, form: "factorised" };
+    expect(checkExpression(factorise, "(x+1)(x-2)")).toEqual({ correct: true });
+    expect(checkExpression(factorise, "(x-2)(x+1)")).toEqual({ correct: true });
+    expect(checkExpression(factorise, "x^2-x-2")).toEqual({ correct: false, reason: "form" });
+
+    const expand: ExpressionSpec = { ...spec, form: "expanded" };
+    expect(checkExpression(expand, "x^2-x-2")).toEqual({ correct: true });
+    expect(checkExpression(expand, "(x+1)(x-2)")).toEqual({ correct: false, reason: "form" });
+
+    const simplify: ExpressionSpec = { type: "expression", value: "5x", variables: ["x"], form: "simplified" };
+    expect(checkExpression(simplify, "5x")).toEqual({ correct: true });
+    expect(checkExpression(simplify, "2x+3x")).toEqual({ correct: false, reason: "form" });
+  });
+
+  it("explains wrong answers", () => {
+    expect(checkExpression(spec, "")).toEqual({ correct: false, reason: "empty" });
+    expect(checkExpression(spec, "(x+1)(x-2")).toEqual({ correct: false, reason: "unreadable" });
+    expect(checkExpression(spec, "y = x^2")).toEqual({ correct: false, reason: "unreadable" });
+    expect(checkExpression(spec, "(y+1)(y-2)")).toEqual({ correct: false, reason: "unknown-variable" });
+    expect(checkExpression(spec, "(x-1)(x+2)")).toEqual({ correct: false, reason: "wrong" });
+  });
+
+  it("throws on a broken spec", () => {
+    expect(() => checkExpression({ type: "expression", value: "x+", variables: ["x"] }, "x")).toThrow();
+  });
+});
+
+describe("checkEquation", () => {
+  const spec: EquationSpec = { type: "equation", value: "y = 2x + 3", variables: ["x", "y"] };
+
+  it("accepts rearrangements and multiples", () => {
+    expect(checkEquation(spec, "y = 2x + 3")).toEqual({ correct: true });
+    expect(checkEquation(spec, "2x + 3 = y")).toEqual({ correct: true });
+    expect(checkEquation(spec, "2x - y + 3 = 0")).toEqual({ correct: true });
+    expect(checkEquation(spec, "4x - 2y = -6")).toEqual({ correct: true });
+  });
+
+  it("rejects different lines and bad input", () => {
+    expect(checkEquation(spec, "y = 2x - 3")).toEqual({ correct: false, reason: "wrong" });
+    expect(checkEquation(spec, "y = 3")).toEqual({ correct: false, reason: "wrong" });
+    expect(checkEquation(spec, "0 = 0")).toEqual({ correct: false, reason: "wrong" });
+    expect(checkEquation(spec, "y = 2z + 3")).toEqual({ correct: false, reason: "unknown-variable" });
+    expect(checkEquation(spec, "2x + 3")).toEqual({ correct: false, reason: "unreadable" });
+    expect(checkEquation(spec, "y = = 3")).toEqual({ correct: false, reason: "unreadable" });
+    expect(checkEquation(spec, "")).toEqual({ correct: false, reason: "empty" });
+  });
+
+  it("handles one-variable equations", () => {
+    const vertical: EquationSpec = { type: "equation", value: "x = 4", variables: ["x"] };
+    expect(checkEquation(vertical, "2x = 8")).toEqual({ correct: true });
+    expect(checkEquation(vertical, "x = 5")).toEqual({ correct: false, reason: "wrong" });
+  });
+
+  it("throws on a broken spec", () => {
+    expect(() => checkEquation({ type: "equation", value: "y 2x", variables: ["x", "y"] }, "y = x")).toThrow();
+  });
+
+  it("canonical answer marks as correct", () => {
+    expect(checkEquation(spec, canonicalAlgebra(spec))).toEqual({ correct: true });
+  });
+});

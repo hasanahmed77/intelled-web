@@ -1,0 +1,74 @@
+import { z } from "zod";
+import type { AnswerSpec, ItemSpec } from "@/features/marking/types";
+
+/** Runtime schemas for answer specs, for validating generated or stored content. */
+
+const accuracy = z
+  .union([
+    z.object({ kind: z.literal("exact") }).strict(),
+    z.object({ kind: z.literal("dp"), dp: z.number().int().min(0).max(10) }).strict(),
+    z.object({ kind: z.literal("sf"), sf: z.number().int().min(1).max(10) }).strict(),
+    z.object({ kind: z.literal("range"), min: z.number(), max: z.number() }).strict()
+  ])
+  .refine((a) => a.kind !== "range" || a.min <= a.max, "range min is above max");
+
+const numberSpec = z.object({
+  type: z.literal("number"),
+  value: z.number().finite(),
+  accuracy: accuracy.optional(),
+  units: z.array(z.string().min(1)).optional(),
+  standardForm: z.boolean().optional()
+}).strict();
+
+const exactSpec = z.object({
+  type: z.literal("exact"),
+  value: z.string().min(1),
+  simplestFraction: z.boolean().optional(),
+  simplestSurd: z.boolean().optional(),
+  rationalised: z.boolean().optional()
+}).strict();
+
+const variables = z.array(z.string().regex(/^[a-zA-Z]$/, "variables are single letters")).min(1);
+
+const expressionSpec = z.object({
+  type: z.literal("expression"),
+  value: z.string().min(1),
+  variables,
+  form: z.enum(["any", "expanded", "factorised", "simplified"]).optional()
+}).strict();
+
+const equationSpec = z.object({
+  type: z.literal("equation"),
+  value: z.string().includes("="),
+  variables
+}).strict();
+
+const inequalitySpec = z.object({
+  type: z.literal("inequality"),
+  variable: z.string().regex(/^[a-zA-Z]$/),
+  value: z.string().min(1)
+}).strict();
+
+const textSpec = z.object({
+  type: z.literal("text"),
+  accept: z.array(z.string().min(1)).min(1)
+}).strict();
+
+export const itemSpecSchema: z.ZodType<ItemSpec> = z.discriminatedUnion("type", [
+  numberSpec,
+  exactSpec,
+  expressionSpec,
+  textSpec
+]);
+
+export const answerSpecSchema: z.ZodType<AnswerSpec> = z.union([
+  numberSpec,
+  exactSpec,
+  expressionSpec,
+  equationSpec,
+  inequalitySpec,
+  textSpec,
+  z.object({ type: z.literal("set"), items: z.array(itemSpecSchema) }).strict(),
+  z.object({ type: z.literal("tuple"), items: z.array(itemSpecSchema).min(1) }).strict(),
+  z.object({ type: z.literal("matrix"), rows: z.array(z.array(itemSpecSchema).min(1)).min(1) }).strict()
+]);

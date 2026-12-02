@@ -1,0 +1,164 @@
+import { canonicalAlgebra, checkEquation, checkExpression } from "@/features/marking/answers/algebra";
+import { checkMatrix, checkSet, checkTuple } from "@/features/marking/answers/collections";
+import { canonicalExact, checkExact } from "@/features/marking/answers/exact";
+import { canonicalInequality, checkInequality, parseInequality } from "@/features/marking/answers/inequality";
+import { canonicalNumber, checkNumber } from "@/features/marking/answers/number";
+import { evalReal, parseMath, symbolsIn } from "@/features/marking/expr";
+import {
+  CORRECT,
+  wrong,
+  type AnswerInput,
+  type AnswerSpec,
+  type CheckResult,
+  type ItemSpec,
+  type TextSpec
+} from "@/features/marking/types";
+
+function normalizeText(s: string): string {
+  return s.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim().replace(/\.$/, "");
+}
+
+function checkText(spec: TextSpec, raw: string): CheckResult {
+  if (!raw.trim()) return wrong("empty");
+  const answer = normalizeText(raw);
+  return spec.accept.some((a) => normalizeText(a) === answer) ? CORRECT : wrong("wrong");
+}
+
+function checkItem(spec: ItemSpec, raw: string): CheckResult {
+  switch (spec.type) {
+    case "number":
+      return checkNumber(spec, raw);
+    case "exact":
+      return checkExact(spec, raw);
+    case "expression":
+      return checkExpression(spec, raw);
+    case "text":
+      return checkText(spec, raw);
+  }
+}
+
+const asText = (input: AnswerInput): string | null => (typeof input === "string" ? input : null);
+const asList = (input: AnswerInput): string | string[] | null =>
+  typeof input === "string" || input.every((x) => typeof x === "string") ? (input as string | string[]) : null;
+
+/**
+ * Checks one answer box. Deterministic: same spec and input, same result.
+ * Throws only if the spec itself is broken (a content error, caught by content checks).
+ */
+export function checkAnswer(spec: AnswerSpec, input: AnswerInput): CheckResult {
+  switch (spec.type) {
+    case "number":
+    case "exact":
+    case "expression":
+    case "text": {
+      const text = asText(input);
+      return text === null ? wrong("unreadable") : checkItem(spec, text);
+    }
+    case "equation": {
+      const text = asText(input);
+      return text === null ? wrong("unreadable") : checkEquation(spec, text);
+    }
+    case "inequality": {
+      const text = asText(input);
+      return text === null ? wrong("unreadable") : checkInequality(spec, text);
+    }
+    case "set": {
+      const list = asList(input);
+      return list === null ? wrong("unreadable") : checkSet(spec, list, checkItem);
+    }
+    case "tuple": {
+      const list = asList(input);
+      return list === null ? wrong("unreadable") : checkTuple(spec, list, checkItem);
+    }
+    case "matrix": {
+      if (typeof input !== "string" && !input.every((r) => Array.isArray(r))) return wrong("unreadable");
+      return checkMatrix(spec, input as string | string[][], checkItem);
+    }
+  }
+}
+
+function canonicalItem(spec: ItemSpec): string {
+  switch (spec.type) {
+    case "number":
+      return canonicalNumber(spec);
+    case "exact":
+      return canonicalExact(spec);
+    case "expression":
+      return canonicalAlgebra(spec);
+    case "text":
+      return spec.accept[0];
+  }
+}
+
+/**
+ * An input that should mark as correct for this spec. Used to self-check
+ * generated questions and to show the correct answer.
+ */
+export function canonicalAnswer(spec: AnswerSpec): AnswerInput {
+  switch (spec.type) {
+    case "number":
+    case "exact":
+    case "expression":
+    case "text":
+      return canonicalItem(spec);
+    case "equation":
+      return canonicalAlgebra(spec);
+    case "inequality":
+      return canonicalInequality(spec);
+    case "set":
+      return `{${spec.items.map(canonicalItem).join(", ")}}`;
+    case "tuple":
+      return `(${spec.items.map(canonicalItem).join(", ")})`;
+    case "matrix":
+      return spec.rows.map((row) => row.map(canonicalItem));
+  }
+}
+
+/**
+ * Problems with a spec itself (unparseable values, letters not listed as
+ * variables). Empty if the spec is usable. Content checks run this before
+ * anything is published.
+ */
+export function validateSpec(spec: AnswerSpec): string[] {
+  const problems: string[] = [];
+  const parses = (value: string, variables: readonly string[]) => {
+    const node = parseMath(value);
+    if (!node) {
+      problems.push(`can't parse "${value}"`);
+      return;
+    }
+    const extra = [...symbolsIn(node)].filter((s) => !variables.includes(s));
+    if (extra.length) problems.push(`"${value}" uses ${extra.join(", ")}, not listed as variables`);
+    if (variables.length === 0 && evalReal(node) === null) problems.push(`"${value}" isn't a real number`);
+  };
+  switch (spec.type) {
+    case "number":
+      if (!Number.isFinite(spec.value)) problems.push("number value isn't finite");
+      break;
+    case "exact":
+      parses(spec.value, []);
+      break;
+    case "expression":
+      parses(spec.value, spec.variables);
+      break;
+    case "equation": {
+      const sides = spec.value.split("=");
+      if (sides.length !== 2) problems.push(`"${spec.value}" needs exactly one =`);
+      else sides.forEach((s) => parses(s, spec.variables));
+      break;
+    }
+    case "inequality":
+      if (!parseInequality(spec.value, spec.variable)) problems.push(`can't parse inequality "${spec.value}"`);
+      break;
+    case "text":
+      break;
+    case "set":
+    case "tuple":
+      spec.items.forEach((item) => problems.push(...validateSpec(item)));
+      break;
+    case "matrix":
+      spec.rows.flat().forEach((item) => problems.push(...validateSpec(item)));
+      break;
+  }
+  return problems;
+}
