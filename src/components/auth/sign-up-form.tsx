@@ -6,7 +6,7 @@ import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { GoogleAuthButton } from "@/components/auth/google-auth-button";
 import { LoadingBar } from "@/components/loading-bar";
-import { TurnstileWidget } from "@/components/auth/turnstile-widget";
+import { TurnstileWidget, turnstileEnabled } from "@/components/auth/turnstile-widget";
 
 export function SignUpForm() {
   const [fullName, setFullName] = useState("");
@@ -30,7 +30,7 @@ export function SignUpForm() {
     setLoading(true);
     setMessage(null);
     setVerificationPending(false);
-    if (!captchaToken) {
+    if (turnstileEnabled && !captchaToken) {
       setMessage("Please complete the verification check.");
       setLoading(false);
       return;

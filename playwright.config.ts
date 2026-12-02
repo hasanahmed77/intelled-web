@@ -1,0 +1,49 @@
+import { execSync } from "node:child_process";
+import { defineConfig, devices } from "@playwright/test";
+
+/**
+ * E2E tests run against the local Supabase started with `npm run db:start`.
+ * Keys are read from `supabase status` so nothing secret is committed.
+ */
+function localSupabaseEnv() {
+  const raw = execSync("npx supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  const status = JSON.parse(raw.slice(raw.indexOf("{")));
+  return {
+    NEXT_PUBLIC_SUPABASE_URL: status.API_URL as string,
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: status.ANON_KEY as string,
+    SUPABASE_SERVICE_ROLE_KEY: status.SERVICE_ROLE_KEY as string
+  };
+}
+
+const supabaseEnv = localSupabaseEnv();
+Object.assign(process.env, supabaseEnv);
+
+const PORT = 3100;
+const isCI = Boolean(process.env.CI);
+
+export default defineConfig({
+  testDir: "tests/e2e",
+  fullyParallel: false,
+  workers: 1,
+  retries: isCI ? 1 : 0,
+  timeout: 60_000,
+  expect: { timeout: 15_000 },
+  reporter: isCI ? [["github"], ["html", { open: "never" }]] : [["list"]],
+  globalSetup: "./tests/e2e/global-setup.ts",
+  use: {
+    baseURL: `http://127.0.0.1:${PORT}`,
+    trace: "retain-on-failure"
+  },
+  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  webServer: {
+    command: isCI ? `npm run build && npx next start -p ${PORT}` : `npx next dev -p ${PORT}`,
+    url: `http://127.0.0.1:${PORT}`,
+    reuseExistingServer: !isCI,
+    timeout: 300_000,
+    env: {
+      ...supabaseEnv,
+      NEXT_PUBLIC_SITE_URL: `http://127.0.0.1:${PORT}`,
+      NEXT_TELEMETRY_DISABLED: "1"
+    }
+  }
+});

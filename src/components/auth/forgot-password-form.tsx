@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { LoadingBar } from "@/components/loading-bar";
-import { TurnstileWidget } from "@/components/auth/turnstile-widget";
+import { TurnstileWidget, turnstileEnabled } from "@/components/auth/turnstile-widget";
 
 export function ForgotPasswordForm() {
   const [email, setEmail] = useState("");
@@ -16,7 +16,7 @@ export function ForgotPasswordForm() {
   const handle = async () => {
     setLoading(true);
     setMessage(null);
-    if (!captchaToken) {
+    if (turnstileEnabled && !captchaToken) {
       setMessage("Please complete the verification check.");
       setLoading(false);
       return;

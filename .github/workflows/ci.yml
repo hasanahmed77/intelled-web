@@ -14,7 +14,7 @@ jobs:
     name: Lint, typecheck, unit tests, build
     runs-on: ubuntu-latest
     env:
-      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:55321
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
       SUPABASE_SERVICE_ROLE_KEY: ci-placeholder
       NEXT_TELEMETRY_DISABLED: "1"
@@ -25,7 +25,37 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: No AI in the app
+        run: |
+          if grep -rniE "openai|anthropic|@ai-sdk" src; then
+            echo "::error::AI/LLM code found in src/. The app must not call AI at runtime."
+            exit 1
+          fi
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  e2e:
+    name: E2E smoke tests
+    runs-on: ubuntu-latest
+    needs: checks
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Start local Supabase (applies all migrations)
+        run: npm run db:start
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

@@ -3,8 +3,15 @@
 import { useEffect, useId, useRef } from "react";
 import Script from "next/script";
 
-export const turnstileEnabled = process.env.NEXT_PUBLIC_ENABLE_TURNSTILE === "true";
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+
+/**
+ * Captcha is required whenever a site key is configured (as in production),
+ * unless explicitly switched off with NEXT_PUBLIC_ENABLE_TURNSTILE=false.
+ * Without a site key (local dev, e2e tests) auth forms work without it.
+ */
+export const turnstileEnabled =
+  Boolean(siteKey) && process.env.NEXT_PUBLIC_ENABLE_TURNSTILE !== "false";
 
 type TurnstileWidgetProps = {
   onTokenChange: (token: string | null) => void;
@@ -49,12 +56,8 @@ export function TurnstileWidget({ onTokenChange, resetKey = 0 }: TurnstileWidget
     onTokenChange(null);
   }, [onTokenChange, resetKey]);
 
-  if (!siteKey) {
-    return (
-      <p className="text-sm text-red-400">
-        Turnstile is not configured. Add `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
-      </p>
-    );
+  if (!turnstileEnabled) {
+    return null;
   }
 
   return (
