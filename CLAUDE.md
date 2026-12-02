@@ -9,7 +9,7 @@ The project is mid-restructure (Pearson Edexcel IGCSE, Maths B first). The plan,
 # Stack
 
 - **Frontend:** Next.js 16 (App Router), React 18, TypeScript, Tailwind CSS, MathJax, MathLive (math answer input)
-- **Backend:** Next.js Server Actions (`src/app/actions/`)
+- **Backend:** Next.js Server Actions (`src/features/*/actions.ts`)
 - **Database/Auth:** Supabase (PostgreSQL + Row-Level Security + Supabase Auth, email/password and Google)
 - **Validation:** Zod
 - **Other:** Cloudflare Turnstile (captcha, required whenever `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is set), Resend (payment emails)
@@ -18,32 +18,38 @@ The project is mid-restructure (Pearson Edexcel IGCSE, Maths B first). The plan,
 # Project structure
 
 ```
-middleware.ts         - Refreshes the Supabase session only; does not block access
-src/app/              - Pages (App Router)
-src/app/actions/      - Server Actions
-src/components/       - Shared UI components
-src/lib/worksheet/    - Set creation, question bank, difficulty, grading, limits
-src/lib/grading/      - Local answer normalization / equivalence checks
-src/lib/billing/      - Plans, subscriptions, credits, manual bKash payments
-src/lib/gamification/ - Levels, badges, weekly challenges, leaderboard
-src/lib/notifications/- In-app notifications, payment emails
-src/lib/profile/      - Profile and learning-stats helpers
-src/lib/security/     - Rate limiting
-src/lib/auth.ts       - requireUser / requireAdminUser / isAdminEmail
-src/lib/supabase/     - Supabase clients (client, server, public-server, admin)
-supabase/migrations/  - Schema and migrations, applied in filename order
-tests/e2e/            - Playwright smoke tests
-docs/backlog.md       - Restructure backlog and sprint plan
+middleware.ts               Refreshes the Supabase session only; does not block access
+src/app/                    Routes only: thin pages that call features
+src/features/admin/         Admin actions (refresh catalog and plan caches)
+src/features/auth/          requireUser / requireAdminUser, auth forms, captcha
+src/features/billing/       Plans, subscriptions, credits, manual bKash payments
+src/features/content/       Subject topic lists (schema) for the new content pipeline
+src/features/gamification/  XP, levels, badges, challenges, streaks, leaderboard
+src/features/notifications/ In-app notifications and payment emails
+src/features/practice/      Question bank, set creation, attempt form, grading
+src/features/profile/       Profile dashboard and data
+src/shared/layout/          Navbar and footer
+src/shared/lib/             Small utilities (rate limiting)
+src/shared/supabase/        Supabase clients (browser, server, public, admin)
+src/shared/ui/              Generic UI components
+content/<subject>/          Source list and topic lists per subject
+scripts/                    fetch-sources, refresh-lockfile
+supabase/migrations/        Database schema and migrations
+tests/e2e/                  Playwright smoke tests
+docs/backlog.md             Restructure backlog and sprint plan
 ```
+
+- New code goes in the feature it belongs to: `actions.ts` (server actions), `data.ts` (queries), `types.ts`, `components/`. Code used by several features goes in `src/shared/`.
+- `src/app/` pages import from features; features never import from `src/app/`.
 
 # Key conventions
 
-- DB-facing code lives in `src/lib/`. Pages and actions call these helpers, not Supabase directly. Existing exceptions: `src/app/actions/profile.ts` and `src/components/navbar-client.tsx` query tables directly, and the auth forms call `supabase.auth`. Don't add more.
+- DB-facing code lives in feature `data.ts` files. Pages and actions call these helpers, not Supabase directly. Existing exceptions: `src/features/profile/actions.ts` and `src/shared/layout/navbar.tsx` query tables directly, and the auth forms call `supabase.auth`. Don't add more.
 - **Auth is enforced per page/action, not by middleware.** Protected pages call `requireUser("/path")`; admin pages call `requireAdminUser`. Every new protected page or server action must do the same. Admins are the emails in `ADMIN_EMAILS`.
 - **Set sizes:** a set has however many questions its bank variant has.
 - **Credits:** every set creation calls `consumeWorksheetCredit(userId, "static")` before doing work and `refundWorksheetCredit` if it fails afterwards. Keep that pairing. The `"ai"` credit kind and AI/hybrid plans still exist in billing until E14.
 - **One attempt per set:** `submitAttemptAction` rejects a second submission.
-- **Grading:** answers are checked against the stored key (`src/lib/worksheet/grading.ts` + `src/lib/grading/`). Deterministic, no AI. To be replaced by the marking engine (M-1, M-2).
+- **Grading:** answers are checked against the stored key (`src/features/practice/grading.ts` + `answer-matching/`). Deterministic, no AI. To be replaced by the marking engine (M-1, M-2).
 - **Difficulty `auto`:** per-topic `user_topic_mastery.recommended_difficulty` (default easy).
 - **Curated variants:** each topic/difficulty has several bank variants; `user_static_topic_progress.next_variant_index` rotates through them.
 - **Rate limiting** (`assertRateLimit`) is an in-memory map, so limits apply per server instance only.
@@ -56,7 +62,7 @@ docs/backlog.md       - Restructure backlog and sprint plan
 - `listActivePlans()`: `unstable_cache`, 1 hr, tag `billing-plans`.
 - `listStaticQuestionBankOptions()` (curated catalog): `unstable_cache`, 1 hr, tag `static-question-bank-options`.
 - Leaderboard: `unstable_cache`, 5 min, tag `leaderboard`; revalidated after each submission.
-- Admins can refresh the catalog and plan caches via `src/app/actions/catalog.ts`.
+- Admins can refresh the catalog and plan caches via `src/features/admin/actions.ts`.
 - `fetchProfile`, `fetchUserLearningStats`, `fetchUserBadges`, `fetchCurrentChallengeProgress` use React `cache()` (per-request dedupe only).
 - Do NOT use the `'use cache'` directive or enable `cacheComponents: true` in next.config.js. It turns on full dynamicIO mode and requires Suspense around every uncached DB call, which is too invasive for this project.
 
@@ -64,7 +70,7 @@ docs/backlog.md       - Restructure backlog and sprint plan
 
 - Free plan: 5 curated + 2 AI sets for the lifetime of the account.
 - Paid plans (monthly, priced in BDT): curated-only `curated_essential` / `curated_focus` / `curated_scholar`, AI-only `ai_spark` / `ai_flow` / `ai_master`, hybrid `hybrid_plus` / `hybrid_pro` / `hybrid_elite`. Source of truth: `supabase-billing.sql`.
-- Payments are manual bKash requests approved by an admin at `/admin/payments`. **Currently disabled**: `isManualBillingEnabled()` in `src/lib/billing/config.ts` reads `ENABLE_MANUAL_BILLING === "true"`.
+- Payments are manual bKash requests approved by an admin at `/admin/payments`. **Currently disabled**: `isManualBillingEnabled()` in `src/features/billing/config.ts` reads `ENABLE_MANUAL_BILLING === "true"`.
 - The dummy subscribe flow is allowed outside production, or with `ALLOW_DUMMY_BILLING=true`.
 - `getCurrentSubscription()` must always be fresh; do not cache it.
 
@@ -89,6 +95,6 @@ Before finishing a change: `npm run lint`, `npm run typecheck`, `npm test`, `npm
 - Do not use the `'use cache'` directive anywhere
 - Do not add AI/LLM calls to the app
 - Do not rely on middleware for auth; call `requireUser` / `requireAdminUser`
-- Do not add new direct Supabase queries in pages or components; go through `src/lib/`
+- Do not add new direct Supabase queries in pages or components; go through feature `data.ts` files
 - Do not remove `mix-blend-screen` or the `marginLeft` style from the home page
 - Do not add `max-w` constraints to the hero image

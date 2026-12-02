@@ -1,12 +1,12 @@
-import { requireUser } from "@/lib/auth";
-import { getCurrentSubscription, listActivePlans } from "@/lib/billing/data";
-import { fetchProfile, fetchUserLearningStats } from "@/lib/profile/data";
-import { fetchUserTopicMastery, fetchWorksheets } from "@/lib/worksheet/data";
-import { fetchUserBadges, fetchCurrentChallengeProgress } from "@/lib/gamification/data";
-import { getLevelInfo, getCurrentWeekChallenge, BADGE_DEFINITIONS } from "@/lib/gamification/types";
-import { ProfileDashboard } from "@/components/profile-dashboard";
-import type { BadgeItem, SubjectProgressItem, TopicProgressItem, WorksheetItem } from "@/components/profile-dashboard";
-import type { BillingPlanId } from "@/lib/billing/types";
+import { requireUser } from "@/features/auth/server";
+import { getCurrentSubscription, listActivePlans } from "@/features/billing/data";
+import { fetchProfile, fetchUserLearningStats } from "@/features/profile/data";
+import { fetchUserTopicMastery, fetchWorksheets } from "@/features/practice/data";
+import { fetchUserBadges, fetchCurrentChallengeProgress } from "@/features/gamification/data";
+import { getLevelInfo, getCurrentWeekChallenge, BADGE_DEFINITIONS } from "@/features/gamification/types";
+import { ProfileDashboard } from "@/features/profile/components/profile-dashboard";
+import type { BadgeItem, SubjectProgressItem, TopicProgressItem, WorksheetItem } from "@/features/profile/components/profile-dashboard";
+import type { BillingPlanId } from "@/features/billing/types";
 
 const VALID_TABS = ["overview", "progress", "badges", "sets", "subscription"] as const;
 const PAGE_SIZE = 10;

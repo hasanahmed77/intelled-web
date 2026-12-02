@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { ViewportSection } from "@/components/viewport-section";
-import { FormPendingBar, FormPendingBarButton } from "@/components/form-pending-bar";
-import { submitManualPaymentRequestAction } from "@/app/actions/manual-billing";
-import { requireUser } from "@/lib/auth";
-import { isManualBillingEnabled } from "@/lib/billing/config";
-import { listActivePlans } from "@/lib/billing/data";
-import type { BillingPlanId } from "@/lib/billing/types";
+import { ViewportSection } from "@/shared/ui/viewport-section";
+import { FormPendingBar, FormPendingBarButton } from "@/shared/ui/form-pending-bar";
+import { submitManualPaymentRequestAction } from "@/features/billing/manual-actions";
+import { requireUser } from "@/features/auth/server";
+import { isManualBillingEnabled } from "@/features/billing/config";
+import { listActivePlans } from "@/features/billing/data";
+import type { BillingPlanId } from "@/features/billing/types";
 
 const PLAN_IDS: Exclude<BillingPlanId, "free">[] = [
   "curated_essential",

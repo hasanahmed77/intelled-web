@@ -1,10 +1,10 @@
-import { requireUser } from "@/lib/auth";
-import { getCurrentSubscription, listActivePlans } from "@/lib/billing/data";
-import { listStaticQuestionBankOptions } from "@/lib/worksheet/data";
-import { fetchProfile } from "@/lib/profile/data";
-import { AnimatedName } from "@/components/animated-name";
-import { StaticPracticeForm } from "@/components/static-practice-form";
-import { ViewportSection } from "@/components/viewport-section";
+import { requireUser } from "@/features/auth/server";
+import { getCurrentSubscription, listActivePlans } from "@/features/billing/data";
+import { listStaticQuestionBankOptions } from "@/features/practice/data";
+import { fetchProfile } from "@/features/profile/data";
+import { AnimatedName } from "@/shared/ui/animated-name";
+import { StaticPracticeForm } from "@/features/practice/components/practice-form";
+import { ViewportSection } from "@/shared/ui/viewport-section";
 
 export default async function PracticePage() {
   const user = await requireUser("/practice");

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ViewportSection } from "@/components/viewport-section";
+import { ViewportSection } from "@/shared/ui/viewport-section";
 
 export default function AuthIndexPage() {
   return (

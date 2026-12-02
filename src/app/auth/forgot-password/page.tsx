@@ -1,5 +1,5 @@
-import { ForgotPasswordForm } from "@/components/auth/forgot-password-form";
-import { ViewportSection } from "@/components/viewport-section";
+import { ForgotPasswordForm } from "@/features/auth/components/forgot-password-form";
+import { ViewportSection } from "@/shared/ui/viewport-section";
 
 export default function ForgotPasswordPage() {
   return (

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import LightRays from "@/components/light-rays";
-import { StartPracticeLink } from "@/components/start-practice-link";
+import LightRays from "@/shared/ui/light-rays";
+import { StartPracticeLink } from "@/features/practice/components/start-practice-link";
 
 const points = [
   "Learn ANYTHING platform",

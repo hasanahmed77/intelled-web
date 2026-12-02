@@ -1,5 +1,5 @@
-import { ResetPasswordForm } from "@/components/auth/reset-password-form";
-import { ViewportSection } from "@/components/viewport-section";
+import { ResetPasswordForm } from "@/features/auth/components/reset-password-form";
+import { ViewportSection } from "@/shared/ui/viewport-section";
 
 export default function ResetPasswordPage() {
   return (

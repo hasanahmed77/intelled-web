@@ -1,13 +1,13 @@
-import { ViewportSection } from "@/components/viewport-section";
-import { FormPendingBar, FormPendingBarButton } from "@/components/form-pending-bar";
-import { refreshBillingPlansAction, refreshPracticeCatalogAction } from "@/app/actions/catalog";
+import { ViewportSection } from "@/shared/ui/viewport-section";
+import { FormPendingBar, FormPendingBarButton } from "@/shared/ui/form-pending-bar";
+import { refreshBillingPlansAction, refreshPracticeCatalogAction } from "@/features/admin/actions";
 import {
   approveManualPaymentRequestAction,
   rejectManualPaymentRequestAction
-} from "@/app/actions/manual-billing";
-import { requireAdminUser } from "@/lib/auth";
-import { listActivePlans } from "@/lib/billing/data";
-import { listManualPaymentRequestsForAdmin } from "@/lib/billing/manual-payments";
+} from "@/features/billing/manual-actions";
+import { requireAdminUser } from "@/features/auth/server";
+import { listActivePlans } from "@/features/billing/data";
+import { listManualPaymentRequestsForAdmin } from "@/features/billing/manual-payments";
 
 type SearchParams = Promise<{
   status?: string;

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
-import { NavbarClient } from "@/components/navbar-client";
-import { Footer } from "@/components/footer";
-import { getUser, isAdminEmail } from "@/lib/auth";
+import { NavbarClient } from "@/shared/layout/navbar";
+import { Footer } from "@/shared/layout/footer";
+import { getUser, isAdminEmail } from "@/features/auth/server";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://intelled.org";
 

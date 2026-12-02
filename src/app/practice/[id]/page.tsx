@@ -1,4 +1,4 @@
-import { ProblemSetDetailPage } from "@/components/problem-set-detail-page";
+import { ProblemSetDetailPage } from "@/features/practice/components/problem-set-detail-page";
 
 export default async function StaticProblemSetDetailPage({
   params

@@ -1,6 +1,6 @@
-import { fetchLeaderboard } from "@/lib/gamification/data";
-import { LEVELS } from "@/lib/gamification/types";
-import { ViewportSection } from "@/components/viewport-section";
+import { fetchLeaderboard } from "@/features/gamification/data";
+import { LEVELS } from "@/features/gamification/types";
+import { ViewportSection } from "@/shared/ui/viewport-section";
 
 function levelName(level: number): string {
   return LEVELS[Math.max(0, Math.min(level - 1, LEVELS.length - 1))].name;

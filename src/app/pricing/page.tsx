@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ViewportSection } from "@/components/viewport-section";
-import { getUser } from "@/lib/auth";
-import { isManualBillingEnabled } from "@/lib/billing/config";
-import { getCurrentSubscription, listActivePlans } from "@/lib/billing/data";
-import type { BillingPlanId } from "@/lib/billing/types";
+import { ViewportSection } from "@/shared/ui/viewport-section";
+import { getUser } from "@/features/auth/server";
+import { isManualBillingEnabled } from "@/features/billing/config";
+import { getCurrentSubscription, listActivePlans } from "@/features/billing/data";
+import type { BillingPlanId } from "@/features/billing/types";
 
 type Tier = {
   id: Exclude<BillingPlanId, "free">;

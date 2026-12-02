@@ -56,7 +56,7 @@ Old routes: `/practice-static` and `/ai-practice` redirect to `/practice`; `/ai-
 ## How it works
 
 ### Generating a set
-Server actions in `src/app/actions/worksheet.ts`:
+Server actions in `src/features/practice/actions.ts`:
 
 1. Rate-limit the request (in-memory, per server instance).
 2. Validate input with Zod.
@@ -70,12 +70,12 @@ Users can choose easy, medium, hard or **auto**. Auto is per topic, from `user_t
 ### Grading
 Each set can be submitted once.
 
-Each answer is compared to the stored key, both as text and with the equivalence checks in `src/lib/grading/`. A wrong answer shows the stored correct answer and feedback. This is temporary until the new marking engine (backlog M-1, M-2).
+Each answer is compared to the stored key, both as text and with the equivalence checks in `src/features/practice/answer-matching/`. A wrong answer shows the stored correct answer and feedback. This is temporary until the new marking engine (backlog M-1, M-2).
 
 After grading, the attempt is saved, triggers update stats, mastery and the leaderboard, and notifications are created for level-ups and new badges.
 
 ### Gamification
-XP and 9 levels, badges, weekly challenges, daily streaks (time zone from `NEXT_PUBLIC_APP_TIME_ZONE`, default UTC), a leaderboard and in-app notifications. Definitions are in `src/lib/gamification/types.ts`.
+XP and 9 levels, badges, weekly challenges, daily streaks (time zone from `NEXT_PUBLIC_APP_TIME_ZONE`, default UTC), a leaderboard and in-app notifications. Definitions are in `src/features/gamification/types.ts`.
 
 ### Billing
 - Everyone starts on **Free**: 5 curated sets for the lifetime of the account.
@@ -114,20 +114,26 @@ Much of the logic lives in Postgres: triggers keep `user_learning_stats`, `user_
 
 ## Project structure
 
+Code is grouped by feature. A feature folder holds its server actions (`actions.ts`), data access (`data.ts`), types and components; pages in `src/app/` stay thin.
+
 ```
-middleware.ts         Refreshes the Supabase session on /practice and /profile
-src/app/              Pages (App Router)
-src/app/actions/      Server actions (worksheet, billing, manual-billing, catalog, notifications, profile)
-src/components/       UI components
-src/lib/worksheet/    Set creation, question bank, difficulty, grading, limits
-src/lib/grading/      Local answer normalization and equivalence checks
-src/lib/billing/      Plans, subscriptions, credits, manual payments
-src/lib/gamification/ Levels, badges, challenges, leaderboard
-src/lib/notifications/ In-app notifications and payment emails
-src/lib/supabase/     Supabase clients (browser, server, public, admin)
-src/lib/security/     Rate limiting
-src/lib/auth.ts       requireUser / requireAdminUser
-supabase/migrations/  Database schema and migrations
-tests/e2e/            Playwright smoke tests
-docs/backlog.md       Restructure backlog and sprint plan
+middleware.ts               Refreshes the Supabase session on /practice and /profile
+src/app/                    Routes only: thin pages that call features
+src/features/admin/         Admin actions (refresh catalog and plan caches)
+src/features/auth/          requireUser / requireAdminUser, auth forms, captcha
+src/features/billing/       Plans, subscriptions, credits, manual bKash payments
+src/features/content/       Subject topic lists (schema) for the new content pipeline
+src/features/gamification/  XP, levels, badges, challenges, streaks, leaderboard
+src/features/notifications/ In-app notifications and payment emails
+src/features/practice/      Question bank, set creation, attempt form, grading
+src/features/profile/       Profile dashboard and data
+src/shared/layout/          Navbar and footer
+src/shared/lib/             Small utilities (rate limiting)
+src/shared/supabase/        Supabase clients (browser, server, public, admin)
+src/shared/ui/              Generic UI components
+content/<subject>/          Source list and topic lists per subject
+scripts/                    fetch-sources, refresh-lockfile
+supabase/migrations/        Database schema and migrations
+tests/e2e/                  Playwright smoke tests
+docs/backlog.md             Restructure backlog and sprint plan
 ```

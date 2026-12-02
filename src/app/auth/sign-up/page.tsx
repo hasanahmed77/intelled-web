@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { SignUpForm } from "@/components/auth/sign-up-form";
-import { ViewportSection } from "@/components/viewport-section";
+import { SignUpForm } from "@/features/auth/components/sign-up-form";
+import { ViewportSection } from "@/shared/ui/viewport-section";
 
 export default function SignUpPage() {
   return (
