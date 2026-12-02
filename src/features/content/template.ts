@@ -1,0 +1,203 @@
+import { z } from "zod";
+import { canonicalAnswer, checkAnswer, validateSpec } from "@/features/marking/check";
+import { marksAvailable, validatePart, type MarkRule } from "@/features/marking/mark";
+import { answerSpecSchema } from "@/features/marking/schema";
+import { createRng, type Rng } from "@/shared/lib/rng";
+
+/**
+ * Question templates. A template is one kind of question (one pattern from
+ * the past-paper catalogue) with its numbers chosen by a seeded random
+ * generator, so the same seed always produces the same question.
+ * A hand-written question is a template with fixed content.
+ */
+
+export type Difficulty = "easy" | "medium" | "hard";
+export const DIFFICULTIES: readonly Difficulty[] = ["easy", "medium", "hard"];
+
+const latexText = z
+  .string()
+  .refine((s) => !/\\\[|\$\$|\\begin\{(equation|align)/.test(s), "use inline LaTeX \\( ... \\) only");
+
+const boxSchema = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/, "box ids are lowercase, e.g. x or gradient"),
+  label: z.string().optional(),
+  answer: answerSpecSchema,
+  commonErrors: z
+    .array(z.object({ match: answerSpecSchema, feedback: z.string().min(1) }))
+    .optional()
+});
+
+const ruleSchema: z.ZodType<MarkRule> = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("all"), marks: z.number() }),
+  z.object({ kind: z.literal("each"), marks: z.record(z.number()) }),
+  z.object({
+    kind: z.literal("final"),
+    final: z.string(),
+    marks: z.number(),
+    method: z.array(z.object({ box: z.string(), marks: z.number() })).optional()
+  })
+]);
+
+export const questionPartSchema = z.object({
+  /** Stable id used in responses, e.g. "a", "b-i". */
+  id: z.string().regex(/^[a-z](-[a-z]+)?$/, "part ids look like a, b or b-i"),
+  /** As printed, e.g. "(a)" or "(b)(i)"; empty for a one-part question. */
+  label: z.string(),
+  stem: latexText,
+  boxes: z.array(boxSchema).min(1),
+  rule: ruleSchema,
+  /** Mark-scheme points in Pearson style, e.g. "M1 for 3^(2x)". Shown after marking. */
+  markScheme: z.array(z.string().min(1)).min(1),
+  /** Worked solution shown when the part isn't fully correct. */
+  explanation: latexText.pipe(z.string().min(1))
+});
+
+export const questionContentSchema = z.object({
+  /** Shared text before the parts; may be empty. */
+  stem: latexText,
+  diagram: z.object({ svg: z.string().startsWith("<svg"), alt: z.string().min(1) }).optional(),
+  parts: z.array(questionPartSchema).min(1)
+});
+
+export type QuestionPart = z.infer<typeof questionPartSchema>;
+export type QuestionContent = z.infer<typeof questionContentSchema>;
+
+export type TemplateMeta = {
+  /** Unique and stable, e.g. "mb1-indices-common-base". Never reuse an id. */
+  id: string;
+  subject: string;
+  paper: number;
+  topic: string;
+  specRefs: string[];
+  difficulties: Difficulty[];
+  status: "draft" | "approved";
+  /** Which past-paper pattern this follows (internal; never shown to students). */
+  modelledOn?: string;
+};
+
+export type Template<P> = TemplateMeta & {
+  /** Choose the numbers. Must only use `rng` for randomness. */
+  pick: (rng: Rng, difficulty: Difficulty) => P;
+  /** Optional filter: reject parameter sets that give awkward questions. */
+  accept?: (params: P, difficulty: Difficulty) => boolean;
+  build: (params: P, difficulty: Difficulty) => QuestionContent;
+};
+
+export type GeneratedQuestion = {
+  templateId: string;
+  seed: number;
+  difficulty: Difficulty;
+  marks: number;
+  content: QuestionContent;
+};
+
+export class ContentError extends Error {
+  constructor(public readonly templateId: string, public readonly problems: string[]) {
+    super(`${templateId}: ${problems.join("; ")}`);
+    this.name = "ContentError";
+  }
+}
+
+const metaSchema = z.object({
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "template ids are kebab-case"),
+  subject: z.string().min(1),
+  paper: z.number().int().positive(),
+  topic: z.string().min(1),
+  specRefs: z.array(z.string().regex(/^\d{1,2}[A-Z]$/)).min(1),
+  difficulties: z.array(z.enum(["easy", "medium", "hard"])).min(1),
+  status: z.enum(["draft", "approved"]),
+  modelledOn: z.string().optional()
+});
+
+export function defineTemplate<P>(template: Template<P>): Template<P> {
+  const meta = metaSchema.safeParse(template);
+  if (!meta.success) {
+    throw new ContentError(String(template.id), meta.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`));
+  }
+  return template;
+}
+
+/** A hand-written question: fixed content, one difficulty. */
+export function defineQuestion(
+  meta: Omit<TemplateMeta, "difficulties"> & { difficulty: Difficulty; content: QuestionContent }
+): Template<null> {
+  const { difficulty, content, ...rest } = meta;
+  return defineTemplate<null>({
+    ...rest,
+    difficulties: [difficulty],
+    pick: () => null,
+    build: () => content
+  });
+}
+
+/** Checks a generated question; returns a list of problems (empty if fine). */
+export function checkQuestion(content: QuestionContent): string[] {
+  const parsed = questionContentSchema.safeParse(content);
+  if (!parsed.success) return parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);
+
+  const problems: string[] = [];
+  const partIds = content.parts.map((p) => p.id);
+  if (new Set(partIds).size !== partIds.length) problems.push("duplicate part ids");
+  for (const part of content.parts) {
+    problems.push(...validatePart(part));
+    for (const box of part.boxes) {
+      const where = `part ${part.id} box ${box.id}`;
+      const specProblems = validateSpec(box.answer);
+      if (specProblems.length) {
+        problems.push(`${where}: answer spec is broken (${specProblems.join("; ")})`);
+        continue;
+      }
+      let ok = false;
+      try {
+        ok = checkAnswer(box.answer, canonicalAnswer(box.answer)).correct;
+      } catch (error) {
+        problems.push(`${where}: answer spec is broken (${(error as Error).message})`);
+        continue;
+      }
+      if (!ok) problems.push(`${where}: its own correct answer doesn't mark as correct`);
+      for (const [i, mistake] of (box.commonErrors ?? []).entries()) {
+        const mistakeProblems = validateSpec(mistake.match);
+        if (mistakeProblems.length) {
+          problems.push(`${where}: common error ${i + 1} is broken (${mistakeProblems.join("; ")})`);
+          continue;
+        }
+        try {
+          if (checkAnswer(box.answer, canonicalAnswer(mistake.match)).correct) {
+            problems.push(`${where}: common error ${i + 1} would be marked correct`);
+          }
+        } catch (error) {
+          problems.push(`${where}: common error ${i + 1} is broken (${(error as Error).message})`);
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+const MAX_ATTEMPTS = 200;
+
+/**
+ * Generates the question for a seed and difficulty. Deterministic. Throws a
+ * ContentError if the template can't produce a valid question.
+ */
+export function generateQuestion<P>(
+  template: Template<P>,
+  options: { seed: number; difficulty: Difficulty }
+): GeneratedQuestion {
+  const { seed, difficulty } = options;
+  if (!template.difficulties.includes(difficulty)) {
+    throw new ContentError(template.id, [`doesn't support difficulty ${difficulty}`]);
+  }
+  const rng = createRng(seed);
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
+    const params = template.pick(rng, difficulty);
+    if (template.accept && !template.accept(params, difficulty)) continue;
+
+    const content = template.build(params, difficulty);
+    const problems = checkQuestion(content);
+    if (problems.length) throw new ContentError(template.id, problems);
+    const marks = content.parts.reduce((sum, p) => sum + marksAvailable(p.rule), 0);
+    return { templateId: template.id, seed, difficulty, marks, content };
+  }
+  throw new ContentError(template.id, [`no acceptable parameters after ${MAX_ATTEMPTS} tries`]);
+}
