@@ -323,6 +323,21 @@ Every sprint ends with: demo on staging → update this file (move done stories,
 
 ---
 
+## Sprint log
+
+### Sprint 1 — done (2026-12-02)
+Goal met: safe to change the code. F-1, F-2, F-3, A-1 merged into `restructure`.
+
+- Tests: no-AI guard ✓ · lint ✓ (0 errors) · typecheck ✓ · 14 unit tests ✓ · build ✓ · 13 e2e smoke tests ✓ (run twice, on a database built only from migrations).
+- Not yet verified: CI on GitHub (branch not pushed).
+- Bugs found and fixed:
+  - Auth forms always required a captcha token, even with no site key. Now required only when a site key is set (production unchanged).
+  - **Deleting a user with attempts failed** (stats triggers rebuilt rows for the deleted user). Fixed in migration `20261202000001`. This bug is also in production.
+- Found, not changed:
+  - The README's old SQL run order was wrong (it ran `billing.sql` after `profile_updates.sql`, which overwrote the newer sign-up function). The migrations now use the order the files were added to the repo.
+  - `/privacy` and `/terms` still describe AI-generated feedback (owner to update the legal text).
+  - Production was built from hand-run SQL; before using `supabase db push`, the 22 baseline migrations must be marked as applied (see README → Database).
+
 ## Open decisions
 
 - Pilot topic for Paper 1 and Paper 2 (suggestion: Sets for P1, a common Paper 2 topic from the pattern catalogue).
