@@ -9,7 +9,7 @@ The project is being restructured around Pearson Edexcel IGCSE papers, starting 
 
 ## Quick start (local)
 
-Needs Node 22+ and Docker.
+Needs Node 22 (see `.nvmrc`; CI uses the same) and Docker. Other Node versions mostly work but can produce a `package-lock.json` CI rejects; after changing dependencies run `npm run lock:refresh`.
 
 ```bash
 npm install

@@ -79,6 +79,7 @@ docs/backlog.md       - Restructure backlog and sprint plan
 Before finishing a change: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`. For anything touching pages, auth, practice or the database, also `npm run db:start` then `npm run test:e2e`.
 
 - Local Supabase runs on ports 553xx (another project on this machine uses 543xx). `db:start` starts only db, auth, API and mail.
+- After any `npm install`/`npm uninstall`, run `npm run lock:refresh` (needs Docker). It rewrites `package-lock.json` with CI's npm version; a lockfile from a different local npm made CI fail at `npm ci` before.
 - Unit tests sit next to the code as `*.test.ts`. E2E tests are in `tests/e2e/` and create a fresh test user per run via the service role (local only; helpers refuse non-local URLs).
 
 # What NOT to do
