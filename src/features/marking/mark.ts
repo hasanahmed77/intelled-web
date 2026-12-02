@@ -1,0 +1,163 @@
+import { checkAnswer } from "@/features/marking/check";
+import type { AnswerInput, AnswerSpec, WrongReason } from "@/features/marking/types";
+
+/** A known wrong answer and what to tell a student who gives it. */
+export type CommonError = {
+  /** Matched with the same rules as a correct answer, e.g. { type: "number", value: 2 }. */
+  match: AnswerSpec;
+  feedback: string;
+};
+
+export type AnswerBox = {
+  id: string;
+  /** Shown next to the box, e.g. "x =" or "Gradient". */
+  label?: string;
+  answer: AnswerSpec;
+  commonErrors?: CommonError[];
+};
+
+/**
+ * How a part's marks are awarded.
+ * - all:   every box correct earns `marks`, otherwise 0 (e.g. both coordinates of a point).
+ * - each:  each correct box earns its own marks (independent B marks).
+ * - final: a correct `final` box earns full marks (as in Pearson mark schemes);
+ *          otherwise correct `method` boxes earn their marks, up to marks − 1.
+ */
+export type MarkRule =
+  | { kind: "all"; marks: number }
+  | { kind: "each"; marks: Record<string, number> }
+  | { kind: "final"; final: string; marks: number; method?: Array<{ box: string; marks: number }> };
+
+export type MarkablePart = {
+  id: string;
+  boxes: AnswerBox[];
+  rule: MarkRule;
+};
+
+export type BoxResult = {
+  boxId: string;
+  correct: boolean;
+  reason?: WrongReason;
+  /** Specific feedback for this box, if any. */
+  feedback?: string;
+};
+
+export type PartResult = {
+  partId: string;
+  awarded: number;
+  available: number;
+  boxes: BoxResult[];
+};
+
+export type QuestionResult = {
+  awarded: number;
+  available: number;
+  parts: PartResult[];
+};
+
+/** General feedback when no known mistake matched. "wrong" has none: the worked explanation covers it. */
+export const REASON_FEEDBACK: Record<WrongReason, string | null> = {
+  empty: "No answer given.",
+  unreadable: "This answer couldn't be read. Check brackets and symbols.",
+  wrong: null,
+  "not-exact": "Give an exact answer: leave surds or π in it rather than a rounded decimal.",
+  form: "The value is right, but it isn't in the form the question asks for.",
+  "standard-form": "The value is right, but it needs to be written in standard form, a × 10ⁿ with 1 ≤ a < 10.",
+  units: "Check the units.",
+  "unknown-variable": "Your answer uses a letter that isn't in the question.",
+  count: "Check how many values the answer needs."
+};
+
+export function marksAvailable(rule: MarkRule): number {
+  return rule.kind === "each" ? Object.values(rule.marks).reduce((a, b) => a + b, 0) : rule.marks;
+}
+
+/** Problems with a part's setup (content errors, caught by content checks before publishing). */
+export function validatePart(part: MarkablePart): string[] {
+  const errors: string[] = [];
+  const ids = part.boxes.map((b) => b.id);
+  const has = (id: string) => ids.includes(id);
+  if (part.boxes.length === 0) errors.push(`part ${part.id} has no answer boxes`);
+  if (new Set(ids).size !== ids.length) errors.push(`part ${part.id} has duplicate box ids`);
+  const positive = (n: number) => Number.isInteger(n) && n > 0;
+
+  const rule = part.rule;
+  if (rule.kind === "all") {
+    if (!positive(rule.marks)) errors.push(`part ${part.id}: marks must be a positive whole number`);
+  } else if (rule.kind === "each") {
+    for (const id of ids) if (!(id in rule.marks)) errors.push(`part ${part.id}: box ${id} has no marks`);
+    for (const [id, m] of Object.entries(rule.marks)) {
+      if (!has(id)) errors.push(`part ${part.id}: marks for unknown box ${id}`);
+      if (!positive(m)) errors.push(`part ${part.id}: box ${id} marks must be a positive whole number`);
+    }
+  } else {
+    if (!positive(rule.marks)) errors.push(`part ${part.id}: marks must be a positive whole number`);
+    if (!has(rule.final)) errors.push(`part ${part.id}: final box ${rule.final} doesn't exist`);
+    const method = rule.method ?? [];
+    for (const m of method) {
+      if (!has(m.box)) errors.push(`part ${part.id}: method box ${m.box} doesn't exist`);
+      if (m.box === rule.final) errors.push(`part ${part.id}: the final box can't also be a method box`);
+      if (!positive(m.marks)) errors.push(`part ${part.id}: method box ${m.box} marks must be a positive whole number`);
+    }
+    const methodTotal = method.reduce((a, m) => a + m.marks, 0);
+    if (methodTotal >= rule.marks) errors.push(`part ${part.id}: method marks must add up to less than the part's marks`);
+    const used = new Set([rule.final, ...method.map((m) => m.box)]);
+    for (const id of ids) if (!used.has(id)) errors.push(`part ${part.id}: box ${id} earns no marks`);
+  }
+  return errors;
+}
+
+function markBox(box: AnswerBox, input: AnswerInput | undefined): BoxResult {
+  const result = checkAnswer(box.answer, input ?? "");
+  if (result.correct) return { boxId: box.id, correct: true };
+
+  // A known mistake gives the most useful feedback; empty answers can't match one.
+  if (result.reason !== "empty") {
+    for (const error of box.commonErrors ?? []) {
+      if (checkAnswer(error.match, input ?? "").correct) {
+        return { boxId: box.id, correct: false, reason: result.reason, feedback: error.feedback };
+      }
+    }
+  }
+  const general = REASON_FEEDBACK[result.reason];
+  return general
+    ? { boxId: box.id, correct: false, reason: result.reason, feedback: general }
+    : { boxId: box.id, correct: false, reason: result.reason };
+}
+
+export function markPart(part: MarkablePart, responses: Record<string, AnswerInput | undefined>): PartResult {
+  const boxes = part.boxes.map((box) => markBox(box, responses[box.id]));
+  const correct = (id: string) => boxes.find((b) => b.boxId === id)?.correct === true;
+  const rule = part.rule;
+  const available = marksAvailable(rule);
+
+  let awarded: number;
+  if (rule.kind === "all") {
+    awarded = boxes.every((b) => b.correct) ? rule.marks : 0;
+  } else if (rule.kind === "each") {
+    awarded = Object.entries(rule.marks).reduce((sum, [id, m]) => sum + (correct(id) ? m : 0), 0);
+  } else if (correct(rule.final)) {
+    awarded = rule.marks;
+  } else {
+    const method = (rule.method ?? []).reduce((sum, m) => sum + (correct(m.box) ? m.marks : 0), 0);
+    awarded = Math.min(method, rule.marks - 1);
+  }
+  return { partId: part.id, awarded, available, boxes };
+}
+
+/** Responses are keyed by "<partId>/<boxId>". */
+export function markQuestion(
+  parts: MarkablePart[],
+  responses: Record<string, AnswerInput | undefined>
+): QuestionResult {
+  const results = parts.map((part) => {
+    const own: Record<string, AnswerInput | undefined> = {};
+    for (const box of part.boxes) own[box.id] = responses[`${part.id}/${box.id}`];
+    return markPart(part, own);
+  });
+  return {
+    awarded: results.reduce((a, r) => a + r.awarded, 0),
+    available: results.reduce((a, r) => a + r.available, 0),
+    parts: results
+  };
+}

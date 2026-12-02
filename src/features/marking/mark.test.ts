@@ -1,0 +1,153 @@
+import { describe, expect, it } from "vitest";
+import {
+  REASON_FEEDBACK,
+  markPart,
+  markQuestion,
+  marksAvailable,
+  validatePart,
+  type MarkablePart
+} from "@/features/marking/mark";
+
+// Given that 9^x × 3^(x+1) = 3^10, find x.  (M1 3^(2x), M1 3x + 1 = 10, A1 x = 3)
+const indices: MarkablePart = {
+  id: "a",
+  boxes: [
+    { id: "exponent", label: "Power of 3 on the left", answer: { type: "expression", value: "3x+1", variables: ["x"] } },
+    {
+      id: "x",
+      label: "x =",
+      answer: { type: "number", value: 3 },
+      commonErrors: [
+        { match: { type: "number", value: 4.5 }, feedback: "9^x is 3^(2x), so the left side is 3^(3x+1), not 3^(2x+1)." }
+      ]
+    }
+  ],
+  rule: { kind: "final", final: "x", marks: 3, method: [{ box: "exponent", marks: 2 }] }
+};
+
+describe("markPart: final answer or method", () => {
+  it("gives full marks for a correct final answer, even without working", () => {
+    const r = markPart(indices, { x: "3" });
+    expect(r.awarded).toBe(3);
+    expect(r.available).toBe(3);
+  });
+
+  it("gives method marks when the final answer is wrong", () => {
+    const r = markPart(indices, { exponent: "3x + 1", x: "4" });
+    expect(r.awarded).toBe(2);
+    expect(r.boxes.find((b) => b.boxId === "x")).toEqual({ boxId: "x", correct: false, reason: "wrong" });
+  });
+
+  it("gives known-mistake feedback", () => {
+    const r = markPart(indices, { exponent: "2x+1", x: "4.5" });
+    expect(r.awarded).toBe(0);
+    expect(r.boxes.find((b) => b.boxId === "x")?.feedback).toMatch(/3\^\(2x\)/);
+  });
+
+  it("caps method marks below full marks", () => {
+    const greedy: MarkablePart = {
+      ...indices,
+      rule: { kind: "final", final: "x", marks: 2, method: [{ box: "exponent", marks: 1 }] }
+    };
+    expect(markPart(greedy, { exponent: "3x+1", x: "0" }).awarded).toBe(1);
+  });
+
+  it("treats missing answers as empty", () => {
+    const r = markPart(indices, {});
+    expect(r.awarded).toBe(0);
+    expect(r.boxes.every((b) => b.reason === "empty" && b.feedback === REASON_FEEDBACK.empty)).toBe(true);
+  });
+
+  it("works without method boxes", () => {
+    const simple: MarkablePart = { id: "b", boxes: [indices.boxes[1]], rule: { kind: "final", final: "x", marks: 2 } };
+    expect(markPart(simple, { x: "3" }).awarded).toBe(2);
+    expect(markPart(simple, { x: "2" }).awarded).toBe(0);
+  });
+});
+
+describe("markPart: all and each", () => {
+  const point: MarkablePart = {
+    id: "c",
+    boxes: [
+      { id: "x", answer: { type: "number", value: 3 } },
+      { id: "y", answer: { type: "number", value: -2 } }
+    ],
+    rule: { kind: "all", marks: 1 }
+  };
+
+  it("all: needs every box", () => {
+    expect(markPart(point, { x: "3", y: "-2" }).awarded).toBe(1);
+    expect(markPart(point, { x: "3", y: "2" }).awarded).toBe(0);
+  });
+
+  it("each: marks boxes independently", () => {
+    const each: MarkablePart = { ...point, rule: { kind: "each", marks: { x: 1, y: 2 } } };
+    expect(markPart(each, { x: "3", y: "-2" }).awarded).toBe(3);
+    expect(markPart(each, { x: "0", y: "-2" }).awarded).toBe(2);
+    expect(marksAvailable(each.rule)).toBe(3);
+  });
+
+  it("gives general feedback by reason", () => {
+    const surd: MarkablePart = {
+      id: "d",
+      boxes: [{ id: "v", answer: { type: "exact", value: "2sqrt(3)" } }],
+      rule: { kind: "all", marks: 1 }
+    };
+    expect(markPart(surd, { v: "3.4641" }).boxes[0].feedback).toBe(REASON_FEEDBACK["not-exact"]);
+  });
+});
+
+describe("markQuestion", () => {
+  it("adds up parts using part/box keys", () => {
+    const second: MarkablePart = {
+      id: "b",
+      boxes: [{ id: "v", answer: { type: "number", value: 9 } }],
+      rule: { kind: "all", marks: 1 }
+    };
+    const r = markQuestion([indices, second], { "a/x": "3", "b/v": "8" });
+    expect(r.awarded).toBe(3);
+    expect(r.available).toBe(4);
+    expect(r.parts.map((p) => p.awarded)).toEqual([3, 0]);
+  });
+});
+
+describe("validatePart", () => {
+  it("accepts a well-formed part", () => {
+    expect(validatePart(indices)).toEqual([]);
+  });
+
+  it("reports setup errors", () => {
+    expect(validatePart({ id: "e", boxes: [], rule: { kind: "all", marks: 0 } })).toEqual([
+      "part e has no answer boxes",
+      "part e: marks must be a positive whole number"
+    ]);
+    const box = { id: "x", answer: { type: "number", value: 1 } as const };
+    expect(validatePart({ id: "f", boxes: [box, box], rule: { kind: "all", marks: 1 } })).toContain(
+      "part f has duplicate box ids"
+    );
+    expect(validatePart({ id: "g", boxes: [box], rule: { kind: "each", marks: { y: 1.5 } } })).toEqual([
+      "part g: box x has no marks",
+      "part g: marks for unknown box y",
+      "part g: box y marks must be a positive whole number"
+    ]);
+    expect(
+      validatePart({
+        id: "h",
+        boxes: [box, { id: "spare", answer: box.answer }],
+        rule: { kind: "final", final: "z", marks: 2, method: [{ box: "z", marks: 2 }, { box: "q", marks: 0 }] }
+      })
+    ).toEqual([
+      "part h: final box z doesn't exist",
+      "part h: method box z doesn't exist",
+      "part h: the final box can't also be a method box",
+      "part h: method box q doesn't exist",
+      "part h: method box q marks must be a positive whole number",
+      "part h: method marks must add up to less than the part's marks",
+      "part h: box x earns no marks",
+      "part h: box spare earns no marks"
+    ]);
+    expect(validatePart({ id: "i", boxes: [box], rule: { kind: "final", final: "x", marks: 0 } })).toContain(
+      "part i: marks must be a positive whole number"
+    );
+  });
+});
