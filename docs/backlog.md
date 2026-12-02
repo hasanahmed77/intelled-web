@@ -338,6 +338,19 @@ Goal met: safe to change the code. F-1, F-2, F-3, A-1 merged into `restructure`.
   - `/privacy` and `/terms` still describe AI-generated feedback (owner to update the legal text).
   - Production was built from hand-run SQL; before using `supabase db push`, the 22 baseline migrations must be marked as applied (see README → Database).
 
+### Sprint 2 — done (2026-12-02)
+Goal met: clean structure + syllabus. S-1, S-2, R-1, R-2 merged into `restructure`.
+
+- **S-1:** 34 reference files in `content/maths-b/sources.json` (spec, sample assessments; QP+MS May 2026, Nov 2025, May 2025, Nov 2024 incl. P1R/P2R; Nov 2026 QPs; examiner reports May 2025 and Nov 2024). `npm run sources:fetch -- maths-b` downloads them into git-ignored `sources/` with a SHA-256 manifest. Every file's paper code and sitting checked from its first page. Examiner reports for Nov 2025 and May 2026 aren't published yet.
+- **S-2:** `content/maths-b/topics.json` groups all 108 spec points (10 sections) into 40 topics. Schema + tests enforce that each point is in exactly one topic, and a local test cross-checks the list against the extracted specification text.
+  - Decision: both papers list all 40 topics for now, because the specification says either paper may test any content. Narrowing per paper moves to S-3, where past-paper questions get tagged anyway.
+- **R-1:** code grouped by feature (`src/features/*`, `src/shared/*`); `src/app` is routes only. Moves only.
+- **R-2:** the two direct table queries moved into `data.ts`; billing data (927 lines), profile dashboard (763) and navbar (554) split into focused files; navbar's duplicated desktop/mobile blocks share components.
+- Also fixed: remaining student-facing AI wording (missed in sprint 1), with an e2e test that guards it.
+- Tooling: Node pinned to 22 (`.nvmrc`), `npm run lock:refresh` regenerates the lockfile with CI's npm, `next-env.d.ts` no longer tracked.
+- Tests: typecheck ✓ · lint ✓ (0 errors) · 22 unit ✓ · build ✓ · 14 e2e ✓ (two consecutive cold runs). One e2e run had a single first-request failure right after a `next.config.js` change; not reproducible.
+- Found, not changed: `src/app/billing/manual/page.tsx` has an unused `selectedPlan` variable (from the payments-off commit).
+
 ## Open decisions
 
 - Pilot topic for Paper 1 and Paper 2 (suggestion: Sets for P1, a common Paper 2 topic from the pattern catalogue).
