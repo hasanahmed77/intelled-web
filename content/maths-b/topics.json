@@ -1,0 +1,219 @@
+{
+  "subject": "maths-b",
+  "specification": "Pearson Edexcel International GCSE (9-1) Mathematics B (4MB1), Issue 1, January 2016",
+  "papers": [
+    { "id": 1, "name": "Paper 1", "durationMinutes": 90, "marks": 100, "questions": "about 26-30" },
+    { "id": 2, "name": "Paper 2", "durationMinutes": 150, "marks": 100, "questions": "about 11-12" }
+  ],
+  "sections": [
+    {
+      "id": 1,
+      "title": "Number",
+      "points": [
+        { "ref": "1A", "title": "Four operations and brackets" },
+        { "ref": "1B", "title": "Primes, factors, multiples, HCF and LCM" },
+        { "ref": "1C", "title": "Indices, powers and roots" },
+        { "ref": "1D", "title": "Simple manipulation of surds" },
+        { "ref": "1E", "title": "Rationalising the denominator" },
+        { "ref": "1F", "title": "Natural numbers, integers, rational and irrational numbers" },
+        { "ref": "1G", "title": "Weights, measures, speed and money" },
+        { "ref": "1H", "title": "Fractions, decimals, ratio, proportion and percentage" },
+        { "ref": "1I", "title": "Decimal places and significant figures" },
+        { "ref": "1J", "title": "Upper and lower bounds" },
+        { "ref": "1K", "title": "Standard form" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Sets",
+      "points": [
+        { "ref": "2A", "title": "The idea of a set" },
+        { "ref": "2B", "title": "Set language and notation" },
+        { "ref": "2C", "title": "Union and intersection" },
+        { "ref": "2D", "title": "Number of elements, n(A)" },
+        { "ref": "2E", "title": "Complement, A′" },
+        { "ref": "2F", "title": "Subsets" },
+        { "ref": "2G", "title": "Universal set and empty set" },
+        { "ref": "2H", "title": "Venn diagrams in logical problems" },
+        { "ref": "2I", "title": "Symbols for sets" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Algebra",
+      "points": [
+        { "ref": "3A", "title": "Basic algebra: like terms, operations, index rules" },
+        { "ref": "3B", "title": "Formulae: substitution and changing the subject" },
+        { "ref": "3C", "title": "Factorising simple expressions" },
+        { "ref": "3D", "title": "Factor theorem" },
+        { "ref": "3E", "title": "Dividing a cubic by a linear factor" },
+        { "ref": "3F", "title": "Algebraic fractions" },
+        { "ref": "3G", "title": "Linear, quadratic and cubic equations" },
+        { "ref": "3H", "title": "Linear simultaneous equations" },
+        { "ref": "3I", "title": "Simultaneous equations, one linear and one quadratic" },
+        { "ref": "3J", "title": "Linear inequalities, number line and regions" },
+        { "ref": "3K", "title": "Quadratic inequalities" },
+        { "ref": "3L", "title": "Sequences" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Functions",
+      "points": [
+        { "ref": "4A", "title": "Function of a variable" },
+        { "ref": "4B", "title": "Function as a mapping" },
+        { "ref": "4C", "title": "Function notation" },
+        { "ref": "4D", "title": "Domain and range" },
+        { "ref": "4E", "title": "Composite functions" },
+        { "ref": "4F", "title": "Inverse functions" },
+        { "ref": "4G", "title": "Direct and inverse variation" },
+        { "ref": "4H", "title": "Cartesian coordinates" },
+        { "ref": "4I", "title": "Straight-line graphs, y = mx + c" },
+        { "ref": "4J", "title": "Drawing and using graphs of functions" },
+        { "ref": "4K", "title": "Gradient of a curve by drawing a tangent" },
+        { "ref": "4L", "title": "Differentiating integer powers of x" },
+        { "ref": "4M", "title": "Gradients, rates of change, turning points" },
+        { "ref": "4N", "title": "Kinematics and practical applications" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Matrices",
+      "points": [
+        { "ref": "5A", "title": "Representing data by a matrix" },
+        { "ref": "5B", "title": "Adding and multiplying matrices" },
+        { "ref": "5C", "title": "Multiplying a matrix by a scalar" },
+        { "ref": "5D", "title": "Identity and zero matrices" },
+        { "ref": "5E", "title": "Determinant and inverse of a 2 × 2 matrix" },
+        { "ref": "5F", "title": "Transformations given by 2 × 2 matrices" },
+        { "ref": "5G", "title": "Combining matrix transformations" }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Geometry",
+      "points": [
+        { "ref": "6A", "title": "Geometrical properties of Euclidean space" },
+        { "ref": "6B", "title": "Geometrical reasoning" },
+        { "ref": "6C", "title": "Angles: parallel lines, triangles, polygons" },
+        { "ref": "6D", "title": "Properties of quadrilaterals" },
+        { "ref": "6E", "title": "Symmetry" },
+        { "ref": "6F", "title": "Pythagoras' theorem in 2D and 3D" },
+        { "ref": "6G", "title": "Similar figures: lengths, areas and volumes" },
+        { "ref": "6H", "title": "Proving triangles similar" },
+        { "ref": "6I", "title": "Congruent shapes" },
+        { "ref": "6J", "title": "Congruence conditions: SSS, SAS, ASA, RHS" },
+        { "ref": "6K", "title": "Circle properties: chords, angles, tangents" },
+        { "ref": "6L", "title": "Cyclic quadrilaterals" },
+        { "ref": "6M", "title": "Loci in two dimensions" },
+        { "ref": "6N", "title": "Constructions with ruler and compasses" }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Mensuration",
+      "points": [
+        { "ref": "7A", "title": "Length, area and volume" },
+        { "ref": "7B", "title": "Areas of 2D shapes" },
+        { "ref": "7C", "title": "Volumes and surfaces of 3D shapes" },
+        { "ref": "7D", "title": "Arc length and sector area" }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Vectors and transformation geometry",
+      "points": [
+        { "ref": "8A", "title": "Scalars and vectors" },
+        { "ref": "8B", "title": "Vector notation" },
+        { "ref": "8C", "title": "Vectors as directed line segments" },
+        { "ref": "8D", "title": "Parallel, unit and position vectors" },
+        { "ref": "8E", "title": "Sum and difference of vectors" },
+        { "ref": "8F", "title": "Magnitude of a vector" },
+        { "ref": "8G", "title": "Multiplying a vector by a scalar" },
+        { "ref": "8H", "title": "Resultant of vectors" },
+        { "ref": "8I", "title": "Vector methods in geometry" },
+        { "ref": "8J", "title": "Transformations of the plane" },
+        { "ref": "8K", "title": "Combining transformations" },
+        { "ref": "8L", "title": "Multiplying a vector by a matrix" }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Trigonometry",
+      "points": [
+        { "ref": "9A", "title": "Sine, cosine and tangent up to 180°" },
+        { "ref": "9B", "title": "Problems in 2D and 3D, sine and cosine rules, area" },
+        { "ref": "9C", "title": "Angles of elevation and depression" },
+        { "ref": "9D", "title": "Bearings" }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Statistics and probability",
+      "points": [
+        { "ref": "10A", "title": "Bar charts, pie charts and histograms" },
+        { "ref": "10B", "title": "Mean, median and mode" },
+        { "ref": "10C", "title": "Estimated mean from grouped data" },
+        { "ref": "10D", "title": "Modal class and median class" },
+        { "ref": "10E", "title": "Language and basic ideas of probability" },
+        { "ref": "10F", "title": "Addition rule for mutually exclusive events" },
+        { "ref": "10G", "title": "Product rule for independent events" },
+        { "ref": "10H", "title": "Two or more independent events, tree diagrams" },
+        { "ref": "10I", "title": "Simple conditional probability for combined events" },
+        { "ref": "10J", "title": "Very simple conditional probability" },
+        { "ref": "10K", "title": "Expected frequency" }
+      ]
+    }
+  ],
+  "topics": [
+    { "id": "number-and-factors", "label": "Number, primes and factors", "section": 1, "specRefs": ["1A", "1B", "1F"], "papers": [1, 2] },
+    { "id": "indices-and-surds", "label": "Indices and surds", "section": 1, "specRefs": ["1C", "1D", "1E"], "papers": [1, 2] },
+    { "id": "measures-and-money", "label": "Measures, speed and money", "section": 1, "specRefs": ["1G"], "papers": [1, 2] },
+    { "id": "fractions-percentages-ratio", "label": "Fractions, percentages and ratio", "section": 1, "specRefs": ["1H"], "papers": [1, 2] },
+    { "id": "accuracy-and-bounds", "label": "Accuracy and bounds", "section": 1, "specRefs": ["1I", "1J"], "papers": [1, 2] },
+    { "id": "standard-form", "label": "Standard form", "section": 1, "specRefs": ["1K"], "papers": [1, 2] },
+
+    { "id": "sets", "label": "Sets and Venn diagrams", "section": 2, "specRefs": ["2A", "2B", "2C", "2D", "2E", "2F", "2G", "2H", "2I"], "papers": [1, 2] },
+
+    { "id": "algebraic-manipulation", "label": "Simplifying, expanding and factorising", "section": 3, "specRefs": ["3A", "3C"], "papers": [1, 2] },
+    { "id": "formulae", "label": "Formulae and changing the subject", "section": 3, "specRefs": ["3B"], "papers": [1, 2] },
+    { "id": "algebraic-fractions", "label": "Algebraic fractions", "section": 3, "specRefs": ["3F"], "papers": [1, 2] },
+    { "id": "factor-theorem", "label": "Factor theorem and cubics", "section": 3, "specRefs": ["3D", "3E"], "papers": [1, 2] },
+    { "id": "equations", "label": "Linear and quadratic equations", "section": 3, "specRefs": ["3G"], "papers": [1, 2] },
+    { "id": "simultaneous-equations", "label": "Simultaneous equations", "section": 3, "specRefs": ["3H", "3I"], "papers": [1, 2] },
+    { "id": "inequalities", "label": "Inequalities", "section": 3, "specRefs": ["3J", "3K"], "papers": [1, 2] },
+    { "id": "sequences", "label": "Sequences", "section": 3, "specRefs": ["3L"], "papers": [1, 2] },
+
+    { "id": "functions", "label": "Functions: domain, range, composite and inverse", "section": 4, "specRefs": ["4A", "4B", "4C", "4D", "4E", "4F"], "papers": [1, 2] },
+    { "id": "variation", "label": "Direct and inverse proportion", "section": 4, "specRefs": ["4G"], "papers": [1, 2] },
+    { "id": "straight-line-graphs", "label": "Coordinates and straight-line graphs", "section": 4, "specRefs": ["4H", "4I"], "papers": [1, 2] },
+    { "id": "graphs-of-functions", "label": "Graphs of functions", "section": 4, "specRefs": ["4J", "4K"], "papers": [1, 2] },
+    { "id": "differentiation", "label": "Differentiation and turning points", "section": 4, "specRefs": ["4L", "4M"], "papers": [1, 2] },
+    { "id": "kinematics", "label": "Kinematics and rates of change", "section": 4, "specRefs": ["4N"], "papers": [1, 2] },
+
+    { "id": "matrices", "label": "Matrices", "section": 5, "specRefs": ["5A", "5B", "5C", "5D", "5E"], "papers": [1, 2] },
+    { "id": "matrix-transformations", "label": "Matrix transformations", "section": 5, "specRefs": ["5F", "5G", "8L"], "papers": [1, 2] },
+
+    { "id": "angles-and-polygons", "label": "Angles, polygons and symmetry", "section": 6, "specRefs": ["6A", "6B", "6C", "6D", "6E"], "papers": [1, 2] },
+    { "id": "pythagoras", "label": "Pythagoras' theorem", "section": 6, "specRefs": ["6F"], "papers": [1, 2] },
+    { "id": "similarity-and-congruence", "label": "Similarity and congruence", "section": 6, "specRefs": ["6G", "6H", "6I", "6J"], "papers": [1, 2] },
+    { "id": "circle-theorems", "label": "Circle theorems", "section": 6, "specRefs": ["6K", "6L"], "papers": [1, 2] },
+    { "id": "loci-and-constructions", "label": "Loci and constructions", "section": 6, "specRefs": ["6M", "6N"], "papers": [1, 2] },
+
+    { "id": "perimeter-and-area", "label": "Perimeter and area", "section": 7, "specRefs": ["7A", "7B"], "papers": [1, 2] },
+    { "id": "volume-and-surface-area", "label": "Volume and surface area", "section": 7, "specRefs": ["7C"], "papers": [1, 2] },
+    { "id": "arcs-and-sectors", "label": "Arcs and sectors", "section": 7, "specRefs": ["7D"], "papers": [1, 2] },
+
+    { "id": "vectors", "label": "Vectors", "section": 8, "specRefs": ["8A", "8B", "8C", "8D", "8E", "8F", "8G", "8H", "8I"], "papers": [1, 2] },
+    { "id": "transformations", "label": "Transformations", "section": 8, "specRefs": ["8J", "8K"], "papers": [1, 2] },
+
+    { "id": "trigonometry", "label": "Trigonometry and angles of elevation", "section": 9, "specRefs": ["9A", "9C"], "papers": [1, 2] },
+    { "id": "sine-and-cosine-rules", "label": "Sine rule, cosine rule and 3D problems", "section": 9, "specRefs": ["9B"], "papers": [1, 2] },
+    { "id": "bearings", "label": "Bearings", "section": 9, "specRefs": ["9D"], "papers": [1, 2] },
+
+    { "id": "statistical-diagrams", "label": "Charts and histograms", "section": 10, "specRefs": ["10A"], "papers": [1, 2] },
+    { "id": "averages", "label": "Averages and grouped data", "section": 10, "specRefs": ["10B", "10C", "10D"], "papers": [1, 2] },
+    { "id": "probability", "label": "Probability", "section": 10, "specRefs": ["10E", "10F", "10G", "10K"], "papers": [1, 2] },
+    { "id": "combined-probability", "label": "Tree diagrams and conditional probability", "section": 10, "specRefs": ["10H", "10I", "10J"], "papers": [1, 2] }
+  ]
+}
