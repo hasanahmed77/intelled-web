@@ -1,0 +1,47 @@
+{
+  "subject": "maths-b",
+  "qualification": "Pearson Edexcel International GCSE (9-1) Mathematics B",
+  "code": "4MB1",
+  "note": "Source list only. The files are Pearson's copyrighted material: downloaded into the git-ignored sources/ folder for internal reference, never committed or served. Collected 2026-12-02.",
+  "files": [
+    { "path": "pearson/specification.pdf", "kind": "specification", "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Mathematics%20B/2016/Specification%20and%20sample%20assessments/international-gcse-in-mathematics-spec-b.pdf" },
+    { "path": "pearson/sample-assessments.pdf", "kind": "sample-assessments", "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Mathematics%20B/2016/Specification%20and%20sample%20assessments/international-gcse-in-mathematics-samsb.pdf" },
+
+    { "path": "2026-11/p1_qp.pdf", "series": "2026-11", "paper": "P1", "kind": "qp", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/Nov%202026/IGCSE_MATHEMATICS_B_2026_Nov_P1_QP_1795620258385.pdf" },
+    { "path": "2026-11/p2_qp.pdf", "series": "2026-11", "paper": "P2", "kind": "qp", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/Nov%202026/IGCSE_MATHEMATICS_B_2026_Nov_P2_QP_1795620257275.pdf" },
+
+    { "path": "2026-05/p1_qp.pdf", "series": "2026-05", "paper": "P1", "kind": "qp", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/May%202026/IGCSE_MATHEMATICS_B_2026_May_P1_QP_1789834130190.pdf" },
+    { "path": "2026-05/p1_ms.pdf", "series": "2026-05", "paper": "P1", "kind": "ms", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/May%202026/IGCSE_MATHEMATICS_B_2026_May_P1_MS_1789834128926.pdf" },
+    { "path": "2026-05/p1r_qp.pdf", "series": "2026-05", "paper": "P1R", "kind": "qp", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/May%202026/IGCSE_MATHEMATICS_B_2026_May_P1R_QP_1789834131626.pdf" },
+    { "path": "2026-05/p1r_ms.pdf", "series": "2026-05", "paper": "P1R", "kind": "ms", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/May%202026/IGCSE_MATHEMATICS_B_2026_May_P1R_MS_1789834130921.pdf" },
+    { "path": "2026-05/p2_qp.pdf", "series": "2026-05", "paper": "P2", "kind": "qp", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/May%202026/IGCSE_MATHEMATICS_B_2026_May_P2_QP_1789834133201.pdf" },
+    { "path": "2026-05/p2_ms.pdf", "series": "2026-05", "paper": "P2", "kind": "ms", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/May%202026/IGCSE_MATHEMATICS_B_2026_May_P2_MS_1789834132401.pdf" },
+    { "path": "2026-05/p2r_qp.pdf", "series": "2026-05", "paper": "P2R", "kind": "qp", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/May%202026/IGCSE_MATHEMATICS_B_2026_May_P2R_QP_1789834134623.pdf" },
+    { "path": "2026-05/p2r_ms.pdf", "series": "2026-05", "paper": "P2R", "kind": "ms", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/May%202026/IGCSE_MATHEMATICS_B_2026_May_P2R_MS_1789834133936.pdf" },
+
+    { "path": "2025-11/p1_qp.pdf", "series": "2025-11", "paper": "P1", "kind": "qp", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/Nov%202025/IGCSE_MATHEMATICS_B_2025_Nov_P1_QP.pdf" },
+    { "path": "2025-11/p1_ms.pdf", "series": "2025-11", "paper": "P1", "kind": "ms", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/Nov%202025/IGCSE_MATHEMATICS_B_2025_Nov_P1_MS.pdf" },
+    { "path": "2025-11/p2_qp.pdf", "series": "2025-11", "paper": "P2", "kind": "qp", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/Nov%202025/IGCSE_MATHEMATICS_B_2025_Nov_P2_QP.pdf" },
+    { "path": "2025-11/p2_ms.pdf", "series": "2025-11", "paper": "P2", "kind": "ms", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/Nov%202025/IGCSE_MATHEMATICS_B_2025_Nov_P2_MS.pdf" },
+
+    { "path": "2025-05/p1_qp.pdf", "series": "2025-05", "paper": "P1", "kind": "qp", "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Mathematics%20B/May%202025/P1_QP_1777739119484.pdf" },
+    { "path": "2025-05/p1_ms.pdf", "series": "2025-05", "paper": "P1", "kind": "ms", "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Mathematics%20B/May%202025/P1_MS_1777739117054.pdf" },
+    { "path": "2025-05/p1r_qp.pdf", "series": "2025-05", "paper": "P1R", "kind": "qp", "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Mathematics%20B/May%202025/P1R_QP_1777739121539.pdf" },
+    { "path": "2025-05/p1r_ms.pdf", "series": "2025-05", "paper": "P1R", "kind": "ms", "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Mathematics%20B/May%202025/P1R_MS_1777739120364.pdf" },
+    { "path": "2025-05/p2_qp.pdf", "series": "2025-05", "paper": "P2", "kind": "qp", "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Mathematics%20B/May%202025/P2_QP_1777739123977.pdf" },
+    { "path": "2025-05/p2_ms.pdf", "series": "2025-05", "paper": "P2", "kind": "ms", "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Mathematics%20B/May%202025/P2_MS_1777739122413.pdf" },
+    { "path": "2025-05/p2r_qp.pdf", "series": "2025-05", "paper": "P2R", "kind": "qp", "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Mathematics%20B/May%202025/P2R_QP_1777739126125.pdf" },
+    { "path": "2025-05/p2r_ms.pdf", "series": "2025-05", "paper": "P2R", "kind": "ms", "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Mathematics%20B/May%202025/P2R_MS_1777739125305.pdf" },
+    { "path": "2025-05/p1_er.pdf", "series": "2025-05", "paper": "P1", "kind": "er", "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Mathematics-B/2016/Exam-materials/4mb1-01-pef-20250821.pdf" },
+    { "path": "2025-05/p1r_er.pdf", "series": "2025-05", "paper": "P1R", "kind": "er", "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Mathematics-B/2016/Exam-materials/4mb1-01r-pef-20250821.pdf" },
+    { "path": "2025-05/p2_er.pdf", "series": "2025-05", "paper": "P2", "kind": "er", "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Mathematics-B/2016/Exam-materials/4mb1-02-pef-20250821.pdf" },
+    { "path": "2025-05/p2r_er.pdf", "series": "2025-05", "paper": "P2R", "kind": "er", "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Mathematics-B/2016/Exam-materials/4mb1-02r-pef-20250821.pdf" },
+
+    { "path": "2024-11/p1_qp.pdf", "series": "2024-11", "paper": "P1", "kind": "qp", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/Nov%202024/IGCSE_MATHEMATICS_B_2024_Nov_P1_QP.pdf" },
+    { "path": "2024-11/p1_ms.pdf", "series": "2024-11", "paper": "P1", "kind": "ms", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/Nov%202024/IGCSE_MATHEMATICS_B_2024_Nov_P1_MS_1777805238063.pdf" },
+    { "path": "2024-11/p2_qp.pdf", "series": "2024-11", "paper": "P2", "kind": "qp", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/Nov%202024/IGCSE_MATHEMATICS_B_2024_Nov_P2_QP.pdf" },
+    { "path": "2024-11/p2_ms.pdf", "series": "2024-11", "paper": "P2", "kind": "ms", "url": "https://archive.paperlords.org/library/IGCSE/Mathematics%20B/Nov%202024/IGCSE_MATHEMATICS_B_2024_Nov_P2_MS_1777805241031.pdf" },
+    { "path": "2024-11/p1_er.pdf", "series": "2024-11", "paper": "P1", "kind": "er", "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Mathematics-B/2016/Exam-materials/4mb1-01-pef-20250123.pdf" },
+    { "path": "2024-11/p2_er.pdf", "series": "2024-11", "paper": "P2", "kind": "er", "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Mathematics-B/2016/Exam-materials/4mb1-02-pef-20250123.pdf" }
+  ]
+}

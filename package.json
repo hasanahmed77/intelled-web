@@ -15,7 +15,8 @@
     "db:start": "supabase start -x studio,storage-api,imgproxy,postgres-meta,vector,logflare,edge-runtime,realtime,supavisor",
     "db:reset": "supabase db reset",
     "db:stop": "supabase stop",
-    "db:status": "supabase status"
+    "db:status": "supabase status",
+    "sources:fetch": "node scripts/fetch-sources.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",
