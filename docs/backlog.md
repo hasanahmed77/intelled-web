@@ -348,7 +348,7 @@ Goal met: clean structure + syllabus. S-1, S-2, R-1, R-2 merged into `restructur
 - **R-2:** the two direct table queries moved into `data.ts`; billing data (927 lines), profile dashboard (763) and navbar (554) split into focused files; navbar's duplicated desktop/mobile blocks share components.
 - Also fixed: remaining student-facing AI wording (missed in sprint 1), with an e2e test that guards it.
 - Tooling: Node pinned to 22 (`.nvmrc`), `npm run lock:refresh` regenerates the lockfile with CI's npm, `next-env.d.ts` no longer tracked.
-- Tests: typecheck ✓ · lint ✓ (0 errors) · 22 unit ✓ · build ✓ · 14 e2e ✓ (two consecutive cold runs). One e2e run had a single first-request failure right after a `next.config.js` change; not reproducible.
+- Tests: typecheck ✓ · lint ✓ (0 errors) · 22 unit ✓ · build ✓ · 14 e2e ✓ (two consecutive cold runs). CI green on `96b9b53` (checks + e2e). One e2e run had a single first-request failure right after a `next.config.js` change; not reproducible.
 - Found, not changed: `src/app/billing/manual/page.tsx` has an unused `selectedPlan` variable (from the payments-off commit).
 
 ## Open decisions
