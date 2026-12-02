@@ -30,6 +30,8 @@ const contentSecurityPolicy = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // E2E tests load the dev server from 127.0.0.1.
+  allowedDevOrigins: ["127.0.0.1"],
   async redirects() {
     // AI practice was retired; send old links to curated practice.
     return [

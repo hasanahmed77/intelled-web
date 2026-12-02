@@ -74,6 +74,4 @@ export type ProfileDashboardProps = {
   freeLimit: number;
   staticUsed: number;
   staticLimit: number | null;
-  aiUsed: number;
-  aiLimit: number | null;
 };

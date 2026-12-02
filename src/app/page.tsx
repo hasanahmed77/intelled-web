@@ -90,7 +90,7 @@ export default function HomePage() {
             </div>
             <div className="animate-card-fade-delayed card card-cracked p-5 shadow-[0_18px_36px_rgba(0,0,0,0.45)]">
               <p className="text-xs uppercase tracking-[0.16em] text-muted">Evaluation</p>
-              <p className="mt-2 text-sm text-zinc-200">AI checks answers and returns feedback + score.</p>
+              <p className="mt-2 text-sm text-zinc-200">Answers are marked instantly with feedback and a score.</p>
             </div>
             <div className="animate-card-fade-late card card-cracked p-5 shadow-[0_18px_36px_rgba(0,0,0,0.45)]">
               <p className="text-xs uppercase tracking-[0.16em] text-muted">Progress</p>

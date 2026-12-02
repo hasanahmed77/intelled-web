@@ -21,7 +21,7 @@ export default function AboutPage() {
             <ul className="mt-4 space-y-3 text-sm text-muted">
               <li>Generates subject-specific problem sets from a user-provided topic</li>
               <li>Supports English and Bangla problem set generation</li>
-              <li>Evaluates answers with AI and returns per-question feedback</li>
+              <li>Marks answers instantly and returns per-question feedback</li>
               <li>Tracks performance so practice can become more personalized over time</li>
             </ul>
           </div>

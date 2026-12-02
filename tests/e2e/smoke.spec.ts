@@ -99,6 +99,23 @@ test.describe("curated practice", () => {
     await expect(header.getByText("Notifications", { exact: true })).toHaveCount(0);
   });
 
+  test("student-facing pages don't mention AI", async ({ page }) => {
+    // /privacy and /terms are legal text the owner updates separately.
+    const mentionsAI = /\bAI\b/;
+    for (const path of ["/", "/about", "/pricing", "/leaderboard"]) {
+      await page.goto(path);
+      expect(await page.locator("main").innerText(), path).not.toMatch(mentionsAI);
+    }
+
+    await signIn(page);
+    expect(await page.locator("main").innerText(), "/practice").not.toMatch(mentionsAI);
+    for (const tab of ["overview", "progress", "badges", "sets", "subscription"]) {
+      await page.goto(`/profile?tab=${tab}`);
+      await expect(page.locator("main")).not.toContainText("Application error");
+      expect(await page.locator("main").innerText(), `/profile?tab=${tab}`).not.toMatch(mentionsAI);
+    }
+  });
+
   test("an old unsubmitted AI set opens read-only", async ({ page }) => {
     const userId = await getTestUserId();
     const { data, error } = await adminClient()

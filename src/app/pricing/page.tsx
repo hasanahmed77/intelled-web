@@ -25,7 +25,7 @@ const tierGroups: {
 }[] = [
   {
     title: "Curated Only",
-    subtitle: "Built for O Level learners who want structured, syllabus-aligned practice for board exam preparation without paying for extra AI access.",
+    subtitle: "Built for O Level learners who want structured, syllabus-aligned practice for board exam preparation.",
     tiers: [
       {
         id: "curated_essential",

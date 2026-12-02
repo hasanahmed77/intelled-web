@@ -94,13 +94,9 @@ export default async function ProfilePage({
       : ((currentPlan?.static_problem_sets_per_period ?? 0) +
           (currentPlan?.ai_problem_sets_per_period ?? 0));
   const freeUsed = billing.usage?.free_static_problem_sets_used_lifetime ?? 0;
-  const freeAiUsed = billing.usage?.free_ai_problem_sets_used_lifetime ?? 0;
   const staticUsed = billing.usage?.period_static_problem_sets_used ?? 0;
-  const aiUsed = billing.usage?.period_ai_problem_sets_used ?? 0;
   const staticLimit =
     currentPlanId === "free" ? null : (currentPlan?.static_problem_sets_per_period ?? null);
-  const aiLimit =
-    currentPlanId === "free" ? null : (currentPlan?.ai_problem_sets_per_period ?? null);
 
   // XP / Level
   const totalXp = profile?.total_xp ?? 0;
@@ -219,10 +215,6 @@ export default async function ProfilePage({
       freeLimit={currentPlan?.free_static_problem_sets_lifetime_limit ?? 5}
       staticUsed={staticUsed}
       staticLimit={staticLimit}
-      aiUsed={currentPlanId === "free" ? freeAiUsed : aiUsed}
-      aiLimit={currentPlanId === "free"
-        ? (currentPlan?.free_ai_problem_sets_lifetime_limit ?? 2)
-        : aiLimit}
     />
   );
 }

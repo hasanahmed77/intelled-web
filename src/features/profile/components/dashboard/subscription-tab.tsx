@@ -41,37 +41,13 @@ export function SubscriptionTab({ props }: { props: ProfileDashboardProps }) {
             </p>
           </div>
         </div>
-        <div className="grid gap-6 border-t border-ink-800 pt-5 md:grid-cols-2">
-            <div>
-              <p className="text-xs text-muted">AI sets used</p>
-              <p className="mt-2 text-base font-medium">
-                {props.aiUsed}
-                {props.aiLimit !== null ? ` / ${props.aiLimit}` : ""}
-              </p>
-            </div>
-            {props.planId !== "free" ? (
-            <div>
-              <p className="text-xs text-muted">Plan mix</p>
-              <p className="mt-2 text-base font-medium">
-                {props.staticLimit ?? 0} static / {props.aiLimit ?? 0} AI
-              </p>
-            </div>
-            ) : (
-            <div>
-              <p className="text-xs text-muted">Free allowance</p>
-              <p className="mt-2 text-base font-medium">
-                {props.freeLimit} curated / {props.aiLimit ?? 0} AI
-              </p>
-            </div>
-            )}
-          </div>
       </div>
       {props.planId === "free" && (
         <div className="card flex flex-col gap-4 p-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-6">
           <div>
             <p className="font-semibold">Upgrade your plan</p>
             <p className="mt-1 text-sm text-muted">
-              Unlock larger curated practice quotas and more AI practice access.
+              Unlock larger curated practice quotas.
             </p>
           </div>
           <Link href="/pricing" className="button button-primary">

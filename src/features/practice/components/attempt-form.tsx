@@ -13,7 +13,7 @@ import type { QuestionDiagram } from "@/features/practice/types";
 
 const evaluationSteps = [
   "Reviewing your answers...",
-  "Checking with AI tutor...",
+  "Checking against the answer key...",
   "Marking your responses...",
   "Calculating your score...",
   "Finalizing results..."
