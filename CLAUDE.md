@@ -1,20 +1,19 @@
 # intellED
 
-Practice-problem app for students across O/A Levels, SSC, HSC, IELTS, GRE, SAT and school subjects, in English and Bengali. Two kinds of problem sets:
+Practice-problem app for O Level students. Problem sets come from the question bank in `static_question_sets`, with stored answer keys (`worksheet_answer_keys`), and are marked by code. Page: `/practice`.
 
-- **Curated** (`source = "static"`): drawn from the question bank in `static_question_sets`, with stored answer keys (`worksheet_answer_keys`). Page: `/practice`. Live subjects: O Level Maths and O Level Physics.
-- **AI** (`source = "ai"`): OpenAI writes the questions from a free-text topic. Page: `/ai-practice`.
+**No AI at runtime.** AI practice was removed; do not add OpenAI or any LLM calls to `src/`. Old `source = "ai"` worksheets remain in the database: viewable, never submittable.
 
-See README.md for routes, env vars and the SQL run order.
+The project is mid-restructure (Pearson Edexcel IGCSE, Maths B first). The plan, stories and sprint order are in `docs/backlog.md`; check it before starting work. See README.md for routes, env vars and scripts.
 
 # Stack
 
 - **Frontend:** Next.js 16 (App Router), React 18, TypeScript, Tailwind CSS, MathJax, MathLive (math answer input)
 - **Backend:** Next.js Server Actions (`src/app/actions/`)
 - **Database/Auth:** Supabase (PostgreSQL + Row-Level Security + Supabase Auth, email/password and Google)
-- **AI:** OpenAI API, JSON-schema structured output, for AI generation and for grading
 - **Validation:** Zod
-- **Other:** Cloudflare Turnstile (optional captcha), Resend (payment emails)
+- **Other:** Cloudflare Turnstile (captcha, required whenever `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is set), Resend (payment emails)
+- **Tests:** Vitest (unit), Playwright (e2e against local Supabase)
 
 # Project structure
 
@@ -23,7 +22,6 @@ middleware.ts         - Refreshes the Supabase session only; does not block acce
 src/app/              - Pages (App Router)
 src/app/actions/      - Server Actions
 src/components/       - Shared UI components
-src/lib/openai.ts     - OpenAI calls (generation + grading)
 src/lib/worksheet/    - Set creation, question bank, difficulty, grading, limits
 src/lib/grading/      - Local answer normalization / equivalence checks
 src/lib/billing/      - Plans, subscriptions, credits, manual bKash payments
@@ -33,23 +31,25 @@ src/lib/profile/      - Profile and learning-stats helpers
 src/lib/security/     - Rate limiting
 src/lib/auth.ts       - requireUser / requireAdminUser / isAdminEmail
 src/lib/supabase/     - Supabase clients (client, server, public-server, admin)
-supabase-*.sql        - Schema and migrations (no numbering; order is in README)
+supabase/migrations/  - Schema and migrations, applied in filename order
+tests/e2e/            - Playwright smoke tests
+docs/backlog.md       - Restructure backlog and sprint plan
 ```
 
 # Key conventions
 
 - DB-facing code lives in `src/lib/`. Pages and actions call these helpers, not Supabase directly. Existing exceptions: `src/app/actions/profile.ts` and `src/components/navbar-client.tsx` query tables directly, and the auth forms call `supabase.auth`. Don't add more.
 - **Auth is enforced per page/action, not by middleware.** Protected pages call `requireUser("/path")`; admin pages call `requireAdminUser`. Every new protected page or server action must do the same. Admins are the emails in `ADMIN_EMAILS`.
-- **Set sizes:** AI sets have 10 questions. The OpenAI schema uses minItems/maxItems 10 and the Zod schema uses `.length(10)` in `src/lib/openai.ts`; change both together. Curated sets use however many questions the bank variant has.
-- **Credits:** every set creation calls `consumeWorksheetCredit(userId, "ai" | "static")` before doing work and `refundWorksheetCredit` if it fails afterwards. Keep that pairing.
+- **Set sizes:** a set has however many questions its bank variant has.
+- **Credits:** every set creation calls `consumeWorksheetCredit(userId, "static")` before doing work and `refundWorksheetCredit` if it fails afterwards. Keep that pairing. The `"ai"` credit kind and AI/hybrid plans still exist in billing until E14.
 - **One attempt per set:** `submitAttemptAction` rejects a second submission.
-- **Grading:** curated answers are checked locally against the key first (`src/lib/grading/`); only mismatches go to OpenAI. AI sets are graded by OpenAI, and the local equivalence checks can still mark an answer correct.
-- **Difficulty `auto`:** AI sets use the overall average score (`user_learning_stats`: 80+ hard, 50+ medium, else easy). Curated sets use per-topic `user_topic_mastery.recommended_difficulty` (default easy).
+- **Grading:** answers are checked against the stored key (`src/lib/worksheet/grading.ts` + `src/lib/grading/`). Deterministic, no AI. To be replaced by the marking engine (M-1, M-2).
+- **Difficulty `auto`:** per-topic `user_topic_mastery.recommended_difficulty` (default easy).
 - **Curated variants:** each topic/difficulty has several bank variants; `user_static_topic_progress.next_variant_index` rotates through them.
 - **Rate limiting** (`assertRateLimit`) is an in-memory map, so limits apply per server instance only.
 - Mathematical notation: inline LaTeX only `\( ... \)`, never block/display LaTeX.
-- A lot of logic is in Postgres triggers and functions: stats (`user_learning_stats`, `user_topic_mastery`, `leaderboard_stats`, `user_notification_counters`), credit counting, and deleting old sets beyond the plan's limit (`supabase-worksheet-plan-limit.sql`). Check the SQL files before re-implementing any of these in TypeScript.
-- DB changes go in a new or existing `supabase-*.sql` file using `if not exists` / `create or replace`, and README's run order must be updated.
+- A lot of logic is in Postgres triggers and functions: stats (`user_learning_stats`, `user_topic_mastery`, `leaderboard_stats`, `user_notification_counters`), credit counting, and deleting old sets beyond the plan's limit. Check the migrations before re-implementing any of these in TypeScript. Triggers that rebuild per-user rows must skip users that no longer exist (`public.user_exists`), or deleting a user fails.
+- DB changes: always a new file via `npx supabase migration new <name>`. Never edit an existing migration. Verify with `npm run db:reset`.
 
 # Caching
 
@@ -76,13 +76,17 @@ supabase-*.sql        - Schema and migrations (no numbering; order is in README)
 
 # Checks
 
-There are no tests. Before finishing a change, run `npm run lint` and `npm run build`.
+Before finishing a change: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`. For anything touching pages, auth, practice or the database, also `npm run db:start` then `npm run test:e2e`.
+
+- Local Supabase runs on ports 553xx (another project on this machine uses 543xx). `db:start` starts only db, auth, API and mail.
+- Unit tests sit next to the code as `*.test.ts`. E2E tests are in `tests/e2e/` and create a fresh test user per run via the service role (local only; helpers refuse non-local URLs).
 
 # What NOT to do
 
 - Do not cache `getCurrentSubscription()`; it must be real-time
 - Do not enable `cacheComponents: true` in next.config.js
 - Do not use the `'use cache'` directive anywhere
+- Do not add AI/LLM calls to the app
 - Do not rely on middleware for auth; call `requireUser` / `requireAdminUser`
 - Do not add new direct Supabase queries in pages or components; go through `src/lib/`
 - Do not remove `mix-blend-screen` or the `marginLeft` style from the home page
