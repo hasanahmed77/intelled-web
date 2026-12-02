@@ -351,15 +351,20 @@ export function ConfettiBurst({
     const pool = rangeMessages[scoreRange];
     const baseMessage = pool[Math.floor(Math.random() * pool.length)] ?? pool[0];
     const normalizedName = recipientName?.trim();
-    setMessage(
-      normalizedName
-        ? `${baseMessage}, ${normalizedName.toUpperCase()}`
-        : baseMessage
-    );
-    setShowMessage(true);
+    const show = window.setTimeout(() => {
+      setMessage(
+        normalizedName
+          ? `${baseMessage}, ${normalizedName.toUpperCase()}`
+          : baseMessage
+      );
+      setShowMessage(true);
+    }, 0);
 
-    const timeout = window.setTimeout(() => setShowMessage(false), 2200);
-    return () => window.clearTimeout(timeout);
+    const hide = window.setTimeout(() => setShowMessage(false), 2200);
+    return () => {
+      window.clearTimeout(show);
+      window.clearTimeout(hide);
+    };
   }, [recipientName, triggerKey, scoreRange]);
 
   return (

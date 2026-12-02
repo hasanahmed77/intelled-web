@@ -190,7 +190,6 @@ export function NavbarClient({ isAdmin = false }: { isAdmin?: boolean }) {
       window.removeEventListener("streak-changed", handleStreakChanged);
       window.removeEventListener("focus", handleWindowFocus);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleNavClick =

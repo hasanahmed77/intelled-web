@@ -208,7 +208,6 @@ export function StaticPracticeForm({
 
   useEffect(() => {
     if (!isPending) {
-      setGenerationStepIndex(0);
       return;
     }
 
@@ -216,7 +215,10 @@ export function StaticPracticeForm({
       setGenerationStepIndex((current) => Math.min(current + 1, generationSteps.length - 1));
     }, 5000);
 
-    return () => window.clearInterval(interval);
+    return () => {
+      window.clearInterval(interval);
+      setGenerationStepIndex(0);
+    };
   }, [isPending]);
 
   return (

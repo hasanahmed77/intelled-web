@@ -6,3 +6,12 @@ node_modules
 
 # Pearson reference material (copyrighted, never commit)
 /sources/
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Test output
+/coverage/
+/test-results/
+/playwright-report/
+/playwright/.cache/
