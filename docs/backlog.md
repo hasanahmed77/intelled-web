@@ -163,6 +163,11 @@ As a student, I want marks per part and a specific message for known mistakes, s
 - Marks per part summed to a worksheet score; method marks via intermediate answer boxes; `commonErrors` matched to targeted feedback.
 - Test: unit tests for partial marks and common-error matching.
 
+**M-3 · Follow-through marks between parts** · P1 · M
+As a student, I want later parts marked using my earlier answer when that's how Pearson marks them ("ft"), so that one early slip doesn't cost every later mark.
+- A box can declare that its expected answer is computed from another box's response; the marker recomputes it from the student's value.
+- Test: unit tests for ft across parts, including when the earlier answer is unreadable.
+
 ### E6 Content format and tooling
 
 **C-1 · Template format** · P0 · M
@@ -306,8 +311,6 @@ As the owner, I want to know when a new series is released, so that patterns sta
 
 | Sprint | Goal | Stories | Tests that must pass to close |
 |---|---|---|---|
-| Sprint | Goal | Stories | Tests that must pass to close |
-|---|---|---|---|
 | **1** | Safe to change the code | F-1, F-2, F-3, A-1 | CI green; smoke e2e green on local Supabase built only from migrations; no `openai` in `src/` |
 | **2** | Clean structure + syllabus | R-1, R-2, S-1, S-2 | Smoke e2e still green after the move; topics schema + spec coverage tests; source manifest check |
 | **3** | Marking works | M-1, M-2, C-1 | Marking unit tests (≥ 95% coverage of `features/marking`); template determinism tests |
@@ -350,6 +353,20 @@ Goal met: clean structure + syllabus. S-1, S-2, R-1, R-2 merged into `restructur
 - Tooling: Node pinned to 22 (`.nvmrc`), `npm run lock:refresh` regenerates the lockfile with CI's npm, `next-env.d.ts` no longer tracked.
 - Tests: typecheck ✓ · lint ✓ (0 errors) · 22 unit ✓ · build ✓ · 14 e2e ✓ (two consecutive cold runs). CI green on `96b9b53` (checks + e2e). One e2e run had a single first-request failure right after a `next.config.js` change; not reproducible.
 - Found, not changed: `src/app/billing/manual/page.tsx` has an unused `selectedPlan` variable (from the payments-off commit).
+
+### Sprint 3 — done (2026-12-02)
+Goal met: marking works. M-1, M-2, C-1 merged into `restructure`.
+
+- **M-1** (`src/features/marking`): `checkAnswer(spec, input)` for number, exact, expression, equation, inequality, set, tuple, matrix and text answers, each returning correct or a reason (empty, unreadable, wrong, not-exact, form, standard-form, units, unknown-variable, count). Reads plain text, Unicode and LaTeX. Uses mathjs (Apache-2.0).
+- **M-2:** mark rules `all`, `each`, `final` (Pearson's "correct answer scores full marks", else method marks capped below full), known-mistake feedback, general feedback by reason.
+- **C-1** (`src/features/content/template.ts`): `defineTemplate`/`defineQuestion`, seeded RNG, `generateQuestion` with a self-check on every question. The self-check caught a real mistake in the test template (a "common error" equal to the right answer).
+- Tests: 173 unit ✓ · marking coverage 99.2% statements / 97.2% branches (CI now fails below 95%) · lint ✓ · typecheck ✓ · build ✓ · 14 e2e ✓.
+- Known limits, recorded so they aren't surprises later:
+  - Method marks come only from intermediate answer boxes; follow-through between parts isn't supported yet (new story M-3).
+  - "Simplified" means no more complex than the expected answer and no unfinished number operations; a heuristic, not a full algebra system.
+  - "Fully factorised" checks irreducibility for one-variable polynomials (quadratics by discriminant, cubics and up by rational roots); multi-variable factors only check for common factors.
+  - Expression equivalence is by evaluating at 12 seeded points, so it's deterministic but not a proof.
+  - Not used by any page yet; the solve and results pages switch to it in sprint 5 (P-2, P-3).
 
 ## Open decisions
 
