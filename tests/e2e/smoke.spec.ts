@@ -88,6 +88,15 @@ test.describe("curated practice", () => {
     await expect(page.locator("body")).not.toContainText("Application error");
     await page.getByRole("button", { name: /Problem Sets/ }).click();
     await expect(page.locator(`a[href="/practice/${worksheetId}"]`)).toBeVisible();
+
+    // Navbar: streak of 1 day after today's submission, and notifications open.
+    const header = page.locator("header");
+    await expect(header.getByLabel("Open profile")).toBeVisible();
+    await expect(header.getByLabel("Open profile").locator("xpath=following-sibling::span[1]")).toHaveText("1");
+    await header.getByRole("button", { name: "Open notifications" }).click();
+    await expect(header.getByText("Notifications", { exact: true })).toBeVisible();
+    await header.getByRole("button", { name: "Close notifications" }).click();
+    await expect(header.getByText("Notifications", { exact: true })).toHaveCount(0);
   });
 
   test("an old unsubmitted AI set opens read-only", async ({ page }) => {

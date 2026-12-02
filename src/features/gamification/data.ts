@@ -2,6 +2,7 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { createSupabaseServerClient } from "@/shared/supabase/server";
 import { createSupabasePublicServerClient } from "@/shared/supabase/public-server";
+import { calculateStreakStats } from "@/features/gamification/streaks";
 
 export interface LeaderboardEntry {
   rank: number;
@@ -84,3 +85,19 @@ export const fetchCurrentChallengeProgress = cache(
     return data ?? null;
   }
 );
+
+/** Current daily streak, computed from the user's attempt dates. */
+export async function fetchCurrentStreak(userId: string): Promise<number> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("worksheet_attempts")
+    .select("created_at")
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return calculateStreakStats(data ?? []).currentStreak;
+}
