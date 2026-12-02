@@ -329,7 +329,7 @@ Every sprint ends with: demo on staging → update this file (move done stories,
 Goal met: safe to change the code. F-1, F-2, F-3, A-1 merged into `restructure`.
 
 - Tests: no-AI guard ✓ · lint ✓ (0 errors) · typecheck ✓ · 14 unit tests ✓ · build ✓ · 13 e2e smoke tests ✓ (run twice, on a database built only from migrations).
-- Not yet verified: CI on GitHub (branch not pushed).
+- CI on GitHub: green on `006263a` (checks + e2e jobs). Took two fixes first: Vitest/coverage version mismatch, and a lockfile written by a different npm version than CI's (regenerated with npm 10.9.9 in a node:22 container).
 - Bugs found and fixed:
   - Auth forms always required a captcha token, even with no site key. Now required only when a site key is set (production unchanged).
   - **Deleting a user with attempts failed** (stats triggers rebuilt rows for the deleted user). Fixed in migration `20261202000001`. This bug is also in production.
