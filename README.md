@@ -34,8 +34,13 @@ npm run dev
 | `npm run test:e2e` | End-to-end smoke tests (Playwright) against the local Supabase; starts a dev server on port 3100 and creates a fresh test user each run |
 | `npm run db:start` / `db:stop` / `db:status` | Local Supabase (database, auth and API only) |
 | `npm run db:reset` | Rebuild the local database from the migrations |
+| `npm run test:integration` | Integration tests against the local Supabase: migrations, row-level security, publishing |
+| `npm run sources:fetch -- maths-b` | Download the subject's Pearson reference PDFs into git-ignored `sources/` |
+| `npm run content:check -- maths-b` | Check every question template (topic/spec refs, generation, self-checks, LaTeX, variety; copying against past papers if fetched) |
+| `npm run content:publish -- maths-b` | Build worksheets and show what would change in the database; `--apply` writes. Local Supabase unless `PUBLISH_SUPABASE_URL` and `PUBLISH_SUPABASE_SERVICE_ROLE_KEY` are set (then `--confirm <host>` is required) |
+| `npm run lock:refresh` | Rewrite `package-lock.json` with CI's npm (needs Docker); run after changing dependencies |
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck, unit tests and build on every PR.
+CI (`.github/workflows/ci.yml`) runs the no-AI guard, lint, typecheck, unit tests with coverage thresholds, content checks and build; then integration and e2e tests against a fresh local Supabase.
 
 ## Pages
 

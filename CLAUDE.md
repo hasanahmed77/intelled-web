@@ -53,6 +53,9 @@ docs/backlog.md             Restructure backlog and sprint plan
 - **Grading:** answers are checked against the stored key (`src/features/practice/grading.ts` + `answer-matching/`). Deterministic, no AI. To be replaced by the marking engine (M-1, M-2).
 - **Marking engine** (`src/features/marking/`, not wired into pages yet): `checkAnswer(spec, input)` for one box, `markPart`/`markQuestion` for marks. Answer types: number (exact/dp/sf/range, units, standard form), exact (fractions, surds, π; simplest-form rules), expression (equivalence by seeded sampling; expanded/factorised/simplified), equation, inequality, set, tuple, matrix, text. Mark rules: `all`, `each`, `final` (correct final answer = full marks, else method marks capped below full). Keep it pure (no DB, no React); coverage must stay ≥ 95% (enforced in CI).
 - **Question templates** (`src/features/content/template.ts`): `defineTemplate({ pick, build, ... })` with a seeded RNG, so the same seed gives the same question. `generateQuestion` validates every question: schema, mark rules, specs parse, each box's own answer marks correct, each common error marks wrong. A failing check throws `ContentError` with the reasons.
+- **Content pipeline:** templates live in `content/<subject>/templates/**` (one `export default defineTemplate(...)` per file). `buildTopicWorksheets` makes `worksheetsPerDifficulty` worksheets per paper/topic/difficulty with the paper's `questionsPerWorksheet` (both in `content/<subject>/topics.json`), deterministic, no repeated question in a topic, approved templates only. `npm run content:publish` writes them to the `practice_*` tables.
+- **Practice tables** (`practice_subjects/papers/topics/worksheets/questions/answer_keys/attempts`): written only by the publish script and server actions (service role). `practice_questions.content` is student-visible; answers, rules, mark schemes and explanations are only in `practice_answer_keys` (no student or visitor access). Never put answers in `content`. Attempts are inserted by the server after marking, never by the client. Retire (`active = false`), never delete.
+- **Pattern catalogues** (`content/<subject>/analysis/patterns/<topic>.md`): question patterns from past papers, in our own words. Read the topic's catalogue before writing its templates. Don't copy past-paper questions; `content:check` flags long shared wording.
 - **Difficulty `auto`:** per-topic `user_topic_mastery.recommended_difficulty` (default easy).
 - **Curated variants:** each topic/difficulty has several bank variants; `user_static_topic_progress.next_variant_index` rotates through them.
 - **Rate limiting** (`assertRateLimit`) is an in-memory map, so limits apply per server instance only.
@@ -85,7 +88,7 @@ docs/backlog.md             Restructure backlog and sprint plan
 
 # Checks
 
-Before finishing a change: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`. For anything touching pages, auth, practice or the database, also `npm run db:start` then `npm run test:e2e`.
+Before finishing a change: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`. For content, also `npm run content:check -- maths-b`. For anything touching pages, auth, practice or the database, also `npm run db:start`, then `npm run test:integration` and `npm run test:e2e`.
 
 - Local Supabase runs on ports 553xx (another project on this machine uses 543xx). `db:start` starts only db, auth, API and mail.
 - After any `npm install`/`npm uninstall`, run `npm run lock:refresh` (needs Docker). It rewrites `package-lock.json` with CI's npm version; a lockfile from a different local npm made CI fail at `npm ci` before.
