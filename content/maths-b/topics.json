@@ -1,9 +1,10 @@
 {
   "subject": "maths-b",
   "specification": "Pearson Edexcel International GCSE (9-1) Mathematics B (4MB1), Issue 1, January 2016",
+  "worksheetsPerDifficulty": 10,
   "papers": [
-    { "id": 1, "name": "Paper 1", "durationMinutes": 90, "marks": 100, "questions": "about 26-30" },
-    { "id": 2, "name": "Paper 2", "durationMinutes": 150, "marks": 100, "questions": "about 11-12" }
+    { "id": 1, "name": "Paper 1", "durationMinutes": 90, "marks": 100, "questions": "about 26-30", "questionsPerWorksheet": 10 },
+    { "id": 2, "name": "Paper 2", "durationMinutes": 150, "marks": 100, "questions": "about 11-12", "questionsPerWorksheet": 5 }
   ],
   "sections": [
     {

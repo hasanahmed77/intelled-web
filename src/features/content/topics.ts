@@ -11,6 +11,8 @@ export const subjectTopicsSchema = z
   .object({
     subject: z.string().regex(/^[a-z0-9-]+$/),
     specification: z.string().min(1),
+    /** Worksheets built per topic, paper and difficulty. */
+    worksheetsPerDifficulty: z.number().int().positive(),
     papers: z
       .array(
         z.object({
@@ -18,7 +20,9 @@ export const subjectTopicsSchema = z
           name: z.string().min(1),
           durationMinutes: z.number().int().positive(),
           marks: z.number().int().positive(),
-          questions: z.string().min(1)
+          questions: z.string().min(1),
+          /** Questions in one practice worksheet for this paper. */
+          questionsPerWorksheet: z.number().int().positive()
         })
       )
       .min(1),
