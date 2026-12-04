@@ -1,0 +1,93 @@
+import { describe, expect, it } from "vitest";
+import mathsB from "../../../content/maths-b/topics.json";
+import { answerKey, boxShape, hasChanges, planPublish, publicContent, summarizeDiff } from "@/features/content/publish";
+import { defineTemplate, generateQuestion } from "@/features/content/template";
+import { commonBase } from "@/features/content/test-fixtures";
+import { subjectTopicsSchema } from "@/features/content/topics";
+
+const topics = subjectTopicsSchema.parse(mathsB);
+const approved = defineTemplate({ ...commonBase, id: "test-pub-a", status: "approved" });
+const second = defineTemplate({
+  ...commonBase,
+  id: "test-pub-b",
+  status: "approved",
+  pick: (rng, d) => ({ ...commonBase.pick(rng, d), k: commonBase.pick(rng, d).k + 4 }),
+  accept: ({ p, q, k, x }) => p * x + q * (x + k) <= 40
+});
+
+describe("publicContent", () => {
+  it("never contains answers, mark schemes or explanations", () => {
+    const q = generateQuestion(approved, { seed: 4, difficulty: "hard" });
+    const visible = JSON.stringify(publicContent(q.content));
+    for (const secret of ['"answer"', '"value"', "commonErrors", "markScheme", "explanation", '"rule"']) {
+      expect(visible).not.toContain(secret);
+    }
+    expect(publicContent(q.content).parts[0]).toMatchObject({ id: "a", marks: 3, boxes: [{ id: "power" }, { id: "x" }] });
+  });
+
+  it("keeps a diagram if there is one", () => {
+    const q = generateQuestion(approved, { seed: 4, difficulty: "easy" });
+    const diagram = { svg: "<svg></svg>", alt: "A Venn diagram" };
+    expect(publicContent({ ...q.content, diagram }).diagram).toEqual(diagram);
+  });
+
+  it("puts everything needed to mark in the answer key", () => {
+    const q = generateQuestion(approved, { seed: 4, difficulty: "hard" });
+    const key = answerKey(q.content);
+    expect(key.parts[0].rule).toEqual(q.content.parts[0].rule);
+    expect(key.parts[0].boxes).toEqual(q.content.parts[0].boxes);
+    expect(key.parts[0].markScheme.length).toBeGreaterThan(0);
+  });
+});
+
+describe("boxShape", () => {
+  it("describes boxes without values", () => {
+    expect(boxShape({ type: "number", value: 3 })).toEqual({ type: "number" });
+    expect(boxShape({ type: "tuple", items: [{ type: "number", value: 1 }, { type: "number", value: 2 }] })).toEqual({
+      type: "tuple",
+      length: 2
+    });
+    expect(
+      boxShape({ type: "matrix", rows: [[{ type: "number", value: 1 }, { type: "number", value: 2 }], [{ type: "number", value: 3 }, { type: "number", value: 4 }]] })
+    ).toEqual({ type: "matrix", rows: 2, columns: 2 });
+    expect(boxShape({ type: "matrix", rows: [] })).toEqual({ type: "matrix", rows: 0, columns: 0 });
+  });
+});
+
+describe("planPublish", () => {
+  it("builds rows for the catalogue and every worksheet", () => {
+    const plan = planPublish(topics, [approved, second]);
+    expect(plan.problems).toEqual([]);
+    expect(plan.subject).toEqual({ id: "maths-b", name: "Mathematics B", qualification: "O Level", code: "4MB1" });
+    expect(plan.papers).toHaveLength(2);
+    expect(plan.topics).toHaveLength(40);
+    expect(plan.worksheets).toHaveLength(30);
+    expect(plan.questions).toHaveLength(300);
+    expect(plan.answerKeys).toHaveLength(300);
+    expect(plan.questions.every((q) => plan.answerKeys.some((k) => k.question_id === q.id))).toBe(true);
+  });
+
+  it("only builds topics that have templates, and reports gaps", () => {
+    const draft = defineTemplate({ ...commonBase, id: "test-pub-draft" });
+    const plan = planPublish(topics, [draft]);
+    expect(plan.worksheets).toEqual([]);
+    expect(plan.problems[0]).toBe("paper 1 indices-and-surds: no approved templates for easy");
+    expect(planPublish(topics, [draft], { includeDrafts: true }).problems.join()).toMatch(/ran out of new/);
+  });
+
+  it("is deterministic", () => {
+    expect(planPublish(topics, [approved, second])).toEqual(planPublish(topics, [second, approved]));
+  });
+});
+
+describe("summarizeDiff", () => {
+  it("describes changes", () => {
+    const empty = { insert: [], update: [], retire: [], unchanged: 3 };
+    const diff = { worksheets: empty, questions: { insert: ["a"], update: [], retire: ["b"], unchanged: 0 } };
+    expect(summarizeDiff(diff)).toBe(
+      "worksheets: +0 new, 0 changed, 0 retired, 3 unchanged\nquestions: +1 new, 0 changed, 1 retired, 0 unchanged"
+    );
+    expect(hasChanges(diff)).toBe(true);
+    expect(hasChanges({ worksheets: empty, questions: empty })).toBe(false);
+  });
+});

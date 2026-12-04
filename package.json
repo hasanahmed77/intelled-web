@@ -19,7 +19,8 @@
     "sources:fetch": "node scripts/fetch-sources.mjs",
     "lock:refresh": "bash scripts/refresh-lockfile.sh",
     "content:check": "tsx scripts/content-check.ts",
-    "test:integration": "vitest run --config vitest.integration.config.mts"
+    "test:integration": "vitest run --config vitest.integration.config.mts",
+    "content:publish": "tsx scripts/content-publish.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",

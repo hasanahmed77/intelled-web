@@ -1,5 +1,8 @@
 {
   "subject": "maths-b",
+  "name": "Mathematics B",
+  "qualification": "O Level",
+  "code": "4MB1",
   "specification": "Pearson Edexcel International GCSE (9-1) Mathematics B (4MB1), Issue 1, January 2016",
   "worksheetsPerDifficulty": 10,
   "papers": [

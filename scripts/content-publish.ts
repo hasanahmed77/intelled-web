@@ -1,0 +1,83 @@
+/**
+ * npm run content:publish -- <subject> [--apply] [--include-drafts] [--confirm <host>]
+ *
+ * Builds worksheets from the subject's templates, compares with the target
+ * database and shows what would change. With --apply it writes the changes.
+ *
+ * Target: the local Supabase by default. For any other database set
+ * PUBLISH_SUPABASE_URL and PUBLISH_SUPABASE_SERVICE_ROLE_KEY and pass
+ * --confirm <host> matching that URL's host.
+ */
+import { execSync } from "node:child_process";
+import { createClient } from "@supabase/supabase-js";
+import { checkTemplates } from "@/features/content/check-content";
+import { applyPublish, diffPublish, hasChanges, planPublish, summarizeDiff } from "@/features/content/publish";
+import { loadTemplates, loadTopics } from "./lib/load-content";
+
+function arg(name: string): string | undefined {
+  const i = process.argv.indexOf(name);
+  return i === -1 ? undefined : process.argv[i + 1];
+}
+
+function target() {
+  const url = process.env.PUBLISH_SUPABASE_URL;
+  const key = process.env.PUBLISH_SUPABASE_SERVICE_ROLE_KEY;
+  if (url && key) {
+    const host = new URL(url).host;
+    if (arg("--confirm") !== host) {
+      throw new Error(`Refusing to publish to ${host} without --confirm ${host}`);
+    }
+    return { url, key, label: host };
+  }
+  const raw = execSync("npx supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  const status = JSON.parse(raw.slice(raw.indexOf("{")));
+  return { url: status.API_URL as string, key: status.SERVICE_ROLE_KEY as string, label: "local" };
+}
+
+async function main() {
+  const subject = process.argv[2];
+  if (!subject || subject.startsWith("--")) {
+    console.error("Usage: npm run content:publish -- <subject> [--apply] [--include-drafts] [--confirm <host>]");
+    process.exit(2);
+  }
+  const apply = process.argv.includes("--apply");
+  const includeDrafts = process.argv.includes("--include-drafts");
+
+  const topics = loadTopics(subject);
+  const { templates, problems: loadProblems } = await loadTemplates(subject);
+  const check = checkTemplates(topics, templates);
+  const errors = [
+    ...loadProblems,
+    ...check.findings.filter((f) => f.level === "error").map((f) => `${f.templateId}: ${f.message}`)
+  ];
+  if (errors.length) {
+    for (const e of errors) console.error(`ERROR  ${e}`);
+    console.error("Content checks failed; nothing published.");
+    process.exit(1);
+  }
+
+  const plan = planPublish(topics, templates, { includeDrafts });
+  for (const p of plan.problems) console.log(`note   ${p}`);
+
+  const { url, key, label } = target();
+  const client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  const diff = await diffPublish(client, plan);
+
+  console.log(`target: ${label}${includeDrafts ? " (including drafts)" : ""}`);
+  console.log(summarizeDiff(diff));
+  if (!hasChanges(diff)) {
+    console.log("Nothing to publish.");
+    return;
+  }
+  if (!apply) {
+    console.log("Dry run. Re-run with --apply to publish.");
+    return;
+  }
+  await applyPublish(client, plan, diff);
+  console.log("Published.");
+}
+
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exit(1);
+});

@@ -10,6 +10,11 @@ const specRef = z.string().regex(/^\d{1,2}[A-Z]$/, "spec refs look like 1C or 10
 export const subjectTopicsSchema = z
   .object({
     subject: z.string().regex(/^[a-z0-9-]+$/),
+    /** Shown to students, e.g. "Mathematics B". */
+    name: z.string().min(1),
+    qualification: z.string().min(1),
+    /** Pearson specification code, e.g. "4MB1". */
+    code: z.string().min(1),
     specification: z.string().min(1),
     /** Worksheets built per topic, paper and difficulty. */
     worksheetsPerDifficulty: z.number().int().positive(),
