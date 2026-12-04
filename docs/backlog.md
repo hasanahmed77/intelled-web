@@ -11,7 +11,7 @@ Last updated: 2026-12-02
 ## How we work
 
 - **Sprints:** one week each. Each sprint has one goal, a fixed set of stories pulled from the top of the backlog, and ends with a demo on staging plus a short review of this file.
-- **Branch:** all work on `restructure` (branched from `main`). Each story is its own PR into `restructure`. `main` stays as the current live site until launch.
+- **Branch:** all work on `main` (decided 2026-12-05: there are no users yet). Production doubles as staging until there are users. Push only when CI-equivalent checks pass locally; CI must be green after each push.
 - **Priority:** P0 = needed for the first release · P1 = needed before production launch · P2 = later.
 - **Size:** S (≤ half a day) · M (1–2 days) · L (3+ days, split before starting).
 
@@ -21,7 +21,7 @@ Last updated: 2026-12-02
 2. Tests written at the right level (see below) and passing.
 3. `npm run lint`, `npm run typecheck`, `npm run test` and `npm run build` pass in CI.
 4. Docs updated if behaviour or setup changed (README, CLAUDE.md, this file).
-5. Reviewed and merged into `restructure`.
+5. Committed to `main` and CI green.
 
 ### Test levels
 
@@ -254,7 +254,7 @@ Rewired to new attempts; badges updated for the new structure.
 As an existing student, I want to keep my account, XP and streak, so that the change doesn't reset my progress. Old AI/curated attempts archived, not deleted.
 
 **L-2 · Production launch** · P1 · M
-Staging sign-off, production migration run, content published, `restructure` merged into `main`, rollback plan written.
+Production migration run (baseline marked as applied, new migrations pushed), content published, rollback plan written.
 
 ### E13 Full Maths B content
 
@@ -323,7 +323,7 @@ As the owner, I want to know when a new series is released, so that patterns sta
 | **3** | Marking works | M-1, M-2, C-1 | Marking unit tests (≥ 95% coverage of `features/marking`); template determinism tests |
 | **4** | Content pipeline end to end | C-2, C-3, D-1, D-2, S-3 (pilot topic) | Content checks in CI; RLS + migration integration tests; publish-twice test |
 | **5** | Sets can be written and reviewed | M-3, M-4 (incl. Venn SVG), V-1, T-1 | Follow-through and Venn marking unit tests (coverage ≥ 95%); Venn SVG snapshot tests; content:check clean for Sets P1 with 10 worksheets per difficulty; review page e2e; all previous suites |
-| **6** | First worksheets in a student's hands | P-1, P-2, P-3, T-2, C-4 (rest), P-4 | Full Playwright flow on staging for Sets Paper 1 and Paper 2 (pick, solve incl. Venn input, results); all previous suites |
+| **6** | First worksheets in a student's hands | P-1, P-2, P-3, T-2, C-4 (rest), P-4 | Full Playwright flow on production for Sets Paper 1 and Paper 2 (pick, solve incl. Venn input, results); all previous suites |
 | **7** | Ready to launch | G-1, G-2, L-1, R-3 | Migration rehearsal on a copy of production data; gamification unit tests; full regression |
 | **8+** | Content sprints | T-3… (3–5 topics each), L-2 when enough topics are live | Content checks + review sign-off per topic; e2e spot check per published topic |
 
@@ -391,8 +391,10 @@ Goal met: content pipeline end to end. S-3 (Sets), C-2, C-3, D-1, D-2 merged int
 - Found, not changed: Vercel deploys `restructure` as previews; check the preview environment points at a non-production Supabase.
 - Decided: pilot topic is **Sets** for both papers. Sprints 5 and 6 reordered (owner, 2026-12-05): Sets needs M-3 and M-4 before its templates, so Sprint 5 builds those, the review page and the Paper 1 templates, and the student flow moves to Sprint 6.
 
+## Decisions
+
+- 2026-12-05 · Work on `main`; no separate staging. Production is the staging environment until there are users (owner: "we have no users anyway"). The `restructure` branch was merged into `main`.
+
 ## Open decisions
 
-- Staging environment: a second Supabase project and a Vercel preview deployment.
 - Free allowance under the new structure (E14).
-- Whether the live site stays up unchanged until launch (assumed yes).
