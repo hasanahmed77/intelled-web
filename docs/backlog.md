@@ -234,10 +234,10 @@ As the reviewer, I want to see draft templates rendered with several sample vers
 
 ### E10 Pilot content
 
-**T-1 · Pilot topic, Paper 1** · P0 · L
+**T-1 · Pilot topic, Paper 1: Sets** · P0 · L
 One Paper 1 topic: templates for all question types in its pattern catalogue, 30 worksheets × 10 questions, reviewed and published to staging.
 
-**T-2 · Pilot topic, Paper 2** · P0 · L
+**T-2 · Pilot topic, Paper 2: Sets** · P0 · L
 Same for Paper 2: 30 worksheets × 5 questions.
 
 ### E11 Progress, mastery and gamification
@@ -322,8 +322,8 @@ As the owner, I want to know when a new series is released, so that patterns sta
 | **2** | Clean structure + syllabus | R-1, R-2, S-1, S-2 | Smoke e2e still green after the move; topics schema + spec coverage tests; source manifest check |
 | **3** | Marking works | M-1, M-2, C-1 | Marking unit tests (≥ 95% coverage of `features/marking`); template determinism tests |
 | **4** | Content pipeline end to end | C-2, C-3, D-1, D-2, S-3 (pilot topic) | Content checks in CI; RLS + migration integration tests; publish-twice test |
-| **5** | First worksheet in a student's hands | P-1, P-2, P-3, V-1, T-1 | Full Playwright flow on staging with pilot Paper 1 content; all previous suites |
-| **6** | Both papers piloted | T-2, C-4, P-4 | Paper 2 e2e flow; diagram snapshot tests; all previous suites |
+| **5** | Sets can be written and reviewed | M-3, M-4 (incl. Venn SVG), V-1, T-1 | Follow-through and Venn marking unit tests (coverage ≥ 95%); Venn SVG snapshot tests; content:check clean for Sets P1 with 10 worksheets per difficulty; review page e2e; all previous suites |
+| **6** | First worksheets in a student's hands | P-1, P-2, P-3, T-2, C-4 (rest), P-4 | Full Playwright flow on staging for Sets Paper 1 and Paper 2 (pick, solve incl. Venn input, results); all previous suites |
 | **7** | Ready to launch | G-1, G-2, L-1, R-3 | Migration rehearsal on a copy of production data; gamification unit tests; full regression |
 | **8+** | Content sprints | T-3… (3–5 topics each), L-2 when enough topics are live | Content checks + review sign-off per topic; e2e spot check per published topic |
 
@@ -389,15 +389,9 @@ Goal met: content pipeline end to end. S-3 (Sets), C-2, C-3, D-1, D-2 merged int
 - Tests: 207 unit ✓ (coverage thresholds met) · 16 integration ✓ · lint ✓ · typecheck ✓ · build ✓ · 14 e2e ✓ · content:check ✓.
 - CI green on `8222c2e` (checks + integration + e2e). The first push failed before any job ran: a CI step name containing a colon broke the YAML. It's now quoted, and a unit test parses every workflow file.
 - Found, not changed: Vercel deploys `restructure` as previews; check the preview environment points at a non-production Supabase.
-- Decided: pilot topic is **Sets** (Paper 1).
+- Decided: pilot topic is **Sets** for both papers. Sprints 5 and 6 reordered (owner, 2026-12-05): Sets needs M-3 and M-4 before its templates, so Sprint 5 builds those, the review page and the Paper 1 templates, and the student flow moves to Sprint 6.
 
 ## Open decisions
-
-- **Sprint 5 order (needs owner):** S-3 showed Sets needs M-4 (Venn answers + region marks) and M-3 (follow-through) before its templates can be written. Proposal:
-  - Sprint 5: M-3, M-4 (incl. Venn SVG), V-1 review page, T-1 Sets Paper 1 templates
-  - Sprint 6: P-1, P-2, P-3 student flow on staging, T-2
-  - The original plan had the student flow in Sprint 5.
-- **Paper 2 pilot topic:** Sets (in 4 of the 5 recent Paper 2 sittings with a Sets question) is suggested, so both pilots share M-3/M-4.
 
 - Staging environment: a second Supabase project and a Vercel preview deployment.
 - Free allowance under the new structure (E14).
