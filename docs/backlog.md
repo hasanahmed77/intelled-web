@@ -163,10 +163,17 @@ As a student, I want marks per part and a specific message for known mistakes, s
 - Marks per part summed to a worksheet score; method marks via intermediate answer boxes; `commonErrors` matched to targeted feedback.
 - Test: unit tests for partial marks and common-error matching.
 
-**M-3 · Follow-through marks between parts** · P1 · M
+**M-3 · Follow-through marks between parts** · P0 · M (raised from P1: nearly every Sets question marks later parts "ft their diagram")
 As a student, I want later parts marked using my earlier answer when that's how Pearson marks them ("ft"), so that one early slip doesn't cost every later mark.
 - A box can declare that its expected answer is computed from another box's response; the marker recomputes it from the student's value.
 - Test: unit tests for ft across parts, including when the earlier answer is unreadable.
+
+**M-4 · Venn diagram answers and region marks** · P0 · M
+As a student, I want to fill in a Venn diagram on screen and get partial marks for the regions I got right, as Pearson does.
+- New answer type `venn`: 2 or 3 sets (incl. layouts where some sets don't overlap), regions keyed by membership; each region holds an element list, a count, or an expression in x; blank is not 0.
+- New mark rule: marks by number of correct regions, with thresholds per question (e.g. B3 all 8, B2 5–7, B1 2–4).
+- Venn SVG rendering for given diagrams and for showing the correct diagram (the Venn part of C-4).
+- Found by S-3 (Sets pattern catalogue, `content/maths-b/analysis/patterns/sets.md`).
 
 ### E6 Content format and tooling
 
