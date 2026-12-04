@@ -375,9 +375,28 @@ Goal met: marking works. M-1, M-2, C-1 merged into `restructure`.
   - Expression equivalence is by evaluating at 12 seeded points, so it's deterministic but not a proof.
   - Not used by any page yet; the solve and results pages switch to it in sprint 5 (P-2, P-3).
 
+### Sprint 4 — done (2026-12-05)
+Goal met: content pipeline end to end. S-3 (Sets), C-2, C-3, D-1, D-2 merged into `restructure`.
+
+- **S-3:** `content/maths-b/analysis/patterns/sets.md`: 9 patterns from the 8 Sets questions in Nov 2024 – Nov 2026, with mark schemes, common mistakes and spec coverage (all of 2A–2I). Sets appears in **both papers**.
+- **C-2:** `npm run content:check`: metadata vs topics.json, generation and self-checks over 25 seeds per difficulty, variety, LaTeX, and copying against past papers (local only). In CI.
+- **C-3:** `buildTopicWorksheets`: 10 worksheets per difficulty (P1 10 questions, P2 5), deterministic, no repeats in a topic, approved templates only.
+- **D-1:** `practice_*` tables. Answer keys are server-only, and attempts are written only by the server. RLS covered by integration tests (`npm run test:integration`, in CI).
+- **D-2:** `npm run content:publish`: dry run by default, insert/update/retire diff, never deletes, needs `--confirm <host>` for non-local targets.
+- Bugs found by tests before they shipped:
+  - publishing more than 1000 rows would have silently missed live rows (API page limit); now paged
+  - retiring 200 ids at once made the URL too long; now batched
+- Tests: 207 unit ✓ (coverage thresholds met) · 16 integration ✓ · lint ✓ · typecheck ✓ · build ✓ · 14 e2e ✓ · content:check ✓.
+- Decided: pilot topic is **Sets** (Paper 1).
+
 ## Open decisions
 
-- Pilot topic for Paper 1 and Paper 2 (suggestion: Sets for P1, a common Paper 2 topic from the pattern catalogue).
+- **Sprint 5 order (needs owner):** S-3 showed Sets needs M-4 (Venn answers + region marks) and M-3 (follow-through) before its templates can be written. Proposal:
+  - Sprint 5: M-3, M-4 (incl. Venn SVG), V-1 review page, T-1 Sets Paper 1 templates
+  - Sprint 6: P-1, P-2, P-3 student flow on staging, T-2
+  - The original plan had the student flow in Sprint 5.
+- **Paper 2 pilot topic:** Sets (in 4 of the 5 recent Paper 2 sittings with a Sets question) is suggested, so both pilots share M-3/M-4.
+
 - Staging environment: a second Supabase project and a Vercel preview deployment.
 - Free allowance under the new structure (E14).
 - Whether the live site stays up unchanged until launch (assumed yes).
