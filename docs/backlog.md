@@ -387,6 +387,8 @@ Goal met: content pipeline end to end. S-3 (Sets), C-2, C-3, D-1, D-2 merged int
   - publishing more than 1000 rows would have silently missed live rows (API page limit); now paged
   - retiring 200 ids at once made the URL too long; now batched
 - Tests: 207 unit ✓ (coverage thresholds met) · 16 integration ✓ · lint ✓ · typecheck ✓ · build ✓ · 14 e2e ✓ · content:check ✓.
+- CI green on `8222c2e` (checks + integration + e2e). The first push failed before any job ran: a CI step name containing a colon broke the YAML. It's now quoted, and a unit test parses every workflow file.
+- Found, not changed: Vercel deploys `restructure` as previews; check the preview environment points at a non-production Supabase.
 - Decided: pilot topic is **Sets** (Paper 1).
 
 ## Open decisions
