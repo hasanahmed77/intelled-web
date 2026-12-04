@@ -1,0 +1,53 @@
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { pathToFileURL } from "node:url";
+import type { Template } from "@/features/content/template";
+import { subjectTopicsSchema, type SubjectTopics } from "@/features/content/topics";
+
+function walk(dir: string, match: (file: string) => boolean): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) return walk(path, match);
+    return match(path) ? [path] : [];
+  });
+}
+
+export function loadTopics(subject: string, root = process.cwd()): SubjectTopics {
+  const path = join(root, "content", subject, "topics.json");
+  return subjectTopicsSchema.parse(JSON.parse(readFileSync(path, "utf8")));
+}
+
+/** Every template file under content/<subject>/templates; each must `export default` a template. */
+export async function loadTemplates(
+  subject: string,
+  root = process.cwd()
+): Promise<{ templates: Template<unknown>[]; problems: string[] }> {
+  const dir = join(root, "content", subject, "templates");
+  const files = walk(dir, (f) => f.endsWith(".ts") && !f.endsWith(".test.ts")).sort();
+  const templates: Template<unknown>[] = [];
+  const problems: string[] = [];
+  for (const file of files) {
+    const mod = (await import(pathToFileURL(file).href)) as { default?: Template<unknown> };
+    const t = mod.default;
+    if (!t || typeof t.build !== "function" || typeof t.pick !== "function") {
+      problems.push(`${relative(root, file)}: no default-exported template`);
+      continue;
+    }
+    templates.push(t);
+  }
+  return { templates, problems };
+}
+
+/** Text of the past question papers in sources/<subject>, if they've been fetched. */
+export function loadPastPaperText(subject: string, root = process.cwd()): string[] | null {
+  const dir = join(root, "sources", subject);
+  const pdfs = walk(dir, (f) => /_qp\.pdf$/.test(f));
+  if (pdfs.length === 0) return null;
+  try {
+    return pdfs.map((pdf) => execFileSync("pdftotext", ["-layout", pdf, "-"], { encoding: "utf8" }));
+  } catch {
+    return null; // pdftotext not installed
+  }
+}

@@ -35,6 +35,8 @@ jobs:
       - run: npm run typecheck
       - name: Unit tests (with coverage thresholds)
         run: npm run test:coverage
+      - name: Content checks (copying check skipped: past papers are not in the repo)
+        run: npm run content:check -- maths-b
       - run: npm run build
 
   e2e:

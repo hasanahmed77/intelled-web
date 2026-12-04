@@ -75,12 +75,14 @@ export type TemplateMeta = {
   modelledOn?: string;
 };
 
+// Method syntax (not arrow properties) so any Template<P> can be used as a
+// Template<unknown> in lists of templates.
 export type Template<P> = TemplateMeta & {
   /** Choose the numbers. Must only use `rng` for randomness. */
-  pick: (rng: Rng, difficulty: Difficulty) => P;
+  pick(rng: Rng, difficulty: Difficulty): P;
   /** Optional filter: reject parameter sets that give awkward questions. */
-  accept?: (params: P, difficulty: Difficulty) => boolean;
-  build: (params: P, difficulty: Difficulty) => QuestionContent;
+  accept?(params: P, difficulty: Difficulty): boolean;
+  build(params: P, difficulty: Difficulty): QuestionContent;
 };
 
 export type GeneratedQuestion = {
