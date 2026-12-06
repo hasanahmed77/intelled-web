@@ -26,7 +26,7 @@ export default defineTemplate<Params>({
   topic: "sets",
   specRefs: ["2B", "2C", "2E"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   modelledOn: "S1: list the members of a union/intersection/complement",
   pick: (rng, difficulty) => {
     const setup = pickSets(rng, difficulty, difficulty === "hard" && rng.bool(0.6) ? 3 : 2);

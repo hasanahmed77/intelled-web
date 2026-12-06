@@ -198,9 +198,12 @@ export function describe(expr: SetExpr): string {
     case "comp":
       return expr.arg.op === "set" ? `not in ${expr.arg.name}` : `not (${describe(expr.arg)})`;
     case "and":
-      return `${describe(expr.left)} and ${describe(expr.right)}`;
-    case "or":
-      return `${describe(expr.left)} or ${describe(expr.right)}`;
+    case "or": {
+      const word = expr.op;
+      // bracket a mixed and/or child so "F ∪ (E ∩ G)" doesn't read as "(F ∪ E) ∩ G"
+      const side = (e: SetExpr) => ((e.op === "and" || e.op === "or") && e.op !== word ? `(${describe(e)})` : describe(e));
+      return `${side(expr.left)} ${word} ${side(expr.right)}`;
+    }
   }
 }
 
@@ -228,6 +231,17 @@ export function pickSets(rng: Rng, difficulty: "easy" | "medium" | "hard", count
       properties.push(p);
       sets[name] = filter(universe, p);
     }
+  }
+  if (difficulty === "easy") {
+    // listed sets: control the overlap (1 to 3 shared members) so A ∩ B isn't almost always a single number
+    const pool = rng.shuffle(universe);
+    const shared = rng.pick([1, 2, 2, 3]);
+    const onlyA = rng.int(2, 4);
+    const onlyB = rng.int(1, 3);
+    const [a, b] = names;
+    const sorted = (xs: number[]) => [...xs].sort((x, y) => x - y);
+    sets[a] = sorted(pool.slice(0, shared + onlyA));
+    sets[b] = sorted([...pool.slice(0, shared), ...pool.slice(shared + onlyA, shared + onlyA + onlyB)]);
   }
   return { universe, names, properties, sets };
 }

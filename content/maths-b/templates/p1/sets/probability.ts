@@ -25,7 +25,7 @@ export default defineTemplate<Params>({
   topic: "sets",
   specRefs: ["2C", "2D", "2E"],
   difficulties: ["easy", "medium"],
-  status: "draft",
+  status: "approved",
   modelledOn: "S7: probability a number chosen at random from the universal set is in a set",
   pick: (rng, difficulty) => {
     const setup = pickSets(rng, difficulty, 2);
@@ -61,7 +61,7 @@ export default defineTemplate<Params>({
             }
           ],
           rule: { kind: "final", final: "p", marks: 2, method: [{ box: "count", marks: 1 }] },
-          markScheme: [`M1 for ${k} members or a denominator of ${total}`, `A1 for \\(\\frac{${k}}{${total}}\\) oe (decimals to 3 significant figures)`],
+          markScheme: [`M1 for ${k} member${k === 1 ? "" : "s"} or a denominator of ${total}`, `A1 for \\(\\frac{${k}}{${total}}\\) oe (decimals to 3 significant figures)`],
           explanation: `List the sets: ${setsListed(p)}. The members that are ${describe(p.expr)} are \\(${braces(members)}\\): ${k} of the ${total} members of ℰ. So the probability is \\(\\frac{${k}}{${total}}\\).`
         }
       ]

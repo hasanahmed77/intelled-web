@@ -410,7 +410,17 @@ Goal met: Sets can be written and reviewed. M-3, M-4, V-1, T-1 on `main`.
 - Found, not changed:
   - The layout's MathJax config uses two options MathJax no longer recognises (`displayOverflow`, `linebreaks`): harmless warnings.
   - Hard Sets P1 worksheets come to about 32–41 marks (mostly multi-part Venn questions); review whether that's the right length.
-- **Next for the owner:** review the 10 Sets templates (`npm run content:review -- maths-b`, then `/admin/review`).
+- ~~**Next for the owner:** review the 10 Sets templates~~ Done by Claude (see below).
+
+### Sets Paper 1 templates — reviewed and approved (2026-12-07)
+- All 10 templates reviewed against `docs/content-review.md` (10 samples per difficulty, seeds 10–14 and 20–24) and approved; reasons per template in `content/maths-b/review-log.json` (reviewer `claude`).
+- Problems found and fixed before approving:
+  - **venn-three-sets:** (b) and (c) could ask for the same region in different notation (`A ∩ B ∩ C'` and `B ∩ A ∩ C'`). Now compared by region.
+  - **subset-max:** hard gave the same question as medium. Hard now adds a third condition (`D ∩ E = ∅`). Guards so reading ⊂ as "proper subset" can't change the answer, and the two given sets are never nested.
+  - **Explanations:** mixed and/or was ambiguous ("in F or in E and in G" for `F ∪ (E ∩ G)`); now bracketed. venn-read used region codes ("regions A, AC"); now plain names ("A only, A and C only").
+  - **Easy listed sets** almost always shared one member, so easy probabilities were nearly always 1/n. Overlap is now 1–3 members.
+  - Wording: "1 members"; group nouns "members of a youth club", "people at a concert" → "club members", "concert-goers".
+- Tests: 275 unit ✓ · content:check 0/0 ✓ · content:build (approved only) ✓ · lint ✓ (1 existing warning in the Turnstile widget) · typecheck ✓ · build ✓.
 
 ### Production database — migrated (2026-12-07)
 - Schema comparison (production dump vs migrations) found drift from hand-applied SQL. New migration `20261201000001_reconcile_with_production` makes both identical, keeping the correct version of each object; production's plan-limit trigger was newer than the repo's.

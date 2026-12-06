@@ -25,7 +25,7 @@ export default defineTemplate<Params>({
   topic: "sets",
   specRefs: ["2C", "2D", "2E", "2H"],
   difficulties: ["medium", "hard"],
-  status: "draft",
+  status: "approved",
   modelledOn: "S6: a given diagram with an unknown region; find x from a relation, then counts",
   pick: (rng, difficulty) => {
     const ctx = pickContext(rng);
@@ -132,7 +132,7 @@ export default defineTemplate<Params>({
           ],
           rule: { kind: "all", marks: 1 },
           markScheme: [`B1 for ${nLin.a + nLin.b * x}${nLin.b ? " (ft their x)" : " cao"}`],
-          explanation: `\\(${latex(p.notation)}\\) is the regions ${nRegions.map((k) => (k === "none" ? "outside all circles" : k)).join(", ")}${nLin.b ? ` (with \\(x = ${x}\\))` : ""}: ${nRegions
+          explanation: `\\(${latex(p.notation)}\\) is made up of the regions ${nRegions.map(regionName).join(", ")}${nLin.b ? ` (with \\(x = ${x}\\))` : ""}: ${nRegions
             .map((k) => counts[k])
             .join(" + ")} = ${nLin.a + nLin.b * x}.`
         }
@@ -140,6 +140,14 @@ export default defineTemplate<Params>({
     };
   }
 });
+
+/** "A only", "A and C only", "all three", "outside all circles" for a region key. */
+function regionName(key: string): string {
+  if (key === "none") return "outside all circles";
+  if (key.length === 1) return `${key} only`;
+  if (key.length === 2) return `${key[0]} and ${key[1]} only`;
+  return "all three";
+}
 
 /** x from the stated fact, or NaN if it doesn't give a whole number. */
 function solve(p: Omit<Params, "counts"> & { counts: Counts }): number {

@@ -84,6 +84,21 @@ describe("set expressions", () => {
     expect(regionsIn(not(or(S("A"), S("B"))), ["A", "B", "AB", "none"])).toEqual(["none"]);
     expect(words(or(not(S("A")), S("B")))).toBe("not in A or in B");
     expect(words(not(and(S("A"), S("B"))))).toBe("not (in A and in B)");
+    // mixed and/or is bracketed so it can't be misread
+    expect(words(or(S("A"), and(S("B"), S("C"))))).toBe("in A or (in B and in C)");
+    expect(words(and(not(or(S("A"), S("B"))), S("C")))).toBe("not (in A or in B) and in C");
+    expect(words(and(and(S("A"), S("B")), not(S("C"))))).toBe("in A and in B and not in C");
+  });
+
+  it("gives easy listed sets an overlap of 1 to 3 members, often more than 1", async () => {
+    const { pickSets } = await import("./sets");
+    const rng = createRng(7);
+    const overlaps = Array.from({ length: 60 }, () => {
+      const { names, sets } = pickSets(rng, "easy", 2);
+      return intersect(sets[names[0]], sets[names[1]]).length;
+    });
+    expect(overlaps.every((n) => n >= 1 && n <= 3)).toBe(true);
+    expect(overlaps.filter((n) => n > 1).length).toBeGreaterThan(30);
   });
 
   it("generates expressions per difficulty", async () => {

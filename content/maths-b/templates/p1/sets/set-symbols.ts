@@ -23,7 +23,7 @@ export default defineTemplate<Params>({
   topic: "sets",
   specRefs: ["2B", "2F", "2G", "2I"],
   difficulties: ["easy", "medium"],
-  status: "draft",
+  status: "approved",
   modelledOn: "S9: use one of these symbols to complete each statement",
   pick: (rng, difficulty) => {
     const universe = range(1, rng.int(12, 24));

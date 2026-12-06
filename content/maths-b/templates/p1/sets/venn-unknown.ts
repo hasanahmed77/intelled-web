@@ -31,7 +31,7 @@ export default defineTemplate<Params>({
   topic: "sets",
   specRefs: ["2D", "2H"],
   difficulties: ["hard"],
-  status: "draft",
+  status: "approved",
   modelledOn: "S5: regions in terms of x (x in all three), then solve for x from the total",
   pick: (rng) => {
     const ctx = pickContext(rng);

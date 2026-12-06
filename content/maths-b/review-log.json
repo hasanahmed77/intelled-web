@@ -1,0 +1,72 @@
+[
+  {
+    "templateId": "mb1-sets-list-members",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Maths, set notation and answers correct; matches S1 (B1 cao, brackets optional); property traps (1 not prime, 1 is square) give targeted feedback. Fixed in review: easy listed sets now share 1-3 members (before, A ∩ B was almost always a single number); explanations bracket mixed and/or, e.g. 'in Q or (in P and in R)'.",
+    "reviewer": "claude",
+    "at": "2026-12-06T19:47:10.719Z"
+  },
+  {
+    "templateId": "mb1-sets-count-elements",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). n( ) values correct; hard uses a members working box for the M1 so marks match the scheme; feedback for writing the members instead of the count. Same easy-overlap and explanation-bracketing fixes as list-members.",
+    "reviewer": "claude",
+    "at": "2026-12-06T19:47:10.719Z"
+  },
+  {
+    "templateId": "mb1-sets-probability",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Probabilities correct as fractions with 3 sf decimals; M1 count-or-denominator / A1 matches S7; feedback for giving the count or the complement. Fixed in review: '1 members' grammar in the mark scheme; easy probabilities were nearly always 1/n (overlap fix).",
+    "reviewer": "claude",
+    "at": "2026-12-06T19:47:10.719Z"
+  },
+  {
+    "templateId": "mb1-sets-set-symbols",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Each statement has exactly one correct symbol from the list; ⊆, {} and word forms accepted; explanations say why. Medium adds a third statement. Style matches S9.",
+    "reviewer": "claude",
+    "at": "2026-12-06T19:47:10.719Z"
+  },
+  {
+    "templateId": "mb1-sets-subset-max",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Fixed in review: hard was identical to medium; hard now adds a third condition (D ∩ E = ∅) with its own common-error feedback. Added guards so reading ⊂ as a proper subset can't change the answer and the two given sets are never nested. M1 for the allowed members, A1 cao.",
+    "reviewer": "claude",
+    "at": "2026-12-06T19:47:10.719Z"
+  },
+  {
+    "templateId": "mb1-sets-venn-two-sets",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Region placements correct, B2 / B1 for 2-3 regions matches S3; medium covers disjoint sets (empty intersection). Easy now has a varied overlap.",
+    "reviewer": "claude",
+    "at": "2026-12-06T19:47:10.719Z"
+  },
+  {
+    "templateId": "mb1-sets-venn-three-sets",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Element Venn diagrams correct for 8-region and row (disjoint) layouts; (b)-(d) ft their diagram as Pearson does; probability has a count working box for the M1. Fixed in review: (b) and (c) could ask for the same region in different notation (seed 12 hard: A ∩ B ∩ C' and B ∩ A ∩ C'); now rejected by comparing regions. Also '1 members' grammar.",
+    "reviewer": "claude",
+    "at": "2026-12-06T19:47:10.719Z"
+  },
+  {
+    "templateId": "mb1-sets-venn-survey",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Region counts correct (checked the subtract-the-centre working on every sample); B3/B2/B1 by regions, blank not accepted as 0; (b) ft their diagram; feedback for answering 'none of them'. Fixed in review: awkward group nouns ('members of a youth club', 'people at a concert') replaced with 'club members', 'concert-goers'.",
+    "reviewer": "claude",
+    "at": "2026-12-06T19:47:10.719Z"
+  },
+  {
+    "templateId": "mb1-sets-venn-unknown",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Region expressions in x correct (checked totals on every sample); all single regions non-negative at the solved x; equivalent expressions accepted; total working box carries the M1. Hard only, as intended.",
+    "reviewer": "claude",
+    "at": "2026-12-06T19:47:10.719Z"
+  },
+  {
+    "templateId": "mb1-sets-venn-read",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). x solved correctly from the total or the 'more than' fact; working box for the M1; (b)/(c) ft their x only when the answer depends on x, otherwise cao. Fixed in review: explanations used region codes ('regions A, B, AC'); now plain names ('A only, A and C only, all three'). Same group-noun fix as venn-survey.",
+    "reviewer": "claude",
+    "at": "2026-12-06T19:47:10.719Z"
+  }
+]

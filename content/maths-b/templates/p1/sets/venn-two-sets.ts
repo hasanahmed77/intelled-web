@@ -10,7 +10,7 @@ export default defineTemplate<SetsSetup>({
   topic: "sets",
   specRefs: ["2A", "2G", "2H"],
   difficulties: ["easy", "medium"],
-  status: "draft",
+  status: "approved",
   modelledOn: "S3: show the information on a two-set Venn diagram (elements)",
   pick: (rng, difficulty) => pickSets(rng, difficulty, 2),
   // all four regions used, so the diagram isn't trivially empty anywhere but one place

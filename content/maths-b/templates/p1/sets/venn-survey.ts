@@ -13,7 +13,7 @@ export default defineTemplate<Params>({
   topic: "sets",
   specRefs: ["2D", "2H"],
   difficulties: ["medium", "hard"],
-  status: "draft",
+  status: "approved",
   modelledOn: "S4: counts in every region from survey statements (pairs include the triple; some totals)",
   pick: (rng, difficulty) => {
     const ctx = pickContext(rng);

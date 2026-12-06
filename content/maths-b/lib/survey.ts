@@ -17,7 +17,7 @@ const CONTEXTS: Context[] = [
     categories: [{ name: "football", letter: "F" }, { name: "cricket", letter: "C" }, { name: "badminton", letter: "B" }]
   },
   {
-    group: "members of a youth club",
+    group: "club members",
     verb: "belong to",
     question: "which of these groups they belong to",
     categories: [{ name: "the art group", letter: "A" }, { name: "the drama group", letter: "D" }, { name: "the music group", letter: "M" }]
@@ -35,7 +35,7 @@ const CONTEXTS: Context[] = [
     categories: [{ name: "Arabic", letter: "A" }, { name: "Bangla", letter: "B" }, { name: "Chinese", letter: "C" }]
   },
   {
-    group: "people at a concert",
+    group: "concert-goers",
     verb: "like",
     question: "which of these kinds of music they like",
     categories: [{ name: "jazz", letter: "J" }, { name: "pop", letter: "P" }, { name: "classical", letter: "C" }]

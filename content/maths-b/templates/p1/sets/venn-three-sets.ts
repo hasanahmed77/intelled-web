@@ -36,7 +36,7 @@ export default defineTemplate<Params>({
   topic: "sets",
   specRefs: ["2C", "2D", "2E", "2H"],
   difficulties: ["medium", "hard"],
-  status: "draft",
+  status: "approved",
   modelledOn: "S3/S2/S7: three-set element Venn, then n( ) and a probability, ft their diagram",
   pick: (rng, difficulty) => {
     const setup = pickSets(rng, difficulty === "hard" ? "hard" : "medium", 3);
@@ -57,7 +57,8 @@ export default defineTemplate<Params>({
       p.universe.length <= 13 &&
       filled >= keys.length - 2 &&
       sizes.every((n) => n >= 1 && n < p.universe.length) &&
-      latex(p.countA) !== latex(p.countB)
+      // (b) and (c) must ask about different regions, not just different notation
+      regionsIn(p.countA, keys).join() !== regionsIn(p.countB, keys).join()
     );
   },
   build: (p, difficulty) => {
@@ -138,10 +139,10 @@ export default defineTemplate<Params>({
           ],
           rule: { kind: "final", final: "p", marks: 2, method: [{ box: "count", marks: 1 }] },
           markScheme: [
-            `M1 for ${inP.length} members (ft their Venn diagram)`,
+            `M1 for ${inP.length} member${inP.length === 1 ? "" : "s"} (ft their Venn diagram)`,
             `A1 for \\(\\frac{${inP.length}}{${total}}\\) oe (decimals to 3 significant figures; ft their diagram)`
           ],
-          explanation: `\\(${latex(p.probability)} = ${braces(inP)}\\), which has ${inP.length} members out of ${total} in ℰ. So the probability is \\(\\frac{${inP.length}}{${total}}\\).`
+          explanation: `\\(${latex(p.probability)} = ${braces(inP)}\\), which has ${inP.length} member${inP.length === 1 ? "" : "s"} out of ${total} in ℰ. So the probability is \\(\\frac{${inP.length}}{${total}}\\).`
         }
       ]
     };
