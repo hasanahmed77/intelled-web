@@ -1,22 +1,37 @@
-import { adminClient, TEST_USER } from "./helpers";
+import { execFileSync } from "node:child_process";
+import { cpSync, mkdirSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { ADMIN_USER, E2E_CONTENT_ROOT, adminClient, TEST_USER } from "./helpers";
 
-/** Recreates the test student so every run starts from a clean account. */
-export default async function globalSetup() {
+/** Recreates a user so every run starts from a clean account. */
+async function recreateUser(user: { email: string; password: string; fullName: string }) {
   const admin = adminClient();
-
   const { data, error } = await admin.auth.admin.listUsers();
   if (error) throw error;
-  const existing = data.users.find((u) => u.email === TEST_USER.email);
+  const existing = data.users.find((u) => u.email === user.email);
   if (existing) {
     const { error: deleteError } = await admin.auth.admin.deleteUser(existing.id);
     if (deleteError) throw deleteError;
   }
-
   const { error: createError } = await admin.auth.admin.createUser({
-    email: TEST_USER.email,
-    password: TEST_USER.password,
+    email: user.email,
+    password: user.password,
     email_confirm: true,
-    user_metadata: { full_name: TEST_USER.fullName }
+    user_metadata: { full_name: user.fullName }
   });
   if (createError) throw createError;
+}
+
+/** A throwaway copy of content/ plus review samples, for the review page to read and edit. */
+function prepareContentCopy() {
+  rmSync(E2E_CONTENT_ROOT, { recursive: true, force: true });
+  mkdirSync(E2E_CONTENT_ROOT, { recursive: true });
+  cpSync("content", join(E2E_CONTENT_ROOT, "content"), { recursive: true });
+  execFileSync("npx", ["tsx", "scripts/content-review.ts", "maths-b", "--out", E2E_CONTENT_ROOT], { stdio: "ignore" });
+}
+
+export default async function globalSetup() {
+  await recreateUser(TEST_USER);
+  await recreateUser(ADMIN_USER);
+  prepareContentCopy();
 }

@@ -22,7 +22,8 @@
     "test:integration": "vitest run --config vitest.integration.config.mts",
     "content:publish": "tsx scripts/content-publish.ts",
     "content:sample": "tsx scripts/content-sample.ts",
-    "content:build": "tsx scripts/content-build.ts"
+    "content:build": "tsx scripts/content-build.ts",
+    "content:review": "tsx scripts/content-review.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",

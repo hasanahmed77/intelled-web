@@ -1,4 +1,6 @@
 import { execSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 /**
@@ -43,6 +45,10 @@ export default defineConfig({
     env: {
       ...supabaseEnv,
       NEXT_PUBLIC_SITE_URL: `http://127.0.0.1:${PORT}`,
+      // the review page reads and edits a throwaway copy of content/ (see global-setup)
+      CONTENT_ROOT: join(tmpdir(), "intelled-e2e-content"),
+      ENABLE_CONTENT_REVIEW: "true",
+      ADMIN_EMAILS: "e2e-admin@intelled.test",
       NEXT_TELEMETRY_DISABLED: "1"
     }
   }

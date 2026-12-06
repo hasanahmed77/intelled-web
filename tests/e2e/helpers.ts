@@ -1,6 +1,18 @@
 import { createClient } from "@supabase/supabase-js";
 import { expect, type Page } from "@playwright/test";
 
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+/** Content copy the review page edits during tests (never the real content/). */
+export const E2E_CONTENT_ROOT = join(tmpdir(), "intelled-e2e-content");
+
+export const ADMIN_USER = {
+  email: "e2e-admin@intelled.test",
+  password: "e2e-Admin-Password-123",
+  fullName: "E2E Admin"
+};
+
 export const TEST_USER = {
   email: "e2e-student@intelled.test",
   password: "e2e-Password-123",
@@ -28,10 +40,10 @@ export async function getTestUserId() {
   return user.id;
 }
 
-export async function signIn(page: Page, redirect = "/practice") {
+export async function signIn(page: Page, redirect = "/practice", user: { email: string; password: string } = TEST_USER) {
   await page.goto(`/auth/sign-in?redirect=${encodeURIComponent(redirect)}`);
-  await page.getByPlaceholder("Email address").fill(TEST_USER.email);
-  await page.getByPlaceholder("Password").fill(TEST_USER.password);
+  await page.getByPlaceholder("Email address").fill(user.email);
+  await page.getByPlaceholder("Password").fill(user.password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`${redirect.replace(/\//g, "\\/")}(\\?|$)`));
 }

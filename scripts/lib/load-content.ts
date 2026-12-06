@@ -19,25 +19,34 @@ export function loadTopics(subject: string, root = process.cwd()): SubjectTopics
   return subjectTopicsSchema.parse(JSON.parse(readFileSync(path, "utf8")));
 }
 
-/** Every template file under content/<subject>/templates; each must `export default` a template. */
-export async function loadTemplates(
+/** Every template file under content/<subject>/templates, with its path; each must `export default` a template. */
+export async function loadTemplateFiles(
   subject: string,
   root = process.cwd()
-): Promise<{ templates: Template<unknown>[]; problems: string[] }> {
+): Promise<{ files: Array<{ template: Template<unknown>; file: string }>; problems: string[] }> {
   const dir = join(root, "content", subject, "templates");
-  const files = walk(dir, (f) => f.endsWith(".ts") && !f.endsWith(".test.ts")).sort();
-  const templates: Template<unknown>[] = [];
+  const paths = walk(dir, (f) => f.endsWith(".ts") && !f.endsWith(".test.ts")).sort();
+  const files: Array<{ template: Template<unknown>; file: string }> = [];
   const problems: string[] = [];
-  for (const file of files) {
+  for (const file of paths) {
     const mod = (await import(pathToFileURL(file).href)) as { default?: Template<unknown> };
     const t = mod.default;
     if (!t || typeof t.build !== "function" || typeof t.pick !== "function") {
       problems.push(`${relative(root, file)}: no default-exported template`);
       continue;
     }
-    templates.push(t);
+    files.push({ template: t, file });
   }
-  return { templates, problems };
+  return { files, problems };
+}
+
+/** Every template under content/<subject>/templates. */
+export async function loadTemplates(
+  subject: string,
+  root = process.cwd()
+): Promise<{ templates: Template<unknown>[]; problems: string[] }> {
+  const { files, problems } = await loadTemplateFiles(subject, root);
+  return { templates: files.map((f) => f.template), problems };
 }
 
 /** Text of the past question papers in sources/<subject>, if they've been fetched. */
