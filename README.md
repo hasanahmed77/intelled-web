@@ -37,6 +37,9 @@ npm run dev
 | `npm run test:integration` | Integration tests against the local Supabase: migrations, row-level security, publishing |
 | `npm run sources:fetch -- maths-b` | Download the subject's Pearson reference PDFs into git-ignored `sources/` |
 | `npm run content:check -- maths-b` | Check every question template (topic/spec refs, generation, self-checks, LaTeX, variety; copying against past papers if fetched) |
+| `npm run content:sample -- <template file> <difficulty> [seed] [count]` | Print generated questions with answers, mark scheme and explanation (for authoring) |
+| `npm run content:build -- maths-b <paper> <topic> [--include-drafts]` | Build one topic's worksheets and show the mix (no database) |
+| `npm run content:review -- maths-b` | Generate samples for the review page at `/admin/review` (admins, local dev): approve or reject each template |
 | `npm run content:publish -- maths-b` | Build worksheets and show what would change in the database; `--apply` writes. Local Supabase unless `PUBLISH_SUPABASE_URL` and `PUBLISH_SUPABASE_SERVICE_ROLE_KEY` are set (then `--confirm <host>` is required) |
 | `npm run lock:refresh` | Rewrite `package-lock.json` with CI's npm (needs Docker); run after changing dependencies |
 

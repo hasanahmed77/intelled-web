@@ -391,6 +391,27 @@ Goal met: content pipeline end to end. S-3 (Sets), C-2, C-3, D-1, D-2 merged int
 - Found, not changed: Vercel deploys `restructure` as previews; check the preview environment points at a non-production Supabase.
 - Decided: pilot topic is **Sets** for both papers. Sprints 5 and 6 reordered (owner, 2026-12-05): Sets needs M-3 and M-4 before its templates, so Sprint 5 builds those, the review page and the Paper 1 templates, and the student flow moves to Sprint 6.
 
+### Sprint 5 — done (2026-12-07)
+Goal met: Sets can be written and reviewed. M-3, M-4, V-1, T-1 on `main`.
+
+- **M-4:**
+  - Venn answer type (overlap / row / nested layouts; elements or counts or expressions in x; blank count ≠ 0) and the `regions` mark rule (B3/B2/B1 by correct regions).
+  - `renderVenn` SVG drawing, checked by eye and snapshot-tested.
+- **M-3:** follow-through rules as data (`venn-count`, `venn-probability`, `expression`); refs only to earlier boxes. The template self-check proves each rule reproduces the answer from correct earlier answers.
+- **T-1:** 10 Sets Paper 1 templates covering all 9 catalogue patterns (status: draft). All 30 worksheets build (300 distinct questions); a test guards it.
+- **V-1:** `/admin/review` with rendered samples, answers, mark schemes and explanations. Approve edits the template's status; reject needs a note; both are logged.
+- Bugs found and fixed along the way:
+  - **MathJax race:** maths could show raw `\( \)` on any page depending on load timing (`MathText` gave up if the library loaded after it). Also affected student pages.
+  - **HTML in content:** `<br/>` in stems would have shown literally; content now uses newlines and the schema rejects HTML.
+  - **Copying check:** flagged shared number lists ({1, …, 12}) as copying; it now counts only words.
+  - **Mark schemes vs marking:** two templates' mark schemes promised method marks the rule didn't give; both now have working boxes so the marking matches.
+  - Invalid HTML nesting (hydration error) on the review page.
+- Tests: 274 unit ✓ (marking coverage ≥ 95%) · 16 integration ✓ · 16 e2e ✓ (incl. review page) · content:check 0/0 ✓ · lint ✓ · typecheck ✓ · build ✓.
+- Found, not changed:
+  - The layout's MathJax config uses two options MathJax no longer recognises (`displayOverflow`, `linebreaks`): harmless warnings.
+  - Hard Sets P1 worksheets come to about 32–41 marks (mostly multi-part Venn questions); review whether that's the right length.
+- **Next for the owner:** review the 10 Sets templates (`npm run content:review -- maths-b`, then `/admin/review`).
+
 ### Production database — migrated (2026-12-07)
 - Schema comparison (production dump vs migrations) found drift from hand-applied SQL. New migration `20261201000001_reconcile_with_production` makes both identical, keeping the correct version of each object; production's plan-limit trigger was newer than the repo's.
 - Baseline 22 migrations marked as applied; reconcile, user-delete fix and practice schema pushed. Re-dump confirms production matches the migrations (tables differ only in column order); `practice_*` RLS, policies and grants as designed; user-delete fix live.
