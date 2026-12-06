@@ -1,4 +1,10 @@
 import { checkAnswer } from "@/features/marking/check";
+import {
+  followThroughSpecs,
+  validateFollowThrough,
+  type FollowThrough,
+  type QuestionContext
+} from "@/features/marking/follow-through";
 import type { AnswerInput, AnswerSpec, WrongReason } from "@/features/marking/types";
 
 /** A known wrong answer and what to tell a student who gives it. */
@@ -14,6 +20,8 @@ export type AnswerBox = {
   label?: string;
   answer: AnswerSpec;
   commonErrors?: CommonError[];
+  /** Also accept an answer that's right for the student's own earlier answers. */
+  ft?: FollowThrough;
 };
 
 /**
@@ -43,6 +51,8 @@ export type BoxResult = {
   reason?: WrongReason;
   /** Per-region results for Venn boxes. */
   regions?: Record<string, boolean>;
+  /** Marked correct by follow-through from an earlier answer. */
+  followThrough?: true;
   /** Specific feedback for this box, if any. */
   feedback?: string;
 };
@@ -61,6 +71,8 @@ export type QuestionResult = {
 };
 
 /** General feedback when no known mistake matched. "wrong" has none: the worked explanation covers it. */
+export const FOLLOW_THROUGH_FEEDBACK = "Marked using your earlier answer (follow-through).";
+
 export const REASON_FEEDBACK: Record<WrongReason, string | null> = {
   empty: "No answer given.",
   unreadable: "This answer couldn't be read. Check brackets and symbols.",
@@ -127,10 +139,17 @@ export function validatePart(part: MarkablePart): string[] {
   return errors;
 }
 
-function markBox(box: AnswerBox, input: AnswerInput | undefined): BoxResult {
+function markBox(box: AnswerBox, input: AnswerInput | undefined, ctx?: QuestionContext): BoxResult {
   const result = checkAnswer(box.answer, input ?? "");
   const regions = result.regions ? { regions: result.regions } : {};
   if (result.correct) return { boxId: box.id, correct: true, ...regions };
+
+  if (box.ft && ctx && result.reason !== "empty") {
+    const specs = followThroughSpecs(box.ft, ctx) ?? [];
+    if (specs.some((spec) => checkAnswer(spec, input ?? "").correct)) {
+      return { boxId: box.id, correct: true, followThrough: true, feedback: FOLLOW_THROUGH_FEEDBACK };
+    }
+  }
 
   // A known mistake gives the most useful feedback; empty answers can't match one.
   if (result.reason !== "empty") {
@@ -146,8 +165,12 @@ function markBox(box: AnswerBox, input: AnswerInput | undefined): BoxResult {
     : { boxId: box.id, correct: false, reason: result.reason, ...regions };
 }
 
-export function markPart(part: MarkablePart, responses: Record<string, AnswerInput | undefined>): PartResult {
-  const boxes = part.boxes.map((box) => markBox(box, responses[box.id]));
+export function markPart(
+  part: MarkablePart,
+  responses: Record<string, AnswerInput | undefined>,
+  ctx?: QuestionContext
+): PartResult {
+  const boxes = part.boxes.map((box) => markBox(box, responses[box.id], ctx));
   const correct = (id: string) => boxes.find((b) => b.boxId === id)?.correct === true;
   const rule = part.rule;
   const available = marksAvailable(rule);
@@ -175,14 +198,35 @@ export function markQuestion(
   parts: MarkablePart[],
   responses: Record<string, AnswerInput | undefined>
 ): QuestionResult {
+  const ctx: QuestionContext = { specs: new Map(), responses };
+  for (const part of parts) for (const box of part.boxes) ctx.specs.set(`${part.id}/${box.id}`, box.answer);
   const results = parts.map((part) => {
     const own: Record<string, AnswerInput | undefined> = {};
     for (const box of part.boxes) own[box.id] = responses[`${part.id}/${box.id}`];
-    return markPart(part, own);
+    return markPart(part, own, ctx);
   });
   return {
     awarded: results.reduce((a, r) => a + r.awarded, 0),
     available: results.reduce((a, r) => a + r.available, 0),
     parts: results
   };
+}
+
+/**
+ * Question-level content problems: each part's setup, plus follow-through
+ * rules, which may only refer to boxes earlier in the question.
+ */
+export function validateQuestion(parts: MarkablePart[]): string[] {
+  const problems: string[] = [];
+  const earlier = new Map<string, AnswerSpec>();
+  for (const part of parts) {
+    problems.push(...validatePart(part));
+    for (const box of part.boxes) {
+      if (box.ft) {
+        for (const p of validateFollowThrough(box.ft, earlier)) problems.push(`part ${part.id} box ${box.id}: ${p}`);
+      }
+      earlier.set(`${part.id}/${box.id}`, box.answer);
+    }
+  }
+  return problems;
 }

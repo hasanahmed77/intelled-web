@@ -3,7 +3,7 @@ import type { AnswerSpec, ItemSpec } from "@/features/marking/types";
 
 /** Runtime schemas for answer specs, for validating generated or stored content. */
 
-const accuracy = z
+export const accuracySchema = z
   .union([
     z.object({ kind: z.literal("exact") }).strict(),
     z.object({ kind: z.literal("dp"), dp: z.number().int().min(0).max(10) }).strict(),
@@ -15,7 +15,7 @@ const accuracy = z
 const numberSpec = z.object({
   type: z.literal("number"),
   value: z.number().finite(),
-  accuracy: accuracy.optional(),
+  accuracy: accuracySchema.optional(),
   units: z.array(z.string().min(1)).optional(),
   standardForm: z.boolean().optional()
 }).strict();

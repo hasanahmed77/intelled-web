@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { canonicalAnswer, checkAnswer, validateSpec } from "@/features/marking/check";
-import { marksAvailable, validatePart, type MarkRule } from "@/features/marking/mark";
-import { answerSpecSchema } from "@/features/marking/schema";
+import { followThroughSpecs, type QuestionContext } from "@/features/marking/follow-through";
+import { marksAvailable, validateQuestion, type MarkRule } from "@/features/marking/mark";
+import { accuracySchema, answerSpecSchema } from "@/features/marking/schema";
 import { createRng, type Rng } from "@/shared/lib/rng";
 
 /**
@@ -22,6 +23,23 @@ const boxSchema = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]*$/, "box ids are lowercase, e.g. x or gradient"),
   label: z.string().optional(),
   answer: answerSpecSchema,
+  ft: z
+    .union([
+      z.object({
+        kind: z.literal("expression"),
+        value: z.string().min(1),
+        inputs: z.record(z.string()),
+        accuracy: accuracySchema.optional()
+      }),
+      z.object({ kind: z.literal("venn-count"), from: z.string(), regions: z.array(z.string()).min(1) }),
+      z.object({
+        kind: z.literal("venn-probability"),
+        from: z.string(),
+        numerator: z.array(z.string()).min(1),
+        denominator: z.union([z.array(z.string()).min(1), z.literal("all")])
+      })
+    ])
+    .optional(),
   commonErrors: z
     .array(z.object({ match: answerSpecSchema, feedback: z.string().min(1) }))
     .optional()
@@ -146,8 +164,21 @@ export function checkQuestion(content: QuestionContent): string[] {
   const problems: string[] = [];
   const partIds = content.parts.map((p) => p.id);
   if (new Set(partIds).size !== partIds.length) problems.push("duplicate part ids");
+  problems.push(...validateQuestion(content.parts));
+  // With every box answered correctly, each follow-through rule must give back
+  // that box's own answer (catches rules pointing at the wrong regions or boxes).
+  const ctx: QuestionContext = { specs: new Map(), responses: {} };
   for (const part of content.parts) {
-    problems.push(...validatePart(part));
+    for (const box of part.boxes) {
+      ctx.specs.set(`${part.id}/${box.id}`, box.answer);
+      try {
+        ctx.responses[`${part.id}/${box.id}`] = canonicalAnswer(box.answer);
+      } catch {
+        // broken spec; reported below
+      }
+    }
+  }
+  for (const part of content.parts) {
     for (const box of part.boxes) {
       const where = `part ${part.id} box ${box.id}`;
       const specProblems = validateSpec(box.answer);
@@ -163,6 +194,11 @@ export function checkQuestion(content: QuestionContent): string[] {
         continue;
       }
       if (!ok) problems.push(`${where}: its own correct answer doesn't mark as correct`);
+      if (box.ft) {
+        const specs = followThroughSpecs(box.ft, ctx);
+        const consistent = specs?.some((spec) => checkAnswer(box.answer, canonicalAnswer(spec)).correct) ?? false;
+        if (!consistent) problems.push(`${where}: follow-through doesn't reproduce the answer from correct earlier answers`);
+      }
       for (const [i, mistake] of (box.commonErrors ?? []).entries()) {
         const mistakeProblems = validateSpec(mistake.match);
         if (mistakeProblems.length) {

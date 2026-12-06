@@ -127,6 +127,47 @@ describe("checkQuestion", () => {
   });
 });
 
+describe("follow-through self-check", () => {
+  const n = (value: number) => ({ type: "number" as const, value });
+  const venn = {
+    type: "venn" as const,
+    sets: ["A", "B"],
+    layout: "overlap" as const,
+    regions: { A: n(3), B: n(4), AB: n(2), none: n(1) }
+  };
+  const content = (regions: string[]): QuestionContent => ({
+    stem: "",
+    parts: [
+      {
+        id: "a", label: "(a)", stem: "Complete the diagram.",
+        boxes: [{ id: "venn", answer: venn }],
+        rule: { kind: "regions", box: "venn", marks: 2, partial: [{ minCorrect: 2, marks: 1 }] },
+        markScheme: ["B2 all regions"], explanation: "Fill each region."
+      },
+      {
+        id: "b", label: "(b)", stem: "Find \\(n(A)\\).",
+        boxes: [{ id: "n", answer: n(5), ft: { kind: "venn-count", from: "a/venn", regions } }],
+        rule: { kind: "all", marks: 1 },
+        markScheme: ["B1 ft"], explanation: "\\(3 + 2 = 5\\)."
+      }
+    ]
+  });
+
+  it("accepts a rule that reproduces the answer", () => {
+    expect(checkQuestion(content(["A", "AB"]))).toEqual([]);
+  });
+
+  it("rejects a rule pointing at the wrong regions", () => {
+    expect(checkQuestion(content(["A", "B"]))).toContain(
+      "part b box n: follow-through doesn't reproduce the answer from correct earlier answers"
+    );
+  });
+
+  it("rejects a rule pointing at a region that doesn't exist", () => {
+    expect(checkQuestion(content(["A", "Z"])).join()).toMatch(/region Z isn't in a\/venn/);
+  });
+});
+
 describe("defineTemplate and defineQuestion", () => {
   it("rejects bad metadata", () => {
     expect(() => defineTemplate({ ...commonBase, id: "Bad Id" })).toThrow(ContentError);

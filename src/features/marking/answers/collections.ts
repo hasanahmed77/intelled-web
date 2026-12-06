@@ -48,6 +48,14 @@ function listFrom(input: string | string[], brackets: string[]): string[] | null
 
 const isEmptySet = (raw: string) => /^\s*(∅|\{\s*\}|\\emptyset|\\varnothing|empty)\s*$/i.test(raw);
 
+/** How many items a student listed ("4, 12" -> 2; blank or ∅ -> 0), whether or not they're right. */
+export function countListed(raw: string): number {
+  const t = raw.trim();
+  if (!t || isEmptySet(t)) return 0;
+  const inner = stripOuter(t.replace(/\\\{/g, "{").replace(/\\\}/g, "}"), ["{}"]);
+  return splitTopLevel(inner).filter(Boolean).length;
+}
+
 /** Unordered: each student item must match a different expected item. */
 export function checkSet(spec: SetSpec, input: string | string[], checkItem: ItemChecker): CheckResult {
   if (typeof input === "string" && !input.trim()) return wrong("empty");
