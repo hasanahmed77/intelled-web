@@ -114,7 +114,7 @@ The schema lives in `supabase/migrations/`, applied in filename order. The first
 
 - **Local:** `npm run db:start` applies them all; `npm run db:reset` rebuilds from scratch.
 - **New change:** add a new file with `npx supabase migration new <name>`. Never edit an applied migration.
-- **Production:** the live database was built by running the old SQL files by hand. Before running migrations against it with the Supabase CLI, mark the existing ones as applied (`supabase migration repair --status applied <version>` for each `20260101…` file), then push only the new ones.
+- **Production:** in sync with the migrations since 2026-12-07 (the hand-built schema was reconciled in `20261201000001_reconcile_with_production.sql`). Apply new migrations with `npx supabase db push --remote` after `npx supabase link`; check first with `--dry-run`.
 
 Much of the logic lives in Postgres: triggers keep `user_learning_stats`, `user_topic_mastery`, `leaderboard_stats` and the notification counters in sync, and remove old problem sets beyond the plan's limit.
 

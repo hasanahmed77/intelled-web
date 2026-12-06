@@ -346,7 +346,7 @@ Goal met: safe to change the code. F-1, F-2, F-3, A-1 merged into `restructure`.
 - Found, not changed:
   - The README's old SQL run order was wrong (it ran `billing.sql` after `profile_updates.sql`, which overwrote the newer sign-up function). The migrations now use the order the files were added to the repo.
   - `/privacy` and `/terms` still describe AI-generated feedback (owner to update the legal text).
-  - Production was built from hand-run SQL; before using `supabase db push`, the 22 baseline migrations must be marked as applied (see README → Database).
+  - Production was built from hand-run SQL (resolved 2026-12-07; see "Production database — migrated").
 
 ### Sprint 2 — done (2026-12-02)
 Goal met: clean structure + syllabus. S-1, S-2, R-1, R-2 merged into `restructure`.
@@ -390,6 +390,11 @@ Goal met: content pipeline end to end. S-3 (Sets), C-2, C-3, D-1, D-2 merged int
 - CI green on `8222c2e` (checks + integration + e2e). The first push failed before any job ran: a CI step name containing a colon broke the YAML. It's now quoted, and a unit test parses every workflow file.
 - Found, not changed: Vercel deploys `restructure` as previews; check the preview environment points at a non-production Supabase.
 - Decided: pilot topic is **Sets** for both papers. Sprints 5 and 6 reordered (owner, 2026-12-05): Sets needs M-3 and M-4 before its templates, so Sprint 5 builds those, the review page and the Paper 1 templates, and the student flow moves to Sprint 6.
+
+### Production database — migrated (2026-12-07)
+- Schema comparison (production dump vs migrations) found drift from hand-applied SQL. New migration `20261201000001_reconcile_with_production` makes both identical, keeping the correct version of each object; production's plan-limit trigger was newer than the repo's.
+- Baseline 22 migrations marked as applied; reconcile, user-delete fix and practice schema pushed. Re-dump confirms production matches the migrations (tables differ only in column order); `practice_*` RLS, policies and grants as designed; user-delete fix live.
+- From now on production gets schema changes only through `supabase db push`.
 
 ## Decisions
 
