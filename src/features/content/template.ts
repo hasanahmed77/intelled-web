@@ -29,6 +29,12 @@ const boxSchema = z.object({
 
 const ruleSchema: z.ZodType<MarkRule> = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("all"), marks: z.number() }),
+  z.object({
+    kind: z.literal("regions"),
+    box: z.string(),
+    marks: z.number(),
+    partial: z.array(z.object({ minCorrect: z.number(), marks: z.number() }))
+  }),
   z.object({ kind: z.literal("each"), marks: z.record(z.number()) }),
   z.object({
     kind: z.literal("final"),

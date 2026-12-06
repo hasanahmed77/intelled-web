@@ -68,6 +68,32 @@ export type SetSpec = { type: "set"; items: ItemSpec[] };
 export type TupleSpec = { type: "tuple"; items: ItemSpec[] };
 export type MatrixSpec = { type: "matrix"; rows: ItemSpec[][] };
 
+/**
+ * Venn diagram layouts:
+ * - overlap: every pair of sets overlaps (the usual 2- or 3-circle diagram)
+ * - row:     three circles in a row; the outer two (first and last set) don't meet
+ * - nested:  the second set sits inside the first (2 sets)
+ */
+export type VennLayout = "overlap" | "row" | "nested";
+
+/**
+ * What goes in one region: a list of elements (a set, may be empty), or a
+ * count (a number, or an expression such as 39 - x).
+ */
+export type VennRegionSpec = SetSpec | NumberSpec | ExpressionSpec;
+
+export type VennSpec = {
+  type: "venn";
+  /** Set labels in order, single capital letters, e.g. ["A", "B", "C"]. */
+  sets: string[];
+  layout: VennLayout;
+  /**
+   * Every region of the layout, keyed by the sets it is inside, in label order:
+   * "A", "B", "AB", "ABC", ... and "none" for outside all sets.
+   */
+  regions: Record<string, VennRegionSpec>;
+};
+
 export type AnswerSpec =
   | NumberSpec
   | ExactSpec
@@ -77,10 +103,11 @@ export type AnswerSpec =
   | TextSpec
   | SetSpec
   | TupleSpec
-  | MatrixSpec;
+  | MatrixSpec
+  | VennSpec;
 
-/** What the student entered: one box, a list of boxes, or a grid of boxes. */
-export type AnswerInput = string | string[] | string[][];
+/** What the student entered: one box, a list of boxes, a grid of boxes, or named boxes (Venn regions). */
+export type AnswerInput = string | string[] | string[][] | Record<string, string>;
 
 /** Why an answer was marked wrong. Drives the feedback a student sees. */
 export type WrongReason =
@@ -94,7 +121,12 @@ export type WrongReason =
   | "unknown-variable" // uses a letter the question doesn't
   | "count"; // wrong number of items in a set, list or matrix
 
-export type CheckResult = { correct: true } | { correct: false; reason: WrongReason };
+/** Per-region results, for answers marked region by region (Venn diagrams). */
+export type RegionResults = Record<string, boolean>;
+
+export type CheckResult =
+  | { correct: true; regions?: RegionResults }
+  | { correct: false; reason: WrongReason; regions?: RegionResults };
 
 export const CORRECT: CheckResult = { correct: true };
 export const wrong = (reason: WrongReason): CheckResult => ({ correct: false, reason });

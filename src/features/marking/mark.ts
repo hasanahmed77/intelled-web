@@ -22,9 +22,12 @@ export type AnswerBox = {
  * - each:  each correct box earns its own marks (independent B marks).
  * - final: a correct `final` box earns full marks (as in Pearson mark schemes);
  *          otherwise correct `method` boxes earn their marks, up to marks − 1.
+ * - regions: a Venn box; all regions correct earns `marks`, otherwise the
+ *          first `partial` step whose minimum is met (e.g. B2 for 5–7 of 8).
  */
 export type MarkRule =
   | { kind: "all"; marks: number }
+  | { kind: "regions"; box: string; marks: number; partial: Array<{ minCorrect: number; marks: number }> }
   | { kind: "each"; marks: Record<string, number> }
   | { kind: "final"; final: string; marks: number; method?: Array<{ box: string; marks: number }> };
 
@@ -38,6 +41,8 @@ export type BoxResult = {
   boxId: string;
   correct: boolean;
   reason?: WrongReason;
+  /** Per-region results for Venn boxes. */
+  regions?: Record<string, boolean>;
   /** Specific feedback for this box, if any. */
   feedback?: string;
 };
@@ -84,6 +89,21 @@ export function validatePart(part: MarkablePart): string[] {
   const rule = part.rule;
   if (rule.kind === "all") {
     if (!positive(rule.marks)) errors.push(`part ${part.id}: marks must be a positive whole number`);
+  } else if (rule.kind === "regions") {
+    if (!positive(rule.marks)) errors.push(`part ${part.id}: marks must be a positive whole number`);
+    const box = part.boxes.find((b) => b.id === rule.box);
+    if (!box) errors.push(`part ${part.id}: regions box ${rule.box} doesn't exist`);
+    else if (box.answer.type !== "venn") errors.push(`part ${part.id}: regions box ${rule.box} isn't a Venn diagram`);
+    if (part.boxes.length !== 1) errors.push(`part ${part.id}: a regions part has exactly one box`);
+    const total = box?.answer.type === "venn" ? Object.keys(box.answer.regions).length : 0;
+    let previous = { minCorrect: total, marks: rule.marks };
+    for (const step of rule.partial) {
+      if (!positive(step.marks) || !positive(step.minCorrect)) errors.push(`part ${part.id}: partial steps need positive whole numbers`);
+      if (step.minCorrect >= previous.minCorrect || step.marks >= previous.marks) {
+        errors.push(`part ${part.id}: partial steps must go down in both regions and marks`);
+      }
+      previous = step;
+    }
   } else if (rule.kind === "each") {
     for (const id of ids) if (!(id in rule.marks)) errors.push(`part ${part.id}: box ${id} has no marks`);
     for (const [id, m] of Object.entries(rule.marks)) {
@@ -109,20 +129,21 @@ export function validatePart(part: MarkablePart): string[] {
 
 function markBox(box: AnswerBox, input: AnswerInput | undefined): BoxResult {
   const result = checkAnswer(box.answer, input ?? "");
-  if (result.correct) return { boxId: box.id, correct: true };
+  const regions = result.regions ? { regions: result.regions } : {};
+  if (result.correct) return { boxId: box.id, correct: true, ...regions };
 
   // A known mistake gives the most useful feedback; empty answers can't match one.
   if (result.reason !== "empty") {
     for (const error of box.commonErrors ?? []) {
       if (checkAnswer(error.match, input ?? "").correct) {
-        return { boxId: box.id, correct: false, reason: result.reason, feedback: error.feedback };
+        return { boxId: box.id, correct: false, reason: result.reason, feedback: error.feedback, ...regions };
       }
     }
   }
   const general = REASON_FEEDBACK[result.reason];
   return general
-    ? { boxId: box.id, correct: false, reason: result.reason, feedback: general }
-    : { boxId: box.id, correct: false, reason: result.reason };
+    ? { boxId: box.id, correct: false, reason: result.reason, feedback: general, ...regions }
+    : { boxId: box.id, correct: false, reason: result.reason, ...regions };
 }
 
 export function markPart(part: MarkablePart, responses: Record<string, AnswerInput | undefined>): PartResult {
@@ -134,6 +155,10 @@ export function markPart(part: MarkablePart, responses: Record<string, AnswerInp
   let awarded: number;
   if (rule.kind === "all") {
     awarded = boxes.every((b) => b.correct) ? rule.marks : 0;
+  } else if (rule.kind === "regions") {
+    const box = boxes.find((b) => b.boxId === rule.box);
+    const right = Object.values(box?.regions ?? {}).filter(Boolean).length;
+    awarded = box?.correct ? rule.marks : (rule.partial.find((step) => right >= step.minCorrect)?.marks ?? 0);
   } else if (rule.kind === "each") {
     awarded = Object.entries(rule.marks).reduce((sum, [id, m]) => sum + (correct(id) ? m : 0), 0);
   } else if (correct(rule.final)) {

@@ -70,5 +70,13 @@ export const answerSpecSchema: z.ZodType<AnswerSpec> = z.union([
   textSpec,
   z.object({ type: z.literal("set"), items: z.array(itemSpecSchema) }).strict(),
   z.object({ type: z.literal("tuple"), items: z.array(itemSpecSchema).min(1) }).strict(),
-  z.object({ type: z.literal("matrix"), rows: z.array(z.array(itemSpecSchema).min(1)).min(1) }).strict()
+  z.object({ type: z.literal("matrix"), rows: z.array(z.array(itemSpecSchema).min(1)).min(1) }).strict(),
+  z
+    .object({
+      type: z.literal("venn"),
+      sets: z.array(z.string().regex(/^[A-Z]$/)).min(2).max(3),
+      layout: z.enum(["overlap", "row", "nested"]),
+      regions: z.record(z.union([z.object({ type: z.literal("set"), items: z.array(itemSpecSchema) }).strict(), numberSpec, expressionSpec]))
+    })
+    .strict()
 ]);

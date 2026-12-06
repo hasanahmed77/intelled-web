@@ -3,6 +3,7 @@ import { checkMatrix, checkSet, checkTuple } from "@/features/marking/answers/co
 import { canonicalExact, checkExact } from "@/features/marking/answers/exact";
 import { canonicalInequality, checkInequality, parseInequality } from "@/features/marking/answers/inequality";
 import { canonicalNumber, checkNumber } from "@/features/marking/answers/number";
+import { checkVenn, validateVenn } from "@/features/marking/answers/venn";
 import { evalReal, parseMath, symbolsIn } from "@/features/marking/expr";
 import {
   CORRECT,
@@ -37,9 +38,15 @@ function checkItem(spec: ItemSpec, raw: string): CheckResult {
   }
 }
 
+const isNamed = (input: AnswerInput): input is Record<string, string> =>
+  typeof input === "object" && !Array.isArray(input);
 const asText = (input: AnswerInput): string | null => (typeof input === "string" ? input : null);
 const asList = (input: AnswerInput): string | string[] | null =>
-  typeof input === "string" || input.every((x) => typeof x === "string") ? (input as string | string[]) : null;
+  typeof input === "string"
+    ? input
+    : Array.isArray(input) && input.every((x) => typeof x === "string")
+      ? (input as string[])
+      : null;
 
 /**
  * Checks one answer box. Deterministic: same spec and input, same result.
@@ -71,8 +78,14 @@ export function checkAnswer(spec: AnswerSpec, input: AnswerInput): CheckResult {
       return list === null ? wrong("unreadable") : checkTuple(spec, list, checkItem);
     }
     case "matrix": {
-      if (typeof input !== "string" && !input.every((r) => Array.isArray(r))) return wrong("unreadable");
+      if (typeof input !== "string" && !(Array.isArray(input) && input.every((r) => Array.isArray(r)))) {
+        return wrong("unreadable");
+      }
       return checkMatrix(spec, input as string | string[][], checkItem);
+    }
+    case "venn": {
+      if (typeof input !== "string" && !isNamed(input)) return wrong("unreadable");
+      return checkVenn(spec, input, checkItem);
     }
   }
 }
@@ -111,6 +124,13 @@ export function canonicalAnswer(spec: AnswerSpec): AnswerInput {
       return `(${spec.items.map(canonicalItem).join(", ")})`;
     case "matrix":
       return spec.rows.map((row) => row.map(canonicalItem));
+    case "venn":
+      return Object.fromEntries(
+        Object.entries(spec.regions).map(([key, region]) => [
+          key,
+          region.type === "set" ? region.items.map(canonicalItem).join(", ") : canonicalItem(region)
+        ])
+      );
   }
 }
 
@@ -158,6 +178,10 @@ export function validateSpec(spec: AnswerSpec): string[] {
       break;
     case "matrix":
       spec.rows.flat().forEach((item) => problems.push(...validateSpec(item)));
+      break;
+    case "venn":
+      problems.push(...validateVenn(spec));
+      Object.values(spec.regions).forEach((region) => problems.push(...validateSpec(region)));
       break;
   }
   return problems;

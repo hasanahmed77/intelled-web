@@ -16,11 +16,17 @@ import { buildTopicWorksheets, type Worksheet } from "@/features/content/workshe
 export type BoxShape =
   | { type: "number" | "exact" | "expression" | "equation" | "inequality" | "text" | "set" }
   | { type: "tuple"; length: number }
-  | { type: "matrix"; rows: number; columns: number };
+  | { type: "matrix"; rows: number; columns: number }
+  | { type: "venn"; sets: string[]; layout: string; regions: string[]; entry: "elements" | "counts" };
 
 export function boxShape(spec: AnswerSpec): BoxShape {
   if (spec.type === "tuple") return { type: "tuple", length: spec.items.length };
   if (spec.type === "matrix") return { type: "matrix", rows: spec.rows.length, columns: spec.rows[0]?.length ?? 0 };
+  if (spec.type === "venn") {
+    const regions = Object.keys(spec.regions);
+    const entry = regions.every((k) => spec.regions[k].type === "set") ? "elements" : "counts";
+    return { type: "venn", sets: spec.sets, layout: spec.layout, regions, entry };
+  }
   return { type: spec.type };
 }
 
