@@ -59,7 +59,7 @@ export default defineTemplate<Params>({
       `ℰ \\(= ${braces(universe)}\\)`,
       ...defs.map((d) => (d.label ? `\\(${d.name} = \\{\\text{${d.label}}\\}\\)` : `\\(${d.name} = ${braces(d.members)}\\)`)),
       "Here are some symbols used with sets: \\(\\in \\quad \\notin \\quad \\subset \\quad \\varnothing \\quad \\cap\\)"
-    ].join("<br/>"),
+    ].join("\n"),
     parts: statements.map((s, i) => ({
       id: String.fromCharCode(97 + i),
       label: `(${String.fromCharCode(97 + i)})`,

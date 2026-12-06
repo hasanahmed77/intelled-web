@@ -59,7 +59,7 @@ export default defineTemplate<Params>({
       .join("; ");
 
     return {
-      stem: `${N} ${ctx.group} were asked ${ctx.question}: ${ctx.categories.map((c) => `${c.name} (\\(${c.letter}\\))`).join(", ")}.<br/>${statements.join("<br/>")}`,
+      stem: `${N} ${ctx.group} were asked ${ctx.question}: ${ctx.categories.map((c) => `${c.name} (\\(${c.letter}\\))`).join(", ")}.\n${statements.join("\n")}`,
       parts: [
         {
           id: "a",

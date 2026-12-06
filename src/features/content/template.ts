@@ -19,6 +19,9 @@ const latexText = z
   .string()
   .refine((s) => !/\\\[|\$\$|\\begin\{(equation|align)/.test(s), "use inline LaTeX \\( ... \\) only");
 
+// Question text is plain text with inline LaTeX; line breaks are newlines (no HTML).
+const questionText = latexText.refine((s) => !/<\/?[a-z][^>]*>/i.test(s), "no HTML in question text; use a newline for a line break");
+
 const boxSchema = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]*$/, "box ids are lowercase, e.g. x or gradient"),
   label: z.string().optional(),
@@ -67,18 +70,18 @@ export const questionPartSchema = z.object({
   id: z.string().regex(/^[a-z](-[a-z]+)?$/, "part ids look like a, b or b-i"),
   /** As printed, e.g. "(a)" or "(b)(i)"; empty for a one-part question. */
   label: z.string(),
-  stem: latexText,
+  stem: questionText,
   boxes: z.array(boxSchema).min(1),
   rule: ruleSchema,
   /** Mark-scheme points in Pearson style, e.g. "M1 for 3^(2x)". Shown after marking. */
   markScheme: z.array(z.string().min(1)).min(1),
   /** Worked solution shown when the part isn't fully correct. */
-  explanation: latexText.pipe(z.string().min(1))
+  explanation: questionText.pipe(z.string().min(1))
 });
 
 export const questionContentSchema = z.object({
   /** Shared text before the parts; may be empty. */
-  stem: latexText,
+  stem: questionText,
   diagram: z.object({ svg: z.string().startsWith("<svg"), alt: z.string().min(1) }).optional(),
   parts: z.array(questionPartSchema).min(1)
 });

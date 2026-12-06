@@ -64,7 +64,7 @@ export default defineTemplate<Params>({
     ];
 
     return {
-      stem: `${N} ${ctx.group} were asked ${ctx.question}: ${ctx.categories.map((c) => `${c.name} (\\(${c.letter}\\))`).join(", ")}.<br/>${statements.join("<br/>")}<br/>Let \\(x\\) be the number of ${ctx.group} who ${ctx.verb} all three.`,
+      stem: `${N} ${ctx.group} were asked ${ctx.question}: ${ctx.categories.map((c) => `${c.name} (\\(${c.letter}\\))`).join(", ")}.\n${statements.join("\n")}\nLet \\(x\\) be the number of ${ctx.group} who ${ctx.verb} all three.`,
       parts: [
         {
           id: "a",

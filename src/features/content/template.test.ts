@@ -85,6 +85,7 @@ describe("checkQuestion", () => {
 
   it("rejects display LaTeX and bad ids", () => {
     expect(checkQuestion(validContent({ stem: "\\[3 + 4\\]" })).join()).toMatch(/inline LaTeX/);
+    expect(checkQuestion(validContent({ stem: "Line one<br/>line two" })).join()).toMatch(/no HTML/);
     expect(checkQuestion(validContent({ id: "A" })).join()).toMatch(/part ids/);
     expect(checkQuestion(validContent({ markScheme: [] })).join()).toMatch(/markScheme/);
   });

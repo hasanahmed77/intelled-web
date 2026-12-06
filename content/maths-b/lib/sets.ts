@@ -241,7 +241,7 @@ export function setsStem({ universe, names, properties, sets }: SetsSetup): stri
   const lines = names.map((name, i) =>
     properties[i] ? `\\(${name} = \\{\\text{${properties[i]!.label}}\\}\\)` : `\\(${name} = ${braces(sets[name])}\\)`
   );
-  return [`ℰ \\(= ${braces(universe)}\\)`, ...lines].join("<br/>");
+  return [`ℰ \\(= ${braces(universe)}\\)`, ...lines].join("\n");
 }
 
 /** "A = {…}, B = {…}" with every set listed, for explanations. */

@@ -18,7 +18,7 @@ async function main() {
     const seed = Number(seedArg) + i;
     const q = generateQuestion(t, { seed, difficulty: difficulty as Difficulty });
     console.log(`\n=== ${q.templateId} · ${difficulty} · seed ${seed} · ${q.marks} marks`);
-    if (q.content.stem) console.log(q.content.stem.replace(/<br\/>/g, "\n"));
+    if (q.content.stem) console.log(q.content.stem);
     for (const p of q.content.parts) {
       console.log(`\n${p.label} ${p.stem}`);
       for (const b of p.boxes) {
