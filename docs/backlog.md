@@ -419,6 +419,7 @@ Goal met: Sets can be written and reviewed. M-3, M-4, V-1, T-1 on `main`.
 
 ## Decisions
 
+- 2026-12-07 · Template approval delegated to Claude (owner: "you approve them"). Claude reviews each template against `docs/content-review.md`, fixes problems, approves only templates that pass, and logs reasons in the review log. The owner can still reject at `/admin/review`.
 - 2026-12-05 · Work on `main`; no separate staging. Production is the staging environment until there are users (owner: "we have no users anyway"). The `restructure` branch was merged into `main`.
 
 ## Open decisions
