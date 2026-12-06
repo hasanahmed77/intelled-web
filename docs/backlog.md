@@ -406,7 +406,7 @@ Goal met: Sets can be written and reviewed. M-3, M-4, V-1, T-1 on `main`.
   - **Copying check:** flagged shared number lists ({1, …, 12}) as copying; it now counts only words.
   - **Mark schemes vs marking:** two templates' mark schemes promised method marks the rule didn't give; both now have working boxes so the marking matches.
   - Invalid HTML nesting (hydration error) on the review page.
-- Tests: 274 unit ✓ (marking coverage ≥ 95%) · 16 integration ✓ · 16 e2e ✓ (incl. review page) · content:check 0/0 ✓ · lint ✓ · typecheck ✓ · build ✓.
+- Tests: 274 unit ✓ (marking coverage ≥ 95%) · 16 integration ✓ · 16 e2e ✓ (incl. review page) · content:check 0/0 ✓ · lint ✓ · typecheck ✓ · build ✓. CI green on `6719f81`.
 - Found, not changed:
   - The layout's MathJax config uses two options MathJax no longer recognises (`displayOverflow`, `linebreaks`): harmless warnings.
   - Hard Sets P1 worksheets come to about 32–41 marks (mostly multi-part Venn questions); review whether that's the right length.
