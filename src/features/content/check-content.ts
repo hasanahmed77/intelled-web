@@ -95,21 +95,31 @@ function stripStandard(tokens: string[]): string[] {
   return out.split(" ").filter(Boolean);
 }
 
-/** Longest run of consecutive words shared by a and b (after removing standard phrases). */
+const isWord = (token: string) => /[a-z]/.test(token);
+
+/**
+ * Longest run of consecutive tokens shared by a and b (after removing
+ * standard phrases), measured in real words: numbers inside the run don't
+ * count, so a shared list like "1 2 3 ... 12" isn't treated as copying.
+ */
 export function longestSharedRun(a: string, b: string): number {
   const x = stripStandard(words(a));
   const y = stripStandard(words(b));
   let best = 0;
-  let prev = new Array(y.length + 1).fill(0);
+  let prevRun = new Array(y.length + 1).fill(0);
+  let prevWords = new Array(y.length + 1).fill(0);
   for (let i = 1; i <= x.length; i += 1) {
-    const cur = new Array(y.length + 1).fill(0);
+    const run = new Array(y.length + 1).fill(0);
+    const wordsInRun = new Array(y.length + 1).fill(0);
     for (let j = 1; j <= y.length; j += 1) {
       if (x[i - 1] === y[j - 1] && x[i - 1] !== "|") {
-        cur[j] = prev[j - 1] + 1;
-        if (cur[j] > best) best = cur[j];
+        run[j] = prevRun[j - 1] + 1;
+        wordsInRun[j] = prevWords[j - 1] + (isWord(x[i - 1]) ? 1 : 0);
+        if (wordsInRun[j] > best) best = wordsInRun[j];
       }
     }
-    prev = cur;
+    prevRun = run;
+    prevWords = wordsInRun;
   }
   return best;
 }

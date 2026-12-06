@@ -20,7 +20,9 @@
     "lock:refresh": "bash scripts/refresh-lockfile.sh",
     "content:check": "tsx scripts/content-check.ts",
     "test:integration": "vitest run --config vitest.integration.config.mts",
-    "content:publish": "tsx scripts/content-publish.ts"
+    "content:publish": "tsx scripts/content-publish.ts",
+    "content:sample": "tsx scripts/content-sample.ts",
+    "content:build": "tsx scripts/content-build.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",

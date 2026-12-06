@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
 import mathsB from "../../../content/maths-b/topics.json";
 import {
-  COPY_ERROR_WORDS,
   checkTemplates,
   contentHash,
   latexProblems,
-  longestSharedRun,
-  questionText
+  longestSharedRun
 } from "@/features/content/check-content";
 import { defineTemplate, generateQuestion } from "@/features/content/template";
 import { commonBase, fixedQuestion } from "@/features/content/test-fixtures";
@@ -79,14 +77,20 @@ describe("checkTemplates", () => {
     expect(errors(checkTemplates(topics, [badLatex], { seedsPerDifficulty: 1 })).join()).toMatch(/unbalanced braces/);
   });
 
-  it("flags wording copied from past papers", () => {
-    const q = generateQuestion(commonBase, { seed: 0, difficulty: "easy" });
-    const stem = questionText(q.content);
-    const longPaper = `Question 4 ${stem} more words here`;
-    const report = checkTemplates(topics, [commonBase], { seedsPerDifficulty: 1, pastPaperText: [longPaper] });
-    const run = longestSharedRun(stem, longPaper);
-    if (run >= COPY_ERROR_WORDS) expect(errors(report).join()).toMatch(/consecutive words with a past paper/);
-    else expect(warnings(report).join()).toMatch(/consecutive words with a past paper/);
+  it("warns about medium-length shared wording", () => {
+    const wordy = defineTemplate({
+      ...commonBase,
+      id: "test-wordy",
+      build: (p, d) => {
+        const content = commonBase.build(p, d);
+        content.stem = "a group of students were asked which of three clubs they belong to before the survey";
+        return content;
+      }
+    });
+    const paper = "In the survey a group of students were asked which of three clubs they belong to at the school.";
+    const report = checkTemplates(topics, [wordy], { seedsPerDifficulty: 1, pastPaperText: [paper] });
+    expect(warnings(report).join()).toMatch(/shares 13 consecutive words with a past paper/);
+    expect(errors(report)).toEqual([]);
   });
 
   it("blocks long copied passages", () => {
@@ -129,5 +133,8 @@ describe("helpers", () => {
     expect(longestSharedRun(a, b)).toBeLessThan(3);
     expect(longestSharedRun("the cat sat on the mat", "a dog sat on the mat today")).toBe(4);
     expect(longestSharedRun("", "anything")).toBe(0);
+    // shared number lists aren't copying
+    expect(longestSharedRun("ℰ = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}", "ℰ = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}")).toBe(0);
+    expect(longestSharedRun("the multiples of 4 are here", "the multiples of 4 are there")).toBe(4);
   });
 });
