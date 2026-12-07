@@ -1,6 +1,6 @@
 # intellED
 
-Practice-problem app for O Level students. Problem sets come from the question bank in `static_question_sets`, with stored answer keys (`worksheet_answer_keys`), and are marked by code. Page: `/practice`.
+Practice-problem app for O Level students. Worksheets are generated from reviewed templates, published to the `practice_*` tables and marked on the server by the marking engine. Pages: `/practice` (catalogue) → topic → worksheet → `/practice/attempts/[id]` (results). The legacy curated sets (`static_question_sets`, `/practice/[id]`) stay viewable until L-1.
 
 **No AI at runtime.** AI practice was removed; do not add OpenAI or any LLM calls to `src/`. Old `source = "ai"` worksheets remain in the database: viewable, never submittable.
 
@@ -27,7 +27,8 @@ src/features/content/       Topic lists and the question template format (define
 src/features/gamification/  XP, levels, badges, challenges, streaks, leaderboard
 src/features/marking/       Marking engine: answer types, part marking, feedback (pure, no DB)
 src/features/notifications/ In-app notifications and payment emails
-src/features/practice/      Question bank, set creation, attempt form, grading
+src/features/practice/      Legacy curated sets: question bank, set creation, attempt form, grading (until L-1)
+src/features/worksheets/    Worksheet flow on the practice_* tables: catalogue, answer inputs, submit + server marking, results
 src/features/profile/       Profile dashboard and data
 src/shared/layout/          Navbar and footer
 src/shared/lib/             Small utilities (rate limiting, seeded RNG)
@@ -49,9 +50,9 @@ docs/backlog.md             Restructure backlog and sprint plan
 - **Auth is enforced per page/action, not by middleware.** Protected pages call `requireUser("/path")`; admin pages call `requireAdminUser`. Every new protected page or server action must do the same. Admins are the emails in `ADMIN_EMAILS`.
 - **Set sizes:** a set has however many questions its bank variant has.
 - **Credits:** every set creation calls `consumeWorksheetCredit(userId, "static")` before doing work and `refundWorksheetCredit` if it fails afterwards. Keep that pairing. The `"ai"` credit kind and AI/hybrid plans still exist in billing until E14.
-- **One attempt per set:** `submitAttemptAction` rejects a second submission.
+- **Attempts:** legacy sets allow one attempt (`submitAttemptAction` rejects a second). Worksheets allow retries: `submitWorksheetAction` marks on the server, inserts the attempt, then `redirect`s to `/practice/attempts/[id]`. Keep results out of the worksheet's own route: Next 16 left navigation from a page into its nested child route uncommitted.
 - **Grading:** answers are checked against the stored key (`src/features/practice/grading.ts` + `answer-matching/`). Deterministic, no AI. To be replaced by the marking engine (M-1, M-2).
-- **Marking engine** (`src/features/marking/`, not wired into pages yet): `checkAnswer(spec, input)` for one box, `markPart`/`markQuestion` for marks. Answer types: number (exact/dp/sf/range, units, standard form), exact (fractions, surds, π; simplest-form rules), expression (equivalence by seeded sampling; expanded/factorised/simplified), equation, inequality, set, tuple, matrix, text. Mark rules: `all`, `each`, `final` (correct final answer = full marks, else method marks capped below full). Keep it pure (no DB, no React); coverage must stay ≥ 95% (enforced in CI).
+- **Marking engine** (`src/features/marking/`; used by the worksheet flow via `src/features/worksheets/marking.ts`, not yet by the legacy sets): `checkAnswer(spec, input)` for one box, `markPart`/`markQuestion` for marks. Answer types: number (exact/dp/sf/range, units, standard form), exact (fractions, surds, π; simplest-form rules), expression (equivalence by seeded sampling; expanded/factorised/simplified), equation, inequality, set, tuple, matrix, text. Mark rules: `all`, `each`, `final` (correct final answer = full marks, else method marks capped below full). Keep it pure (no DB, no React); coverage must stay ≥ 95% (enforced in CI).
 - **Question templates** (`src/features/content/template.ts`): `defineTemplate({ pick, build, ... })` with a seeded RNG, so the same seed gives the same question. `generateQuestion` validates every question: schema, mark rules, specs parse, each box's own answer marks correct, each common error marks wrong. A failing check throws `ContentError` with the reasons.
 - **Content pipeline:** templates live in `content/<subject>/templates/**` (one `export default defineTemplate(...)` per file). `buildTopicWorksheets` makes `worksheetsPerDifficulty` worksheets per paper/topic/difficulty with the paper's `questionsPerWorksheet` (both in `content/<subject>/topics.json`), deterministic, no repeated question in a topic, approved templates only. `npm run content:publish` writes them to the `practice_*` tables.
 - **Practice tables** (`practice_subjects/papers/topics/worksheets/questions/answer_keys/attempts`): written only by the publish script and server actions (service role). `practice_questions.content` is student-visible; answers, rules, mark schemes and explanations are only in `practice_answer_keys` (no student or visitor access). Never put answers in `content`. Attempts are inserted by the server after marking, never by the client. Retire (`active = false`), never delete.

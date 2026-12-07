@@ -1,11 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState, useTransition } from "react";
+import { unstable_rethrow } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
 import type { AnswerInput } from "@/features/marking/types";
 import { submitWorksheetAction } from "@/features/worksheets/actions";
 import { AnswerBoxInput } from "@/features/worksheets/components/answer-inputs";
-import { attemptPath } from "@/features/worksheets/paths";
 import type { WorksheetQuestion, WorksheetResponses } from "@/features/worksheets/types";
 import { MathText } from "@/shared/ui/math-text";
 import { Diagram, QuestionText } from "@/shared/ui/question-text";
@@ -22,12 +21,11 @@ const allBoxes = (questions: WorksheetQuestion[]) =>
   questions.flatMap((q) => q.content.parts.flatMap((p) => p.boxes.map((b) => ({ questionId: q.id, key: `${p.id}/${b.id}` }))));
 
 export function WorksheetForm({ worksheetId, questions }: { worksheetId: string; questions: WorksheetQuestion[] }) {
-  const router = useRouter();
   const draftKey = `worksheet-draft:${worksheetId}`;
   const [responses, setResponses] = useState<WorksheetResponses>({});
   const [error, setError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
-  const [pending, startTransition] = useTransition();
+  const [pending, setPending] = useState(false);
 
   // restore a draft from this browser
   useEffect(() => {
@@ -63,22 +61,42 @@ export function WorksheetForm({ worksheetId, questions }: { worksheetId: string;
 
   const blanks = allBoxes(questions).filter((b) => isBlank(responses[b.questionId]?.[b.key])).length;
 
-  const submit = () => {
+  const submit = async () => {
     setError(null);
-    startTransition(async () => {
+    setPending(true);
+    // the action redirects to the results when the attempt is stored, so the
+    // draft is cleared first and put back if it comes back with an error
+    const draft = JSON.stringify(responses);
+    const restore = (message: string) => {
+      try {
+        localStorage.setItem(draftKey, draft);
+      } catch {
+        // the answers are still in the form
+      }
+      setError(message);
+      setConfirming(false);
+      setPending(false);
+    };
+    try {
+      localStorage.removeItem(draftKey);
+    } catch {
+      // nothing to clean up
+    }
+    // Not inside our own transition: Next runs the action and its redirect in
+    // its own transition (wrapping it in ours left the redirect uncommitted).
+    try {
       const result = await submitWorksheetAction(worksheetId, responses);
-      if (!result.ok) {
-        setError(result.error);
-        setConfirming(false);
+      restore(result.error);
+    } catch (e) {
+      // The redirect to the results arrives as a thrown error; Next is already
+      // navigating, so stay on "Marking…" (unstable_rethrow throws only for those).
+      try {
+        unstable_rethrow(e);
+      } catch {
         return;
       }
-      try {
-        localStorage.removeItem(draftKey);
-      } catch {
-        // nothing to clean up
-      }
-      router.push(attemptPath(worksheetId, result.attemptId));
-    });
+      restore("Couldn't reach the server. Check your connection and try again.");
+    }
   };
 
   return (
@@ -87,7 +105,7 @@ export function WorksheetForm({ worksheetId, questions }: { worksheetId: string;
       onSubmit={(e) => {
         e.preventDefault();
         if (blanks > 0 && !confirming) setConfirming(true);
-        else submit();
+        else void submit();
       }}
     >
       {questions.map((q) => (

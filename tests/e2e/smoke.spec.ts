@@ -1,16 +1,5 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { adminClient, getTestUserId, signIn } from "./helpers";
-
-/** Selects the first option that has a value and isn't disabled. */
-async function selectFirstAvailable(select: Locator) {
-  await expect(select).toBeEnabled();
-  const value = await select.evaluate((el: HTMLSelectElement) => {
-    const option = [...el.options].find((o) => o.value && !o.disabled);
-    return option?.value ?? null;
-  });
-  expect(value, "no available option").not.toBeNull();
-  await select.selectOption(value!);
-}
 
 test.describe("public pages", () => {
   for (const path of ["/", "/pricing", "/leaderboard", "/about", "/contact", "/privacy", "/terms"]) {
@@ -47,56 +36,21 @@ test.describe("protected pages", () => {
   });
 });
 
-test.describe("curated practice", () => {
-  test("create a set, submit answers, see marks and profile history", async ({ page }) => {
+test.describe("practice", () => {
+  test("the navbar's notifications open and close", async ({ page }) => {
     await signIn(page);
-
-    await page.locator('select[name="educationType"]').selectOption({ label: "O Level" });
-    await selectFirstAvailable(page.locator('select[name="subject"]'));
-    await selectFirstAvailable(page.locator('select[name="topic"]'));
-    await page.locator('select[name="difficulty"]').selectOption("easy");
-    await page.getByRole("button", { name: "Go!" }).click();
-
-    await expect(page).toHaveURL(/\/practice\/[0-9a-f-]{36}$/);
-    const worksheetId = page.url().split("/").pop()!;
-
-    // Answer question 1 correctly (from the stored key) and the rest wrongly.
-    const { data: key, error } = await adminClient()
-      .from("worksheet_answer_keys")
-      .select("questions")
-      .eq("worksheet_id", worksheetId)
-      .single();
-    expect(error).toBeNull();
-    const answers = key!.questions as { order: number; correctAnswer: string }[];
-    const sorted = [...answers].sort((a, b) => a.order - b.order);
-
-    const inputs = page.getByPlaceholder("Your answer");
-    await expect(inputs).toHaveCount(sorted.length);
-    for (let i = 0; i < sorted.length; i += 1) {
-      await inputs.nth(i).fill(i === 0 ? sorted[0].correctAnswer : "wrong answer");
-    }
-
-    await page.getByRole("button", { name: "Evaluate" }).click();
-
-    const expectedScore = Math.round((1 / sorted.length) * 100);
-    await expect(page.getByText(`Score: ${expectedScore}%`)).toBeVisible();
-    await expect(page.getByText("Correct", { exact: true })).toHaveCount(1);
-    await expect(page.getByText("Needs work")).toHaveCount(sorted.length - 1);
-    await expect(page.getByText("Submitted")).toBeVisible();
-
-    await page.goto("/profile");
-    await expect(page.locator("body")).not.toContainText("Application error");
-    await page.getByRole("button", { name: /Problem Sets/ }).click();
-    await expect(page.locator(`a[href="/practice/${worksheetId}"]`)).toBeVisible();
-
-    // Navbar: streak of 1 day after today's submission, and notifications open.
     const header = page.locator("header");
     await expect(header.getByLabel("Open profile")).toBeVisible();
-    await expect(header.getByLabel("Open profile").locator("xpath=following-sibling::span[1]")).toHaveText("1");
     await header.getByRole("button", { name: "Open notifications" }).click();
     await expect(header.getByText("Notifications", { exact: true })).toBeVisible();
     await header.getByRole("button", { name: "Close notifications" }).click();
     await expect(header.getByText("Notifications", { exact: true })).toHaveCount(0);
+  });
+
+  test("the catalogue lists Maths B Sets on both papers", async ({ page }) => {
+    await signIn(page);
+    await expect(page.getByTestId("subject-maths-b")).toBeVisible();
+    for (const paper of [1, 2]) await expect(page.locator(`a[href="/practice/topics/maths-b/${paper}/sets"]`)).toBeVisible();
   });
 
   test("student-facing pages don't mention AI", async ({ page }) => {

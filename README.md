@@ -2,7 +2,8 @@
 
 Practice-problem web app for O Level students, built with Next.js and Supabase. Students pick a subject and topic, get a problem set from our question bank, submit it once, and receive a score with per-question feedback. There is no AI at runtime: questions are written ahead of time and marked by code.
 
-- **Practice** (`/practice`): problem sets from a question bank stored in Supabase (`static_question_sets`), picked by education type → subject → topic. Answer keys are stored server-side.
+- **Practice** (`/practice`): Pearson Edexcel IGCSE Maths B worksheets by paper → topic → difficulty, generated from reviewed question templates and published to the `practice_*` tables. Marked on the server by the marking engine (mark-scheme points, follow-through, Venn diagrams); answer keys never reach the browser. Students can retry; best and latest scores are kept.
+- The older curated sets (`static_question_sets`) are still viewable at `/practice/[id]` until they are retired (backlog L-1).
 - AI practice has been retired. Old `/ai-practice` links redirect to `/practice`; students' old AI sets stay viewable but can't be submitted.
 
 The project is being restructured around Pearson Edexcel IGCSE papers, starting with Maths B. See [docs/backlog.md](docs/backlog.md).
@@ -50,8 +51,11 @@ CI (`.github/workflows/ci.yml`) runs the no-AI guard, lint, typecheck, unit test
 | Route | What it is | Access |
 | --- | --- | --- |
 | `/` | Landing page | Public |
-| `/practice` | Curated practice: pick a topic and start a set | Signed in |
-| `/practice/[id]` | Solve a set and see results | Signed in |
+| `/practice` | Catalogue: subjects → papers → topics | Signed in |
+| `/practice/topics/[subject]/[paper]/[topic]` | Worksheets 1–10 per difficulty, with best and latest scores | Signed in |
+| `/practice/worksheets/[worksheetId]` | Solve a worksheet (draft kept in the browser until submitted) | Signed in |
+| `/practice/attempts/[attemptId]` | Results: marks per part, mark scheme, explanations, try again | Signed in (own attempts only) |
+| `/practice/[id]` | Legacy curated set (until L-1) | Signed in |
 | `/profile` | Dashboard: progress, topic mastery, streak, badges, past attempts, subscription | Signed in |
 | `/leaderboard` | Top 10 by attempts, then average score | Public |
 | `/pricing` | Plans | Public |
@@ -135,7 +139,8 @@ src/features/content/       Topic lists and question template format
 src/features/gamification/  XP, levels, badges, challenges, streaks, leaderboard
 src/features/marking/       Marking engine: answer types, part marking, feedback (pure, no DB)
 src/features/notifications/ In-app notifications and payment emails
-src/features/practice/      Question bank, set creation, attempt form, grading
+src/features/practice/      Legacy curated sets: question bank, set creation, grading (until L-1)
+src/features/worksheets/    Worksheet flow: catalogue, answer inputs, server marking, attempts
 src/features/profile/       Profile dashboard and data
 src/shared/layout/          Navbar and footer
 src/shared/lib/             Small utilities (rate limiting, seeded RNG)

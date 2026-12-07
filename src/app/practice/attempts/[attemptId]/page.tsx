@@ -6,14 +6,15 @@ import { WorksheetHeader } from "@/features/worksheets/components/worksheet-head
 import { fetchAnswerKeys, fetchAttempt, fetchProgress, fetchWorksheet } from "@/features/worksheets/data";
 import { attemptPath, topicPath, worksheetPath } from "@/features/worksheets/paths";
 
-type Params = Promise<{ worksheetId: string; attemptId: string }>;
+type Params = Promise<{ attemptId: string }>;
 
 export default async function AttemptPage({ params }: { params: Params }) {
-  const { worksheetId, attemptId } = await params;
-  const user = await requireUser(attemptPath(worksheetId, attemptId));
+  const { attemptId } = await params;
+  const user = await requireUser(attemptPath(attemptId));
   // own attempts only (RLS and an explicit user check)
   const attempt = await fetchAttempt(user.id, attemptId);
-  if (!attempt || attempt.worksheetId !== worksheetId) notFound();
+  if (!attempt) notFound();
+  const worksheetId = attempt.worksheetId;
   const worksheet = await fetchWorksheet(worksheetId);
   if (!worksheet) notFound();
 

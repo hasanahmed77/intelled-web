@@ -427,6 +427,27 @@ Goal met: Sets can be written and reviewed. M-3, M-4, V-1, T-1 on `main`.
 - Baseline 22 migrations marked as applied; reconcile, user-delete fix and practice schema pushed. Re-dump confirms production matches the migrations (tables differ only in column order); `practice_*` RLS, policies and grants as designed; user-delete fix live.
 - From now on production gets schema changes only through `supabase db push`.
 
+### Sprint 6 — done locally; production check pending (2026-12-07)
+Goal: first worksheets in a student's hands. P-1, P-2, P-3, P-4, T-2, C-4 on `main`. The exit criterion (Playwright on production) needs content published to production first: owner's call.
+
+- **P-1:** `/practice` is now the catalogue (subject → paper → topic, "n of 10 done"); topic page lists worksheets 1–10 per difficulty with best / latest / not started.
+- **P-2:** answer boxes fit the question: plain text, set keypad (∈ ∉ ⊂ ∩ ∪ ℰ …), MathLive for expressions/equations/inequalities, tuple, matrix, and a Venn input that draws the student's diagram as they type. Draft kept in the browser until submitted; blank boxes need confirming.
+- **P-3:** marked on the server (`submitWorksheetAction`: zod-validated responses, keys fetched with the service role, marking engine, attempt inserted by the server with question hashes). Results show marks per part and box, the correct answer, both Venn diagrams, feedback, ft notes, mark scheme and explanation.
+- **P-4:** retries make new attempts; best and latest shown on the results and topic pages.
+- **T-2:** 6 Sets Paper 2 templates (5 extend reviewed P1 templates with probability, conditional probability, "exactly two" and ft parts; `list-count` is new). Reviewed and approved; reasons in `content/maths-b/review-log.json`. 30 worksheets × 5 questions (about 22 / 29 / 36 marks).
+- **C-4:** `renderFigure` geometry diagrams (points, polygons, side and angle labels, right-angle marks, circles), labelled "Diagram NOT accurately drawn"; snapshot-tested.
+- Bugs found and fixed:
+  - **Results never shown (Next 16):** navigating from the worksheet page into its own nested route (`/worksheets/[id]/attempts/[id]`) didn't commit after a full page load, so the form stayed on "Marking…". Results moved to `/practice/attempts/[id]`; the action now `redirect`s there. Reproduced by hand on a production build before and after.
+  - Hydration error on the results page (a `div` inside a `p`); MathLive fonts blocked by CSP (MathLive now pinned to 0.111.4); client bundle pulled in `node:crypto`.
+  - Method-mark validation checked the total instead of each box, so "B1 for numerator or denominator" couldn't be written.
+  - Review fixes in P2 templates: `list-count` could give away (c) in (a)/(b) and had seeds with no valid question; "6 = 6" in explanations; `P' ∪ Q` described ambiguously (now "outside P or in Q", shared helper).
+  - The review-page e2e test assumed no approved templates; it now starts from a draft in its content copy.
+- Tests: 287 unit ✓ (marking coverage ≥ 95%) · 16 integration ✓ · 20 e2e ✓ (new: Sets P1 and P2 pick → Venn input → results → retry; mark scheme not sent to students) · content:check 0/0 ✓ · lint ✓ (1 existing warning) · typecheck ✓ · build ✓.
+- Not done / follow-ups:
+  - New attempts don't charge credits (E14 open decision) and don't feed XP, streaks or mastery yet (G-2).
+  - Probability answers accept fractions and decimals, not percentages.
+  - The old "create a curated set" e2e flow was removed: `/practice` no longer links to it. Legacy sets stay viewable until L-1.
+
 ## Decisions
 
 - 2026-12-07 · Template approval delegated to Claude (owner: "you approve them"). Claude reviews each template against `docs/content-review.md`, fixes problems, approves only templates that pass, and logs reasons in the review log. The owner can still reject at `/admin/review`.

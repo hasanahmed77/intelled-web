@@ -22,7 +22,10 @@ test.describe("content review page", () => {
     });
     await signIn(page, "/admin/review", ADMIN_USER);
     await expect(page.getByRole("heading", { name: "Content review" })).toBeVisible();
-    await expect(page.getByText("0 of 10 templates approved")).toBeVisible();
+    const summary = page.getByText(/\d+ of \d+ templates approved/);
+    const [approved, total] = ((await summary.innerText()).match(/(\d+) of (\d+)/) ?? []).slice(1).map(Number);
+    expect(approved).toBeLessThan(total);
+    expect(status()).toBe("draft");
 
     await page.getByRole("link", { name: new RegExp(TEMPLATE) }).click();
     await expect(page.getByRole("heading", { name: TEMPLATE })).toBeVisible();
@@ -49,7 +52,7 @@ test.describe("content review page", () => {
 
     await page.getByRole("button", { name: "Approve" }).click();
     await expect(page.getByText("Saved: approved.")).toBeVisible();
-    await expect(page.getByText("1 of 10 templates approved")).toBeVisible();
+    await expect(page.getByText(`${approved + 1} of ${total} templates approved`)).toBeVisible();
     expect(status()).toBe("approved");
   });
 });

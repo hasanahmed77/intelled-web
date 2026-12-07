@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ADMIN_USER, E2E_CONTENT_ROOT, adminClient, TEST_USER } from "./helpers";
 
@@ -27,10 +27,19 @@ function prepareContentCopy() {
   rmSync(E2E_CONTENT_ROOT, { recursive: true, force: true });
   mkdirSync(E2E_CONTENT_ROOT, { recursive: true });
   cpSync("content", join(E2E_CONTENT_ROOT, "content"), { recursive: true });
+  // the review test approves this template, so it starts as a draft in the copy
+  const reviewed = join(E2E_CONTENT_ROOT, "content/maths-b/templates/p1/sets/venn-three-sets.ts");
+  writeFileSync(reviewed, readFileSync(reviewed, "utf8").replace(/status: "approved"/, 'status: "draft"'));
   execFileSync("npx", ["tsx", "scripts/content-review.ts", "maths-b", "--out", E2E_CONTENT_ROOT], { stdio: "ignore" });
 }
 
+/** Publishes the approved content to the local database (a no-op when it is already there). */
+function publishContent() {
+  execFileSync("npx", ["tsx", "scripts/content-publish.ts", "maths-b", "--apply"], { stdio: "ignore" });
+}
+
 export default async function globalSetup() {
+  publishContent();
   await recreateUser(TEST_USER);
   await recreateUser(ADMIN_USER);
   prepareContentCopy();

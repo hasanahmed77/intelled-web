@@ -24,7 +24,7 @@ export default async function WorksheetPage({ params }: { params: Promise<{ work
         <p className="card p-4 text-sm" data-testid="previous-attempts">
           You&apos;ve tried this {progress.attempts === 1 ? "once" : `${progress.attempts} times`}. Best {progress.best.awarded}/{progress.best.available},
           latest{" "}
-          <Link className="text-accent underline" href={attemptPath(worksheet.id, progress.latest.id)}>
+          <Link className="text-accent underline" href={attemptPath(progress.latest.id)}>
             {progress.latest.awarded}/{progress.latest.available}
           </Link>
           . This is a new try.

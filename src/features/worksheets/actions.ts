@@ -1,19 +1,23 @@
 "use server";
 
+import { redirect } from "next/navigation";
 import { requireUser } from "@/features/auth/server";
 import { fetchAnswerKeys, fetchQuestionHashes, fetchWorksheet, insertAttempt } from "@/features/worksheets/data";
 import { markWorksheet, responsesSchema } from "@/features/worksheets/marking";
-import { worksheetPath } from "@/features/worksheets/paths";
+import { attemptPath, worksheetPath } from "@/features/worksheets/paths";
 import { assertRateLimit } from "@/shared/lib/rate-limit";
 
-export type SubmitResult = { ok: true; attemptId: string } | { ok: false; error: string };
+/** Returned only when the attempt wasn't stored; on success the action redirects to the results. */
+export type SubmitError = { ok: false; error: string };
 
 /**
  * Marks a worksheet on the server and stores the attempt. The client sends
  * only what the student typed; answers and marks never come from the client.
- * Each call is one attempt (retries make new attempts).
+ * Each call is one attempt (retries make new attempts). On success it
+ * redirects to the results page in the same response, so the client never
+ * has to navigate after the action.
  */
-export async function submitWorksheetAction(worksheetId: string, rawResponses: unknown): Promise<SubmitResult> {
+export async function submitWorksheetAction(worksheetId: string, rawResponses: unknown): Promise<SubmitError> {
   const user = await requireUser(worksheetPath(worksheetId));
 
   try {
@@ -46,5 +50,5 @@ export async function submitWorksheetAction(worksheetId: string, rawResponses: u
     awarded: marked.awarded,
     available: marked.available
   });
-  return { ok: true, attemptId };
+  redirect(attemptPath(attemptId));
 }
