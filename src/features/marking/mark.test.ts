@@ -52,6 +52,24 @@ describe("markPart: final answer or method", () => {
     expect(markPart(greedy, { exponent: "3x+1", x: "0" }).awarded).toBe(1);
   });
 
+  it("gives B1 for a numerator or a denominator, never more than marks − 1", () => {
+    // conditional probability 5/12: B2, or B1 for 5 or 12
+    const conditional: MarkablePart = {
+      id: "d",
+      boxes: [
+        { id: "num", answer: { type: "number", value: 5 } },
+        { id: "den", answer: { type: "number", value: 12 } },
+        { id: "p", answer: { type: "exact", value: "5/12" } }
+      ],
+      rule: { kind: "final", final: "p", marks: 2, method: [{ box: "num", marks: 1 }, { box: "den", marks: 1 }] }
+    };
+    expect(validatePart(conditional)).toEqual([]);
+    expect(markPart(conditional, { num: "5", den: "12", p: "5/30" }).awarded).toBe(1);
+    expect(markPart(conditional, { num: "4", den: "12", p: "4/12" }).awarded).toBe(1);
+    expect(markPart(conditional, { num: "4", den: "13", p: "4/13" }).awarded).toBe(0);
+    expect(markPart(conditional, { p: "5/12" }).awarded).toBe(2);
+  });
+
   it("treats missing answers as empty", () => {
     const r = markPart(indices, {});
     expect(r.awarded).toBe(0);
@@ -140,9 +158,9 @@ describe("validatePart", () => {
       "part h: final box z doesn't exist",
       "part h: method box z doesn't exist",
       "part h: the final box can't also be a method box",
+      "part h: method box z must be worth less than the part's marks",
       "part h: method box q doesn't exist",
       "part h: method box q marks must be a positive whole number",
-      "part h: method marks must add up to less than the part's marks",
       "part h: box x earns no marks",
       "part h: box spare earns no marks"
     ]);

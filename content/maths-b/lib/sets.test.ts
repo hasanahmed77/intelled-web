@@ -82,12 +82,12 @@ describe("set expressions", () => {
     expect(latex(and(S("A"), or(S("B"), S("C"))))).toBe("A \\cap (B \\cup C)");
     expect(regionsIn(e, ["A", "B", "AB", "none"])).toEqual(["A"]);
     expect(regionsIn(not(or(S("A"), S("B"))), ["A", "B", "AB", "none"])).toEqual(["none"]);
-    expect(words(or(not(S("A")), S("B")))).toBe("not in A or in B");
+    expect(words(or(not(S("A")), S("B")))).toBe("outside A or in B");
     expect(words(not(and(S("A"), S("B"))))).toBe("not (in A and in B)");
     // mixed and/or is bracketed so it can't be misread
     expect(words(or(S("A"), and(S("B"), S("C"))))).toBe("in A or (in B and in C)");
     expect(words(and(not(or(S("A"), S("B"))), S("C")))).toBe("not (in A or in B) and in C");
-    expect(words(and(and(S("A"), S("B")), not(S("C"))))).toBe("in A and in B and not in C");
+    expect(words(and(and(S("A"), S("B")), not(S("C"))))).toBe("in A and in B and outside C");
   });
 
   it("gives easy listed sets an overlap of 1 to 3 members, often more than 1", async () => {

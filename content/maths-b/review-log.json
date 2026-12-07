@@ -68,5 +68,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). x solved correctly from the total or the 'more than' fact; working box for the M1; (b)/(c) ft their x only when the answer depends on x, otherwise cao. Fixed in review: explanations used region codes ('regions A, B, AC'); now plain names ('A only, A and C only, all three'). Same group-noun fix as venn-survey.",
     "reviewer": "claude",
     "at": "2026-12-06T19:47:10.719Z"
+  },
+  {
+    "templateId": "mb2-sets-survey-probability",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read the new Paper 2 parts for 5 seeds per difficulty (20-24). The extended parts reuse the approved Paper 1 template unchanged. (c) probability from the survey Venn diagram: M1 for the count or denominator, A1 for the probability, both ft their diagram; hard (d) conditional probability, B2 with B1 for the right numerator or denominator (S7). Answers and region sums checked by hand. Fixed in review: a single-region explanation read '6 = 6'.",
+    "reviewer": "claude",
+    "at": "2026-12-07T10:59:02.000Z"
+  },
+  {
+    "templateId": "mb2-sets-unknown-solve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read the new Paper 2 parts for 5 seeds per difficulty (20-24). The extended parts reuse the approved Paper 1 template unchanged. (c) 'exactly two' = sum of pair-only regions, B1 ft their x; (d) conditional 'X only given X' with expression ft from their x (S5 + S7). Checked the algebra (pair totals minus 3x) on every sample.",
+    "reviewer": "claude",
+    "at": "2026-12-07T10:59:02.000Z"
+  },
+  {
+    "templateId": "mb2-sets-read-probability",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read the new Paper 2 parts for 5 seeds per difficulty (20-24). The extended parts reuse the approved Paper 1 template unchanged. Medium (d) probability, hard (d) conditional probability, both ft their x via expression follow-through. Checked circle totals and sub-regions on every sample. Fixed in review: single-region explanation read '6 = 6'.",
+    "reviewer": "claude",
+    "at": "2026-12-07T10:59:02.000Z"
+  },
+  {
+    "templateId": "mb2-sets-venn-elements",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read the new Paper 2 parts for 5 seeds per difficulty (20-24). The extended parts reuse the approved Paper 1 template unchanged. Medium (e) 'exactly one set' count ft their diagram; hard (e) number chosen from a set, conditional probability B2/B1. Fixed in review: label 'How many members has X?' now 'How many members does X have?' (also in P1 probability).",
+    "reviewer": "claude",
+    "at": "2026-12-07T10:59:02.000Z"
+  },
+  {
+    "templateId": "mb2-sets-two-set-probability",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read the new Paper 2 parts for 5 seeds per difficulty (20-24). The extended parts reuse the approved Paper 1 template unchanged. (b) n(expr) and (c) probability, ft their Venn diagram; complement and count-only mistakes give targeted feedback. Fixed in review: describe() now says 'outside P' for P', so 'outside P or in Q' can't be misread as 'not (in P or in Q)' (shared helper; P1 explanations change wording only).",
+    "reviewer": "claude",
+    "at": "2026-12-07T10:59:02.000Z"
+  },
+  {
+    "templateId": "mb2-sets-list-count",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read the new Paper 2 parts for 5 seeds per difficulty (20-24). The extended parts reuse the approved Paper 1 template unchanged. New P2 template: list (B1), n( ) (hard M1 A1 with a listing box), then easy probability or largest n(D) with subset conditions (hard adds D ∩ R = ∅), M1 A1 (S1, S2, S8). Fixed in review: (a)/(b) could list exactly the set (c) asks for, giving the answer away (now re-drawn in pick and rejected in accept); hard answers were nearly always 2 and some seeds found no parameters because the letter after Z was invalid (now falls back to S/T/H/K); removed the repeated 'that is 1, 2, ...' from (a).",
+    "reviewer": "claude",
+    "at": "2026-12-07T10:59:02.000Z"
   }
 ]

@@ -130,9 +130,10 @@ export function validatePart(part: MarkablePart): string[] {
       if (!has(m.box)) errors.push(`part ${part.id}: method box ${m.box} doesn't exist`);
       if (m.box === rule.final) errors.push(`part ${part.id}: the final box can't also be a method box`);
       if (!positive(m.marks)) errors.push(`part ${part.id}: method box ${m.box} marks must be a positive whole number`);
+      // Method marks may add up to more than marks − 1 ("B1 for a correct numerator or denominator"):
+      // markPart caps them at marks − 1, so only the final answer earns full marks.
+      else if (m.marks >= rule.marks) errors.push(`part ${part.id}: method box ${m.box} must be worth less than the part's marks`);
     }
-    const methodTotal = method.reduce((a, m) => a + m.marks, 0);
-    if (methodTotal >= rule.marks) errors.push(`part ${part.id}: method marks must add up to less than the part's marks`);
     const used = new Set([rule.final, ...method.map((m) => m.box)]);
     for (const id of ids) if (!used.has(id)) errors.push(`part ${part.id}: box ${id} earns no marks`);
   }

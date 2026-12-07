@@ -196,7 +196,7 @@ export function describe(expr: SetExpr): string {
     case "set":
       return `in ${expr.name}`;
     case "comp":
-      return expr.arg.op === "set" ? `not in ${expr.arg.name}` : `not (${describe(expr.arg)})`;
+      return expr.arg.op === "set" ? `outside ${expr.arg.name}` : `not (${describe(expr.arg)})`;
     case "and":
     case "or": {
       const word = expr.op;

@@ -47,7 +47,7 @@ export default defineTemplate<Params>({
           label: "",
           stem: `A number is chosen at random from ℰ. Find the probability that the number is in \\(${latex(p.expr)}\\).`,
           boxes: [
-            { id: "count", label: `How many members has \\(${latex(p.expr)}\\)? (working)`, answer: numberSpec(k) },
+            { id: "count", label: `How many members does \\(${latex(p.expr)}\\) have? (working)`, answer: numberSpec(k) },
             {
               id: "p",
               label: "Probability",
