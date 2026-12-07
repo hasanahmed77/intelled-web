@@ -505,7 +505,7 @@ Owner: clicks felt slow, and the Admin link only appeared after a reload.
 - Deleted the unused legacy code: set creation and submit actions, attempt and practice forms, old grading and answer matching, confetti.
 - Rehearsal on a copy of production (14 users, 54 old sets, 27 old attempts, 1 worksheet attempt): restored at production's schema, migrated, and every user's XP, level, streaks, badges, challenges, sets, attempts, leaderboard row, stats, notifications and subscriptions were identical before and after. As each real user (RLS), all 14 read exactly their own archive and all 14 direct inserts were refused. The copy was deleted afterwards.
 - Tests: 311 unit ✓ · 33 integration ✓ (4 new archive tests) · 24 e2e ✓ (archive pages and profile, profile Progress level) · lint ✓ · typecheck ✓ · db:reset ✓.
-- Production: migration to push with the owner's go-ahead.
+- Production: migration pushed 2026-12-07 (owner approved).
 - Sprint 7 exit criteria met: migration rehearsal on production data, gamification tests, full regression.
 
 ## Decisions
