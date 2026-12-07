@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Template } from "@/features/content/template";
+import { publishLogSchema, type PublishLogEntry } from "@/features/content/status";
 import { subjectTopicsSchema, type SubjectTopics } from "@/features/content/topics";
 
 function walk(dir: string, match: (file: string) => boolean): string[] {
@@ -49,14 +50,37 @@ export async function loadTemplates(
   return { templates: files.map((f) => f.template), problems };
 }
 
-/** Text of the past question papers in sources/<subject>, if they've been fetched. */
+/**
+ * Text of the past question papers in sources/<subject>, if they've been fetched:
+ * the .txt from `sources:extract` where there is one, else pdftotext on the fly.
+ */
 export function loadPastPaperText(subject: string, root = process.cwd()): string[] | null {
   const dir = join(root, "sources", subject);
   const pdfs = walk(dir, (f) => /_qp\.pdf$/.test(f));
   if (pdfs.length === 0) return null;
   try {
-    return pdfs.map((pdf) => execFileSync("pdftotext", ["-layout", pdf, "-"], { encoding: "utf8" }));
+    return pdfs.map((pdf) => {
+      const txt = pdf.replace(/\.pdf$/, ".txt");
+      if (existsSync(txt) && statSync(txt).mtimeMs >= statSync(pdf).mtimeMs) return readFileSync(txt, "utf8");
+      return execFileSync("pdftotext", ["-layout", pdf, "-"], { encoding: "utf8" });
+    });
   } catch {
     return null; // pdftotext not installed
   }
+}
+
+/** Topics with a pattern catalogue (content/<subject>/analysis/patterns/<topic>.md). */
+export function loadPatternTopics(subject: string, root = process.cwd()): Set<string> {
+  const dir = join(root, "content", subject, "analysis", "patterns");
+  return new Set(walk(dir, (f) => f.endsWith(".md")).map((f) => f.split("/").pop()!.replace(/\.md$/, "")));
+}
+
+export function publishLogPath(subject: string, root = process.cwd()): string {
+  return join(root, "content", subject, "publish-log.json");
+}
+
+/** Publishes to non-local databases (content/<subject>/publish-log.json); empty if none yet. */
+export function loadPublishLog(subject: string, root = process.cwd()): PublishLogEntry[] {
+  const path = publishLogPath(subject, root);
+  return existsSync(path) ? publishLogSchema.parse(JSON.parse(readFileSync(path, "utf8"))) : [];
 }

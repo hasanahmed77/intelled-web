@@ -9,10 +9,12 @@
  * --confirm <host> matching that URL's host.
  */
 import { execSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { checkTemplates } from "@/features/content/check-content";
 import { applyPublish, diffPublish, hasChanges, planPublish, summarizeDiff } from "@/features/content/publish";
-import { loadTemplates, loadTopics } from "./lib/load-content";
+import { worksheetCounts } from "@/features/content/status";
+import { loadPublishLog, loadTemplates, loadTopics, publishLogPath } from "./lib/load-content";
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(name);
@@ -75,6 +77,12 @@ async function main() {
   }
   await applyPublish(client, plan, diff);
   console.log("Published.");
+  if (label !== "local") {
+    // record what's live where, for content:status (commit this file)
+    const log = [...loadPublishLog(subject), { at: new Date().toISOString(), target: label, worksheets: worksheetCounts(plan.worksheets) }];
+    writeFileSync(publishLogPath(subject), `${JSON.stringify(log, null, 2)}\n`);
+    console.log(`Logged in content/${subject}/publish-log.json; commit it.`);
+  }
 }
 
 main().catch((error) => {

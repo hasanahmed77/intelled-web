@@ -17,13 +17,17 @@
     "db:stop": "supabase stop",
     "db:status": "supabase status",
     "sources:fetch": "node scripts/fetch-sources.mjs",
+    "sources:extract": "tsx scripts/extract-sources.ts",
     "lock:refresh": "bash scripts/refresh-lockfile.sh",
     "content:check": "tsx scripts/content-check.ts",
     "test:integration": "vitest run --config vitest.integration.config.mts",
     "content:publish": "tsx scripts/content-publish.ts",
     "content:sample": "tsx scripts/content-sample.ts",
     "content:build": "tsx scripts/content-build.ts",
-    "content:review": "tsx scripts/content-review.ts"
+    "content:review": "tsx scripts/content-review.ts",
+    "content:status": "tsx scripts/content-status.ts",
+    "content:new": "tsx scripts/content-new.ts",
+    "content:pipeline": "tsx scripts/content-pipeline.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",

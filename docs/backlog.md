@@ -282,38 +282,38 @@ Production migration run (baseline marked as applied, new migrations pushed), co
 
 Goal: after the pilot, producing a topic is a short, repeatable sequence of commands and skills, with people only reviewing, not doing manual steps. Everything we do by hand during the pilot gets turned into a script or skill before Sprint 8.
 
-**AU-1 · Subject config** · P0 · S
+**AU-1 · Subject config** · P0 · S · ✅ done 2026-12-07
 As the owner, I want each subject described in one file, so that adding Physics or a new series doesn't need code changes.
 - `content/<subject>/subject.json`: qualification, Pearson code, papers, questions per worksheet per paper, worksheets per difficulty, source locations (paperlords path, Pearson spec URL).
 - Test: schema validation; every script reads its settings from here.
 
-**AU-2 · Source fetch script** · P0 · M
+**AU-2 · Source fetch script** · P0 · M · ✅ done (Sprint 4, `scripts/fetch-sources.mjs`)
 As the content author, I want one command to fetch papers, mark schemes, examiner reports and the specification, so that sources are never gathered by hand.
 - `npm run sources:fetch -- --subject maths-b [--series "May 2026"]`: downloads into `sources/<subject>/<series>/` with consistent file names (e.g. `2026-may_p1_qp.pdf`), skips files already present, writes `manifest.json` (source URL, size, checksum).
 - Test: unit tests for URL building and file naming; a dry-run mode that lists what it would fetch.
 
-**AU-3 · Text extraction** · P0 · S
+**AU-3 · Text extraction** · P0 · S · ✅ done 2026-12-07
 As the content author, I want each PDF turned into text and page images, so that analysis and the similarity check can read them.
 - `npm run sources:extract -- --subject maths-b`: `pdftotext` per file, page images for diagrams, stored next to the PDFs.
 - Test: extraction of a fixture PDF.
 
-**AU-4 · Scaffolding commands** · P0 · S
+**AU-4 · Scaffolding commands** · P0 · S · ✅ done 2026-12-07
 As the content author, I want new topics and templates created from a starter file, so that every one has the same structure.
 - `npm run content:new -- topic|template …` creates the files with all required fields stubbed and the right spec refs pre-filled from `topics.json`.
 
-**AU-5 · Authoring skills for Claude Code** · P0 · M
+**AU-5 · Authoring skills for Claude Code** · P0 · M · ✅ done 2026-12-07
 As the owner, I want the whole question-making process written down as project skills, so that any future session (or person) follows exactly the same steps.
 - `.claude/skills/analyze-topic`: read spec points and extracted past papers for a topic → write the pattern catalogue in the fixed format.
 - `.claude/skills/author-topic`: read the pattern catalogue → write templates covering every pattern at all three difficulties → run `content:check` until clean → hand off to review.
 - `.claude/skills/new-subject`: subject config → fetch → extract → topic lists.
 - Each skill names its inputs, outputs, checks and the point where a person must review. Updated whenever the pilot teaches us something.
 
-**AU-6 · One-command topic pipeline** · P1 · M
+**AU-6 · One-command topic pipeline** · P1 · M · ✅ done 2026-12-07
 As the owner, I want a single command that takes a topic from approved templates to staging, so that publishing never needs manual steps.
-- `npm run content:pipeline -- --subject maths-b --topic sets`: check → build worksheets → publish to staging → run the e2e spot check for that topic.
+- `npm run content:pipeline -- maths-b <paper> <topic>`: check → build worksheets → publish to the local database → run the e2e spot check for that topic. (No staging: production is the staging environment, decision 2026-12-05.)
 - Production publish stays a separate, explicit command.
 
-**AU-7 · Content status report** · P1 · S
+**AU-7 · Content status report** · P1 · S · ✅ done 2026-12-07
 As the owner, I want to see where every topic is, so that I can plan content sprints.
 - `npm run content:status`: per topic, stage (patterns / templates / approved / published), template and worksheet counts, spec points not yet covered.
 
@@ -334,7 +334,8 @@ As the owner, I want to know when a new series is released, so that patterns sta
 | **5** | Sets can be written and reviewed | M-3, M-4 (incl. Venn SVG), V-1, T-1 | Follow-through and Venn marking unit tests (coverage ≥ 95%); Venn SVG snapshot tests; content:check clean for Sets P1 with 10 worksheets per difficulty; review page e2e; all previous suites |
 | **6** | First worksheets in a student's hands | P-1, P-2, P-3, T-2, C-4 (rest), P-4 | Full Playwright flow on production for Sets Paper 1 and Paper 2 (pick, solve incl. Venn input, results); all previous suites |
 | **7** ✅ | Ready to launch | G-1, G-1b, G-2, L-1, R-3 | Migration rehearsal on a copy of production data; gamification unit tests; full regression |
-| **8+** | Content sprints | T-3… (3–5 topics each), L-2 when enough topics are live | Content checks + review sign-off per topic; e2e spot check per published topic |
+| **8** ✅ | Content production automation | AU-1, AU-3, AU-4, AU-5, AU-6, AU-7 (AU-2 already done by `sources:fetch`) | `content:status` lists all 40 topics; `sources:extract` and `content:new` tested; `content:pipeline -- maths-b 1 sets` runs check → build → local publish → e2e spot check; skills written; all previous suites |
+| **9+** | Content sprints | T-3… (3–5 topics each, using the E16 skills), S-4 before the first, L-2 when enough topics are live | Content checks + review sign-off per topic; e2e spot check per published topic |
 
 S-4 (sample questions) and the E16 automation stories are in the backlog but not yet assigned to a sprint; they get pulled in at sprint planning.
 
@@ -507,6 +508,18 @@ Owner: clicks felt slow, and the Admin link only appeared after a reload.
 - Tests: 311 unit ✓ · 33 integration ✓ (4 new archive tests) · 24 e2e ✓ (archive pages and profile, profile Progress level) · lint ✓ · typecheck ✓ · db:reset ✓.
 - Production: migration pushed 2026-12-07 (owner approved).
 - Sprint 7 exit criteria met: migration rehearsal on production data, gamification tests, full regression.
+
+### Sprint 8 — content production automation (2026-12-07)
+Goal met: making a topic is a fixed sequence of skills and commands.
+- **AU-1:** the subject config is `topics.json` (papers, worksheets, spec, topics; already schema-checked) plus `sources.json` (now schema-checked: kinds, series, paper, path naming, unique paths). No separate `subject.json`: it would duplicate both.
+- **AU-2:** already done by `sources:fetch` (Sprint 4).
+- **AU-3:** `sources:extract` (text, `--pages` for page images; skips up-to-date outputs). `content:check` reads the extracted text instead of re-running pdftotext.
+- **AU-4:** `content:new` makes a pattern-catalogue starter (Sets format, spec points filled in) or a draft template stub (id, spec refs, status); never overwrites; a stub fails `content:check` until written.
+- **AU-5:** project skills `analyze-topic`, `author-topic`, `review-topic`, `new-subject` in `.claude/skills/`, written from how Sets was done (incl. the review fixes that recurred).
+- **AU-6:** `content:pipeline` = check → build → local publish → e2e spot check (`tests/e2e/topic-spot-check.spec.ts`; in normal e2e runs it checks every published topic). Strips `PUBLISH_SUPABASE_*` so it can only publish locally. No staging (decision 2026-12-05).
+- **AU-7:** `content:status` per paper/topic: stage, templates, missing difficulties, uncovered spec points, latest production publish from `publish-log.json` (written by `content:publish --apply` to a non-local target; seeded with the Sets publish).
+- Tests: 333 unit ✓ (status, sources, scaffold, pipeline, extract on a fixture PDF) · 25 e2e ✓ (spot check) · content:check 0/0 · lint ✓ · typecheck ✓. `content:pipeline -- maths-b 1 sets` ran end to end.
+- AU-8 (new-series watch, P2) not started.
 
 ## Decisions
 
