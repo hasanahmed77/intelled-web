@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/features/auth/server";
+import { DIFFICULTIES, type Difficulty } from "@/features/content/template";
 import { AttemptResults } from "@/features/worksheets/components/attempt-results";
 import { WorksheetHeader } from "@/features/worksheets/components/worksheet-header";
-import { fetchAnswerKeys, fetchAttempt, fetchProgress, fetchWorksheet } from "@/features/worksheets/data";
-import { attemptPath, topicPath, worksheetPath } from "@/features/worksheets/paths";
+import { fetchAnswerKeys, fetchAttempt, fetchAttemptHistory, fetchProgress, fetchTopicWorksheets, fetchWorksheet } from "@/features/worksheets/data";
+import { attemptPath, DIFFICULTY_LABEL, topicPath, worksheetPath } from "@/features/worksheets/paths";
+import { guidedPath, pathChange, RULES } from "@/features/worksheets/progression";
 import { ViewportSection } from "@/shared/ui/viewport-section";
 
 type Params = Promise<{ attemptId: string }>;
@@ -20,10 +22,18 @@ export default async function AttemptPage({ params }: { params: Params }) {
   if (!worksheet) notFound();
 
   // the student has submitted this worksheet, so the mark scheme can be shown
-  const [keys, progress] = await Promise.all([
+  const [keys, progress, topicWorksheets] = await Promise.all([
     fetchAnswerKeys(worksheet.questions.map((q) => q.id)),
-    fetchProgress(user.id, [worksheetId])
+    fetchProgress(user.id, [worksheetId]),
+    fetchTopicWorksheets(worksheet.subjectId, worksheet.paper, worksheet.topicId)
   ]);
+  // the guided path just before and just after this attempt, and as it stands now
+  const history = await fetchAttemptHistory(user.id, topicWorksheets.map((w) => w.id));
+  const upTo = history.filter((a) => a.submittedAt <= attempt.submittedAt);
+  const before = guidedPath(topicWorksheets, upTo.filter((a) => a.submittedAt < attempt.submittedAt));
+  const change = pathChange(before, guidedPath(topicWorksheets, upTo));
+  const nextSet = guidedPath(topicWorksheets, history).next;
+  const nextSummary = nextSet ? topicWorksheets.find((w) => w.id === nextSet.id) : undefined;
   const p = progress[worksheetId];
   const percent = Math.round((100 * attempt.awarded) / attempt.available);
   const isLatest = p?.latest.id === attempt.id;
@@ -35,8 +45,17 @@ export default async function AttemptPage({ params }: { params: Params }) {
         subjectName={worksheet.subjectName}
         paperName={worksheet.paperName}
         topicLabel={worksheet.topicLabel}
-        title={`Worksheet ${worksheet.number}: results`}
+        title="Results"
       />
+      {change ? (
+        <p className="card border-accent/50 p-5 text-lg" data-testid="path-change">
+          {change === "up"
+            ? `You've moved up to ${DIFFICULTY_LABEL[after(before.level)]}. Guided practice will give you ${DIFFICULTY_LABEL[after(before.level)]} sets now.`
+            : change === "mastered"
+              ? "You've mastered this topic. Keep doing Hard sets now and then to stay sharp."
+              : `Guided practice is moving you back a level to firm things up. ${RULES.UP_STREAK} strong sets in a row and you'll move up again.`}
+        </p>
+      ) : null}
       <div className="card flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
           <p className="text-4xl font-semibold" data-testid="attempt-score">
@@ -54,14 +73,21 @@ export default async function AttemptPage({ params }: { params: Params }) {
         </div>
         <div className="flex flex-wrap gap-2">
           <Link className="button" href={topicPath(worksheet.subjectId, worksheet.paper, worksheet.topicId)}>
-            More worksheets
+            Back to topic
           </Link>
-          <Link className="button button-primary" href={worksheetPath(worksheet.id)}>
+          <Link className="button" href={worksheetPath(worksheet.id)}>
             Try again
           </Link>
+          {nextSummary && nextSummary.id !== worksheet.id ? (
+            <Link className="button button-primary" href={worksheetPath(nextSummary.id)} data-testid="next-set">
+              Next: {DIFFICULTY_LABEL[nextSummary.difficulty]} set {nextSummary.number}
+            </Link>
+          ) : null}
         </div>
       </div>
       <AttemptResults attempt={attempt} questions={worksheet.questions} keys={keys} />
     </ViewportSection>
   );
 }
+
+const after = (level: Difficulty): Difficulty => DIFFICULTIES[Math.min(DIFFICULTIES.indexOf(level) + 1, DIFFICULTIES.length - 1)];

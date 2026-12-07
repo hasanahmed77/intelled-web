@@ -21,9 +21,9 @@ export function WorksheetHeader({
         ← {topicLabel}
       </Link>
       <p className="text-xs uppercase tracking-widest text-muted">
-        {subjectName} · {paperName} · {DIFFICULTY_LABEL[worksheet.difficulty]}
+        {subjectName} · {paperName} · {DIFFICULTY_LABEL[worksheet.difficulty]} · Set {worksheet.number}
       </p>
-      <h1 className="text-3xl font-semibold">{title ?? `${topicLabel}: worksheet ${worksheet.number}`}</h1>
+      <h1 className="text-3xl font-semibold">{title ?? topicLabel}</h1>
     </div>
   );
 }

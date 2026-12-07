@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/features/auth/server";
-import { TopicWorksheets } from "@/features/worksheets/components/topic-worksheets";
-import { fetchCatalogue, fetchProgress, fetchTopicWorksheets } from "@/features/worksheets/data";
+import { ChooseSets } from "@/features/worksheets/components/choose-sets";
+import { GuidedPanel } from "@/features/worksheets/components/guided-panel";
+import { fetchAttemptHistory, fetchCatalogue, fetchProgress, fetchTopicWorksheets } from "@/features/worksheets/data";
 import { cataloguePath, topicPath } from "@/features/worksheets/paths";
+import { guidedPath } from "@/features/worksheets/progression";
 import { ViewportSection } from "@/shared/ui/viewport-section";
 
 type Params = Promise<{ subject: string; paper: string; topic: string }>;
+type SearchParams = Promise<{ mode?: string }>;
 
-export default async function TopicPage({ params }: { params: Params }) {
-  const { subject, paper: paperParam, topic } = await params;
+export default async function TopicPage({ params, searchParams }: { params: Params; searchParams: SearchParams }) {
+  const [{ subject, paper: paperParam, topic }, { mode }] = await Promise.all([params, searchParams]);
   const paper = Number(paperParam);
   const user = await requireUser(topicPath(subject, paper, topic));
   if (!Number.isInteger(paper)) notFound();
@@ -21,7 +24,13 @@ export default async function TopicPage({ params }: { params: Params }) {
   if (!s || !p || !t) notFound();
 
   const worksheets = await fetchTopicWorksheets(subject, paper, topic);
-  const progress = await fetchProgress(user.id, worksheets.map((w) => w.id));
+  const ids = worksheets.map((w) => w.id);
+  const [progress, history] = await Promise.all([fetchProgress(user.id, ids), fetchAttemptHistory(user.id, ids)]);
+  const path = guidedPath(worksheets, history);
+  const choosing = mode === "choose";
+
+  const tab = (active: boolean) =>
+    `rounded-full px-4 py-1.5 text-sm transition ${active ? "bg-white/10 text-white" : "text-muted hover:text-white"}`;
 
   return (
     <ViewportSection innerClassName="space-y-8 pt-6 pb-20">
@@ -34,7 +43,21 @@ export default async function TopicPage({ params }: { params: Params }) {
         </p>
         <h1 className="text-3xl font-semibold">{t.label}</h1>
       </div>
-      <TopicWorksheets worksheets={worksheets} progress={progress} />
+
+      <nav className="inline-flex rounded-full border border-ink-700 p-1" aria-label="Practice mode">
+        <Link href={topicPath(subject, paper, topic)} className={tab(!choosing)} aria-current={choosing ? undefined : "page"}>
+          Guided
+        </Link>
+        <Link href={`${topicPath(subject, paper, topic)}?mode=choose`} className={tab(choosing)} aria-current={choosing ? "page" : undefined}>
+          Choose myself
+        </Link>
+      </nav>
+
+      {choosing ? (
+        <ChooseSets worksheets={worksheets} progress={progress} level={path.level} />
+      ) : (
+        <GuidedPanel path={path} worksheets={worksheets} progress={progress} questionsPerWorksheet={p.questionsPerWorksheet} />
+      )}
     </ViewportSection>
   );
 }

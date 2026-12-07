@@ -87,10 +87,13 @@ for (const paper of [1, 2]) {
     const { error } = await adminClient().from("practice_attempts").delete().eq("user_id", await getTestUserId()).eq("worksheet_id", worksheetId);
     expect(error).toBeNull();
 
-    // pick: catalogue → topic → worksheet
+    // pick: catalogue → topic → Choose myself → worksheet
     await signIn(page);
     await page.locator(`a[href="/practice/topics/maths-b/${paper}/sets"]`).click();
     await expect(page).toHaveURL(new RegExp(`/practice/topics/maths-b/${paper}/sets$`));
+    await expect(page.getByTestId("guided")).toBeVisible();
+    await page.getByRole("link", { name: "Choose myself" }).click();
+    await expect(page).toHaveURL(/\?mode=choose$/);
     await page.getByTestId(`worksheet-${worksheetId}`).click();
     await expect(page).toHaveURL(new RegExp(`/practice/worksheets/${worksheetId}$`));
     await expect(page.getByTestId("question-1")).toBeVisible();
@@ -114,12 +117,53 @@ for (const paper of [1, 2]) {
     await expect(page.getByTestId("best-latest")).toHaveText(`Best ${awarded}/${available} · latest 0/${available} · 2 tries`);
 
     // the topic page shows the progress
-    await page.getByRole("link", { name: "More worksheets" }).click();
-    await expect(page.getByTestId(`worksheet-${worksheetId}`)).toContainText("2 tries");
+    await page.getByRole("link", { name: "Back to topic" }).click();
+    await page.getByRole("link", { name: "Choose myself" }).click();
+    await expect(page.getByTestId(`worksheet-${worksheetId}`)).toHaveAttribute("data-tries", "2");
 
     expect(pageErrors.filter((e) => /hydrat|cannot be a descendant|cannot contain a nested/i.test(e))).toEqual([]);
   });
 }
+
+test("guided practice starts on Easy, moves up after 3 strong sets and serves Medium", async ({ page }) => {
+  const admin = adminClient();
+  const userId = await getTestUserId();
+  // a clean slate on Paper 2 Sets, then three first tries at 80% on Easy
+  const { data: sheets, error } = await admin
+    .from("practice_worksheets")
+    .select("id, difficulty, number, marks")
+    .like("id", "maths-b-p2-sets-%")
+    .eq("active", true)
+    .order("number");
+  expect(error).toBeNull();
+  const ids = sheets!.map((w) => w.id as string);
+  expect((await admin.from("practice_attempts").delete().eq("user_id", userId).in("worksheet_id", ids)).error).toBeNull();
+
+  await signIn(page, "/practice/topics/maths-b/2/sets");
+  await expect(page.getByTestId("guided-level")).toHaveText("Easy");
+  await expect(page.getByTestId("guided-start")).toHaveAttribute("href", "/practice/worksheets/maths-b-p2-sets-easy-01");
+
+  const easy = sheets!.filter((w) => w.difficulty === "easy").slice(0, 3);
+  for (const [i, w] of easy.entries()) {
+    const { error: insertError } = await admin.from("practice_attempts").insert({
+      user_id: userId,
+      worksheet_id: w.id,
+      responses: {},
+      result: { questions: [] },
+      question_hashes: {},
+      awarded: Math.ceil(0.8 * w.marks),
+      available: w.marks,
+      submitted_at: new Date(Date.now() - (3 - i) * 60_000).toISOString()
+    });
+    expect(insertError).toBeNull();
+  }
+  await page.reload();
+  await expect(page.getByTestId("guided-level")).toHaveText("Medium");
+  await expect(page.getByTestId("guided-start")).toHaveAttribute("href", "/practice/worksheets/maths-b-p2-sets-medium-01");
+
+  await page.goto("/practice");
+  await expect(page.locator('a[href="/practice/topics/maths-b/2/sets"]').getByTestId("topic-level")).toHaveText("Medium");
+});
 
 test("a worksheet page doesn't send the mark scheme to students", async ({ page }) => {
   await signIn(page);

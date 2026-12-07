@@ -3,6 +3,7 @@ import "server-only";
 import { cache } from "react";
 import type { Difficulty } from "@/features/content/template";
 import type { KeyedQuestion } from "@/features/worksheets/marking";
+import { guidedPath, type PathAttempt, type PathWorksheet } from "@/features/worksheets/progression";
 import type {
   Attempt,
   AttemptResult,
@@ -250,24 +251,51 @@ export async function fetchAttempt(userId: string, attemptId: string): Promise<A
   };
 }
 
-/** How many distinct worksheets the student has attempted, per "subject/paper/topic". */
-export async function fetchDoneCounts(userId: string): Promise<Record<string, number>> {
+/** The student's attempts on these worksheets, for the guided path (oldest first). */
+export async function fetchAttemptHistory(userId: string, worksheetIds: string[]): Promise<PathAttempt[]> {
+  if (worksheetIds.length === 0) return [];
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from("practice_attempts")
-    .select("worksheet_id, practice_worksheets(subject_id, paper, topic_id)")
-    .eq("user_id", userId);
-  if (error) fail("progress", error);
-  const seen = new Set<string>();
-  const counts: Record<string, number> = {};
-  for (const row of data) {
-    if (seen.has(row.worksheet_id)) continue;
-    seen.add(row.worksheet_id);
-    const raw = row.practice_worksheets as unknown as { subject_id: string; paper: number; topic_id: string } | { subject_id: string; paper: number; topic_id: string }[] | null;
-    const w = Array.isArray(raw) ? raw[0] : raw;
-    if (!w) continue;
+    .select("worksheet_id, awarded, available, submitted_at")
+    .eq("user_id", userId)
+    .in("worksheet_id", worksheetIds)
+    .order("submitted_at");
+  if (error) fail("attempt history", error);
+  return data.map((a) => ({ worksheetId: a.worksheet_id, awarded: a.awarded, available: a.available, submittedAt: a.submitted_at }));
+}
+
+export type TopicStanding = { done: number; level: Difficulty; mastered: boolean; started: boolean };
+
+/** Per "subject/paper/topic": worksheets tried and the guided level, for the catalogue. */
+export async function fetchTopicStandings(userId: string): Promise<Record<string, TopicStanding>> {
+  const supabase = await createSupabaseServerClient();
+  const [worksheets, attempts] = await Promise.all([
+    supabase.from("practice_worksheets").select("id, subject_id, paper, topic_id, difficulty, number").eq("active", true),
+    supabase.from("practice_attempts").select("worksheet_id, awarded, available, submitted_at").eq("user_id", userId)
+  ]);
+  if (worksheets.error) fail("worksheets", worksheets.error);
+  if (attempts.error) fail("progress", attempts.error);
+
+  const topicOf = new Map<string, string>();
+  const sheets = new Map<string, PathWorksheet[]>();
+  for (const w of worksheets.data) {
     const key = `${w.subject_id}/${w.paper}/${w.topic_id}`;
-    counts[key] = (counts[key] ?? 0) + 1;
+    topicOf.set(w.id, key);
+    sheets.set(key, [...(sheets.get(key) ?? []), { id: w.id, difficulty: w.difficulty as Difficulty, number: w.number }]);
   }
-  return counts;
+  const history = new Map<string, PathAttempt[]>();
+  for (const a of attempts.data) {
+    const key = topicOf.get(a.worksheet_id);
+    if (!key) continue;
+    history.set(key, [...(history.get(key) ?? []), { worksheetId: a.worksheet_id, awarded: a.awarded, available: a.available, submittedAt: a.submitted_at }]);
+  }
+
+  const standings: Record<string, TopicStanding> = {};
+  for (const [key, list] of sheets) {
+    const tried = history.get(key) ?? [];
+    const path = guidedPath(list, tried);
+    standings[key] = { done: new Set(tried.map((a) => a.worksheetId)).size, level: path.level, mastered: path.mastered, started: tried.length > 0 };
+  }
+  return standings;
 }

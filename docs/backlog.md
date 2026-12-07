@@ -242,8 +242,17 @@ Same for Paper 2: 30 worksheets × 5 questions.
 
 ### E11 Progress, mastery and gamification
 
-**G-1 · Topic mastery and next step** · P1 · M
-As a student, I want to see my mastery per topic and a suggested next worksheet or difficulty, so that I know what to do next.
+**G-1 · Guided path per topic** · P1 · M
+As a student, I want the app to pick my next worksheet from how I've done, so that I move from Easy to Hard at the right pace and reach mastery.
+- Rules (owner, 2026-12-07, "thorough"): start at Easy; move up after 3 worksheets in a row at 75%+ at your level; move down after 2 in a row under 40%; Hard is mastered after 3 in a row at 80%+, and Guided keeps serving Hard to maintain it.
+- Only the first try at each worksheet counts (a retry has seen the questions), until every worksheet at that level has been tried; then retries count too, so nobody gets stuck.
+- Next worksheet: the first untried one at your level; when all are tried, the one with the lowest best score.
+- Worked out from the attempts each time (pure function, no stored state), so it's always consistent with the history and unit-testable.
+- Results page says when you've moved up or down and links to the next worksheet.
+
+**G-1b · Topic page with Guided and Choose-myself tabs** · P1 · S
+As a student, I want a clean topic page: a Guided tab (my level, the path, one Start button) and a Choose-myself tab (each difficulty as a row of numbered sets coloured by my best score), so that I can follow the path or pick freely.
+- Catalogue shows my level per topic.
 
 **G-2 · Keep XP, levels, streaks, badges, leaderboard** · P1 · M
 Rewired to new attempts; badges updated for the new structure.
@@ -324,7 +333,7 @@ As the owner, I want to know when a new series is released, so that patterns sta
 | **4** | Content pipeline end to end | C-2, C-3, D-1, D-2, S-3 (pilot topic) | Content checks in CI; RLS + migration integration tests; publish-twice test |
 | **5** | Sets can be written and reviewed | M-3, M-4 (incl. Venn SVG), V-1, T-1 | Follow-through and Venn marking unit tests (coverage ≥ 95%); Venn SVG snapshot tests; content:check clean for Sets P1 with 10 worksheets per difficulty; review page e2e; all previous suites |
 | **6** | First worksheets in a student's hands | P-1, P-2, P-3, T-2, C-4 (rest), P-4 | Full Playwright flow on production for Sets Paper 1 and Paper 2 (pick, solve incl. Venn input, results); all previous suites |
-| **7** | Ready to launch | G-1, G-2, L-1, R-3 | Migration rehearsal on a copy of production data; gamification unit tests; full regression |
+| **7** | Ready to launch | G-1, G-1b, G-2, L-1, R-3 | Migration rehearsal on a copy of production data; gamification unit tests; full regression |
 | **8+** | Content sprints | T-3… (3–5 topics each), L-2 when enough topics are live | Content checks + review sign-off per topic; e2e spot check per published topic |
 
 S-4 (sample questions) and the E16 automation stories are in the backlog but not yet assigned to a sprint; they get pulled in at sprint planning.
@@ -452,6 +461,14 @@ Goal met: first worksheets in a student's hands. P-1, P-2, P-3, P-4, T-2, C-4 on
   - The old "create a curated set" e2e flow was removed: `/practice` no longer links to it. Legacy sets stay viewable until L-1.
   - `npm run test:integration` empties the local `practice_*` tables, so the local catalogue is empty afterwards until `npm run content:publish -- maths-b --apply`.
   - Production's CSP blocks Cloudflare's Web Analytics beacon (console error on every page): turn the beacon off in Cloudflare or allow it in the CSP.
+
+### G-1 and G-1b pulled forward (2026-12-07)
+Owner asked for guided practice and a cleaner topic page straight after Sprint 6 ("worksheet 1, 2, 3 looks ugly"). Both are Sprint 7 stories, so this is the start of Sprint 7, not a new sprint.
+
+- **G-1 guided path:** `guidedPath` (pure) replays the attempts in time order with the agreed "thorough" rules. Results page says when you move up, down or master the topic, and links to the next set.
+- **G-1b topic page:** Guided tab (level, Easy → Medium → Hard → Mastered path, streak towards the next level, one Start button; "Review" with the hardest set once all are tried) and Choose myself tab (one card per difficulty, sets as numbered tiles coloured by best score, legend). Catalogue shows each topic's level. "Worksheet N" is now "Set N".
+- Tests: 305 unit ✓ (13 path rules, 5 status texts) · 21 e2e ✓ (new: guided starts on Easy, moves to Medium after 3 sets at 80%, catalogue shows the level) · lint ✓ · typecheck ✓. Checked by eye at desktop and phone widths.
+- Still to do in Sprint 7: G-2, L-1, R-3.
 
 ## Decisions
 

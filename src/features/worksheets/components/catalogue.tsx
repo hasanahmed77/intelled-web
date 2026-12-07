@@ -1,9 +1,10 @@
 import Link from "next/link";
+import type { TopicStanding } from "@/features/worksheets/data";
+import { DIFFICULTY_LABEL, topicPath } from "@/features/worksheets/paths";
 import type { CatalogueSubject } from "@/features/worksheets/types";
-import { topicPath } from "@/features/worksheets/paths";
 
-/** Subjects → papers → topics. `done` counts worksheets attempted per "subject/paper/topic". */
-export function Catalogue({ subjects, done }: { subjects: CatalogueSubject[]; done: Record<string, number> }) {
+/** Subjects → papers → topics, each with the student's guided level and sets tried. Standings are keyed "subject/paper/topic". */
+export function Catalogue({ subjects, standings }: { subjects: CatalogueSubject[]; standings: Record<string, TopicStanding> }) {
   if (subjects.length === 0) {
     return <p className="text-muted">No worksheets are published yet. Check back soon.</p>;
   }
@@ -22,11 +23,11 @@ export function Catalogue({ subjects, done }: { subjects: CatalogueSubject[]; do
               <div key={paper.paper} className="card space-y-3 p-5">
                 <div className="flex items-baseline justify-between">
                   <h3 className="text-lg font-semibold">{paper.name}</h3>
-                  <span className="text-xs text-muted">{paper.questionsPerWorksheet} questions per worksheet</span>
+                  <span className="text-xs text-muted">{paper.questionsPerWorksheet} questions per set</span>
                 </div>
                 <ul className="divide-y divide-ink-800">
                   {paper.topics.map((topic) => {
-                    const count = done[`${subject.id}/${paper.paper}/${topic.id}`] ?? 0;
+                    const standing = standings[`${subject.id}/${paper.paper}/${topic.id}`];
                     return (
                       <li key={topic.id}>
                         <Link
@@ -34,8 +35,19 @@ export function Catalogue({ subjects, done }: { subjects: CatalogueSubject[]; do
                           className="flex items-center justify-between gap-4 py-3 hover:text-accent"
                         >
                           <span>{topic.label}</span>
-                          <span className="shrink-0 text-xs text-muted">
-                            {count} of {topic.worksheets} done
+                          <span className="flex shrink-0 items-center gap-3 text-xs text-muted">
+                            {standing?.started ? (
+                              <>
+                                <span>
+                                  {standing.done} of {topic.worksheets} tried
+                                </span>
+                                <span className="rounded-full border border-accent/40 px-2 py-0.5 text-accent" data-testid="topic-level">
+                                  {standing.mastered ? "Mastered" : DIFFICULTY_LABEL[standing.level]}
+                                </span>
+                              </>
+                            ) : (
+                              <span>Not started</span>
+                            )}
                           </span>
                         </Link>
                       </li>
