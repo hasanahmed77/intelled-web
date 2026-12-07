@@ -494,7 +494,7 @@ Owner: clicks felt slow, and the Admin link only appeared after a reload.
 - `rate_limits` table + `hit_rate_limit(key, limit, window_ms)`: one atomic upsert per hit, fixed windows, expired rows swept now and then. Service role only (RLS on, no policies, execute revoked from anon/authenticated).
 - `assertRateLimit` is async and calls it; the three callers (worksheet submit, legacy generate, legacy submit) await it. Limits unchanged. If the database can't be reached the hit is allowed and logged.
 - Tests: 311 unit ✓ (3 new) · 29 integration ✓ (6 new: limit, separate keys, new window, 20 concurrent hits with limit 5 → exactly 5 allowed, bad input, no student/visitor access) · 24 e2e ✓ · lint ✓ · typecheck ✓ · db:reset ✓.
-- Production: migration to push with the owner's go-ahead.
+- Production: migration pushed 2026-12-07 (owner approved).
 - Still to do in Sprint 7: L-1.
 
 ## Decisions
