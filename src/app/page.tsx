@@ -30,7 +30,7 @@ export default function HomePage() {
           />
           <LightRays
             raysOrigin="top-center"
-            raysColor="#ffffff"
+            raysColor="#fcd34d"
             raysSpeed={1}
             lightSpread={0.5}
             rayLength={3}
