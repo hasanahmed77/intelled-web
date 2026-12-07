@@ -32,7 +32,7 @@ const generateStaticSchema = z.object({
 
 export async function generateStaticWorksheetAction(formData: FormData) {
   const user = await requireUser();
-  assertRateLimit({
+  await assertRateLimit({
     key: `static-generate:${user.id}`,
     limit: 12,
     windowMs: 60_000,
@@ -118,7 +118,7 @@ export async function submitAttemptAction(payload: {
   questions: { index: number; userAnswer: string }[];
 }) {
   const user = await requireUser();
-  assertRateLimit({
+  await assertRateLimit({
     key: `submit-attempt:${user.id}`,
     limit: 20,
     windowMs: 60_000,

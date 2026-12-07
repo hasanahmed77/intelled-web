@@ -114,7 +114,7 @@ As a developer, I want all queries inside feature `queries`/`actions` files, so 
 - Direct queries in `navbar-client.tsx` and `app/actions/profile.ts` moved into their features.
 - Large files split: `billing/data.ts` (927 lines), `profile-dashboard.tsx` (763), `navbar-client.tsx` (601).
 
-**R-3 · Persistent rate limiting** · P1 · S
+**R-3 · Persistent rate limiting** · P1 · S · ✅ done 2026-12-07
 As the owner, I want rate limits that hold across server instances, so that they actually limit abuse.
 - Counter stored in Postgres (or Upstash), replacing the in-memory map.
 
@@ -489,6 +489,13 @@ Owner: clicks felt slow, and the Admin link only appeared after a reload.
 - Tests: 308 unit ✓ · 23 integration ✓ (new: 7 trigger tests) · 24 e2e ✓ (XP after first try and retry) · lint ✓ · typecheck ✓ · build ✓ · db:reset ✓.
 - Production: migration pushed 2026-12-07 (owner approved).
 - Still to do in Sprint 7: L-1, R-3.
+
+### R-3 persistent rate limiting (2026-12-07)
+- `rate_limits` table + `hit_rate_limit(key, limit, window_ms)`: one atomic upsert per hit, fixed windows, expired rows swept now and then. Service role only (RLS on, no policies, execute revoked from anon/authenticated).
+- `assertRateLimit` is async and calls it; the three callers (worksheet submit, legacy generate, legacy submit) await it. Limits unchanged. If the database can't be reached the hit is allowed and logged.
+- Tests: 311 unit ✓ (3 new) · 29 integration ✓ (6 new: limit, separate keys, new window, 20 concurrent hits with limit 5 → exactly 5 allowed, bad input, no student/visitor access) · 24 e2e ✓ · lint ✓ · typecheck ✓ · db:reset ✓.
+- Production: migration to push with the owner's go-ahead.
+- Still to do in Sprint 7: L-1.
 
 ## Decisions
 

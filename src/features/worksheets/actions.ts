@@ -32,7 +32,7 @@ export async function submitWorksheetAction(worksheetId: string, rawResponses: u
   const user = await requireUser(worksheetPath(worksheetId));
 
   try {
-    assertRateLimit({
+    await assertRateLimit({
       key: `worksheet-submit:${user.id}`,
       limit: 10,
       windowMs: 60_000,
