@@ -1,8 +1,6 @@
-import type { QuestionGradingMetadata } from "@/features/practice/answer-matching/types";
+// Legacy sets (read-only archive since L-1).
 
 export type Difficulty = "easy" | "medium" | "hard";
-export type DifficultySelection = Difficulty | "auto";
-export type WorksheetLanguage = "english" | "bengali";
 export type WorksheetSource = "ai" | "static";
 
 export type VennDiagramData = {
@@ -42,28 +40,3 @@ export type QuestionDiagram =
       type: "venn3";
       data: VennThreeDiagramData;
     };
-
-export type GeneratedQuestion = {
-  id?: string;
-  prompt: string;
-  answer: string;
-  feedback: string;
-  order: number;
-  grading?: QuestionGradingMetadata;
-};
-
-export type GeneratedWorksheet = {
-  title: string;
-  topic: string;
-  difficulty: Difficulty;
-  language: WorksheetLanguage;
-  source: WorksheetSource;
-  questions: GeneratedQuestion[];
-};
-
-export type StaticQuestionBankItem = {
-  prompt: string;
-  feedback: string;
-  correctAnswer: string;
-  diagram?: QuestionDiagram;
-};

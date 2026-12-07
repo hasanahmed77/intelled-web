@@ -81,26 +81,44 @@ test.describe("practice", () => {
     }
   });
 
-  test("an old unsubmitted AI set opens read-only", async ({ page }) => {
+  test("old sets are a read-only archive, listed on the profile (L-1)", async ({ page }) => {
+    const admin = adminClient();
     const userId = await getTestUserId();
-    const { data, error } = await adminClient()
-      .from("worksheets")
-      .insert({
-        user_id: userId,
-        title: "Old AI set",
-        topic: "fractions",
-        difficulty: "easy",
-        language: "english",
-        source: "ai",
-        questions: [{ id: "q1", prompt: "What is 1/2 + 1/4?", order: 1 }]
-      })
-      .select("id")
-      .single();
+    await admin.from("worksheets").delete().eq("user_id", userId).like("title", "Archive test%");
+    const insertSet = async (title: string, source: "ai" | "static") => {
+      const { data, error } = await admin
+        .from("worksheets")
+        .insert({
+          user_id: userId, title, topic: "fractions", difficulty: "easy", language: "english", source,
+          questions: [{ id: "q1", prompt: "What is 1/2 + 1/4?", order: 1 }]
+        })
+        .select("id")
+        .single();
+      expect(error).toBeNull();
+      return data!.id as string;
+    };
+    const unsubmitted = await insertSet("Archive test unsubmitted", "ai");
+    const submitted = await insertSet("Archive test submitted", "static");
+    const { error } = await admin.from("worksheet_attempts").insert({
+      user_id: userId, worksheet_id: submitted, score: 0, difficulty_used: "easy",
+      answers: [{ index: 1, userAnswer: "1/6", isCorrect: false, feedback: "Add the fractions.", correctAnswer: "3/4" }]
+    });
     expect(error).toBeNull();
 
     await signIn(page);
-    await page.goto(`/practice/${data!.id}`);
-    await expect(page.getByText("AI practice has been retired")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Evaluate" })).toHaveCount(0);
+    await page.goto(`/practice/${unsubmitted}`);
+    await expect(page.getByTestId("archived-notice")).toContainText("can't be submitted");
+    await expect(page.getByRole("button", { name: /submit|evaluate/i })).toHaveCount(0);
+    await expect(page.getByRole("textbox")).toHaveCount(0);
+
+    await page.goto(`/practice/${submitted}`);
+    await expect(page.getByTestId("archived-score")).toHaveText("0%");
+    await expect(page.getByTestId("archived-question")).toContainText("Incorrect");
+    await expect(page.getByTestId("archived-question")).toContainText("Add the fractions.");
+
+    await page.getByRole("link", { name: "← Archived sets" }).click();
+    await expect(page).toHaveURL(/\/profile\?tab=sets$/);
+    await expect(page.getByRole("link", { name: /Archive Test Submitted/i })).toContainText("Submitted");
+    await expect(page.getByRole("link", { name: /Archive Test Unsubmitted/i })).toContainText("Not submitted");
   });
 });

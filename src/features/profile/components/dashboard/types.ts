@@ -16,23 +16,18 @@ export type WorksheetItem = {
   done: boolean;
 };
 
+/** Guided-path standing in one topic the student has started (new worksheets). */
 export type TopicProgressItem = {
-  topicKey: string;
-  displayTopic: string;
-  masteryLevel: "beginner" | "avg" | "great" | "master";
-  recommendedDifficulty: "easy" | "medium" | "hard";
-  totalAttempts: number;
-  mediumHighScoreCount: number;
-  hardHighScoreCount: number;
-  hardPerfectCount: number;
-};
-
-export type SubjectProgressItem = {
-  educationType: string;
-  subject: string;
-  displaySubject: string;
-  masteryLevel: "beginner" | "avg" | "great" | "master";
-  topics: TopicProgressItem[];
+  key: string;
+  href: string;
+  subjectName: string;
+  paperName: string;
+  label: string;
+  level: "easy" | "medium" | "hard";
+  mastered: boolean;
+  /** Worksheets tried / available in the topic. */
+  done: number;
+  total: number;
 };
 
 export type ProfileDashboardProps = {
@@ -41,8 +36,9 @@ export type ProfileDashboardProps = {
   goalText: string;
   // Overview
   average: number;
-  worksheetCount: number;
-  attemptCount: number;
+  /** Scored sets: legacy sets plus first tries of worksheets. */
+  setsCompleted: number;
+  topicsStarted: number;
   currentStreak: number;
   longestStreak: number;
   // Progress
@@ -57,14 +53,13 @@ export type ProfileDashboardProps = {
   challengeDone: number;
   challengeCompleted: boolean;
   challengePct: number;
-  subjectProgress: SubjectProgressItem[];
+  topics: TopicProgressItem[];
   // Badges
   earnedBadges: BadgeItem[];
   lockedBadges: BadgeItem[];
-  // Problem sets
+  // Archived sets (legacy, read-only since L-1)
   worksheets: WorksheetItem[];
   totalWorksheets: number;
-  worksheetLimit: number | null;
   // Subscription
   planId: string;
   planName: string;

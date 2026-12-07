@@ -15,7 +15,6 @@ import { SubscriptionTab } from "@/features/profile/components/dashboard/subscri
 export type {
   BadgeItem,
   ProfileDashboardProps,
-  SubjectProgressItem,
   TopicProgressItem,
   WorksheetItem
 } from "@/features/profile/components/dashboard/types";
@@ -25,7 +24,6 @@ export function ProfileDashboard(props: ProfileDashboardProps) {
   const [tab, setTab] = useState<ProfileTab>(
     (props.initialTab as ProfileTab) ?? "overview"
   );
-  const [openSubjects, setOpenSubjects] = useState<Record<string, boolean>>({});
 
   const switchTab = useCallback(
     (next: ProfileTab) => {
@@ -35,19 +33,11 @@ export function ProfileDashboard(props: ProfileDashboardProps) {
     [router]
   );
 
-  const toggleSubject = useCallback((subjectKey: string) => {
-    setOpenSubjects((current) => ({
-      ...current,
-      [subjectKey]: !(current[subjectKey] ?? false)
-    }));
-  }, []);
-
-
   let content: React.ReactNode;
   if (tab === "overview") {
     content = <OverviewTab props={props} />;
   } else if (tab === "progress") {
-    content = <ProgressTab props={props} openSubjects={openSubjects} toggleSubject={toggleSubject} />;
+    content = <ProgressTab props={props} />;
   } else if (tab === "badges") {
     content = <BadgesTab props={props} />;
   } else if (tab === "sets") {
@@ -55,7 +45,6 @@ export function ProfileDashboard(props: ProfileDashboardProps) {
       <ProblemSetsTab
         initialWorksheets={props.worksheets}
         totalWorksheets={props.totalWorksheets}
-        worksheetLimit={props.worksheetLimit}
       />
     );
   } else {

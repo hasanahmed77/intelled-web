@@ -174,6 +174,10 @@ test("guided practice starts on Easy, moves up after 3 strong sets and serves Me
 
   await page.goto("/practice");
   await expect(page.locator('a[href="/practice/topics/maths-b/2/sets"]').getByTestId("topic-level")).toHaveText("Medium");
+
+  // the profile's Progress tab shows the topic and its level (L-1)
+  await page.goto("/profile?tab=progress");
+  await expect(page.getByTestId("topic-progress").locator('a[href="/practice/topics/maths-b/2/sets"]')).toContainText("Medium");
 });
 
 test("a worksheet page doesn't send the mark scheme to students", async ({ page }) => {

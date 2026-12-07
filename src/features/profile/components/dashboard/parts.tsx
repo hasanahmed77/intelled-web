@@ -1,4 +1,3 @@
-import type { SubjectProgressItem, TopicProgressItem } from "@/features/profile/components/dashboard/types";
 
 export function toTitleCase(value: string) {
   return value.replace(/[A-Za-z0-9/]+/g, (word) => {
@@ -100,41 +99,4 @@ export function CircleProgress({
       </div>
     </div>
   );
-}
-
-
-export const MASTERY_STYLES: Record<SubjectProgressItem["masteryLevel"], string> = {
-  beginner: "border-zinc-700 text-zinc-300",
-  avg: "border-sky-500/40 text-sky-300",
-  great: "border-accent/40 text-accent",
-  master: "border-emerald-500/40 text-emerald-300"
-};
-
-export function toDisplayDifficulty(value: "easy" | "medium" | "hard") {
-  return value.charAt(0).toUpperCase() + value.slice(1);
-}
-
-export function getNextMilestone(topic: TopicProgressItem) {
-  if (topic.masteryLevel === "master") {
-    return "Top level reached.";
-  }
-
-  if (topic.masteryLevel === "great") {
-    const remaining = Math.max(5 - topic.hardPerfectCount, 0);
-    return remaining === 1
-      ? "1 more hard perfect score to reach Master."
-      : `${remaining} more hard perfect scores to reach Master.`;
-  }
-
-  if (topic.masteryLevel === "avg") {
-    const remaining = Math.max(3 - topic.hardHighScoreCount, 0);
-    return remaining === 1
-      ? "1 more hard 90%+ score to reach Great."
-      : `${remaining} more hard 90%+ scores to reach Great.`;
-  }
-
-  const remaining = Math.max(3 - topic.mediumHighScoreCount, 0);
-  return remaining === 1
-    ? "1 more medium 90%+ score to reach Avg."
-    : `${remaining} more medium 90%+ scores to reach Avg.`;
 }

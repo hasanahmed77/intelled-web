@@ -9,19 +9,16 @@ import { SectionHeading, toTitleCase } from "@/features/profile/components/dashb
 export function ProblemSetsTab({
   initialWorksheets,
   totalWorksheets,
-  worksheetLimit,
 }: {
   initialWorksheets: WorksheetItem[];
   totalWorksheets: number;
-  worksheetLimit: number | null;
 }) {
   const [worksheets, setWorksheets] = useState(initialWorksheets);
   const [page, setPage] = useState(1);
   const [isPending, startTransition] = useTransition();
 
-  // Effective ceiling: plan limit (if set) capped by what actually exists in DB
-  const effectiveMax =
-    worksheetLimit !== null ? Math.min(worksheetLimit, totalWorksheets) : totalWorksheets;
+  // archived sets are never trimmed to a plan limit (L-1)
+  const effectiveMax = totalWorksheets;
   const pageSize = 10;
   const totalPages = Math.max(1, Math.ceil(effectiveMax / pageSize));
   const currentPageItems = worksheets.slice((page - 1) * pageSize, page * pageSize);
@@ -69,17 +66,21 @@ export function ProblemSetsTab({
 
   return (
     <div className="space-y-6">
-      <SectionHeading title="Problem Sets" />
+      <div id="archived-sets">
+        <SectionHeading title="Archived sets" />
+      </div>
       {worksheets.length === 0 ? (
         <div className="card p-8 text-center text-sm text-muted">
-          No problem sets yet. Generate your first one from{" "}
+          No archived sets. Sets from before the new worksheets would appear here.{" "}
           <Link href="/practice" className="text-accent underline underline-offset-4">
-            Practice
+            Go to Practice
           </Link>
-          .
         </div>
       ) : (
         <>
+          <p className="text-sm text-muted">
+            Sets from before the new worksheets. They&apos;re kept here to look back on and can&apos;t be submitted.
+          </p>
           <div className="grid gap-4 xl:grid-cols-2">
             {currentPageItems.map((ws) => (
               <Link
@@ -98,7 +99,7 @@ export function ProblemSetsTab({
                         : "border-amber-500/40 text-amber-300"
                     }`}
                   >
-                    {ws.done ? "Complete" : "Incomplete"}
+                    {ws.done ? "Submitted" : "Not submitted"}
                   </span>
                 </div>
                 <div className="mt-4 flex flex-col gap-1 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">

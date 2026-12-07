@@ -259,7 +259,7 @@ Rewired to new attempts; badges updated for the new structure.
 
 ### E12 Existing users and launch
 
-**L-1 · Migrate existing users** · P1 · M
+**L-1 · Migrate existing users** · P1 · M · ✅ done 2026-12-07
 As an existing student, I want to keep my account, XP and streak, so that the change doesn't reset my progress. Old AI/curated attempts archived, not deleted.
 
 **L-2 · Production launch** · P1 · M
@@ -333,7 +333,7 @@ As the owner, I want to know when a new series is released, so that patterns sta
 | **4** | Content pipeline end to end | C-2, C-3, D-1, D-2, S-3 (pilot topic) | Content checks in CI; RLS + migration integration tests; publish-twice test |
 | **5** | Sets can be written and reviewed | M-3, M-4 (incl. Venn SVG), V-1, T-1 | Follow-through and Venn marking unit tests (coverage ≥ 95%); Venn SVG snapshot tests; content:check clean for Sets P1 with 10 worksheets per difficulty; review page e2e; all previous suites |
 | **6** | First worksheets in a student's hands | P-1, P-2, P-3, T-2, C-4 (rest), P-4 | Full Playwright flow on production for Sets Paper 1 and Paper 2 (pick, solve incl. Venn input, results); all previous suites |
-| **7** | Ready to launch | G-1, G-1b, G-2, L-1, R-3 | Migration rehearsal on a copy of production data; gamification unit tests; full regression |
+| **7** ✅ | Ready to launch | G-1, G-1b, G-2, L-1, R-3 | Migration rehearsal on a copy of production data; gamification unit tests; full regression |
 | **8+** | Content sprints | T-3… (3–5 topics each), L-2 when enough topics are live | Content checks + review sign-off per topic; e2e spot check per published topic |
 
 S-4 (sample questions) and the E16 automation stories are in the backlog but not yet assigned to a sprint; they get pulled in at sprint planning.
@@ -496,6 +496,17 @@ Owner: clicks felt slow, and the Admin link only appeared after a reload.
 - Tests: 311 unit ✓ (3 new) · 29 integration ✓ (6 new: limit, separate keys, new window, 20 concurrent hits with limit 5 → exactly 5 allowed, bad input, no student/visitor access) · 24 e2e ✓ · lint ✓ · typecheck ✓ · db:reset ✓.
 - Production: migration pushed 2026-12-07 (owner approved).
 - Still to do in Sprint 7: L-1.
+
+### L-1 existing users and the legacy archive (2026-12-07) · Sprint 7 done
+- Owner decisions: rehearse on a copy of production; unsubmitted old sets become read-only.
+- Nothing is converted or deleted: accounts, XP, levels, streaks, badges and challenges already live where the new flow reads them, and old attempts count in stats through `scored_attempts` (G-2).
+- Migration `l1_archive_legacy_sets`: drops the plan-limit trigger that deleted old sets; students lose insert/update/delete on the legacy tables. This closed two holes: students could insert `worksheet_attempts` rows with any score (earning XP since G-2) and delete their own sets.
+- `/practice/[id]` is a read-only archive page (answers, marks and feedback if submitted). Profile: Progress shows worksheet topics with their guided level; "Problem Sets" is now "Archived sets" (all of them, no plan cap); overview shows sets completed and topics started.
+- Deleted the unused legacy code: set creation and submit actions, attempt and practice forms, old grading and answer matching, confetti.
+- Rehearsal on a copy of production (14 users, 54 old sets, 27 old attempts, 1 worksheet attempt): restored at production's schema, migrated, and every user's XP, level, streaks, badges, challenges, sets, attempts, leaderboard row, stats, notifications and subscriptions were identical before and after. As each real user (RLS), all 14 read exactly their own archive and all 14 direct inserts were refused. The copy was deleted afterwards.
+- Tests: 311 unit ✓ · 33 integration ✓ (4 new archive tests) · 24 e2e ✓ (archive pages and profile, profile Progress level) · lint ✓ · typecheck ✓ · db:reset ✓.
+- Production: migration to push with the owner's go-ahead.
+- Sprint 7 exit criteria met: migration rehearsal on production data, gamification tests, full regression.
 
 ## Decisions
 

@@ -11,8 +11,8 @@ export function OverviewTab({ props }: { props: ProfileDashboardProps }) {
         <p className="mb-3 text-xs uppercase tracking-widest text-muted">Stats</p>
         <div className="grid gap-4 md:grid-cols-3">
           <StatCard label="Average score" value={`${props.average}%`} />
-          <StatCard label="Problem sets generated" value={props.worksheetCount} />
-          <StatCard label="Attempts submitted" value={props.attemptCount} />
+          <StatCard label="Sets completed" value={props.setsCompleted} />
+          <StatCard label="Topics started" value={props.topicsStarted} />
         </div>
       </div>
       <div>

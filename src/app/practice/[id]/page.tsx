@@ -1,16 +1,7 @@
-import { ProblemSetDetailPage } from "@/features/practice/components/problem-set-detail-page";
+import { ArchivedSet } from "@/features/practice/components/archived-set";
 
-export default async function StaticProblemSetDetailPage({
-  params
-}: {
-  params: Promise<{ id: string }>;
-}) {
+/** Legacy sets: a read-only archive since L-1. Old links keep working. */
+export default async function ArchivedSetPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-
-  return (
-    <ProblemSetDetailPage
-      worksheetId={id}
-      redirectBasePath={`/practice/${id}`}
-    />
-  );
+  return <ArchivedSet worksheetId={id} />;
 }

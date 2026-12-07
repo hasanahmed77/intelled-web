@@ -1,11 +1,13 @@
 import { requireUser } from "@/features/auth/server";
 import { getCurrentSubscription, listActivePlans } from "@/features/billing/data";
 import { fetchProfile, fetchUserLearningStats } from "@/features/profile/data";
-import { fetchUserTopicMastery, fetchWorksheets } from "@/features/practice/data";
+import { fetchWorksheets } from "@/features/practice/data";
+import { fetchCatalogue, fetchTopicStandings } from "@/features/worksheets/data";
+import { topicPath } from "@/features/worksheets/paths";
 import { fetchUserBadges, fetchCurrentChallengeProgress } from "@/features/gamification/data";
 import { getLevelInfo, getCurrentWeekChallenge, BADGE_DEFINITIONS } from "@/features/gamification/types";
 import { ProfileDashboard } from "@/features/profile/components/profile-dashboard";
-import type { BadgeItem, SubjectProgressItem, TopicProgressItem, WorksheetItem } from "@/features/profile/components/profile-dashboard";
+import type { BadgeItem, TopicProgressItem, WorksheetItem } from "@/features/profile/components/profile-dashboard";
 import type { BillingPlanId } from "@/features/billing/types";
 
 const VALID_TABS = ["overview", "progress", "badges", "sets", "subscription"] as const;
@@ -27,28 +29,6 @@ function getPlanDisplayName(planId: BillingPlanId, fallbackName?: string | null)
   return PLAN_DISPLAY_NAME[planId] ?? fallbackName?.toUpperCase() ?? "PLAN";
 }
 
-const MASTERY_RANK: Record<string, number> = {
-  beginner: 1,
-  avg: 2,
-  great: 3,
-  master: 4
-};
-
-function toTitleCase(value: string) {
-  return value.replace(/[A-Za-z0-9/]+/g, (word) => {
-    if (word.includes("/")) {
-      return word
-        .split("/")
-        .map((part) =>
-          part.length <= 2 ? part.toUpperCase() : part.charAt(0).toUpperCase() + part.slice(1).toLowerCase()
-        )
-        .join("/");
-    }
-
-    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-  });
-}
-
 export default async function ProfilePage({
   searchParams,
 }: {
@@ -63,14 +43,15 @@ export default async function ProfilePage({
   const user = await requireUser("/profile");
   const fallbackName = (user.email ?? "user").split("@")[0];
 
-  const [{ data: worksheetData, total: totalWorksheets }, billing, plans, profile, learningStats, topicMasteryRows, userBadges, challengeProgress] =
+  const [{ data: worksheetData, total: totalWorksheets }, billing, plans, profile, learningStats, catalogue, standings, userBadges, challengeProgress] =
     await Promise.all([
       fetchWorksheets(user.id, PAGE_SIZE, 0),
       getCurrentSubscription(user.id),
       listActivePlans(),
       fetchProfile(user.id),
       fetchUserLearningStats(user.id),
-      fetchUserTopicMastery(user.id),
+      fetchCatalogue(),
+      fetchTopicStandings(user.id),
       fetchUserBadges(user.id),
       fetchCurrentChallengeProgress(user.id),
     ]);
@@ -81,18 +62,12 @@ export default async function ProfilePage({
     : "Track your learning progress and achievements.";
 
   const average = Math.round(Number(learningStats?.avg_score ?? 0));
-  const attemptCount = learningStats?.attempt_count ?? 0;
+  const setsCompleted = learningStats?.attempt_count ?? 0;
 
   // Billing
   const currentPlanId = (billing.subscription?.plan_id ?? "free") as BillingPlanId;
   const currentPlan =
     plans.find((p) => p.id === currentPlanId) ?? plans.find((p) => p.id === "free") ?? null;
-  const worksheetLimit: number | null =
-    currentPlanId === "free"
-      ? ((currentPlan?.free_static_problem_sets_lifetime_limit ?? 5) +
-          (currentPlan?.free_ai_problem_sets_lifetime_limit ?? 2))
-      : ((currentPlan?.static_problem_sets_per_period ?? 0) +
-          (currentPlan?.ai_problem_sets_per_period ?? 0));
   const freeUsed = billing.usage?.free_static_problem_sets_used_lifetime ?? 0;
   const staticUsed = billing.usage?.period_static_problem_sets_used ?? 0;
   const staticLimit =
@@ -113,14 +88,8 @@ export default async function ProfilePage({
   const earnedBadges: BadgeItem[] = BADGE_DEFINITIONS.filter((b) => earnedIds.has(b.id));
   const lockedBadges: BadgeItem[] = BADGE_DEFINITIONS.filter((b) => !earnedIds.has(b.id));
 
-  // Worksheets — cap initial batch to plan limit
-  const cappedData = worksheetLimit !== null
-    ? worksheetData.slice(0, worksheetLimit)
-    : worksheetData;
-  const visibleWorksheetCount =
-    worksheetLimit !== null ? Math.min(totalWorksheets, worksheetLimit) : totalWorksheets;
-
-  const worksheetItems: WorksheetItem[] = cappedData.map((w) => ({
+  // Archived (legacy) sets: all of them, never trimmed to a plan limit
+  const worksheetItems: WorksheetItem[] = worksheetData.map((w) => ({
     id: w.id,
     title: w.title,
     difficulty: w.difficulty,
@@ -129,56 +98,27 @@ export default async function ProfilePage({
     done: w.done ?? false,
   }));
 
-  const subjectProgressMap = new Map<
-    string,
-    SubjectProgressItem & { totalRank: number; topicCount: number }
-  >();
-  for (const row of topicMasteryRows) {
-    const subjectKey = `${row.education_type}::${row.subject}`;
-    const topicItem: TopicProgressItem = {
-      topicKey: row.topic_key,
-      displayTopic: row.topic_label,
-      masteryLevel: row.mastery_level,
-      recommendedDifficulty: row.recommended_difficulty,
-      totalAttempts: row.total_attempts,
-      mediumHighScoreCount: row.medium_90_plus_count,
-      hardHighScoreCount: row.hard_90_plus_count,
-      hardPerfectCount: row.hard_100_count
-    };
-
-    const existing = subjectProgressMap.get(subjectKey);
-    if (existing) {
-      existing.topics.push(topicItem);
-      existing.totalRank += MASTERY_RANK[row.mastery_level] ?? row.mastery_rank;
-      existing.topicCount += 1;
-    } else {
-      subjectProgressMap.set(subjectKey, {
-        educationType: row.education_type,
-        subject: row.subject,
-        displaySubject: toTitleCase(row.subject),
-        masteryLevel: row.mastery_level,
-        topics: [topicItem],
-        totalRank: MASTERY_RANK[row.mastery_level] ?? row.mastery_rank,
-        topicCount: 1
-      });
-    }
-  }
-
-  const subjectProgress = [...subjectProgressMap.values()]
-    .map((entry) => {
-      const averageRank = Math.max(1, Math.floor(entry.totalRank / Math.max(entry.topicCount, 1)));
-      const masteryLevel: SubjectProgressItem["masteryLevel"] =
-        averageRank >= 4 ? "master" : averageRank >= 3 ? "great" : averageRank >= 2 ? "avg" : "beginner";
-
-      return {
-        educationType: entry.educationType,
-        subject: entry.subject,
-        displaySubject: entry.displaySubject,
-        masteryLevel,
-      topics: entry.topics.sort((a, b) => a.displayTopic.localeCompare(b.displayTopic))
-      };
-    })
-    .sort((a, b) => a.educationType.localeCompare(b.educationType) || a.displaySubject.localeCompare(b.displaySubject));
+  // Topics started in the new worksheets, in catalogue order
+  const topics: TopicProgressItem[] = catalogue.flatMap((subject) =>
+    subject.papers.flatMap((paper) =>
+      paper.topics.flatMap((topic) => {
+        const key = `${subject.id}/${paper.paper}/${topic.id}`;
+        const standing = standings[key];
+        if (!standing?.started) return [];
+        return [{
+          key,
+          href: topicPath(subject.id, paper.paper, topic.id),
+          subjectName: subject.name,
+          paperName: paper.name,
+          label: topic.label,
+          level: standing.level,
+          mastered: standing.mastered,
+          done: standing.done,
+          total: topic.worksheets
+        }];
+      })
+    )
+  );
 
   return (
     <ProfileDashboard
@@ -186,8 +126,8 @@ export default async function ProfilePage({
       displayName={displayName}
       goalText={goalText}
       average={average}
-      worksheetCount={visibleWorksheetCount}
-      attemptCount={attemptCount}
+      setsCompleted={setsCompleted}
+      topicsStarted={topics.length}
       currentStreak={profile?.current_streak ?? 0}
       longestStreak={profile?.longest_streak ?? 0}
       totalXp={totalXp}
@@ -201,12 +141,11 @@ export default async function ProfilePage({
       challengeDone={challengeDone}
       challengeCompleted={challengeCompleted}
       challengePct={challengePct}
-      subjectProgress={subjectProgress}
+      topics={topics}
       earnedBadges={earnedBadges}
       lockedBadges={lockedBadges}
       worksheets={worksheetItems}
       totalWorksheets={totalWorksheets}
-      worksheetLimit={worksheetLimit}
       planId={currentPlanId}
       planName={getPlanDisplayName(currentPlanId, currentPlan?.name)}
       planStatus={billing.subscription?.status ?? "active"}

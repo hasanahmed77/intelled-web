@@ -8,7 +8,6 @@ import { CATALOGUE_TAG } from "@/features/worksheets/data";
 export async function refreshPracticeCatalogAction() {
   await requireAdminUser("/admin/payments");
 
-  revalidateTag("static-question-bank-options", "max");
   revalidateTag(CATALOGUE_TAG, "max");
   revalidatePath("/practice");
 

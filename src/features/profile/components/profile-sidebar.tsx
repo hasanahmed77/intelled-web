@@ -4,7 +4,7 @@ const NAV_ITEMS = [
   { tab: "overview",     label: "Overview",     icon: "◈" },
   { tab: "progress",     label: "Progress",     icon: "⬆" },
   { tab: "badges",       label: "Badges",       icon: "✦" },
-  { tab: "sets",         label: "Problem Sets", icon: "≡" },
+  { tab: "sets",         label: "Archived sets", icon: "≡" },
   { tab: "subscription", label: "Subscription", icon: "◇" },
 ] as const;
 

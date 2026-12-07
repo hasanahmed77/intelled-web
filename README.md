@@ -3,7 +3,7 @@
 Practice-problem web app for O Level students, built with Next.js and Supabase. Students pick a subject and topic, get a problem set from our question bank, submit it once, and receive a score with per-question feedback. There is no AI at runtime: questions are written ahead of time and marked by code.
 
 - **Practice** (`/practice`): Pearson Edexcel IGCSE Maths B worksheets by paper → topic → difficulty, generated from reviewed question templates and published to the `practice_*` tables. Marked on the server by the marking engine (mark-scheme points, follow-through, Venn diagrams); answer keys never reach the browser. Students can retry; best and latest scores are kept.
-- The older curated sets (`static_question_sets`) are still viewable at `/practice/[id]` until they are retired (backlog L-1).
+- Sets from before the restructure (AI and curated) are a read-only archive: `/practice/[id]`, listed on the profile under Archived sets.
 - AI practice has been retired. Old `/ai-practice` links redirect to `/practice`; students' old AI sets stay viewable but can't be submitted.
 
 The project is being restructured around Pearson Edexcel IGCSE papers, starting with Maths B. See [docs/backlog.md](docs/backlog.md).
@@ -55,7 +55,7 @@ CI (`.github/workflows/ci.yml`) runs the no-AI guard, lint, typecheck, unit test
 | `/practice/topics/[subject]/[paper]/[topic]` | Worksheets 1–10 per difficulty, with best and latest scores | Signed in |
 | `/practice/worksheets/[worksheetId]` | Solve a worksheet (draft kept in the browser until submitted) | Signed in |
 | `/practice/attempts/[attemptId]` | Results: marks per part, mark scheme, explanations, try again | Signed in (own attempts only) |
-| `/practice/[id]` | Legacy curated set (until L-1) | Signed in |
+| `/practice/[id]` | Archived legacy set (read-only) | Signed in |
 | `/profile` | Dashboard: progress, topic mastery, streak, badges, past attempts, subscription | Signed in |
 | `/leaderboard` | Top 10 by attempts, then average score | Public |
 | `/pricing` | Plans | Public |
@@ -68,24 +68,11 @@ Old routes: `/practice-static` and `/ai-practice` redirect to `/practice`; `/ai-
 
 ## How it works
 
-### Generating a set
-Server actions in `src/features/practice/actions.ts`:
+### Worksheets
+Students pick a worksheet (or follow the guided path), answer in the browser and submit. `submitWorksheetAction` (`src/features/worksheets/actions.ts`) rate-limits the request (Postgres counter), marks it on the server with the marking engine against the answer keys, stores the attempt and redirects to `/practice/attempts/[id]`. Retries are allowed. Database triggers then update the streak, XP, level, badges, weekly challenge, stats and leaderboard, and notifications are created for level-ups and new badges.
 
-1. Rate-limit the request (in-memory, per server instance).
-2. Validate input with Zod.
-3. Consume one credit for the set type (`consume_worksheet_credit` in Postgres).
-4. Pick the next variant from the question bank for that topic and difficulty.
-5. Save it. If anything fails after the credit was taken, the credit is refunded.
-
-### Difficulty
-Users can choose easy, medium, hard or **auto**. Auto is per topic, from `user_topic_mastery.recommended_difficulty` (defaults to easy). It rises and falls with recent results on that topic.
-
-### Grading
-Each set can be submitted once.
-
-Each answer is compared to the stored key, both as text and with the equivalence checks in `src/features/practice/answer-matching/`. A wrong answer shows the stored correct answer and feedback. This is temporary until the new marking engine (backlog M-1, M-2).
-
-After grading, the attempt is saved, triggers update stats, mastery and the leaderboard, and notifications are created for level-ups and new badges.
+### Legacy sets
+Sets from before the restructure stay in `worksheets` / `worksheet_attempts` as a read-only archive (L-1). Their attempts still count in stats and on the leaderboard.
 
 ### Gamification
 XP and 9 levels, badges, weekly challenges, daily streaks (time zone from `NEXT_PUBLIC_APP_TIME_ZONE`, default UTC), a leaderboard and in-app notifications. Definitions are in `src/features/gamification/types.ts`.
@@ -139,7 +126,7 @@ src/features/content/       Topic lists and question template format
 src/features/gamification/  XP, levels, badges, challenges, streaks, leaderboard
 src/features/marking/       Marking engine: answer types, part marking, feedback (pure, no DB)
 src/features/notifications/ In-app notifications and payment emails
-src/features/practice/      Legacy curated sets: question bank, set creation, grading (until L-1)
+src/features/practice/      Legacy sets archive (read-only)
 src/features/worksheets/    Worksheet flow: catalogue, answer inputs, server marking, attempts
 src/features/profile/       Profile dashboard and data
 src/shared/layout/          Navbar and footer
