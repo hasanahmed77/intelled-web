@@ -66,6 +66,12 @@ async function fillAnswers(page: Page, questions: Awaited<ReturnType<typeof work
   return filled;
 }
 
+async function totalXp(): Promise<number> {
+  const { data, error } = await adminClient().from("profiles").select("total_xp").eq("id", await getTestUserId()).single();
+  expect(error).toBeNull();
+  return data!.total_xp as number;
+}
+
 /** Submits, confirming if some boxes are blank, and waits for the results page. */
 async function submit(page: Page) {
   await page.getByRole("button", { name: "Submit for marking" }).click();
@@ -100,6 +106,7 @@ for (const paper of [1, 2]) {
 
     // solve: correct answers in the Venn regions and plain boxes, the rest blank
     const filled = await fillAnswers(page, questions);
+    const xpBefore = await totalXp();
     await submit(page);
 
     // results: the boxes we answered are marked correct, with mark schemes to open
@@ -108,6 +115,8 @@ for (const paper of [1, 2]) {
     expect(awarded).toBeLessThanOrEqual(available);
     expect(await page.locator('[data-testid="box-result"][data-correct="true"]').count()).toBeGreaterThanOrEqual(filled);
     await expect(page.getByText("Mark scheme and explanation").first()).toBeVisible();
+    // a first try earns 10 XP + 1 per 10% (G-2)
+    expect(await totalXp()).toBe(xpBefore + 10 + Math.floor((100 * awarded) / available / 10));
 
     // try again with everything blank: best stays, latest drops
     await page.getByRole("link", { name: "Try again" }).click();
@@ -115,6 +124,8 @@ for (const paper of [1, 2]) {
     await submit(page);
     await expect(page.getByTestId("attempt-score")).toHaveText(`0/${available}`);
     await expect(page.getByTestId("best-latest")).toHaveText(`Best ${awarded}/${available} · latest 0/${available} · 2 tries`);
+    // a worse retry earns nothing
+    expect(await totalXp()).toBe(xpBefore + 10 + Math.floor((100 * awarded) / available / 10));
 
     // the topic page shows the progress
     await page.getByRole("link", { name: "Back to topic" }).click();

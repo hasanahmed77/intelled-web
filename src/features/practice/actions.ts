@@ -5,9 +5,8 @@ import { z } from "zod";
 import { requireUser } from "@/features/auth/server";
 import { consumeWorksheetCredit, refundWorksheetCredit } from "@/features/billing/data";
 import type { QuestionGradingMetadata } from "@/features/practice/answer-matching/types";
-import { fetchUserBadges } from "@/features/gamification/data";
-import { createNotificationsForAttempt } from "@/features/notifications/data";
-import { fetchProfile } from "@/features/profile/data";
+import { fetchGamificationSnapshot } from "@/features/gamification/data";
+import { notifyAttemptChanges } from "@/features/notifications/data";
 import { assertRateLimit } from "@/shared/lib/rate-limit";
 import {
   getMaxTotalAnswerCharacters,
@@ -18,7 +17,6 @@ import {
   createStaticWorksheetFromBank,
   createAttempt,
   fetchAttemptByWorksheet,
-  fetchAttempts,
   fetchWorksheetAnswerKey,
   fetchWorksheetWithQuestions,
   getStaticTopicDifficulty
@@ -234,11 +232,8 @@ export async function submitAttemptAction(payload: {
   const correctCount = graded.filter((item) => item.isCorrect).length;
   const score = Math.round((correctCount / graded.length) * 100);
 
-  const [beforeProfile, beforeAttempts, beforeBadges] = await Promise.all([
-    fetchProfile(user.id),
-    fetchAttempts(user.id),
-    fetchUserBadges(user.id)
-  ]);
+  // fresh reads (not request-cached) so the after-snapshot sees what the triggers awarded
+  const before = await fetchGamificationSnapshot(user.id);
 
   const result = await createAttempt({
     userId: user.id,
@@ -255,21 +250,7 @@ export async function submitAttemptAction(payload: {
     }))
   });
 
-  const [afterProfile, afterAttempts, afterBadges] = await Promise.all([
-    fetchProfile(user.id),
-    fetchAttempts(user.id),
-    fetchUserBadges(user.id)
-  ]);
-
-  await createNotificationsForAttempt({
-    userId: user.id,
-    beforeAttempts,
-    afterAttempts,
-    beforeLevel: beforeProfile?.level ?? 1,
-    afterLevel: afterProfile?.level ?? 1,
-    beforeBadgeIds: beforeBadges.map((badge) => badge.badge_id),
-    afterBadgeIds: afterBadges.map((badge) => badge.badge_id)
-  });
+  await notifyAttemptChanges(user.id, before, await fetchGamificationSnapshot(user.id));
 
   revalidateTag("leaderboard", "max");
 

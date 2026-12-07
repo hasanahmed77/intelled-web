@@ -254,7 +254,7 @@ As a student, I want the app to pick my next worksheet from how I've done, so th
 As a student, I want a clean topic page: a Guided tab (my level, the path, one Start button) and a Choose-myself tab (each difficulty as a row of numbered sets coloured by my best score), so that I can follow the path or pick freely.
 - Catalogue shows my level per topic.
 
-**G-2 · Keep XP, levels, streaks, badges, leaderboard** · P1 · M
+**G-2 · Keep XP, levels, streaks, badges, leaderboard** · P1 · M · ✅ done 2026-12-07
 Rewired to new attempts; badges updated for the new structure.
 
 ### E12 Existing users and launch
@@ -456,7 +456,7 @@ Goal met: first worksheets in a student's hands. P-1, P-2, P-3, P-4, T-2, C-4 on
   - The new practice pages sat under the fixed navbar (owner, on production); they now use `ViewportSection` like the other pages.
 - Tests: 287 unit ✓ (marking coverage ≥ 95%) · 16 integration ✓ · 20 e2e ✓ (new: Sets P1 and P2 pick → Venn input → results → retry; mark scheme not sent to students) · content:check 0/0 ✓ · lint ✓ (1 existing warning) · typecheck ✓ · build ✓.
 - Not done / follow-ups:
-  - New attempts don't charge credits (E14 open decision) and don't feed XP, streaks or mastery yet (G-2).
+  - New attempts don't charge credits (E14 open decision) and didn't feed XP or streaks until G-2 (done 2026-12-07).
   - Probability answers accept fractions and decimals, not percentages.
   - The old "create a curated set" e2e flow was removed: `/practice` no longer links to it. Legacy sets stay viewable until L-1.
   - `npm run test:integration` empties the local `practice_*` tables, so the local catalogue is empty afterwards until `npm run content:publish -- maths-b --apply`.
@@ -479,6 +479,16 @@ Owner: clicks felt slow, and the Admin link only appeared after a reload.
 - **Admin link:** the root layout isn't re-rendered on client navigation, so after signing in it kept the signed-out navbar. The navbar now refreshes the layout when the browser's user differs from the one it was rendered for. New e2e test (failed before the fix).
 - Trade-off: a session revoked elsewhere stays valid until its access token expires (1 hour).
 - Tests: 305 unit ✓ · 16 integration ✓ · 23 e2e ✓ · lint ✓ · typecheck ✓ · build ✓.
+
+### G-2 gamification for worksheets (2026-12-07)
+- Worksheet attempts now run the same database rules as legacy sets (streak, XP, level, badges, weekly challenge, leaderboard, learning stats). One shared function `apply_attempt_gamification`; counts read the `scored_attempts` view.
+- Anti-farming: only a worksheet's first try is a scored set; a retry earns XP only for improvement (1 XP per 10 points over the best try), no score badges; every attempt keeps the streak.
+- New badges: Explorer (3 topics), Moving Up (guided level up), Topic Master (guided mastery).
+- Fixed: level-up and badge notifications never fired for legacy sets (the after-snapshot came from a request cache). Both flows now use fresh snapshots.
+- Existing worksheet attempts: stats and leaderboard recomputed by the migration; XP and badges start from the next attempt.
+- Tests: 308 unit ✓ · 23 integration ✓ (new: 7 trigger tests) · 24 e2e ✓ (XP after first try and retry) · lint ✓ · typecheck ✓ · build ✓ · db:reset ✓.
+- Production: the migration still has to be pushed (`supabase db push`), with the owner's go-ahead.
+- Still to do in Sprint 7: L-1, R-3.
 
 ## Decisions
 

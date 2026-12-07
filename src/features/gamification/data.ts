@@ -1,6 +1,8 @@
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { createSupabaseServerClient } from "@/shared/supabase/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { createSupabaseAdminClient } from "@/shared/supabase/admin";
 import { createSupabasePublicServerClient } from "@/shared/supabase/public-server";
 import { calculateStreakStats } from "@/features/gamification/streaks";
 
@@ -86,18 +88,53 @@ export const fetchCurrentChallengeProgress = cache(
   }
 );
 
-/** Current daily streak, computed from the user's attempt dates. */
+/**
+ * When the student practised: legacy attempts and every worksheet attempt (retries
+ * count as practice). Newest first, as `{ created_at }` rows for `calculateStreakStats`.
+ */
+export async function fetchActivityDates(client: SupabaseClient, userId: string): Promise<Array<{ created_at: string }>> {
+  const [legacy, worksheets] = await Promise.all([
+    client.from("worksheet_attempts").select("created_at").eq("user_id", userId),
+    client.from("practice_attempts").select("submitted_at").eq("user_id", userId)
+  ]);
+  if (legacy.error) throw new Error(legacy.error.message);
+  if (worksheets.error) throw new Error(worksheets.error.message);
+  return [
+    ...(legacy.data ?? []).map((a) => ({ created_at: a.created_at as string })),
+    ...(worksheets.data ?? []).map((a) => ({ created_at: a.submitted_at as string }))
+  ].sort((a, b) => b.created_at.localeCompare(a.created_at));
+}
+
+/** Current daily streak, computed from the user's practice dates. */
 export async function fetchCurrentStreak(userId: string): Promise<number> {
   const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase
-    .from("worksheet_attempts")
-    .select("created_at")
-    .eq("user_id", userId)
-    .order("created_at", { ascending: false });
+  return calculateStreakStats(await fetchActivityDates(supabase, userId)).currentStreak;
+}
 
-  if (error) {
-    throw new Error(error.message);
-  }
+export type GamificationSnapshot = { level: number; badgeIds: string[]; activity: Array<{ created_at: string }> };
 
-  return calculateStreakStats(data ?? []).currentStreak;
+/**
+ * Level, badges and practice dates, read fresh (not request-cached), so a snapshot
+ * before and after an attempt shows what the database triggers just awarded.
+ */
+export async function fetchGamificationSnapshot(userId: string): Promise<GamificationSnapshot> {
+  const admin = createSupabaseAdminClient();
+  const [profile, badges, activity] = await Promise.all([
+    admin.from("profiles").select("level").eq("id", userId).maybeSingle(),
+    admin.from("user_badges").select("badge_id").eq("user_id", userId),
+    fetchActivityDates(admin, userId)
+  ]);
+  if (profile.error) throw new Error(profile.error.message);
+  if (badges.error) throw new Error(badges.error.message);
+  return { level: profile.data?.level ?? 1, badgeIds: (badges.data ?? []).map((b) => b.badge_id as string), activity };
+}
+
+/** Awards badges decided in code (e.g. guided-path milestones); already-held badges are ignored. */
+export async function awardBadges(userId: string, badgeIds: string[]): Promise<void> {
+  if (badgeIds.length === 0) return;
+  const admin = createSupabaseAdminClient();
+  const { error } = await admin
+    .from("user_badges")
+    .upsert(badgeIds.map((badge_id) => ({ user_id: userId, badge_id })), { onConflict: "user_id,badge_id", ignoreDuplicates: true });
+  if (error) throw new Error(error.message);
 }

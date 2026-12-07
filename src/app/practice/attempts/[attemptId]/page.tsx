@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/features/auth/server";
 import { DIFFICULTIES, type Difficulty } from "@/features/content/template";
 import { AttemptResults } from "@/features/worksheets/components/attempt-results";
+import { StreakRefresh } from "@/features/gamification/components/streak-refresh";
 import { WorksheetHeader } from "@/features/worksheets/components/worksheet-header";
 import { fetchAnswerKeys, fetchAttempt, fetchAttemptHistory, fetchProgress, fetchTopicWorksheets, fetchWorksheet } from "@/features/worksheets/data";
 import { attemptPath, DIFFICULTY_LABEL, topicPath, worksheetPath } from "@/features/worksheets/paths";
@@ -41,6 +42,7 @@ export default async function AttemptPage({ params }: { params: Params }) {
 
   return (
     <ViewportSection innerClassName="space-y-8 pt-6 pb-20">
+      <StreakRefresh />
       <WorksheetHeader
         worksheet={worksheet}
         subjectName={worksheet.subjectName}

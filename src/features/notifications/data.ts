@@ -4,6 +4,7 @@ import { createSupabaseAdminClient } from "@/shared/supabase/admin";
 import { createSupabaseServerClient } from "@/shared/supabase/server";
 import { BADGE_DEFINITIONS, LEVELS } from "@/features/gamification/types";
 import { calculateStreakStats } from "@/features/gamification/streaks";
+import { fetchActivityDates, type GamificationSnapshot } from "@/features/gamification/data";
 
 export type UserNotification = {
   id: string;
@@ -113,6 +114,19 @@ function getMostRecentStreakLength(attempts: AttemptLike[]) {
   };
 }
 
+/** Notifications for what an attempt changed, from fresh snapshots taken before and after it. */
+export async function notifyAttemptChanges(userId: string, before: GamificationSnapshot, after: GamificationSnapshot) {
+  await createNotificationsForAttempt({
+    userId,
+    beforeAttempts: before.activity,
+    afterAttempts: after.activity,
+    beforeLevel: before.level,
+    afterLevel: after.level,
+    beforeBadgeIds: before.badgeIds,
+    afterBadgeIds: after.badgeIds
+  });
+}
+
 export async function createNotificationsForAttempt(params: {
   userId: string;
   beforeAttempts: AttemptLike[];
@@ -166,15 +180,7 @@ export async function createNotificationsForAttempt(params: {
 
 export async function ensureStreakLossNotification(userId: string) {
   const supabase = createSupabaseAdminClient();
-  const { data: attempts, error: attemptsError } = await supabase
-    .from("worksheet_attempts")
-    .select("created_at")
-    .eq("user_id", userId)
-    .order("created_at", { ascending: false });
-
-  if (attemptsError) {
-    throw new Error(attemptsError.message);
-  }
+  const attempts = await fetchActivityDates(supabase, userId);
 
   const stats = calculateStreakStats((attempts ?? []) as AttemptLike[]);
   const { lastActivityDate, mostRecentStreak } = getMostRecentStreakLength((attempts ?? []) as AttemptLike[]);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Difficulty } from "@/features/content/template";
-import { guidedPath, pathChange, RULES, type PathAttempt, type PathWorksheet } from "./progression";
+import { guidedPath, guidedPathBadges, pathChange, RULES, type PathAttempt, type PathWorksheet } from "./progression";
 
 const sheets: PathWorksheet[] = (["easy", "medium", "hard"] as Difficulty[]).flatMap((d) =>
   Array.from({ length: 4 }, (_, i) => ({ id: `${d}-${i + 1}`, difficulty: d, number: i + 1 }))
@@ -113,3 +113,24 @@ describe("pathChange", () => {
 function shift(n: number) {
   return (a: PathAttempt): PathAttempt => ({ ...a, submittedAt: new Date(Date.parse(a.submittedAt) + n * 60_000).toISOString() });
 }
+
+describe("guidedPathBadges", () => {
+  const [a, b, c, d] = history(["easy-1", 80], ["easy-2", 80], ["easy-3", 80], ["easy-4", 30]);
+
+  it("gives Moving Up for the attempt that moves the student up", () => {
+    expect(guidedPathBadges(sheets, [a, b], c)).toEqual(["moving_up"]);
+  });
+
+  it("gives nothing when the level doesn't change, or goes down", () => {
+    expect(guidedPathBadges(sheets, [a], b)).toEqual([]);
+    expect(guidedPathBadges(sheets, [], d)).toEqual([]);
+  });
+
+  it("gives Topic Master for the attempt that masters Hard", () => {
+    const easy = history(["easy-1", 90], ["easy-2", 90], ["easy-3", 90]);
+    const medium = history(["medium-1", 90], ["medium-2", 90], ["medium-3", 90]);
+    const hard = history(["hard-1", 90], ["hard-2", 90], ["hard-3", 90]);
+    const steps = [...easy, ...medium, ...hard].map((x, i) => ({ ...x, submittedAt: new Date(Date.UTC(2026, 11, 7, 10, i)).toISOString() }));
+    expect(guidedPathBadges(sheets, steps.slice(0, 8), steps[8])).toEqual(["topic_master"]);
+  });
+});

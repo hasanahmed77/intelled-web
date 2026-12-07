@@ -1,10 +1,21 @@
 "use server";
 
+import { revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/features/auth/server";
-import { fetchAnswerKeys, fetchQuestionHashes, fetchWorksheet, insertAttempt } from "@/features/worksheets/data";
+import { awardBadges, fetchGamificationSnapshot, type GamificationSnapshot } from "@/features/gamification/data";
+import { notifyAttemptChanges } from "@/features/notifications/data";
+import {
+  fetchAnswerKeys,
+  fetchAttemptHistory,
+  fetchQuestionHashes,
+  fetchTopicWorksheets,
+  fetchWorksheet,
+  insertAttempt
+} from "@/features/worksheets/data";
 import { markWorksheet, responsesSchema } from "@/features/worksheets/marking";
 import { attemptPath, worksheetPath } from "@/features/worksheets/paths";
+import { guidedPathBadges, type PathAttempt, type PathWorksheet } from "@/features/worksheets/progression";
 import { assertRateLimit } from "@/shared/lib/rate-limit";
 
 /** Returned only when the attempt wasn't stored; on success the action redirects to the results. */
@@ -38,9 +49,15 @@ export async function submitWorksheetAction(worksheetId: string, rawResponses: u
   if (!worksheet) return { ok: false, error: "This worksheet isn't available any more." };
 
   const questionIds = worksheet.questions.map((q) => q.id);
-  const [keys, questionHashes] = await Promise.all([fetchAnswerKeys(questionIds), fetchQuestionHashes(questionIds)]);
+  // the guided path and gamification state before this attempt, read alongside the keys
+  const [keys, questionHashes, before] = await Promise.all([
+    fetchAnswerKeys(questionIds),
+    fetchQuestionHashes(questionIds),
+    readBefore(user.id, worksheet)
+  ]);
   const marked = markWorksheet(keys, parsed.data);
 
+  // XP, streak, set badges, challenges and stats are applied by database triggers on insert
   const attemptId = await insertAttempt({
     userId: user.id,
     worksheetId,
@@ -50,5 +67,36 @@ export async function submitWorksheetAction(worksheetId: string, rawResponses: u
     awarded: marked.awarded,
     available: marked.available
   });
+
+  // The attempt is stored; nothing after this may stop the student seeing their results.
+  if (before) {
+    try {
+      const attempt: PathAttempt = { worksheetId, awarded: marked.awarded, available: marked.available, submittedAt: new Date().toISOString() };
+      await awardBadges(user.id, guidedPathBadges(before.topicWorksheets, before.history, attempt));
+      await notifyAttemptChanges(user.id, before.snapshot, await fetchGamificationSnapshot(user.id));
+    } catch (error) {
+      console.error("worksheet gamification follow-up failed", error);
+    }
+  }
+  revalidateTag("leaderboard", "max");
   redirect(attemptPath(attemptId));
+}
+
+type Before = { snapshot: GamificationSnapshot; topicWorksheets: PathWorksheet[]; history: PathAttempt[] };
+
+async function readBefore(
+  userId: string,
+  worksheet: { subjectId: string; paper: number; topicId: string }
+): Promise<Before | null> {
+  try {
+    const [snapshot, topicWorksheets] = await Promise.all([
+      fetchGamificationSnapshot(userId),
+      fetchTopicWorksheets(worksheet.subjectId, worksheet.paper, worksheet.topicId)
+    ]);
+    const history = await fetchAttemptHistory(userId, topicWorksheets.map((w) => w.id));
+    return { snapshot, topicWorksheets, history };
+  } catch (error) {
+    console.error("couldn't read gamification state before an attempt", error);
+    return null;
+  }
 }

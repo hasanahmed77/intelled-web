@@ -118,3 +118,11 @@ export function pathChange(before: GuidedPath, after: GuidedPath): "up" | "down"
   if (after.mastered && !before.mastered) return "mastered";
   return null;
 }
+
+/** Badges for guided-path milestones an attempt reaches: moving up a level, or mastering the topic. */
+export function guidedPathBadges(worksheets: PathWorksheet[], history: PathAttempt[], attempt: PathAttempt): string[] {
+  const change = pathChange(guidedPath(worksheets, history), guidedPath(worksheets, [...history, attempt]));
+  if (change === "up") return ["moving_up"];
+  if (change === "mastered") return ["topic_master"];
+  return [];
+}
