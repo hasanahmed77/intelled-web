@@ -4,6 +4,7 @@ import { requireUser } from "@/features/auth/server";
 import { TopicWorksheets } from "@/features/worksheets/components/topic-worksheets";
 import { fetchCatalogue, fetchProgress, fetchTopicWorksheets } from "@/features/worksheets/data";
 import { cataloguePath, topicPath } from "@/features/worksheets/paths";
+import { ViewportSection } from "@/shared/ui/viewport-section";
 
 type Params = Promise<{ subject: string; paper: string; topic: string }>;
 
@@ -23,7 +24,7 @@ export default async function TopicPage({ params }: { params: Params }) {
   const progress = await fetchProgress(user.id, worksheets.map((w) => w.id));
 
   return (
-    <div className="space-y-8 py-10">
+    <ViewportSection innerClassName="space-y-8 pt-6 pb-20">
       <div className="space-y-2">
         <Link href={cataloguePath()} className="text-sm text-muted hover:text-accent">
           ← All topics
@@ -34,6 +35,6 @@ export default async function TopicPage({ params }: { params: Params }) {
         <h1 className="text-3xl font-semibold">{t.label}</h1>
       </div>
       <TopicWorksheets worksheets={worksheets} progress={progress} />
-    </div>
+    </ViewportSection>
   );
 }

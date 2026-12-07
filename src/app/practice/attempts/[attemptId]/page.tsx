@@ -5,6 +5,7 @@ import { AttemptResults } from "@/features/worksheets/components/attempt-results
 import { WorksheetHeader } from "@/features/worksheets/components/worksheet-header";
 import { fetchAnswerKeys, fetchAttempt, fetchProgress, fetchWorksheet } from "@/features/worksheets/data";
 import { attemptPath, topicPath, worksheetPath } from "@/features/worksheets/paths";
+import { ViewportSection } from "@/shared/ui/viewport-section";
 
 type Params = Promise<{ attemptId: string }>;
 
@@ -28,7 +29,7 @@ export default async function AttemptPage({ params }: { params: Params }) {
   const isLatest = p?.latest.id === attempt.id;
 
   return (
-    <div className="space-y-8 py-10">
+    <ViewportSection innerClassName="space-y-8 pt-6 pb-20">
       <WorksheetHeader
         worksheet={worksheet}
         subjectName={worksheet.subjectName}
@@ -61,6 +62,6 @@ export default async function AttemptPage({ params }: { params: Params }) {
         </div>
       </div>
       <AttemptResults attempt={attempt} questions={worksheet.questions} keys={keys} />
-    </div>
+    </ViewportSection>
   );
 }

@@ -5,6 +5,7 @@ import { WorksheetForm } from "@/features/worksheets/components/worksheet-form";
 import { WorksheetHeader } from "@/features/worksheets/components/worksheet-header";
 import { fetchProgress, fetchWorksheet } from "@/features/worksheets/data";
 import { attemptPath, worksheetPath } from "@/features/worksheets/paths";
+import { ViewportSection } from "@/shared/ui/viewport-section";
 
 export default async function WorksheetPage({ params }: { params: Promise<{ worksheetId: string }> }) {
   const { worksheetId } = await params;
@@ -14,7 +15,7 @@ export default async function WorksheetPage({ params }: { params: Promise<{ work
   const progress = (await fetchProgress(user.id, [worksheet.id]))[worksheet.id];
 
   return (
-    <div className="space-y-8 py-10">
+    <ViewportSection innerClassName="space-y-8 pt-6 pb-20">
       <WorksheetHeader worksheet={worksheet} subjectName={worksheet.subjectName} paperName={worksheet.paperName} topicLabel={worksheet.topicLabel} />
       <p className="text-muted">
         {worksheet.questions.length} questions · {worksheet.marks} marks. Answer every part, then submit to see your marks, the mark scheme and worked
@@ -31,6 +32,6 @@ export default async function WorksheetPage({ params }: { params: Promise<{ work
         </p>
       ) : null}
       <WorksheetForm worksheetId={worksheet.id} questions={worksheet.questions} />
-    </div>
+    </ViewportSection>
   );
 }

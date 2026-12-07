@@ -427,8 +427,10 @@ Goal met: Sets can be written and reviewed. M-3, M-4, V-1, T-1 on `main`.
 - Baseline 22 migrations marked as applied; reconcile, user-delete fix and practice schema pushed. Re-dump confirms production matches the migrations (tables differ only in column order); `practice_*` RLS, policies and grants as designed; user-delete fix live.
 - From now on production gets schema changes only through `supabase db push`.
 
-### Sprint 6 — done locally; production check pending (2026-12-07)
-Goal: first worksheets in a student's hands. P-1, P-2, P-3, P-4, T-2, C-4 on `main`. The exit criterion (Playwright on production) needs content published to production first: owner's call.
+### Sprint 6 — done (2026-12-07)
+Goal met: first worksheets in a student's hands. P-1, P-2, P-3, P-4, T-2, C-4 on `main`.
+
+- **Production:** Sets content published to production (owner's go-ahead): 60 worksheets, 450 questions; a second dry run shows nothing pending. The owner ran the flow on intelled.org in Chrome (pick, solve incl. Venn input, results, retry): working. Not automated: the e2e helpers refuse non-local databases, the in-app browser fails the Turnstile check, and the Chrome extension wasn't connected.
 
 - **P-1:** `/practice` is now the catalogue (subject → paper → topic, "n of 10 done"); topic page lists worksheets 1–10 per difficulty with best / latest / not started.
 - **P-2:** answer boxes fit the question: plain text, set keypad (∈ ∉ ⊂ ∩ ∪ ℰ …), MathLive for expressions/equations/inequalities, tuple, matrix, and a Venn input that draws the student's diagram as they type. Draft kept in the browser until submitted; blank boxes need confirming.
@@ -442,11 +444,14 @@ Goal: first worksheets in a student's hands. P-1, P-2, P-3, P-4, T-2, C-4 on `ma
   - Method-mark validation checked the total instead of each box, so "B1 for numerator or denominator" couldn't be written.
   - Review fixes in P2 templates: `list-count` could give away (c) in (a)/(b) and had seeds with no valid question; "6 = 6" in explanations; `P' ∪ Q` described ambiguously (now "outside P or in Q", shared helper).
   - The review-page e2e test assumed no approved templates; it now starts from a draft in its content copy.
+  - The new practice pages sat under the fixed navbar (owner, on production); they now use `ViewportSection` like the other pages.
 - Tests: 287 unit ✓ (marking coverage ≥ 95%) · 16 integration ✓ · 20 e2e ✓ (new: Sets P1 and P2 pick → Venn input → results → retry; mark scheme not sent to students) · content:check 0/0 ✓ · lint ✓ (1 existing warning) · typecheck ✓ · build ✓.
 - Not done / follow-ups:
   - New attempts don't charge credits (E14 open decision) and don't feed XP, streaks or mastery yet (G-2).
   - Probability answers accept fractions and decimals, not percentages.
   - The old "create a curated set" e2e flow was removed: `/practice` no longer links to it. Legacy sets stay viewable until L-1.
+  - `npm run test:integration` empties the local `practice_*` tables, so the local catalogue is empty afterwards until `npm run content:publish -- maths-b --apply`.
+  - Production's CSP blocks Cloudflare's Web Analytics beacon (console error on every page): turn the beacon off in Cloudflare or allow it in the CSP.
 
 ## Decisions
 
