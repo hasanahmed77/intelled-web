@@ -47,7 +47,7 @@ docs/backlog.md             Restructure backlog and sprint plan
 # Key conventions
 
 - DB-facing code lives in feature `data.ts` files. Pages and actions call these helpers, not Supabase directly. Existing exceptions: `src/features/profile/actions.ts` and `src/shared/layout/navbar.tsx` query tables directly, and the auth forms call `supabase.auth`. Don't add more.
-- **Auth is enforced per page/action, not by middleware.** Protected pages call `requireUser("/path")`; admin pages call `requireAdminUser`. Every new protected page or server action must do the same. Admins are the emails in `ADMIN_EMAILS`.
+- **Auth is enforced per page/action, not by middleware.** The root layout's navbar refreshes itself when the browser's signed-in user differs from the one it was rendered for (client-side sign-in/out). Protected pages call `requireUser("/path")`; admin pages call `requireAdminUser`. Every new protected page or server action must do the same. Admins are the emails in `ADMIN_EMAILS`.
 - **Set sizes:** a set has however many questions its bank variant has.
 - **Credits:** every set creation calls `consumeWorksheetCredit(userId, "static")` before doing work and `refundWorksheetCredit` if it fails afterwards. Keep that pairing. The `"ai"` credit kind and AI/hybrid plans still exist in billing until E14.
 - **Attempts:** legacy sets allow one attempt (`submitAttemptAction` rejects a second). Worksheets allow retries: `submitWorksheetAction` marks on the server, inserts the attempt, then `redirect`s to `/practice/attempts/[id]`. Keep results out of the worksheet's own route: Next 16 left navigation from a page into its nested child route uncommitted.
@@ -72,6 +72,8 @@ docs/backlog.md             Restructure backlog and sprint plan
 - `listActivePlans()`: `unstable_cache`, 1 hr, tag `billing-plans`.
 - `listStaticQuestionBankOptions()` (curated catalog): `unstable_cache`, 1 hr, tag `static-question-bank-options`.
 - Leaderboard: `unstable_cache`, 5 min, tag `leaderboard`; revalidated after each submission.
+- Worksheet catalogue (`fetchCatalogue`): `unstable_cache`, 5 min, tag `practice-catalogue` (public data, read with the anon client). After `content:publish` it can be up to 5 minutes stale; the admin catalog refresh revalidates it.
+- `getUser` / `requireUser` (`src/features/auth/server.ts`): `getClaims()` (verifies the JWT locally with the cached JWKS, no Auth round trip), deduped per request with React `cache()`. A session revoked elsewhere stays valid until its access token expires (1 hr).
 - Admins can refresh the catalog and plan caches via `src/features/admin/actions.ts`.
 - `fetchProfile`, `fetchUserLearningStats`, `fetchUserBadges`, `fetchCurrentChallengeProgress` use React `cache()` (per-request dedupe only).
 - Do NOT use the `'use cache'` directive or enable `cacheComponents: true` in next.config.js. It turns on full dynamicIO mode and requires Suspense around every uncached DB call, which is too invasive for this project.

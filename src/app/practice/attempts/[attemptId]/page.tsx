@@ -22,13 +22,14 @@ export default async function AttemptPage({ params }: { params: Params }) {
   if (!worksheet) notFound();
 
   // the student has submitted this worksheet, so the mark scheme can be shown
-  const [keys, progress, topicWorksheets] = await Promise.all([
+  const [keys, progress, [topicWorksheets, history]] = await Promise.all([
     fetchAnswerKeys(worksheet.questions.map((q) => q.id)),
     fetchProgress(user.id, [worksheetId]),
-    fetchTopicWorksheets(worksheet.subjectId, worksheet.paper, worksheet.topicId)
+    fetchTopicWorksheets(worksheet.subjectId, worksheet.paper, worksheet.topicId).then(
+      async (ws) => [ws, await fetchAttemptHistory(user.id, ws.map((w) => w.id))] as const
+    )
   ]);
   // the guided path just before and just after this attempt, and as it stands now
-  const history = await fetchAttemptHistory(user.id, topicWorksheets.map((w) => w.id));
   const upTo = history.filter((a) => a.submittedAt <= attempt.submittedAt);
   const before = guidedPath(topicWorksheets, upTo.filter((a) => a.submittedAt < attempt.submittedAt));
   const change = pathChange(before, guidedPath(topicWorksheets, upTo));

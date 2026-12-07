@@ -22,7 +22,10 @@ export async function middleware(request: NextRequest) {
     }
   );
 
-  await supabase.auth.getUser();
+  // Only keeps the session fresh (refreshes an expired access token and
+  // writes the cookies). Pages and actions do the real check (requireUser).
+  // getClaims verifies locally, so this costs a network call only on refresh.
+  await supabase.auth.getClaims();
 
   return response;
 }

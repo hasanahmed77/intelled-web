@@ -470,6 +470,16 @@ Owner asked for guided practice and a cleaner topic page straight after Sprint 6
 - Tests: 305 unit ✓ (13 path rules, 5 status texts) · 21 e2e ✓ (new: guided starts on Easy, moves to Medium after 3 sets at 80%, catalogue shows the level) · lint ✓ · typecheck ✓. Checked by eye at desktop and phone widths.
 - Still to do in Sprint 7: G-2, L-1, R-3.
 
+### Speed and the Admin link (2026-12-07)
+Owner: clicks felt slow, and the Admin link only appeared after a reload.
+
+- **Region:** Vercel functions ran in Washington (`iad1`) while the database is in Seoul, about 190 ms per query. `vercel.json` now pins functions to Seoul (`icn1`).
+- **Fewer round trips:** auth uses `getClaims()` (local JWT check) once per request instead of `getUser()` three times (middleware, layout, page); the catalogue is cached for 5 minutes; topic and results pages run their queries in parallel.
+- **Instant feedback:** loading skeletons for the catalogue, topic, worksheet and results pages.
+- **Admin link:** the root layout isn't re-rendered on client navigation, so after signing in it kept the signed-out navbar. The navbar now refreshes the layout when the browser's user differs from the one it was rendered for. New e2e test (failed before the fix).
+- Trade-off: a session revoked elsewhere stays valid until its access token expires (1 hour).
+- Tests: 305 unit ✓ · 16 integration ✓ · 23 e2e ✓ · lint ✓ · typecheck ✓ · build ✓.
+
 ## Decisions
 
 - 2026-12-07 · Template approval delegated to Claude (owner: "you approve them"). Claude reviews each template against `docs/content-review.md`, fixes problems, approves only templates that pass, and logs reasons in the review log. The owner can still reject at `/admin/review`.

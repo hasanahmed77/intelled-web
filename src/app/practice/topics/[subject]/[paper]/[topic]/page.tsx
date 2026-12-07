@@ -17,13 +17,13 @@ export default async function TopicPage({ params, searchParams }: { params: Para
   const user = await requireUser(topicPath(subject, paper, topic));
   if (!Number.isInteger(paper)) notFound();
 
-  const catalogue = await fetchCatalogue();
+  // both reads go out together; the worksheets are simply unused if the topic is unknown
+  const [catalogue, worksheets] = await Promise.all([fetchCatalogue(), fetchTopicWorksheets(subject, paper, topic)]);
   const s = catalogue.find((x) => x.id === subject);
   const p = s?.papers.find((x) => x.paper === paper);
   const t = p?.topics.find((x) => x.id === topic);
   if (!s || !p || !t) notFound();
 
-  const worksheets = await fetchTopicWorksheets(subject, paper, topic);
   const ids = worksheets.map((w) => w.id);
   const [progress, history] = await Promise.all([fetchProgress(user.id, ids), fetchAttemptHistory(user.id, ids)]);
   const path = guidedPath(worksheets, history);

@@ -91,7 +91,7 @@ export default async function RootLayout({
         />
         <div className="flex min-h-screen flex-col bg-grid">
           <div className="relative z-10 flex min-h-screen flex-col">
-            <NavbarClient isAdmin={isAdmin} />
+            <NavbarClient isAdmin={isAdmin} renderedFor={user?.email ?? null} />
             <main className="mx-auto w-full max-w-6xl flex-1 px-6 pb-0 pt-0">
               {children}
             </main>

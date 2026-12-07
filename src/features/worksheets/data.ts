@@ -1,5 +1,6 @@
 import "server-only";
 
+import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import type { Difficulty } from "@/features/content/template";
 import type { KeyedQuestion } from "@/features/worksheets/marking";
@@ -15,6 +16,7 @@ import type {
   StudentQuestionContent
 } from "@/features/worksheets/types";
 import { createSupabaseAdminClient } from "@/shared/supabase/admin";
+import { createSupabasePublicServerClient } from "@/shared/supabase/public-server";
 import { createSupabaseServerClient } from "@/shared/supabase/server";
 
 /**
@@ -50,9 +52,15 @@ function fail(what: string, error: { message: string } | null): never {
   throw new Error(`Couldn't load ${what}: ${error?.message ?? "unknown error"}`);
 }
 
-/** Subjects → papers → topics that have at least one active worksheet. */
-export const fetchCatalogue = cache(async (): Promise<CatalogueSubject[]> => {
-  const supabase = await createSupabaseServerClient();
+/** Cache tag for the catalogue; publishing content or the admin refresh revalidates it. */
+export const CATALOGUE_TAG = "practice-catalogue";
+
+/**
+ * Subjects → papers → topics that have at least one active worksheet.
+ * The same for everyone (public RLS), so it's cached across requests for 5 minutes.
+ */
+export const fetchCatalogue = unstable_cache(async (): Promise<CatalogueSubject[]> => {
+  const supabase = createSupabasePublicServerClient();
   const [subjects, papers, topics, worksheets] = await Promise.all([
     supabase.from("practice_subjects").select("id, name, qualification, code, sort_order").order("sort_order"),
     supabase.from("practice_papers").select("subject_id, paper, name, questions_per_worksheet").order("paper"),
@@ -91,7 +99,7 @@ export const fetchCatalogue = cache(async (): Promise<CatalogueSubject[]> => {
         .filter((p) => p.topics.length > 0)
     }))
     .filter((s) => s.papers.length > 0);
-});
+}, ["practice-catalogue"], { revalidate: 300, tags: [CATALOGUE_TAG] });
 
 /** Active worksheets for one topic on one paper, by difficulty then number. */
 export async function fetchTopicWorksheets(subjectId: string, paper: number, topicId: string): Promise<WorksheetSummary[]> {

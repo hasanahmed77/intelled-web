@@ -15,7 +15,12 @@ import {
   practiceTooltip
 } from "@/shared/layout/navbar-parts/parts";
 
-export function NavbarClient({ isAdmin = false }: { isAdmin?: boolean }) {
+/**
+ * `isAdmin` and `renderedFor` come from the root layout, which stays put across client
+ * navigation. After a client-side sign-in or sign-out the browser's user no longer matches
+ * the one the layout was rendered for, so refresh it (and the Admin link) once.
+ */
+export function NavbarClient({ isAdmin = false, renderedFor = null }: { isAdmin?: boolean; renderedFor?: string | null }) {
   const pathname = usePathname();
   const router = useRouter();
   const {
@@ -65,6 +70,13 @@ export function NavbarClient({ isAdmin = false }: { isAdmin?: boolean }) {
   const profileActive = pathname === "/profile";
   const leaderboardActive = pathname === "/leaderboard";
   const adminActive = pathname === "/admin/payments" || pathname.startsWith("/admin/");
+
+  // Re-checked on each navigation too: a refresh started mid-navigation can be dropped.
+  useEffect(() => {
+    if (loading) return;
+    const browserUser = isAuthed ? userEmail.toLowerCase() : null;
+    if (browserUser !== (renderedFor?.toLowerCase() ?? null)) router.refresh();
+  }, [loading, isAuthed, userEmail, renderedFor, pathname, router]);
 
   useEffect(() => {
     if (notificationsOpen) {

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { adminClient, getTestUserId, signIn } from "./helpers";
+import { ADMIN_USER, adminClient, getTestUserId, signIn } from "./helpers";
 
 test.describe("public pages", () => {
   for (const path of ["/", "/pricing", "/leaderboard", "/about", "/contact", "/privacy", "/terms"]) {
@@ -27,6 +27,17 @@ test.describe("protected pages", () => {
   test("practice sends signed-out visitors to sign in", async ({ page }) => {
     await page.goto("/practice");
     await expect(page).toHaveURL(/\/auth\/sign-in/);
+  });
+
+  test("an admin sees the Admin link straight after signing in, without a reload", async ({ page }) => {
+    await signIn(page, "/practice", ADMIN_USER);
+    await expect(page.getByRole("navigation").getByRole("link", { name: "Admin" })).toBeVisible();
+  });
+
+  test("a student doesn't see the Admin link", async ({ page }) => {
+    await signIn(page);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Admin" })).toHaveCount(0);
   });
 
   test("old AI practice links redirect to practice", async ({ page }) => {
