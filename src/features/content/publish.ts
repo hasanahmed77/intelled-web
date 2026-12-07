@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { SET_SYMBOLS } from "@/features/content/keypads";
 import { marksAvailable } from "@/features/marking/mark";
 import type { AnswerSpec } from "@/features/marking/types";
 import type { QuestionContent, Template } from "@/features/content/template";
@@ -14,7 +15,8 @@ import { buildTopicWorksheets, type Worksheet } from "@/features/content/workshe
 
 /** What the answer UI needs to draw a box, without revealing the answer. */
 export type BoxShape =
-  | { type: "number" | "exact" | "expression" | "equation" | "inequality" | "text" | "set" }
+  | { type: "number" | "exact" | "expression" | "equation" | "inequality" | "set" }
+  | { type: "text"; palette?: "sets" }
   | { type: "tuple"; length: number }
   | { type: "matrix"; rows: number; columns: number }
   | { type: "venn"; sets: string[]; layout: string; regions: string[]; entry: "elements" | "counts" };
@@ -26,6 +28,10 @@ export function boxShape(spec: AnswerSpec): BoxShape {
     const regions = Object.keys(spec.regions);
     const entry = regions.every((k) => spec.regions[k].type === "set") ? "elements" : "counts";
     return { type: "venn", sets: spec.sets, layout: spec.layout, regions, entry };
+  }
+  if (spec.type === "text") {
+    // a fixed keypad of set symbols when the answer is one: the same keys whatever the answer
+    return spec.accept.some((a) => SET_SYMBOLS.includes(a)) ? { type: "text", palette: "sets" } : { type: "text" };
   }
   return { type: spec.type };
 }

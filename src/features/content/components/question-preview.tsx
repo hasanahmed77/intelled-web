@@ -1,22 +1,6 @@
 import { MathText } from "@/shared/ui/math-text";
+import { Diagram, QuestionText } from "@/shared/ui/question-text";
 import type { Sample, SampleAnswer } from "@/features/content/review-snapshot";
-
-/** Question text: one block per line (content uses newlines for line breaks). */
-export function QuestionText({ text, className = "" }: { text: string; className?: string }) {
-  const lines = text.split("\n").filter((l) => l.trim());
-  return (
-    <div className={`space-y-1 ${className}`}>
-      {lines.map((line, i) => (
-        <MathText key={i} content={line} />
-      ))}
-    </div>
-  );
-}
-
-/** Diagrams come only from our own renderer (renderVenn), which escapes all text. */
-function Diagram({ svg, alt }: { svg: string; alt: string }) {
-  return <div role="img" aria-label={alt} className="max-w-md text-zinc-200 [&_svg]:h-auto [&_svg]:w-full" dangerouslySetInnerHTML={{ __html: svg }} />;
-}
 
 function Answer({ answer }: { answer: SampleAnswer }) {
   return "diagram" in answer ? <Diagram {...answer.diagram} /> : <MathText content={answer.text} className="font-mono text-sm" />;

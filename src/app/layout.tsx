@@ -86,7 +86,7 @@ export default async function RootLayout({
         />
         <Script
           id="mathlive-lib"
-          src="https://cdn.jsdelivr.net/npm/mathlive"
+          src="https://cdn.jsdelivr.net/npm/mathlive@0.111.4"
           strategy="afterInteractive"
         />
         <div className="flex min-h-screen flex-col bg-grid">

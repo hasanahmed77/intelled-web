@@ -43,6 +43,8 @@ describe("publicContent", () => {
 describe("boxShape", () => {
   it("describes boxes without values", () => {
     expect(boxShape({ type: "number", value: 3 })).toEqual({ type: "number" });
+    expect(boxShape({ type: "text", accept: ["∈", "is a member of"] })).toEqual({ type: "text", palette: "sets" });
+    expect(boxShape({ type: "text", accept: ["north"] })).toEqual({ type: "text" });
     expect(boxShape({ type: "tuple", items: [{ type: "number", value: 1 }, { type: "number", value: 2 }] })).toEqual({
       type: "tuple",
       length: 2

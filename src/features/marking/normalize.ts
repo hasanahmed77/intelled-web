@@ -39,7 +39,10 @@ export function latexToText(input: string): string {
     .replace(/\\div/g, "/")
     .replace(/\\pi/g, "pi")
     .replace(/\\(?:dfrac|tfrac)/g, "\\frac")
-    .replace(/\\(?:,|;|!|quad|qquad| )/g, " ")
+    .replace(/\\(?:,|:|;|!|>|quad|qquad| )/g, " ")
+    .replace(/~/g, " ")
+    // \frac12 and \frac1x: single-character arguments without braces
+    .replace(/\\frac\s*([0-9a-zA-Z])\s*([0-9a-zA-Z])/g, "\\frac{$1}{$2}")
     .replace(/\\(?:le|leq|leqslant)\b/g, "<=")
     .replace(/\\(?:ge|geq|geqslant)\b/g, ">=")
     .replace(/\\(?:lt)\b/g, "<")

@@ -1,0 +1,241 @@
+"use client";
+
+import { createElement, useEffect, useRef, useState } from "react";
+import { renderVenn } from "@/features/content/diagrams/venn";
+import { SET_SYMBOLS } from "@/features/content/keypads";
+import type { AnswerInput, VennLayout } from "@/features/marking/types";
+import { MAX_INPUT_CHARACTERS } from "@/features/worksheets/limits";
+import type { BoxShape } from "@/features/worksheets/types";
+import { regionLabel } from "@/features/worksheets/venn-regions";
+import { Diagram } from "@/shared/ui/question-text";
+
+type InputProps<T extends AnswerInput> = { id: string; value: T | undefined; onChange: (value: T) => void; disabled?: boolean };
+
+const PLACEHOLDER: Partial<Record<BoxShape["type"], string>> = {
+  number: "e.g. 12 or 3.5",
+  exact: "e.g. 3/4 or 2√3",
+  set: "e.g. 2, 5, 7",
+  text: "Your answer"
+};
+
+function TextBox({ id, value, onChange, disabled, placeholder, mono }: InputProps<string> & { placeholder?: string; mono?: boolean }) {
+  return (
+    <input
+      id={id}
+      className={`input ${mono ? "font-mono" : ""}`}
+      value={value ?? ""}
+      maxLength={MAX_INPUT_CHARACTERS}
+      placeholder={placeholder}
+      disabled={disabled}
+      autoComplete="off"
+      spellCheck={false}
+      onChange={(e) => onChange(e.target.value)}
+    />
+  );
+}
+
+/** Text box with a fixed keypad of set symbols. */
+function SymbolBox(props: InputProps<string>) {
+  const ref = useRef<HTMLInputElement>(null);
+  const insert = (symbol: string) => {
+    const el = ref.current;
+    const current = props.value ?? "";
+    const at = el?.selectionStart ?? current.length;
+    const end = el?.selectionEnd ?? at;
+    props.onChange(current.slice(0, at) + symbol + current.slice(end));
+    requestAnimationFrame(() => {
+      el?.focus();
+      el?.setSelectionRange(at + symbol.length, at + symbol.length);
+    });
+  };
+  return (
+    <div className="space-y-2">
+      <input
+        ref={ref}
+        id={props.id}
+        className="input text-lg"
+        value={props.value ?? ""}
+        maxLength={MAX_INPUT_CHARACTERS}
+        disabled={props.disabled}
+        autoComplete="off"
+        onChange={(e) => props.onChange(e.target.value)}
+      />
+      <div className="flex flex-wrap gap-1" role="group" aria-label="Set symbols">
+        {SET_SYMBOLS.map((s) => (
+          <button
+            key={s}
+            type="button"
+            className="h-9 w-9 rounded-lg border border-ink-700 text-lg hover:border-accent disabled:opacity-50"
+            disabled={props.disabled}
+            onClick={() => insert(s)}
+            aria-label={`Insert ${s}`}
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Maths input: MathLive's <math-field> (loaded from the layout) gives LaTeX,
+ * which the marker reads. Falls back to a plain text box until it's loaded.
+ */
+function MathBox({ id, value, onChange, disabled }: InputProps<string>) {
+  const [ready, setReady] = useState(false);
+  const [field, setField] = useState<(HTMLElement & { value: string; setValue: (v: string) => void }) | null>(null);
+
+  useEffect(() => {
+    if (typeof customElements === "undefined") return;
+    let live = true;
+    customElements.whenDefined("math-field").then(() => live && setReady(true));
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!field) return;
+    if (field.value !== (value ?? "")) field.setValue(value ?? "");
+    const handle = () => onChange(field.value);
+    field.addEventListener("input", handle);
+    return () => field.removeEventListener("input", handle);
+  }, [field, value, onChange]);
+
+  if (!ready) return <TextBox id={id} value={value} onChange={onChange} disabled={disabled} placeholder="e.g. 2x + 3" mono />;
+  return createElement("math-field", {
+    ref: setField,
+    id,
+    "aria-label": "Maths answer",
+    "math-virtual-keyboard-policy": "auto",
+    "read-only": disabled ? "" : undefined,
+    class: "input block min-h-[2.75rem] text-lg"
+  });
+}
+
+function TupleBox({ id, value, onChange, disabled, length }: InputProps<string[]> & { length: number }) {
+  const items = value ?? Array.from({ length }, () => "");
+  return (
+    <div className="flex items-center gap-1 text-lg">
+      <span>(</span>
+      {items.map((item, i) => (
+        <span key={i} className="flex items-center gap-1">
+          <input
+            id={i === 0 ? id : undefined}
+            aria-label={`Value ${i + 1}`}
+            className="input w-20 text-center"
+            value={item}
+            maxLength={MAX_INPUT_CHARACTERS}
+            disabled={disabled}
+            onChange={(e) => onChange(items.map((x, j) => (j === i ? e.target.value : x)))}
+          />
+          {i < items.length - 1 ? <span>,</span> : null}
+        </span>
+      ))}
+      <span>)</span>
+    </div>
+  );
+}
+
+function MatrixBox({ id, value, onChange, disabled, rows, columns }: InputProps<string[][]> & { rows: number; columns: number }) {
+  const grid = value ?? Array.from({ length: rows }, () => Array.from({ length: columns }, () => ""));
+  return (
+    <div className="inline-flex items-stretch gap-1">
+      <span className="w-2 rounded-l border-y border-l border-current" />
+      <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+        {grid.flatMap((row, r) =>
+          row.map((cell, c) => (
+            <input
+              key={`${r}-${c}`}
+              id={r === 0 && c === 0 ? id : undefined}
+              aria-label={`Row ${r + 1}, column ${c + 1}`}
+              className="input w-16 text-center"
+              value={cell}
+              maxLength={MAX_INPUT_CHARACTERS}
+              disabled={disabled}
+              onChange={(e) => onChange(grid.map((rr, i) => rr.map((x, j) => (i === r && j === c ? e.target.value : x))))}
+            />
+          ))
+        )}
+      </div>
+      <span className="w-2 rounded-r border-y border-r border-current" />
+    </div>
+  );
+}
+
+/** A Venn diagram to fill in: one box per region, drawn live into the diagram. */
+export function VennBox({
+  id,
+  value,
+  onChange,
+  disabled,
+  shape
+}: InputProps<Record<string, string>> & { shape: Extract<BoxShape, { type: "venn" }> }) {
+  const values = value ?? {};
+  const svg = renderVenn({ sets: shape.sets, layout: shape.layout as VennLayout, values });
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <Diagram svg={svg} alt="Your Venn diagram so far" className="max-w-sm" />
+      <div className="space-y-2">
+        <p className="text-xs text-muted">
+          {shape.entry === "elements"
+            ? "List the members in each region, separated by commas. Leave a region empty if nothing goes there."
+            : "Write the number in each region (an expression in x where needed). Write 0 for an empty region: a blank is marked wrong."}
+        </p>
+        {shape.regions.map((key, i) => (
+          <label key={key} className="grid grid-cols-[9rem_1fr] items-center gap-2 text-sm">
+            <span>{regionLabel(key, shape.sets, shape.layout)}</span>
+            <input
+              id={i === 0 ? id : undefined}
+              className="input"
+              data-region={key}
+              value={values[key] ?? ""}
+              maxLength={MAX_INPUT_CHARACTERS}
+              disabled={disabled}
+              autoComplete="off"
+              onChange={(e) => onChange({ ...values, [key]: e.target.value })}
+            />
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The right input for a box's shape. */
+export function AnswerBoxInput({
+  id,
+  shape,
+  value,
+  onChange,
+  disabled
+}: {
+  id: string;
+  shape: BoxShape;
+  value: AnswerInput | undefined;
+  onChange: (value: AnswerInput) => void;
+  disabled?: boolean;
+}) {
+  const common = { id, onChange, disabled };
+  switch (shape.type) {
+    case "expression":
+    case "equation":
+    case "inequality":
+      return <MathBox {...common} value={value as string | undefined} />;
+    case "text":
+      return shape.palette === "sets" ? (
+        <SymbolBox {...common} value={value as string | undefined} />
+      ) : (
+        <TextBox {...common} value={value as string | undefined} placeholder={PLACEHOLDER.text} />
+      );
+    case "tuple":
+      return <TupleBox {...common} value={value as string[] | undefined} length={shape.length} />;
+    case "matrix":
+      return <MatrixBox {...common} value={value as string[][] | undefined} rows={shape.rows} columns={shape.columns} />;
+    case "venn":
+      return <VennBox {...common} value={value as Record<string, string> | undefined} shape={shape} />;
+    default:
+      return <TextBox {...common} value={value as string | undefined} placeholder={PLACEHOLDER[shape.type]} mono />;
+  }
+}

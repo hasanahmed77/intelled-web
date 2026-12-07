@@ -65,6 +65,10 @@ describe("normalizeExpression", () => {
 describe("latexToText", () => {
   it("maps inequality commands", () => {
     expect(latexToText("x \\le 3")).toBe("x <= 3");
+    // spacing MathLive can emit, and brace-less \frac
+    expect(latexToText("44\\:+\\:x").replace(/\s/g, "")).toBe("44+x");
+    expect(latexToText("a~\\>b").replace(/\s/g, "")).toBe("ab");
+    expect(latexToText("\\frac12")).toBe(latexToText("\\frac{1}{2}"));
     expect(latexToText("x \\geq 3")).toBe("x >= 3");
     expect(latexToText("1 \\lt x \\gt 0")).toBe("1 < x > 0");
   });
