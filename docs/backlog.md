@@ -487,7 +487,7 @@ Owner: clicks felt slow, and the Admin link only appeared after a reload.
 - Fixed: level-up and badge notifications never fired for legacy sets (the after-snapshot came from a request cache). Both flows now use fresh snapshots.
 - Existing worksheet attempts: stats and leaderboard recomputed by the migration; XP and badges start from the next attempt.
 - Tests: 308 unit ✓ · 23 integration ✓ (new: 7 trigger tests) · 24 e2e ✓ (XP after first try and retry) · lint ✓ · typecheck ✓ · build ✓ · db:reset ✓.
-- Production: the migration still has to be pushed (`supabase db push`), with the owner's go-ahead.
+- Production: migration pushed 2026-12-07 (owner approved).
 - Still to do in Sprint 7: L-1, R-3.
 
 ## Decisions
