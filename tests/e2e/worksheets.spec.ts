@@ -173,3 +173,23 @@ test("a worksheet page doesn't send the mark scheme to students", async ({ page 
   // mark-scheme lines start "B1 for", "M1 for", "A1 for"; none may be in the HTML or RSC payload
   expect(await page.content()).not.toMatch(/\b[BMA][12] for\b/);
 });
+
+test("switching between Guided and Choose myself is instant (no server request)", async ({ page }) => {
+  await signIn(page, "/practice/topics/maths-b/1/sets");
+  await expect(page.getByTestId("guided")).toBeVisible();
+  const requests: string[] = [];
+  page.on("request", (r) => requests.push(r.url()));
+
+  await page.getByRole("link", { name: "Choose myself" }).click();
+  await expect(page).toHaveURL(/\?mode=choose$/);
+  await expect(page.getByTestId("guided")).toBeHidden();
+  await page.getByRole("link", { name: "Guided" }).click();
+  await expect(page).toHaveURL(/\/sets$/);
+  await expect(page.getByTestId("guided")).toBeVisible();
+  expect(requests.filter((u) => u.includes("/practice/topics/"))).toEqual([]);
+
+  // a reload keeps the chosen tab
+  await page.getByRole("link", { name: "Choose myself" }).click();
+  await page.reload();
+  await expect(page.getByRole("link", { name: "Choose myself" })).toHaveAttribute("aria-current", "page");
+});

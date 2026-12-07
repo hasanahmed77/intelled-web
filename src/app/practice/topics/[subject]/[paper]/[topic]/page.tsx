@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/features/auth/server";
 import { ChooseSets } from "@/features/worksheets/components/choose-sets";
 import { GuidedPanel } from "@/features/worksheets/components/guided-panel";
+import { ModeTabs } from "@/features/worksheets/components/mode-tabs";
 import { fetchAttemptHistory, fetchCatalogue, fetchProgress, fetchTopicWorksheets } from "@/features/worksheets/data";
 import { cataloguePath, topicPath } from "@/features/worksheets/paths";
 import { guidedPath } from "@/features/worksheets/progression";
@@ -27,11 +28,6 @@ export default async function TopicPage({ params, searchParams }: { params: Para
   const ids = worksheets.map((w) => w.id);
   const [progress, history] = await Promise.all([fetchProgress(user.id, ids), fetchAttemptHistory(user.id, ids)]);
   const path = guidedPath(worksheets, history);
-  const choosing = mode === "choose";
-
-  const tab = (active: boolean) =>
-    `rounded-full px-4 py-1.5 text-sm transition ${active ? "bg-white/10 text-white" : "text-muted hover:text-white"}`;
-
   return (
     <ViewportSection innerClassName="space-y-8 pt-6 pb-20">
       <div className="space-y-2">
@@ -44,20 +40,12 @@ export default async function TopicPage({ params, searchParams }: { params: Para
         <h1 className="text-3xl font-semibold">{t.label}</h1>
       </div>
 
-      <nav className="inline-flex rounded-full border border-ink-700 p-1" aria-label="Practice mode">
-        <Link href={topicPath(subject, paper, topic)} className={tab(!choosing)} aria-current={choosing ? undefined : "page"}>
-          Guided
-        </Link>
-        <Link href={`${topicPath(subject, paper, topic)}?mode=choose`} className={tab(choosing)} aria-current={choosing ? "page" : undefined}>
-          Choose myself
-        </Link>
-      </nav>
-
-      {choosing ? (
-        <ChooseSets worksheets={worksheets} progress={progress} level={path.level} />
-      ) : (
-        <GuidedPanel path={path} worksheets={worksheets} progress={progress} questionsPerWorksheet={p.questionsPerWorksheet} />
-      )}
+      <ModeTabs
+        initial={mode === "choose" ? "choose" : "guided"}
+        basePath={topicPath(subject, paper, topic)}
+        guided={<GuidedPanel path={path} worksheets={worksheets} progress={progress} questionsPerWorksheet={p.questionsPerWorksheet} />}
+        choose={<ChooseSets worksheets={worksheets} progress={progress} level={path.level} />}
+      />
     </ViewportSection>
   );
 }
