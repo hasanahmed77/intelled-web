@@ -292,5 +292,68 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 1-5, 20-24 or 30-34); answers checked by hand. MM7 (May 2025 P2R Q5(a), Nov 2026 P2 Q1(b) structures). Easy/medium hire cost (M1 days cost, M1 all three, A1) and the most km for a budget (rounded down); hard stall profit (M1, A1), smallest number for a profit (B2, rounded up) and the minutes where two plans cost the same (B2) and the cheaper plan (B1). Feedback for a missing component, pence as pounds, a fixed charge counted once for several vehicles, and rounding the wrong way.",
     "reviewer": "claude",
     "at": "2026-12-08T03:37:30.000Z"
+  },
+  {
+    "templateId": "mb1-fractions-percentages-ratio-mixed-numbers",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FP1 without a calculator: add/subtract with one denominator a multiple of the other (2 marks), coprime denominators or multiply (3), subtract with a borrow or divide (3). Working boxes for Pearson's method marks (improper fraction; common denominator or reciprocal); mixed or improper answer accepted in simplest form, unsimplified rejected. Feedback for adding tops and bottoms, the lost borrow, multiplying parts separately, not inverting.",
+    "reviewer": "claude",
+    "at": "2026-12-08T16:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-fractions-percentages-ratio-ratio-share",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FP2: two-part share from a total (2), three-part or from one given share (2), total from a difference (3: M1 parts difference, M1 one part, A1). Shares never a single part, ratios in lowest terms with distinct parts. Feedback for dividing by one part and for another person's share. Fixed in review: a given share of one part ('1 parts').",
+    "reviewer": "claude",
+    "at": "2026-12-08T16:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-fractions-percentages-ratio-linked-ratios",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FP3: combine A:B and B:C in simplest form (2, all three terms needed), an amount from linked ratios with the LCM (May 2025 P1 Q9 / May 2026 P1 Q11 structure, 3), three ratios chained to C:D (Nov 2024 P1 Q12 structure, our own numbers, 3). Fixed while authoring: C:D formula, unsimplified B:D in the mark scheme.",
+    "reviewer": "claude",
+    "at": "2026-12-08T16:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-fractions-percentages-ratio-percent-change",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FP4 with non-calculator numbers: increase/decrease by a percentage (M1 A1), percentage change between two values (M1 A1), percentage profit with cost and takings from parts (M1 cost, M1 takings, A1). Feedback for dividing by the new value, giving 126% for a 26% rise, profit out of takings.",
+    "reviewer": "claude",
+    "at": "2026-12-08T16:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-fractions-percentages-ratio-reverse-percentage",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FP5: sale price to original (friendly percentages), any increase or decrease, and a sale price built from a deposit plus payments (May 2026 P1 Q8 structure, 3 marks). Method box is 1% of the original (the non-calculator route to value ÷ multiplier). Feedback for taking the percentage of the after-value.",
+    "reviewer": "claude",
+    "at": "2026-12-08T16:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-fractions-percentages-ratio-parts-of-a-total",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FP7: a percentage then a ratio of the rest (3), percentage, fraction of the rest, then a ratio (4; Nov 2025 P1 Q20 type, our own contexts), two groups in a ratio with their own percentages as a percentage of the total (4). A working box for every method mark. Feedback for sharing the whole total, a fraction of the whole, averaging percentages.",
+    "reviewer": "claude",
+    "at": "2026-12-08T16:00:00.000Z"
+  },
+  {
+    "templateId": "mb2-fractions-percentages-ratio-business",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FP2 + FP5 + FP4 on Paper 2 (May 2025 P2 Q5 / May 2026 P2R Q1 shape): share a profit (from a total or a difference), cost before a mark-up (hard: tax added on top, two divisions), percentage change in profit to 1 dp / 3 s.f. or percentage profit on a batch with a sale. Prices are whole cents. Feedback for dividing by one part, the mark-up taken off the selling price, adding the two percentages, profit out of takings.",
+    "reviewer": "claude",
+    "at": "2026-12-08T16:00:00.000Z"
+  },
+  {
+    "templateId": "mb2-fractions-percentages-ratio-compound-change",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FP6: compound interest with interest earned (ft their (a)), depreciation over 3-6 years and the overall percentage decrease, and an unknown last-year rate from a value (Nov 2024 P1 Q17 pattern on the calculator paper: M1 M1 M1 A1). Money answers accept exact or year-by-year rounding. Feedback for simple interest, adding the percentages. Fixed in review: hard contexts used fractional counts of fish; now money values.",
+    "reviewer": "claude",
+    "at": "2026-12-08T16:00:00.000Z"
+  },
+  {
+    "templateId": "mb2-fractions-percentages-ratio-groups",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FP7 on Paper 2: a percentage then a ratio of the rest (or a fraction of the rest), then that group as a percentage of the total (ft their (a)); hard (b) groups in a ratio with different percentages, no total given (May 2025 P2R Q5(d) type): M1 a group's fraction, M1 its share, A1. 3 s.f. asked only when the answer needs it. Fixed in review: trivial 1-part shares.",
+    "reviewer": "claude",
+    "at": "2026-12-08T16:00:00.000Z"
   }
 ]
