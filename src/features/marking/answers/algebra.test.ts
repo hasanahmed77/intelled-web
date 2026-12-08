@@ -60,6 +60,30 @@ describe("isSimplified", () => {
   });
 });
 
+describe("single fraction in lowest terms", () => {
+  const spec = (value: string): ExpressionSpec => ({ type: "expression", value, variables: ["x"], form: "fraction" });
+  const ok = { correct: true };
+  const form = { correct: false, reason: "form" };
+
+  it("accepts a fraction with nothing left to cancel, either sign arrangement", () => {
+    expect(checkExpression(spec("(25 - 4x)/14"), "(25-4x)/14")).toEqual(ok);
+    expect(checkExpression(spec("(25 - 4x)/14"), "-(4x-25)/14")).toEqual(ok);
+    expect(checkExpression(spec("2/(x+4)"), "2/(x+4)")).toEqual(ok);
+    expect(checkExpression(spec("(x+2)/(2x+8)"), "(x+2)/(2(x+4))")).toEqual(ok);
+    expect(checkExpression(spec("-(x+2)(2x+1)/((x-1)(x-2))"), "(x+2)(2x+1)/((1-x)(x-2))")).toEqual(ok);
+    expect(checkExpression(spec("x+3"), "x+3")).toEqual(ok);
+  });
+
+  it("rejects a number or a bracket common to the top and bottom, and fractions inside", () => {
+    expect(checkExpression(spec("(25 - 4x)/14"), "(50-8x)/28")).toEqual(form);
+    expect(checkExpression(spec("2/(x+4)"), "(2x+4)/((x+4)(x+2))")).toEqual(form);
+    expect(checkExpression(spec("2/(x+4)"), "(2x+4)/(x^2+6x+8)")).toEqual(form);
+    expect(checkExpression(spec("2/(x+4)"), "1/(x+4) + 1/(x+4)")).toEqual(form);
+    expect(checkExpression(spec("(x+1)/2"), "(x/2+1/2)")).toEqual(form);
+    expect(checkExpression(spec("(x+1)/2"), "(0.5x+0.5)")).toEqual(form);
+  });
+});
+
 describe("checkExpression", () => {
   const spec: ExpressionSpec = { type: "expression", value: "x^2 - x - 2", variables: ["x"] };
 

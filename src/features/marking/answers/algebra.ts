@@ -56,6 +56,58 @@ function integerCoefficients(node: MathNode): number[] | null {
   }
 }
 
+/** Integer coefficients (constant term first) of a polynomial in at most one letter, or null. */
+function polynomialCoefficients(node: MathNode): { coeffs: number[]; variable: string | null } | null {
+  if (symbolsIn(node).size === 0) {
+    const v = evalReal(node, {});
+    return v !== null && Number.isInteger(v) ? { coeffs: [v], variable: null } : null;
+  }
+  if (symbolsIn(node).size !== 1) return null;
+  const coeffs = integerCoefficients(node);
+  return coeffs ? { coeffs, variable: [...symbolsIn(node)][0] } : null;
+}
+
+/** Remainder of p ÷ q (coefficients constant term first), dropping near-zero leading terms. */
+function polyRemainder(p: number[], q: number[]): number[] {
+  const r = [...p];
+  while (r.length >= q.length) {
+    const factor = r[r.length - 1] / q[q.length - 1];
+    for (let i = 0; i < q.length; i++) r[r.length - q.length + i] -= factor * q[i];
+    r.pop();
+    while (r.length && Math.abs(r[r.length - 1]) < 1e-9) r.pop();
+  }
+  return r;
+}
+
+/** Degree of the highest common factor of two polynomials (0 when they only share numbers). */
+function commonFactorDegree(p: number[], q: number[]): number {
+  let [a, b] = [p, q];
+  while (b.length) [a, b] = [b, polyRemainder(a, b)];
+  return a.length - 1;
+}
+
+const isDivide = (n: MathNode) => asOperator(n)?.fn === "divide";
+
+/**
+ * A single fraction in its lowest terms (or no fraction at all): numerator and denominator are
+ * integer polynomials in one letter with no common factor, neither a number (50 − 8x over 28)
+ * nor a bracket ((x + 2) top and bottom), and no fraction inside either.
+ */
+export function isSingleFractionInLowestTerms(node: MathNode): boolean {
+  let n = unwrap(node);
+  const minus = asOperator(n);
+  if (minus?.fn === "unaryMinus") n = unwrap(minus.args[0]);
+  const o = asOperator(n);
+  const [top, bottom] = o?.fn === "divide" ? [o.args[0], o.args[1]] : [n, null];
+  if (some(top, isDivide) || (bottom && some(bottom, isDivide))) return false;
+  const N = polynomialCoefficients(top);
+  const D = bottom ? polynomialCoefficients(bottom) : { coeffs: [1], variable: null };
+  if (!N || !D) return false;
+  if (N.variable && D.variable && N.variable !== D.variable) return false;
+  if ([...N.coeffs, ...D.coeffs].reduce((g, c) => gcd(g, c), 0) !== 1) return false;
+  return commonFactorDegree(N.coeffs, D.coeffs) === 0;
+}
+
 function isPerfectSquare(n: number): boolean {
   if (n < 0) return false;
   const r = Math.round(Math.sqrt(n));
@@ -166,6 +218,8 @@ function meetsForm(node: MathNode, expected: MathNode, form: ExpressionForm, var
       return isSimplified(node, expected);
     case "prime-factors":
       return isPrimePowerProduct(node);
+    case "fraction":
+      return isSingleFractionInLowestTerms(node);
   }
 }
 

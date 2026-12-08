@@ -36,7 +36,7 @@ const expressionSpec = z.object({
   type: z.literal("expression"),
   value: z.string().min(1),
   variables,
-  form: z.enum(["any", "expanded", "factorised", "simplified", "prime-factors"]).optional(),
+  form: z.enum(["any", "expanded", "factorised", "simplified", "prime-factors", "fraction"]).optional(),
   subject: z.string().regex(/^[a-zA-Z]$/, "the subject is a single letter").optional()
 }).strict();
 

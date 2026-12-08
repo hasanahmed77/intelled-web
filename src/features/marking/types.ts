@@ -55,7 +55,8 @@ export type SurdForm = "a+b√c" | "a+√b";
  * "simplified": no more complicated than the expected answer.
  * "prime-factors": a product of primes with any powers, e.g. 2^2 × 3^(x+1) (not 4 × 3^(x+1)).
  */
-export type ExpressionForm = "any" | "expanded" | "factorised" | "simplified" | "prime-factors";
+/** fraction: a single fraction in its lowest terms (one letter): no number or bracket common to the top and bottom. */
+export type ExpressionForm = "any" | "expanded" | "factorised" | "simplified" | "prime-factors" | "fraction";
 
 export type ExpressionSpec = {
   type: "expression";

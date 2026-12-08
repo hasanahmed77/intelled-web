@@ -516,5 +516,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (marking: expression subject) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FC6 (from the specification, Paper 2): given science/mensuration formulae (kinetic energy, cylinder volume, v^2 = u^2 + 2as); easy substitute (M1 box an intermediate value, A1 3 s.f.), medium find a letter that isn't the subject (M1 its square or rearranged value, A1), hard change the subject (M1 A1) then evaluate (B1). Fixed in review: answer labels and explanations read naturally.",
     "reviewer": "claude",
     "at": "2026-12-09T00:14:00.000Z"
+  },
+  {
+    "templateId": "mb1-algebraic-fractions-number-denominators",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (marking: expression form fraction) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. AF1: two fractions with number denominators; easy add (coprime denominators), medium k(x+b)/m minus a fraction, hard denominators sharing a factor. M2 for the combined numerator over the common denominator (any form), A1 single fraction in lowest terms (form fraction). Common error: subtraction sign slip. Fixed in review: wording overlap with a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-09T01:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-algebraic-fractions-simplify",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (marking: expression form fraction) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. AF2 (from the specification): simplify by factorising top and bottom; M1 each factorisation box, A1 lowest terms. Easy quadratic over a(x+p), medium monic over monic (cancel-terms error), hard difference of squares over (ax+p)(x+r). Fixed in review: common factor inside a bracket (gcd(a,p) = 1).",
+    "reviewer": "claude",
+    "at": "2026-12-09T01:01:00.000Z"
+  },
+  {
+    "templateId": "mb1-algebraic-fractions-algebraic-denominators",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (marking: expression form fraction) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. AF3: algebraic denominators; easy and medium M1 common denominator, M1 numerator, A1 (sign-slip common error); hard factorise the quadratic denominator (B1), combine (M1) and cancel to k/(x+q) (A1). Pearson's numbers excluded.",
+    "reviewer": "claude",
+    "at": "2026-12-09T01:02:00.000Z"
+  },
+  {
+    "templateId": "mb1-algebraic-fractions-combine",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (marking: expression form fraction) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. AF4: multiply or divide algebraic fractions (easy M1 A1, medium M1 M1 A1) and the hard combine-then-multiply chain (4 marks: numerator, factorised, A1). Pearson's own numbers excluded. Fixed in review: wording overlap.",
+    "reviewer": "claude",
+    "at": "2026-12-09T01:03:00.000Z"
+  },
+  {
+    "templateId": "mb2-algebraic-fractions-fraction-function",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (marking: expression form fraction) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. AF3 on Paper 2: f(x) as a sum/difference of fractions; easy and medium (a) single fraction M1 A1, (b) evaluate to 3 s.f. B1; hard (a) factorise, combine and cancel to k/(x+q) (B1 M1 A1), (b) solve f(x) = c (M1 A1). Fixed in review: domain removed (hard had no solution in x > 0), wording overlap.",
+    "reviewer": "claude",
+    "at": "2026-12-09T01:04:00.000Z"
+  },
+  {
+    "templateId": "mb2-algebraic-fractions-factorise-simplify",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (marking: expression form fraction) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. AF2/AF4 on Paper 2: (a) factorise a non-monic quadratic (B2), (b) hence simplify over a difference of squares (easy), a product (medium) or a quotient (hard, B1 B1 then M1 A1).",
+    "reviewer": "claude",
+    "at": "2026-12-09T01:05:00.000Z"
   }
 ]
