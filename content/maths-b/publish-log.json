@@ -2,6 +2,19 @@
   {
     "at": "2026-12-07T00:00:00.000Z",
     "target": "production",
-    "worksheets": { "1/sets": 30, "2/sets": 30 }
+    "worksheets": {
+      "1/sets": 30,
+      "2/sets": 30
+    }
+  },
+  {
+    "at": "2026-12-08T02:29:15.850Z",
+    "target": "pplpuevpgehsnwfbadof.supabase.co",
+    "worksheets": {
+      "1/number-and-factors": 30,
+      "1/sets": 30,
+      "2/number-and-factors": 30,
+      "2/sets": 30
+    }
   }
 ]
