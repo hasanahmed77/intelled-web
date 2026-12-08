@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { canonicalAnswer } from "@/features/marking/check";
 import type { AnswerSpec } from "@/features/marking/types";
-import { adminClient, getTestUserId, signIn } from "./helpers";
+import { adminClient, getTestUserId, resetSubmitLimit, signIn } from "./helpers";
 
 type PublicBox = { id: string; shape: { type: string } };
 type PublicPart = { id: string; boxes: PublicBox[] };
@@ -74,6 +74,7 @@ async function totalXp(): Promise<number> {
 
 /** Submits, confirming if some boxes are blank, and waits for the results page. */
 async function submit(page: Page) {
+  await resetSubmitLimit();
   await page.getByRole("button", { name: "Submit for marking" }).click();
   // with blank boxes the form asks first; with none it submits straight away
   const anyway = page.getByRole("button", { name: "Submit anyway" });

@@ -32,6 +32,15 @@ export function adminClient() {
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
+/**
+ * Clears the test user's worksheet-submit counter (10 a minute in production). The suite
+ * submits far more often than a student: the spot check alone submits once per published topic.
+ */
+export async function resetSubmitLimit() {
+  const { error } = await adminClient().from("rate_limits").delete().eq("key", `worksheet-submit:${await getTestUserId()}`);
+  if (error) throw error;
+}
+
 export async function getTestUserId() {
   const { data, error } = await adminClient().auth.admin.listUsers();
   if (error) throw error;

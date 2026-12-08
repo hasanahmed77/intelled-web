@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { adminClient, getTestUserId, signIn } from "./helpers";
+import { adminClient, getTestUserId, resetSubmitLimit, signIn } from "./helpers";
 
 /**
  * Spot check for published topics (AU-6; a content-sprint exit check): for each
@@ -49,6 +49,7 @@ test("published topics: a guided worksheet renders and marks", async ({ page }) 
         await expect(parts.nth(i).locator('input, textarea, math-field, button, select, [role="textbox"]').first()).toBeAttached();
       }
 
+      await resetSubmitLimit();
       await page.getByRole("button", { name: "Submit for marking" }).click();
       await page.getByRole("button", { name: "Submit anyway" }).click();
       await expect(page).toHaveURL(/\/practice\/attempts\/[0-9a-f-]{36}$/);
