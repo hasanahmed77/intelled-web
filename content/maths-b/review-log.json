@@ -558,5 +558,40 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (marking: expression form fraction) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. AF2/AF4 on Paper 2: (a) factorise a non-monic quadratic (B2), (b) hence simplify over a difference of squares (easy), a product (medium) or a quotient (hard, B1 B1 then M1 A1).",
     "reviewer": "claude",
     "at": "2026-12-09T01:05:00.000Z"
+  },
+  {
+    "templateId": "mb1-factor-theorem-quadratic-factor",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/cubics) pass; read samples per difficulty (seeds 1-7, 21-22); answers checked by hand. FT1 'show that' is marked through its working: M1 the value of x substituted (common error: the opposite sign), A1 f of it = 0. FT1 + FT2: (a) show the factor, (b) Q(x) with f(x) = (x - k)Q(x), M1 A1 for the quadratic (expanded). Easy monic, medium leading coefficient 2 or 3, hard factor (ax + b) so the value substituted is a fraction. Fixed in review: wording overlap with past papers (reworded).",
+    "reviewer": "claude",
+    "at": "2026-12-09T02:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-factor-theorem-factorise-cubic",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/cubics) pass; read samples per difficulty (seeds 1-7, 21-22); answers checked by hand. FT1 'show that' is marked through its working: M1 the value of x substituted (common error: the opposite sign), A1 f of it = 0. FT1 + FT3: (a) show the factor, (b) factorise completely: M2 the quadratic factor (working box), M1 A1 the three brackets (form factorised); common error a bracket with a fraction, e.g. (x + 3/2), losing the factor. Pearson's cubics excluded. Fixed in review: wording overlap.",
+    "reviewer": "claude",
+    "at": "2026-12-09T02:01:00.000Z"
+  },
+  {
+    "templateId": "mb1-factor-theorem-unknown-coefficient",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/cubics) pass; read samples per difficulty (seeds 1-7, 21-22); answers checked by hand. FT1 'show that' is marked through its working: M1 the value of x substituted (common error: the opposite sign), A1 f of it = 0. FT5 + FT3 (+ FT6 on hard): (a) M1 f(root) in terms of a, A1 a; (b) M2 quadratic factor, A1 brackets; hard (c) solve the cubic in a bracket (my + n): M1 the values of the bracket, A1 the values of y. Pearson's cubics excluded. Fixed in review: wording overlap.",
+    "reviewer": "claude",
+    "at": "2026-12-09T02:02:00.000Z"
+  },
+  {
+    "templateId": "mb2-factor-theorem-curve-crossings",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/cubics) pass; read samples per difficulty (seeds 1-7, 21-22); answers checked by hand. FT1 'show that' is marked through its working: M1 the value of x substituted (common error: the opposite sign), A1 f of it = 0. FT1 + FT4 on Paper 2: (a) show the factor, (b) x-coordinates where the curve meets the x-axis (M2 quadratic factor, M1 A1 all three as a set; common error: only the quadratic's two roots), (c) B1 the y-intercept. Fixed in review: wording overlap.",
+    "reviewer": "claude",
+    "at": "2026-12-09T02:03:00.000Z"
+  },
+  {
+    "templateId": "mb2-factor-theorem-function-solve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/cubics) pass; read samples per difficulty (seeds 1-7, 21-22); answers checked by hand. FT1 'show that' is marked through its working: M1 the value of x substituted (common error: the opposite sign), A1 f of it = 0. FT5 + FT4 on Paper 2: unknown x^2 coefficient; (a) M1 h(root) in terms of a, A1 a; (b) solve h(x) = 0 (M2 quadratic factor, M1 A1 all three; common error: only two roots). Fixed in review: wording overlap, and the same cubics as curve-crossings for a seed (one rng draw skipped).",
+    "reviewer": "claude",
+    "at": "2026-12-09T02:04:00.000Z"
   }
 ]
