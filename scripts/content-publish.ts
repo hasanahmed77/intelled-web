@@ -31,6 +31,10 @@ function target() {
     }
     return { url, key, label: host };
   }
+  // A production run with a missing URL or key must fail, not quietly publish to local.
+  if (url || key || arg("--confirm")) {
+    throw new Error("PUBLISH_SUPABASE_URL and PUBLISH_SUPABASE_SERVICE_ROLE_KEY must both be set (one is empty or missing); nothing was published");
+  }
   const raw = execSync("npx supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
   const status = JSON.parse(raw.slice(raw.indexOf("{")));
   return { url: status.API_URL as string, key: status.SERVICE_ROLE_KEY as string, label: "local" };
