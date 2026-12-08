@@ -45,7 +45,7 @@ npm run dev
 | `npm run content:sample -- <template file> <difficulty> [seed] [count]` | Print generated questions with answers, mark scheme and explanation (for authoring) |
 | `npm run content:build -- maths-b <paper> <topic> [--include-drafts]` | Build one topic's worksheets and show the mix (no database) |
 | `npm run content:review -- maths-b` | Generate samples for the review page at `/admin/review` (admins, local dev): approve or reject each template |
-| `npm run content:publish -- maths-b` | Build worksheets and show what would change in the database; `--apply` writes. Local Supabase unless `PUBLISH_SUPABASE_URL` and `PUBLISH_SUPABASE_SERVICE_ROLE_KEY` are set (then `--confirm <host>` is required, it refuses to run if only one of them is set, and the publish is recorded in `content/<subject>/publish-log.json`: commit it) |
+| `npm run content:publish -- maths-b` | Build worksheets and show what would change in the database; `--apply` writes. Local Supabase unless `PUBLISH_SUPABASE_URL` and `PUBLISH_SUPABASE_SERVICE_ROLE_KEY` are set, or saved in the git-ignored `.env.publish.local` (read only with `--confirm`) (then `--confirm <host>` is required, it refuses to run if only one of them is set, and the publish is recorded in `content/<subject>/publish-log.json`: commit it) |
 | `npm run lock:refresh` | Rewrite `package-lock.json` with CI's npm (needs Docker); run after changing dependencies |
 
 CI (`.github/workflows/ci.yml`) runs the no-AI guard, lint, typecheck, unit tests with coverage thresholds, content checks and build; then integration and e2e tests against a fresh local Supabase.

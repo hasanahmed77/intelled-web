@@ -6,10 +6,12 @@
  *
  * Target: the local Supabase by default. For any other database set
  * PUBLISH_SUPABASE_URL and PUBLISH_SUPABASE_SERVICE_ROLE_KEY and pass
- * --confirm <host> matching that URL's host.
+ * --confirm <host> matching that URL's host. With --confirm, missing values are
+ * read from .env.publish.local (git-ignored, owner-only), so the key is saved
+ * once on this machine and never pasted again.
  */
 import { execSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { checkTemplates } from "@/features/content/check-content";
 import { applyPublish, diffPublish, hasChanges, planPublish, summarizeDiff } from "@/features/content/publish";
@@ -21,7 +23,12 @@ function arg(name: string): string | undefined {
   return i === -1 ? undefined : process.argv[i + 1];
 }
 
+const PUBLISH_ENV_FILE = ".env.publish.local";
+
 function target() {
+  if (arg("--confirm") && existsSync(PUBLISH_ENV_FILE)) {
+    process.loadEnvFile(PUBLISH_ENV_FILE); // does not override variables already set
+  }
   const url = process.env.PUBLISH_SUPABASE_URL;
   const key = process.env.PUBLISH_SUPABASE_SERVICE_ROLE_KEY;
   if (url && key) {
