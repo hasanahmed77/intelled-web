@@ -200,7 +200,19 @@ function parseExpected(value: string): MathNode {
   return node;
 }
 
-export function checkExpression(spec: ExpressionSpec, raw: string): CheckResult {
+/** "d = 2e + 1" or "2e + 1 = d" -> "2e + 1" when d is the spec's subject; anything else unchanged. */
+function withoutSubject(raw: string, subject: string | undefined): string {
+  if (!subject) return raw;
+  const parts = raw.split("=");
+  if (parts.length !== 2) return raw;
+  const [left, right] = parts.map((p) => p.trim());
+  if (left === subject) return right;
+  if (right === subject) return left;
+  return raw;
+}
+
+export function checkExpression(spec: ExpressionSpec, input: string): CheckResult {
+  const raw = withoutSubject(input, spec.subject);
   if (!raw.trim()) return wrong("empty");
   if (raw.includes("=")) return wrong("unreadable");
   const node = parseMath(raw);

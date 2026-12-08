@@ -63,6 +63,17 @@ describe("isSimplified", () => {
 describe("checkExpression", () => {
   const spec: ExpressionSpec = { type: "expression", value: "x^2 - x - 2", variables: ["x"] };
 
+  it("accepts 'subject = …' either way round when the spec names a subject", () => {
+    const formula: ExpressionSpec = { type: "expression", value: "(g + 4e^2)/5", variables: ["g", "e"], subject: "d" };
+    expect(checkExpression(formula, "d = (g + 4e^2)/5")).toEqual({ correct: true });
+    expect(checkExpression(formula, "g/5 + 4e^2/5 = d")).toEqual({ correct: true });
+    expect(checkExpression(formula, "(g + 4e^2)/5")).toEqual({ correct: true });
+    expect(checkExpression(formula, "d = ")).toEqual({ correct: false, reason: "empty" });
+    expect(checkExpression(formula, "5d = g + 4e^2")).toEqual({ correct: false, reason: "unreadable" });
+    expect(checkExpression(formula, "d = (g - 4e^2)/5")).toEqual({ correct: false, reason: "wrong" });
+    expect(checkExpression(spec, "y = x^2 - x - 2")).toEqual({ correct: false, reason: "unreadable" });
+  });
+
   it("accepts any equivalent form by default", () => {
     expect(checkExpression(spec, "x² − x − 2")).toEqual({ correct: true });
     expect(checkExpression(spec, "(x+1)(x-2)")).toEqual({ correct: true });

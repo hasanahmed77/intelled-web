@@ -171,6 +171,7 @@ export function validateSpec(spec: AnswerSpec): string[] {
       break;
     case "expression":
       parses(spec.value, spec.variables);
+      if (spec.subject && spec.variables.includes(spec.subject)) problems.push(`the subject ${spec.subject} can't also be a variable`);
       break;
     case "equation": {
       const sides = spec.value.split("=");

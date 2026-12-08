@@ -481,5 +481,40 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/algebra, marking expression forms and the count rule) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. AM6 (from the specification, Paper 2): easy (x+a)(x+b)(x+c), medium (px+a)(x+b)(x+c), hard (px+q)^3; M1 two brackets, M1 all three, A1, then B1 for a coefficient or P+Q+R+S (x = 1). Fixed in review: a bracket with a common factor in medium, (-1)^3 written without brackets, more variety in hard.",
     "reviewer": "claude",
     "at": "2026-12-08T23:15:00.000Z"
+  },
+  {
+    "templateId": "mb1-formulae-substitute",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (marking: expression subject) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FC1: substitute negative values into an algebraic fraction; M1 box is the numerator's value, A1 cao (hard: fraction oe, decimals accepted as Pearson). Easy linear numerator, medium a square of a negative (denominator chosen from the numerator's factors so the answer is whole), hard squares in the denominator. Common errors: dropping a minus sign, a negative squared taken as negative. Fixed in review: medium had too few acceptable picks (now built from factors), coefficient 1 shown as '1 x', a sign-error mistake that didn't match the real mistake.",
+    "reviewer": "claude",
+    "at": "2026-12-09T00:10:00.000Z"
+  },
+  {
+    "templateId": "mb1-formulae-change-subject",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (marking: expression subject) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FC2: two-step change of subject (M1 box: the subject's term on its own, A1 oe; 'd = ...' accepted). Easy R = aS +/- bT(^2), medium a bracket or a fraction numerator, hard the subject's term subtracted in a fraction. Common errors from the examiner reports: sign when moving a term, dividing only one term. Fixed in review: mark-scheme lines listed alternative first steps our box doesn't take; formulas with a common factor throughout.",
+    "reviewer": "claude",
+    "at": "2026-12-09T00:11:00.000Z"
+  },
+  {
+    "templateId": "mb1-formulae-subject-twice",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (marking: expression subject) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FC3/FC4: easy subject squared (M1 S^2 =, A1); medium subject twice in a fraction (M1 equation with no fractions, M1 the other side after gathering, A1, 3 marks); hard the same under a root (4 marks) or n/S - n/(S+k) = nk/R leading to completing the square (M2 equation, M1 (p, q), A1 positive root), Pearson's own numbers excluded. Equation boxes accept any rearrangement but not the original fractional equation. Fixed in review: letters clashing with the a and b of the answer form, coefficient 1 shown as '1f'.",
+    "reviewer": "claude",
+    "at": "2026-12-09T00:12:00.000Z"
+  },
+  {
+    "templateId": "mb2-formulae-formula-context",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (marking: expression subject) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FC5: write a formula from a context (B1, 'C = ...' accepted), then use it: easy fixed charge plus rate (M1 A1 for the unknown), medium change from a $50 note with two items (B1, change the subject M1 A1, B1 use), hard a rate in cents with the total in dollars (B1 with the /100, M1 A1, B1). Fixed in review: a $1 rate or price shown as '1h'.",
+    "reviewer": "claude",
+    "at": "2026-12-09T00:13:00.000Z"
+  },
+  {
+    "templateId": "mb2-formulae-use-formulae",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (marking: expression subject) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FC6 (from the specification, Paper 2): given science/mensuration formulae (kinetic energy, cylinder volume, v^2 = u^2 + 2as); easy substitute (M1 box an intermediate value, A1 3 s.f.), medium find a letter that isn't the subject (M1 its square or rearranged value, A1), hard change the subject (M1 A1) then evaluate (B1). Fixed in review: answer labels and explanations read naturally.",
+    "reviewer": "claude",
+    "at": "2026-12-09T00:14:00.000Z"
   }
 ]

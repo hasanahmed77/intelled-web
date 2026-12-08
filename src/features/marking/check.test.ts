@@ -188,6 +188,7 @@ describe("validateSpec", () => {
     expect(validateSpec({ type: "expression", value: "x+y", variables: ["x"] })).toEqual([
       '"x+y" uses y, not listed as variables'
     ]);
+    expect(validateSpec({ type: "expression", value: "2x", variables: ["x"], subject: "x" })).toEqual(["the subject x can't also be a variable"]);
     expect(validateSpec({ type: "equation", value: "y 2x", variables: ["x", "y"] })).toEqual(['"y 2x" needs exactly one =']);
     expect(validateSpec({ type: "inequality", variable: "x", value: "x ~ 2" })).toEqual(['can\'t parse inequality "x ~ 2"']);
     expect(validateSpec({ type: "tuple", items: [{ type: "exact", value: "(" }] })).toHaveLength(1);

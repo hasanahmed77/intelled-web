@@ -62,6 +62,8 @@ export type ExpressionSpec = {
   value: string;
   variables: string[];
   form?: ExpressionForm; // default any
+  /** The letter this expression is a formula for (change of subject): "d = …" or "… = d" is also accepted. Not one of the variables. */
+  subject?: string;
 };
 
 export type EquationSpec = {
