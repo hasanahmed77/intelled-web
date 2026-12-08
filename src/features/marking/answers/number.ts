@@ -4,6 +4,8 @@ import { CORRECT, wrong, type Accuracy, type CheckResult, type NumberSpec } from
 
 const CURRENCY = /^(?:\$|£|€|৳|tk\.?|bdt)\s*/i;
 const THOUSANDS = /^-?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/;
+/** Digits grouped in threes with spaces, as Pearson prints them: "34 700 000", "0.000 006 37". */
+const SPACED = /^-?\d{1,3}(?: \d{3})*(?:\.(?:\d{3}(?: \d{3})*(?: \d{1,2})?|\d+))?$/;
 const STANDARD_FORM =
   /^(-?\d+(?:\.\d+)?)\s*(?:\*|×|x|X|\\times|\\cdot|·)\s*10\s*\^\s*[({]?\s*(-?\d+)\s*[)}]?$/;
 /** Units a student might write; a trailing word not built from these isn't a unit ("2x"). */
@@ -89,7 +91,8 @@ export function parseNumber(raw: string, extraUnits: readonly string[] = []): Pa
       return { value, unit, standardForm: Math.abs(mantissa) >= 1 && Math.abs(mantissa) < 10, plain: false, primeFactors: false };
     }
     if (E_NOTATION.test(t)) return { value: Number(t), unit, standardForm: false, plain: false, primeFactors: false };
-    const plain = THOUSANDS.test(t) ? t.replace(/,/g, "") : t;
+    const grouped = t.replace(/[\u2009\u202f\u00a0]/g, " ");
+    const plain = THOUSANDS.test(t) ? t.replace(/,/g, "") : / /.test(grouped) && SPACED.test(grouped) ? grouped.replace(/ /g, "") : t;
     const node = parseMath(xAsTimes(plain));
     if (!node || symbolsIn(node).size > 0) continue;
     const value = evalReal(node);

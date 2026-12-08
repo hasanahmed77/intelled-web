@@ -171,6 +171,10 @@ describe("number form", () => {
   it("plain needs a single number", () => {
     ok(plain, "6");
     ok({ type: "number", value: 1250, form: "plain" }, "1,250");
+    ok({ type: "number", value: 34700000, form: "plain" }, "34 700 000");
+    ok({ type: "number", value: 0.00000637, form: "plain" }, "0.000 006 37");
+    ok({ type: "number", value: 12345.5, form: "plain" }, "12\u2009345.5");
+    bad({ type: "number", value: 23, form: "plain" }, "2 3", "form");
     bad(plain, "2×3", "form");
     bad(plain, "2 x 3", "form");
     expect(parseNumber("2x")).toBeNull();

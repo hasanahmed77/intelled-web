@@ -397,5 +397,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/bounds) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers and bounds checked by hand. AB4 on Paper 2: volume from the given values, then a bound of the volume, of a density (cylinder) or of a side x = sqrt(V/h) (May 2026 P2R Q1(e) type); method boxes for every mark-scheme line. Fixed in review: a method mark with no box (height bound).",
     "reviewer": "claude",
     "at": "2026-12-08T20:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-standard-form-convert",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/standard-form, marking number form) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. SF1 (Nov 2026 P1 Q3, May 2025 P2 Q3(a)(b), Nov 2025 P2 Q1(a)(b) types): B1 each; standard form answers need standardForm (34.7 x 10^6 gets the 'not in standard form' feedback), ordinary answers need form plain; Pearson's spacing (34 700 000, 0.000 006 37) is accepted, added to the number parser in this change. Hard: a x 10^n with a outside 1-10. Fixed in review: 4-digit numbers shown as 9800 and 0.0275, not grouped.",
+    "reviewer": "claude",
+    "at": "2026-12-08T22:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-standard-form-multiply-divide",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/standard-form, marking number form) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. SF2 (Nov 2024 P1 Q11, May 2025 P1R Q19(a), May 2026 P1 Q12 types): powers above 99 so a calculator can't do it; M1 working box for a correct value in any form, A1 standard form. Hard: x with a large negative power, xy and y/x. Mistakes: number in front not adjusted, wrong index law, product instead of quotient.",
+    "reviewer": "claude",
+    "at": "2026-12-08T22:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-standard-form-add-subtract",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/standard-form, marking number form) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. SF3 (May 2025 P2 Q3(c)(ii), Nov 2025 P2 Q1(d), May 2026 P1R Q15(b) types): M1 any form, A1 standard form; mistakes: adding the numbers in front without matching the powers (ER: 7.4 x 10^...), adding the powers, keeping the larger power when the answer moves. Fixed in review: a mistake that equalled the answer, powers kept below 10^300.",
+    "reviewer": "claude",
+    "at": "2026-12-08T22:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-standard-form-algebraic-power",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/standard-form, marking number form) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. SF4 (May 2025 P1R Q19(b) type, medium and hard): c = a x 10^(kn), a power of c in standard form; answer split into the number in front (number) and the power (expression in n) so 0.5 x 10^(-4n) can't pass (ER); working box for M marks (M1 M1 on hard). Fixed in review: wording too close to the past paper (15-word overlap), power keyed as '4n-1' not '4*n + -1'.",
+    "reviewer": "claude",
+    "at": "2026-12-08T22:00:00.000Z"
+  },
+  {
+    "templateId": "mb2-standard-form-calculations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/standard-form, marking number form) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. SF1-SF3 on Paper 2 (May 2025 P2 Q3, Nov 2025 P2 Q1 types, 6 marks): (a) to standard form, (b) to ordinary, (c)(i) xy, (ii) x +/- y with powers too big for a calculator; parts shared with Paper 1 through lib/standard-form-parts. Fixed in review: a hard quotient whose powers cancelled (too easy), replaced with a product over 10.",
+    "reviewer": "claude",
+    "at": "2026-12-08T22:00:00.000Z"
+  },
+  {
+    "templateId": "mb2-standard-form-context",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/standard-form, marking number form) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. SF5 (from the specification, 'solve problems involving standard form'; no sitting in our set): everyday and science contexts with standard form data; one step (M1 A1), two steps or a unit change (M1 M1 A1), every method mark has a box; standard form asked only when the answer is very large or small, otherwise 3 s.f. Fixed in review: answers like 1.72 x 10^1 hours, an unrounded A1 value, a two-question part.",
+    "reviewer": "claude",
+    "at": "2026-12-08T22:00:00.000Z"
   }
 ]
