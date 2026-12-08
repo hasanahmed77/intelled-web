@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { canonicalNumber, checkNumber, meetsAccuracy, normalizeUnit, parseNumber } from "@/features/marking/answers/number";
+import {
+  canonicalNumber,
+  checkNumber,
+  isPrime,
+  meetsAccuracy,
+  normalizeUnit,
+  parseNumber,
+  primeFactorisation,
+  primeFactors
+} from "@/features/marking/answers/number";
 import type { NumberSpec } from "@/features/marking/types";
 
 const ok = (spec: NumberSpec, input: string) => expect(checkNumber(spec, input)).toEqual({ correct: true });
@@ -26,16 +35,16 @@ describe("parseNumber", () => {
   });
 
   it("reads standard form and checks the mantissa", () => {
-    expect(parseNumber("3.2 × 10^5")).toEqual({ value: 320000, unit: null, standardForm: true });
+    expect(parseNumber("3.2 × 10^5")).toMatchObject({ value: 320000, unit: null, standardForm: true });
     expect(parseNumber("3.2x10^-3")?.standardForm).toBe(true);
     expect(parseNumber("3.2 \\times 10^{5}")?.standardForm).toBe(true);
-    expect(parseNumber("32 × 10^4")).toEqual({ value: 320000, unit: null, standardForm: false });
+    expect(parseNumber("32 × 10^4")).toMatchObject({ value: 320000, unit: null, standardForm: false });
   });
 
   it("separates a trailing unit", () => {
-    expect(parseNumber("12 cm")).toEqual({ value: 12, unit: "cm", standardForm: false });
-    expect(parseNumber("45.2cm²")).toEqual({ value: 45.2, unit: "cm²", standardForm: false });
-    expect(parseNumber("80 km/h")).toEqual({ value: 80, unit: "km/h", standardForm: false });
+    expect(parseNumber("12 cm")).toMatchObject({ value: 12, unit: "cm", standardForm: false });
+    expect(parseNumber("45.2cm²")).toMatchObject({ value: 45.2, unit: "cm²", standardForm: false });
+    expect(parseNumber("80 km/h")).toMatchObject({ value: 80, unit: "km/h", standardForm: false });
     expect(parseNumber("2.5 m^3")?.unit).toBe("m^3");
   });
 
@@ -134,5 +143,50 @@ describe("canonicalNumber", () => {
       expect(checkNumber(spec, canonicalNumber(spec)), JSON.stringify(spec)).toEqual({ correct: true });
     }
     expect(canonicalNumber({ type: "number", value: 12.37, accuracy: { kind: "dp", dp: 1 } })).toBe("12.4");
+  });
+});
+
+describe("number form", () => {
+  const primes: NumberSpec = { type: "number", value: 72, form: "prime-factors" };
+  const plain: NumberSpec = { type: "number", value: 6, form: "plain" };
+
+  it.each(["2^3×3^2", "2^3 \\times 3^2", "2^{3}\\cdot3^{2}", "3² × 2³", "2×2×2×3×3", "2 * 2^2 * 3^2", "2³×3²", "2^3 x 3^2", "2^3X3^2"])(
+    "accepts %s as a product of primes",
+    (input) => ok(primes, input)
+  );
+
+  it.each([
+    ["72", "prime-factors"],
+    ["8×9", "prime-factors"],
+    ["2^3×9", "prime-factors"],
+    ["4×2×3^2", "prime-factors"],
+    ["2^3×3^2×1", "prime-factors"],
+    ["2^3+3^2", "wrong"],
+    ["2^2×3^2", "wrong"],
+    ["", "empty"]
+  ])("rejects %s (%s)", (input, reason) => bad(primes, input, reason));
+
+  it("accepts a prime on its own", () => ok({ type: "number", value: 7, form: "prime-factors" }, "7"));
+
+  it("plain needs a single number", () => {
+    ok(plain, "6");
+    ok({ type: "number", value: 1250, form: "plain" }, "1,250");
+    bad(plain, "2×3", "form");
+    bad(plain, "2 x 3", "form");
+    expect(parseNumber("2x")).toBeNull();
+    expect(parseNumber("3 x")).toBeNull();
+    bad(plain, "12/2", "form");
+    bad(plain, "7", "wrong");
+  });
+
+  it("primes and factorisations", () => {
+    expect([1, 2, 9, 13, 91, 97].map(isPrime)).toEqual([false, true, false, true, false, true]);
+    expect(isPrime(2.5)).toBe(false);
+    expect(primeFactors(360)).toEqual([[2, 3], [3, 2], [5, 1]]);
+    expect(primeFactors(97)).toEqual([[97, 1]]);
+    expect(() => primeFactors(1)).toThrow();
+    expect(primeFactorisation(72)).toBe("2^3 × 3^2");
+    expect(canonicalNumber(primes)).toBe("2^3 × 3^2");
+    ok(primes, canonicalNumber(primes));
   });
 });

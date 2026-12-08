@@ -17,7 +17,8 @@ const numberSpec = z.object({
   value: z.number().finite(),
   accuracy: accuracySchema.optional(),
   units: z.array(z.string().min(1)).optional(),
-  standardForm: z.boolean().optional()
+  standardForm: z.boolean().optional(),
+  form: z.enum(["plain", "prime-factors"]).optional()
 }).strict();
 
 const exactSpec = z.object({
@@ -34,7 +35,7 @@ const expressionSpec = z.object({
   type: z.literal("expression"),
   value: z.string().min(1),
   variables,
-  form: z.enum(["any", "expanded", "factorised", "simplified"]).optional()
+  form: z.enum(["any", "expanded", "factorised", "simplified", "prime-factors"]).optional()
 }).strict();
 
 const equationSpec = z.object({
@@ -68,6 +69,10 @@ export const answerSpecSchema: z.ZodType<AnswerSpec> = z.union([
   equationSpec,
   inequalitySpec,
   textSpec,
+  z
+    .object({ type: z.literal("irrational"), min: z.number().finite(), max: z.number().finite() })
+    .strict()
+    .refine((s) => s.min < s.max, "irrational range min must be below max"),
   z.object({ type: z.literal("set"), items: z.array(itemSpecSchema) }).strict(),
   z.object({ type: z.literal("tuple"), items: z.array(itemSpecSchema).min(1) }).strict(),
   z.object({ type: z.literal("matrix"), rows: z.array(z.array(itemSpecSchema).min(1)).min(1) }).strict(),

@@ -79,17 +79,18 @@ export async function ArchivedSet({ worksheetId }: { worksheetId: string }) {
               {question.diagram ? <QuestionDiagramView diagram={question.diagram} /> : null}
               {answer ? (
                 <div className="space-y-2 border-t border-ink-700 pt-3 text-sm">
-                  <p>
+                  {/* div, not p: MathText renders a div, which a p can't contain (hydration error) */}
+                  <div>
                     <span className={answer.isCorrect ? "text-emerald-400" : "text-rose-400"}>
                       {answer.isCorrect ? "Correct" : "Incorrect"}
                     </span>
                     {" · Your answer: "}
                     <MathText content={answer.userAnswer || "(blank)"} className="inline" />
-                  </p>
+                  </div>
                   {!answer.isCorrect && answer.correctAnswer?.trim() ? (
-                    <p className="text-muted">
+                    <div className="text-muted">
                       Answer: <MathText content={answer.correctAnswer} className="inline" />
-                    </p>
+                    </div>
                   ) : null}
                   {feedback && !(answer.isCorrect && feedback.toLowerCase() === "correct.") ? (
                     <MathText content={feedback} className="text-muted" />

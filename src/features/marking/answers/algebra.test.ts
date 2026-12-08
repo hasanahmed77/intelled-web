@@ -125,3 +125,25 @@ describe("checkEquation", () => {
     expect(checkEquation(spec, canonicalAlgebra(spec))).toEqual({ correct: true });
   });
 });
+
+describe("prime-factors form", () => {
+  const hcf: ExpressionSpec = { type: "expression", value: "2^2 * 3^(x+1)", variables: ["x"], form: "prime-factors" };
+  const lcm: ExpressionSpec = { type: "expression", value: "2^4 * 3^(2x+1) * 7^(x+1)", variables: ["x"], form: "prime-factors" };
+
+  it.each(["2^2 × 3^(x+1)", "2^{2}\\times3^{x+1}", "3^{x+1} \\cdot 2^2", "2 × 2 × 3^(x+1)", "2^2 × 3^x × 3"])("accepts %s", (input) =>
+    expect(checkExpression(hcf, input)).toEqual({ correct: true })
+  );
+
+  it.each([
+    ["4 × 3^(x+1)", "prime-factors"],
+    ["12 × 3^x", "prime-factors"],
+    ["2^2 × 3^(x+1) × 1", "prime-factors"],
+    ["-(-2^2 × 3^(x+1))", "prime-factors"],
+    ["2^2 × 3^x", "wrong"]
+  ])("rejects %s (%s)", (input, reason) => expect(checkExpression(hcf, input)).toEqual({ correct: false, reason }));
+
+  it("accepts the split powers Pearson condones", () => {
+    expect(checkExpression(lcm, "2^4 × 3^(2x) × 3 × 7^x × 7")).toEqual({ correct: true });
+    expect(checkExpression(lcm, "16 × 3^(2x+1) × 7^(x+1)")).toEqual({ correct: false, reason: "prime-factors" });
+  });
+});

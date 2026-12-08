@@ -15,7 +15,7 @@ import { buildTopicWorksheets, type Worksheet } from "@/features/content/workshe
 
 /** What the answer UI needs to draw a box, without revealing the answer. */
 export type BoxShape =
-  | { type: "number" | "exact" | "expression" | "equation" | "inequality" | "set" }
+  | { type: "number" | "exact" | "expression" | "equation" | "inequality" | "set" | "irrational" }
   | { type: "text"; palette?: "sets" }
   | { type: "tuple"; length: number }
   | { type: "matrix"; rows: number; columns: number }

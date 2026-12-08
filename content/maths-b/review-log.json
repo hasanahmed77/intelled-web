@@ -110,5 +110,68 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read the new Paper 2 parts for 5 seeds per difficulty (20-24). The extended parts reuse the approved Paper 1 template unchanged. New P2 template: list (B1), n( ) (hard M1 A1 with a listing box), then easy probability or largest n(D) with subset conditions (hard adds D ∩ R = ∅), M1 A1 (S1, S2, S8). Fixed in review: (a)/(b) could list exactly the set (c) asks for, giving the answer away (now re-drawn in pick and rejected in accept); hard answers were nearly always 2 and some seeds found no parameters because the letter after Z was invalid (now falls back to S/T/H/K); removed the repeated 'that is 1, 2, ...' from (a).",
     "reviewer": "claude",
     "at": "2026-12-07T10:59:02.000Z"
+  },
+  {
+    "templateId": "mb1-number-and-factors-prime-factors",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Factorisations correct; answer must be a product of primes (new number form, so '72' or '8 × 9' isn't accepted). Easy under 150 with two primes, medium three primes or a cube, hard 500-2000 with a large prime or high powers. Feedback for a lost factor. Fixed in review: easy range widened so worksheets don't run out of questions.",
+    "reviewer": "claude",
+    "at": "2026-12-07T17:00:09.386Z"
+  },
+  {
+    "templateId": "mb1-number-and-factors-hcf-lcm",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). HCF and LCM correct; M1 working box (both numbers as prime products) and A1 match NPF2; HCF must be a single number as Pearson asks, LCM may be a prime product. Feedback for LCM/HCF swapped, product of the two numbers, and common primes without their powers. Fixed in review: explanation wording in (b).",
+    "reviewer": "claude",
+    "at": "2026-12-07T17:00:09.386Z"
+  },
+  {
+    "templateId": "mb1-number-and-factors-from-products",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Index-form HCF/LCM correct; hard unknown-power version checked by hand (the conditions make the known powers the lower ones). B1 per part, hard M1 (common primes) A1, matching NPF3. Fixed in review: stems reworded (content:check found 10-word overlap with Pearson); hard stored powers now exceed the conditions (HCF was wrong before); easy and hard numbers kept small.",
+    "reviewer": "claude",
+    "at": "2026-12-07T17:00:09.386Z"
+  },
+  {
+    "templateId": "mb1-number-and-factors-number-kinds",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Classifications correct, including traps (3.14 and 22/7 rational, roots of squares). One natural number in easy; integers or irrationals in medium; rationals with traps in hard. Feedback for each trap left out and for a negative as natural. Fixed in review: fractions in lowest terms (6/4, 2/4 appeared before).",
+    "reviewer": "claude",
+    "at": "2026-12-07T17:00:09.386Z"
+  },
+  {
+    "templateId": "mb1-number-and-factors-order-of-operations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Values correct at every step; spec-based (1A), marks ours: B1 easy, M1 bracket/power step + A1 medium and hard. Feedback for left-to-right working and squaring negatives. Fixed in review: no answers of 0, no '+ 0', constants at most 60; hard always has a negative.",
+    "reviewer": "claude",
+    "at": "2026-12-07T17:00:09.386Z"
+  },
+  {
+    "templateId": "mb2-number-and-factors-same-remainder",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). N = LCM + remainder correct; M1 prime factorisations, A1 LCM, A1 answer as in May 2025 P2R. Feedback for LCM only, product + r, divisor × remainder. Fixed in review: remainder at least 2 ('1 books' grammar); mark scheme no longer mentions lists of multiples, which we don't mark.",
+    "reviewer": "claude",
+    "at": "2026-12-07T17:00:09.386Z"
+  },
+  {
+    "templateId": "mb2-number-and-factors-factorise-then-hcf-lcm",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Paper 2 multi-part (NPF1 then NPF3): B2, B1, B1; values correct. Fixed in review: the number is never a factor of B (the HCF was the number itself in some questions).",
+    "reviewer": "claude",
+    "at": "2026-12-07T17:00:09.386Z"
+  },
+  {
+    "templateId": "mb1-number-and-factors-algebraic-powers",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Needed M-6 (prime-factors form for expressions). HCF/LCM in terms of x checked by hand, including (c) least k for a square with x even. B1 each as May 2025 P1 Q10; (a) and (b) must stay products of primes (4 × 3^x not accepted), split powers condoned as Pearson does. Easy (a), medium (a)(b), hard (a)(b)(c). Feedback for HCF/LCM swapped, a prime left out of the LCM, x treated as odd, multiplying by every prime. Fixed in review: answers shown in readable form (2^3 × 5^x, not 2^(0*x+3)); primes in ascending order.",
+    "reviewer": "claude",
+    "at": "2026-12-07T17:14:40.451Z"
+  },
+  {
+    "templateId": "mb1-number-and-factors-irrational-between",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Needed M-6 (irrational-in-range answer type): any exact irrational strictly inside the range scores, rationals (3.5, 22/7, √9, 3.14159) get the 'that number is rational' feedback. B1 as May 2026 P1 Q4(b). Easy whole-number gaps, medium half gaps and negative ranges, hard gaps of a tenth; each has a √n example in the explanation. Fixed in review: easy range widened to 1-20 so worksheets don't repeat.",
+    "reviewer": "claude",
+    "at": "2026-12-07T17:14:40.451Z"
   }
 ]

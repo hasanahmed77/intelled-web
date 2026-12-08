@@ -3,6 +3,7 @@ import { checkMatrix, checkSet, checkTuple } from "@/features/marking/answers/co
 import { canonicalExact, checkExact } from "@/features/marking/answers/exact";
 import { canonicalInequality, checkInequality, parseInequality } from "@/features/marking/answers/inequality";
 import { canonicalNumber, checkNumber } from "@/features/marking/answers/number";
+import { canonicalIrrational, checkIrrational } from "@/features/marking/answers/irrational";
 import { checkVenn, validateVenn } from "@/features/marking/answers/venn";
 import { evalReal, parseMath, symbolsIn } from "@/features/marking/expr";
 import {
@@ -69,6 +70,10 @@ export function checkAnswer(spec: AnswerSpec, input: AnswerInput): CheckResult {
       const text = asText(input);
       return text === null ? wrong("unreadable") : checkInequality(spec, text);
     }
+    case "irrational": {
+      const text = asText(input);
+      return text === null ? wrong("unreadable") : checkIrrational(spec, text);
+    }
     case "set": {
       const list = asList(input);
       return list === null ? wrong("unreadable") : checkSet(spec, list, checkItem);
@@ -118,6 +123,8 @@ export function canonicalAnswer(spec: AnswerSpec): AnswerInput {
       return canonicalAlgebra(spec);
     case "inequality":
       return canonicalInequality(spec);
+    case "irrational":
+      return canonicalIrrational(spec);
     case "set":
       return `{${spec.items.map(canonicalItem).join(", ")}}`;
     case "tuple":
@@ -154,6 +161,10 @@ export function validateSpec(spec: AnswerSpec): string[] {
   switch (spec.type) {
     case "number":
       if (!Number.isFinite(spec.value)) problems.push("number value isn't finite");
+      if (spec.form === "prime-factors" && !(Number.isInteger(spec.value) && spec.value >= 2)) {
+        problems.push("a prime-factors answer must be a whole number of at least 2");
+      }
+      if (spec.form && spec.standardForm) problems.push("form and standardForm can't both be set");
       break;
     case "exact":
       parses(spec.value, []);
@@ -171,6 +182,9 @@ export function validateSpec(spec: AnswerSpec): string[] {
       if (!parseInequality(spec.value, spec.variable)) problems.push(`can't parse inequality "${spec.value}"`);
       break;
     case "text":
+      break;
+    case "irrational":
+      if (!(spec.min < spec.max)) problems.push("irrational range min must be below max");
       break;
     case "set":
     case "tuple":

@@ -80,6 +80,8 @@ export const REASON_FEEDBACK: Record<WrongReason, string | null> = {
   "not-exact": "Give an exact answer: leave surds or π in it rather than a rounded decimal.",
   form: "The value is right, but it isn't in the form the question asks for.",
   "standard-form": "The value is right, but it needs to be written in standard form, a × 10ⁿ with 1 ≤ a < 10.",
+  "prime-factors": "The value is right, but it needs to be written as a product of prime numbers, e.g. 2³ × 3².",
+  rational: "That number is rational: it can be written as a fraction of two whole numbers. Irrational numbers include square roots of non-square numbers and π.",
   units: "Check the units.",
   "unknown-variable": "Your answer uses a letter that isn't in the question.",
   count: "Check how many values the answer needs."

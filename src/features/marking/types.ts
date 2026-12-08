@@ -18,7 +18,15 @@ export type NumberSpec = {
   units?: string[];
   /** Answer must be written as a × 10^n with 1 ≤ |a| < 10. */
   standardForm?: boolean;
+  /**
+   * How the number must be written. "plain": a single number, no working
+   * ("6", not "2 × 3"). "prime-factors": a product of primes, powers allowed
+   * ("2^3 × 3^2", "2 × 2 × 2 × 3 × 3"; a prime on its own is fine).
+   */
+  form?: NumberForm;
 };
+
+export type NumberForm = "plain" | "prime-factors";
 
 export type ExactSpec = {
   type: "exact";
@@ -32,7 +40,8 @@ export type ExactSpec = {
   rationalised?: boolean;
 };
 
-export type ExpressionForm = "any" | "expanded" | "factorised" | "simplified";
+/** "prime-factors": a product of primes with any powers, e.g. 2^2 × 3^(x+1) (not 4 × 3^(x+1)). */
+export type ExpressionForm = "any" | "expanded" | "factorised" | "simplified" | "prime-factors";
 
 export type ExpressionSpec = {
   type: "expression";
@@ -59,6 +68,13 @@ export type TextSpec = {
   type: "text";
   /** Accepted answers; compared ignoring case, spacing and a trailing full stop. */
   accept: string[];
+};
+
+/** Any exact irrational value strictly between min and max ("write down an irrational number between 3 and 4"). */
+export type IrrationalSpec = {
+  type: "irrational";
+  min: number;
+  max: number;
 };
 
 /** Specs that can be used for a single element inside a set, tuple or matrix. */
@@ -101,6 +117,7 @@ export type AnswerSpec =
   | EquationSpec
   | InequalitySpec
   | TextSpec
+  | IrrationalSpec
   | SetSpec
   | TupleSpec
   | MatrixSpec
@@ -117,6 +134,8 @@ export type WrongReason =
   | "not-exact" // a decimal approximation where an exact value is needed
   | "form" // equal value but not in the form asked for (e.g. not fully factorised)
   | "standard-form" // equal value but not written in standard form
+  | "prime-factors" // equal value but not written as a product of primes
+  | "rational" // a rational number where an irrational one is asked for
   | "units" // a unit that isn't accepted
   | "unknown-variable" // uses a letter the question doesn't
   | "count"; // wrong number of items in a set, list or matrix

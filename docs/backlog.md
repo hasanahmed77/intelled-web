@@ -149,6 +149,7 @@ As the content author, I want every past-paper question type per topic recorded,
 As the owner, I want to see about 10 real sample questions before any tooling is built, so that style and difficulty problems surface early.
 - About 10 questions for the pilot topic (Paper 1 and Paper 2), hand-written in `content/maths-b/samples/<topic>.md`, each with answer, mark scheme points, explanation and common wrong answers.
 - Owner reviews and signs off; feedback is recorded in the file and drives the template format (C-1).
+- 2026-12-07: 11 samples for Number, primes and factors (Paper 1 and 2) in `content/maths-b/samples/number-and-factors.md`, made from the draft templates. **Waiting for the owner's sign-off.**
 
 ### E5 Marking engine
 
@@ -174,6 +175,16 @@ As a student, I want to fill in a Venn diagram on screen and get partial marks f
 - New mark rule: marks by number of correct regions, with thresholds per question (e.g. B3 all 8, B2 5–7, B1 2–4).
 - Venn SVG rendering for given diagrams and for showing the correct diagram (the Venn part of C-4).
 - Found by S-3 (Sets pattern catalogue, `content/maths-b/analysis/patterns/sets.md`).
+
+**M-5 · Number forms: product of primes, single number** · P0 · S · ✅ done 2026-12-07 (with S-4)
+- `number` specs take `form: "prime-factors"` (a product of primes, powers allowed) or `form: "plain"` (a single number, no working). An x between numbers counts as a times sign in number answers.
+- Found by the Number pattern catalogue (`content/maths-b/analysis/patterns/number-and-factors.md`): "write as a product of prime factors" answers and HCF answers where Pearson doesn't accept 2 × 3.
+
+**M-6 · Prime-product expressions and "any irrational in a range"** · P1 · S · ✅ done 2026-12-07 (Sprint 9)
+As a student, I want "HCF in terms of x as a product of primes" and "write an irrational number between 3 and 4" marked properly, so that those Number questions can be practised.
+- `expression` answers with a prime-product form (e.g. \(2^{2} \times 3^{x}\) accepted, \(4 \times 3^{x}\) not): patterns NPF4.
+- An answer type that accepts any irrational exact value in a given range (roots of non-squares, multiples of π): pattern NPF7.
+- Done: `expression` `form: "prime-factors"`; new `irrational` answer type (`{ type: "irrational", min, max }`, rationality worked out from how the answer is built). Templates `algebraic-powers` and `irrational-between` approved.
 
 ### E6 Content format and tooling
 

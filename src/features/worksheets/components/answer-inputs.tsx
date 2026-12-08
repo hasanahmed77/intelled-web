@@ -14,6 +14,7 @@ type InputProps<T extends AnswerInput> = { id: string; value: T | undefined; onC
 const PLACEHOLDER: Partial<Record<BoxShape["type"], string>> = {
   number: "e.g. 12 or 3.5",
   exact: "e.g. 3/4 or 2√3",
+  irrational: "e.g. √7 or 2π",
   set: "e.g. 2, 5, 7",
   text: "Your answer"
 };

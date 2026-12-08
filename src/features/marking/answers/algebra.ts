@@ -146,7 +146,34 @@ function meetsForm(node: MathNode, expected: MathNode, form: ExpressionForm, var
       return isFullyFactorised(node, variables);
     case "simplified":
       return isSimplified(node, expected);
+    case "prime-factors":
+      return isPrimePowerProduct(node);
   }
+}
+
+function isPrimeNumber(n: number): boolean {
+  if (!Number.isInteger(n) || n < 2) return false;
+  for (let d = 2; d * d <= n; d += 1) if (n % d === 0) return false;
+  return true;
+}
+
+/** A prime as a written number (not 4, not 1, not 2·3 worked out). */
+function primeConstant(node: MathNode): boolean {
+  const n = unwrap(node);
+  return n.type === "ConstantNode" && isPrimeNumber(Number((n as unknown as { value: unknown }).value));
+}
+
+/**
+ * A product of primes and powers of primes, the powers anything (2^2 × 3^(x+1) × 7^x).
+ * Repeated primes are fine (2 × 2 × 3^x); a composite number (4 × 3^x) or a sign isn't.
+ */
+export function isPrimePowerProduct(node: MathNode): boolean {
+  if (asOperator(node)?.fn === "unaryMinus") return false;
+  return topLevelFactors(node).every((factor) => {
+    if (primeConstant(factor)) return true;
+    const o = asOperator(factor);
+    return o?.fn === "pow" && primeConstant(o.args[0]);
+  });
 }
 
 function parseExpected(value: string): MathNode {
@@ -165,7 +192,7 @@ export function checkExpression(spec: ExpressionSpec, raw: string): CheckResult 
   }
   const expected = parseExpected(spec.value);
   if (!equivalentAt(node, expected, spec.variables)) return wrong("wrong");
-  if (!meetsForm(node, expected, spec.form ?? "any", spec.variables)) return wrong("form");
+  if (!meetsForm(node, expected, spec.form ?? "any", spec.variables)) return wrong(spec.form === "prime-factors" ? "prime-factors" : "form");
   return CORRECT;
 }
 
