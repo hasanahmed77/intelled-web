@@ -38,7 +38,16 @@ export type ExactSpec = {
   simplestSurd?: boolean;
   /** No surd left in a denominator. */
   rationalised?: boolean;
+  /**
+   * Pearson's "in the form" for surds, whole numbers a and b:
+   * - "a+b√c": a whole number plus whole multiples of simplified surds (1 + 2√2, 5√3 − 4)
+   * - "a+√b":  a whole number plus one surd with no multiplier (13 + √175)
+   * No fractions in either.
+   */
+  form?: SurdForm;
 };
+
+export type SurdForm = "a+b√c" | "a+√b";
 
 /** "prime-factors": a product of primes with any powers, e.g. 2^2 × 3^(x+1) (not 4 × 3^(x+1)). */
 export type ExpressionForm = "any" | "expanded" | "factorised" | "simplified" | "prime-factors";

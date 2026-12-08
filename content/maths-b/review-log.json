@@ -173,5 +173,68 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). Needed M-6 (irrational-in-range answer type): any exact irrational strictly inside the range scores, rationals (3.5, 22/7, √9, 3.14159) get the 'that number is rational' feedback. B1 as May 2026 P1 Q4(b). Easy whole-number gaps, medium half gaps and negative ranges, hard gaps of a tenth; each has a √n example in the explanation. Fixed in review: easy range widened to 1-20 so worksheets don't repeat.",
     "reviewer": "claude",
     "at": "2026-12-07T17:14:40.451Z"
+  },
+  {
+    "templateId": "mb1-indices-and-surds-evaluate-powers",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). IS1 (from spec 1C; no sitting tests numerical powers alone). Values checked by hand: zero, negative, unit-fraction and m/n powers, fractions to negative powers. B1 each; an answer left as a power is the right value in the wrong form. Feedback for 0 from a zero power, a negative answer from a negative power, the fraction not flipped, the power used as a multiplier (separate wording for whole and fractional powers). Fixed while authoring: hard bases are always fractions in lowest terms; medium answers capped near 1000; no '^1' in explanations.",
+    "reviewer": "claude",
+    "at": "2026-12-08T02:53:41.081Z"
+  },
+  {
+    "templateId": "mb1-indices-and-surds-find-power",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). IS2 (from spec 1C). n checked by hand including root and reciprocal terms (fractional and negative n at hard). M1 for one number as a power of the base (working box), A1 n oe. Feedback for (b^k)^e read as b^e or b^(k+e), and the divisor added. Fixed in review: n accepted in any exact form (3.5 as well as 7/2), matching Pearson's oe.",
+    "reviewer": "claude",
+    "at": "2026-12-08T02:53:41.081Z"
+  },
+  {
+    "templateId": "mb1-indices-and-surds-simplify-surds",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). IS3 as May 2025 P1 Q11, May 2026 P1 Q20(a), Nov 2026 P1 Q12: easy B1 each, medium M1 both simplified A1, hard M1 decomposition (tuple working box), M1 k√m, A1 n. Answers checked by hand. Feedback for √A ± √B = √(A ± B), k√m as √(km), and the coefficient alone. Past-paper radicand pairs excluded. Fixed in review: hard k ≥ 3 so n isn't tiny (√8).",
+    "reviewer": "claude",
+    "at": "2026-12-08T02:53:41.081Z"
+  },
+  {
+    "templateId": "mb1-indices-and-surds-surd-products",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). IS4 (spec 1D examples). Expansions checked by hand. Easy B1 each; medium/hard M1 for the surd-times-surd term (working box), A1 in the form a + b√c (M-7). Feedback for √c × √c = c², the sign of that term, and the missing middle terms of a square. Fixed while authoring: negative surd terms bracketed in working and explanations.",
+    "reviewer": "claude",
+    "at": "2026-12-08T02:53:41.081Z"
+  },
+  {
+    "templateId": "mb1-indices-and-surds-rationalise-simple",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). IS5 (spec 1E). M1 the new denominator (working box), A1 simplified and rationalised. Feedback for not dividing by the new denominator and forgetting the whole-number factor. Fixed in review: medium never k/√k (160/√160 needs no rationalising); easy multiplier at least 2.",
+    "reviewer": "claude",
+    "at": "2026-12-08T02:53:41.081Z"
+  },
+  {
+    "templateId": "mb1-indices-and-surds-rationalise-conjugate",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). IS6 as Nov 2025 P1 Q15, May 2026 P1 Q20(b), May 2025 P1R Q17: M1 conjugate (denominator box), M1 expanded numerator (box), A1 in the form; the a + √b version is 4 marks with the a + b√c step as the third method mark. Both Pearson denominator styles (r − √c and r√c − 1, conjugate r√c + 1). Values checked by hand. Needs M-7 (surd forms). Fixed in review: mark scheme no longer says 'at most one error' (our working box checks the exact value); surd-over-surd never divides by 1.",
+    "reviewer": "claude",
+    "at": "2026-12-08T02:53:41.081Z"
+  },
+  {
+    "templateId": "mb1-indices-and-surds-surd-shape",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). IS7 as May 2026 P1R Q13: M1 an expression for x, M1 the denominator after rationalising, A1 x as a + b√c. Easy rectangle with a k√c side, medium rectangle with a two-term side, hard triangle (the half). Areas checked by hand. Feedback for not dividing and for the triangle's missing 2. The past-paper triangle is excluded. Fixed in review: no brackets round a one-term length; x never equals the given length; no common factor in the given length.",
+    "reviewer": "claude",
+    "at": "2026-12-08T02:53:41.081Z"
+  },
+  {
+    "templateId": "mb2-indices-and-surds-exact-lengths",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). IS8 (Paper 2, from spec 1D; no past Paper 2 surd questions). M1 the length squared, A1 simplified surd; perimeters B1 in the form a + b√c. Easy diagonal of a rectangle or hypotenuse, medium shorter side then perimeter, hard two right-angled triangles in a quadrilateral. Lengths checked by hand. Fixed in review: easy no longer mostly isosceles (p < q, rectangle context added); hard AC accepts any exact form. Added in review for Paper 2 coverage of 1E: hard part (d) CD ÷ AD with a rational denominator, M1 for the ratio in any correct form (a working box that accepts simplifying first), A1 rationalised oe.",
+    "reviewer": "claude",
+    "at": "2026-12-08T02:53:41.081Z"
+  },
+  {
+    "templateId": "mb2-indices-and-surds-index-equations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). IS9 (Paper 2, from spec 1C). Easy M1 the number as a power, A1; medium/hard M1 each side as a power of the base (expression boxes), A1 x (hard: fraction in simplest form, as the stem asks). Solutions checked by hand. Feedback for multiplying only the x term by the power. Fixed while authoring: medium converts both sides; no equation with identical brackets; working shown as 2(x - 3), not 1*(1*x + -3).",
+    "reviewer": "claude",
+    "at": "2026-12-08T02:53:41.081Z"
   }
 ]

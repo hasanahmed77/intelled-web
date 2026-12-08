@@ -5,7 +5,8 @@ import {
   checkExact,
   isRationalised,
   isSimplestFraction,
-  isSimplestSurd
+  isSimplestSurd,
+  isSurdForm
 } from "@/features/marking/answers/exact";
 import type { ExactSpec } from "@/features/marking/types";
 
@@ -37,6 +38,36 @@ describe("form helpers", () => {
     expect(isRationalised(p("√3/3"))).toBe(true);
     expect(isRationalised(p("1/√3"))).toBe(false);
     expect(isRationalised(p("5/(2+√3)"))).toBe(false);
+  });
+});
+
+describe("surd forms", () => {
+  it("recognises a + b√c", () => {
+    for (const ok of ["1 + 2√2", "2√2 + 1", "-4 + √15", "5√3 - 4", "3√2", "√2*3", "7", "2√3 + √5", "\\sqrt{2}\\cdot 3 - 1"]) {
+      expect(isSurdForm(p(ok), "a+b√c"), ok).toBe(true);
+    }
+    for (const bad of ["(26 + 10√7)/2", "13 + √175", "1 + 2 + √2", "√2 + √2", "2√2·√3", "x√2", "1/2 + √2", "2·3√2", "√(2/3)", "√1 + 2"]) {
+      expect(isSurdForm(p(bad), "a+b√c"), bad).toBe(false);
+    }
+  });
+
+  it("recognises a + √b", () => {
+    for (const ok of ["13 + √175", "√175 + 13", "-4 + √15", "√8", "5"]) {
+      expect(isSurdForm(p(ok), "a+√b"), ok).toBe(true);
+    }
+    for (const bad of ["13 + 5√7", "1 + √2 + √3", "(13 + √175)/1", "2 + √(7/4)"]) {
+      expect(isSurdForm(p(bad), "a+√b"), bad).toBe(false);
+    }
+  });
+
+  it("marks the form after the value", () => {
+    const spec: ExactSpec = { type: "exact", value: "13+sqrt(175)", form: "a+√b" };
+    expect(result(spec, "13 + √175")).toEqual({ correct: true });
+    expect(result(spec, "13 + 5√7")).toEqual({ correct: false, reason: "form" });
+    expect(result(spec, "13 + √176")).toEqual({ correct: false, reason: "wrong" });
+    const ab: ExactSpec = { type: "exact", value: "1+2sqrt(2)", form: "a+b√c" };
+    expect(result(ab, "(34√2 + 17)/17")).toEqual({ correct: false, reason: "form" });
+    expect(result(ab, "2\\sqrt{2}+1")).toEqual({ correct: true });
   });
 });
 

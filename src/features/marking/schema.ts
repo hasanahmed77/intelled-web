@@ -26,7 +26,8 @@ const exactSpec = z.object({
   value: z.string().min(1),
   simplestFraction: z.boolean().optional(),
   simplestSurd: z.boolean().optional(),
-  rationalised: z.boolean().optional()
+  rationalised: z.boolean().optional(),
+  form: z.enum(["a+b√c", "a+√b"]).optional()
 }).strict();
 
 const variables = z.array(z.string().regex(/^[a-zA-Z]$/, "variables are single letters")).min(1);

@@ -186,6 +186,11 @@ As a student, I want "HCF in terms of x as a product of primes" and "write an ir
 - An answer type that accepts any irrational exact value in a given range (roots of non-squares, multiples of π): pattern NPF7.
 - Done: `expression` `form: "prime-factors"`; new `irrational` answer type (`{ type: "irrational", min, max }`, rationality worked out from how the answer is built). Templates `algebraic-powers` and `irrational-between` approved.
 
+**M-7 · Surd answers "in the form a + b√c" and "a + √b"** · P0 · S · ✅ done 2026-12-08 (Sprint 9, with Indices and surds)
+As a student, I want my surd answers checked against the form the question asks for, so that an unfinished answer like \(\frac{26 + 10\sqrt{7}}{2}\) isn't marked right.
+- `exact` specs take `form: "a+b√c"` (a whole number plus whole multiples of simplified surds, no fractions) or `form: "a+√b"` (a whole number plus one surd with no multiplier). Wrong form gives the "form" feedback.
+- Found by the Indices and surds pattern catalogue (`content/maths-b/analysis/patterns/indices-and-surds.md`): Pearson's rationalising questions (IS6, IS7) and the "a + √b" B1.
+
 ### E6 Content format and tooling
 
 **C-1 · Template format** · P0 · M

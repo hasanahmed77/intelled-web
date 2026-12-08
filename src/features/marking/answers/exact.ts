@@ -7,10 +7,12 @@ import {
   parseMath,
   some,
   symbolsIn,
+  topLevelFactors,
+  topLevelTerms,
   unwrap
 } from "@/features/marking/expr";
 import { mixedNumber } from "@/features/marking/normalize";
-import { CORRECT, wrong, type CheckResult, type ExactSpec } from "@/features/marking/types";
+import { CORRECT, wrong, type CheckResult, type ExactSpec, type SurdForm } from "@/features/marking/types";
 
 const isSqrt = (n: MathNode) =>
   n.type === "FunctionNode" &&
@@ -77,6 +79,44 @@ export function isRationalised(node: MathNode): boolean {
   });
 }
 
+const wholeConstant = (n: MathNode) => unwrap(n).type === "ConstantNode" && integerValue(n) !== null;
+
+/** The radicand of √n with a whole n > 1, or null. */
+function sqrtOfWhole(node: MathNode): number | null {
+  const n = unwrap(node);
+  if (!isSqrt(n)) return null;
+  const fn = n as unknown as { fn: { name: string }; args: MathNode[] };
+  if (fn.fn.name !== "sqrt" || !wholeConstant(fn.args[0])) return null;
+  const radicand = integerValue(fn.args[0]) as number;
+  return radicand > 1 ? radicand : null;
+}
+
+/**
+ * Written as Pearson's "a + b√c" (whole a, whole multiples of simplified surds, each surd
+ * once) or "a + √b" (whole a, one surd with no multiplier). No fractions; either part may be left out.
+ */
+export function isSurdForm(node: MathNode, form: SurdForm): boolean {
+  let wholes = 0;
+  const radicands: number[] = [];
+  for (const term of topLevelTerms(node)) {
+    if (wholeConstant(term)) {
+      wholes += 1;
+      continue;
+    }
+    const factors = topLevelFactors(term);
+    const surds = factors.map(sqrtOfWhole);
+    const surdAt = surds.findIndex((r) => r !== null);
+    if (surdAt < 0 || surds.filter((r) => r !== null).length > 1) return false;
+    const others = factors.filter((_, i) => i !== surdAt);
+    if (form === "a+√b" ? others.length > 0 : others.length > 1 || !others.every(wholeConstant)) return false;
+    const radicand = surds[surdAt] as number;
+    if (form === "a+b√c" && hasSquareFactor(radicand)) return false;
+    radicands.push(radicand);
+  }
+  const maxSurds = form === "a+√b" ? 1 : radicands.length;
+  return wholes <= 1 && radicands.length <= maxSurds && new Set(radicands).size === radicands.length;
+}
+
 export function checkExact(spec: ExactSpec, raw: string): CheckResult {
   if (!raw.trim()) return wrong("empty");
   const node = parseMath(raw);
@@ -101,6 +141,7 @@ export function checkExact(spec: ExactSpec, raw: string): CheckResult {
   if (spec.simplestFraction && !isSimplestFraction(node)) return wrong("form");
   if (spec.simplestSurd && !isSimplestSurd(node)) return wrong("form");
   if (spec.rationalised && !isRationalised(node)) return wrong("form");
+  if (spec.form && !isSurdForm(node, spec.form)) return wrong("form");
   return CORRECT;
 }
 
