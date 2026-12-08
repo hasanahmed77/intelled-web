@@ -355,5 +355,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. FP7 on Paper 2: a percentage then a ratio of the rest (or a fraction of the rest), then that group as a percentage of the total (ft their (a)); hard (b) groups in a ratio with different percentages, no total given (May 2025 P2R Q5(d) type): M1 a group's fraction, M1 its share, A1. 3 s.f. asked only when the answer needs it. Fixed in review: trivial 1-part shares.",
     "reviewer": "claude",
     "at": "2026-12-08T16:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-accuracy-and-bounds-rounding",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/bounds) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers and bounds checked by hand. AB1 (spec 1I, written from the spec; no past-paper question): round to decimal places and significant figures, keyed as text so trailing zeros (0.0470, 10.0) count; large numbers accept plain, comma and space grouping. Hard: calculator display (7 s.f.) then rounding. Fixed in review: leading digit could reach 10, duplicate mistakes, the space-grouped form.",
+    "reviewer": "claude",
+    "at": "2026-12-08T20:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-accuracy-and-bounds-measurement-bounds",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/bounds) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers and bounds checked by hand. AB2 (spec 1J): lower and upper bounds of one measurement (nearest unit, nearest 5/0.5/50, d.p., s.f.), hard adds the error interval as an inequality (B2 with B1 for both bounds). Realistic contexts per difficulty. Fixed in review: unrealistic sizes (165 m tree) replaced with per-difficulty cases.",
+    "reviewer": "claude",
+    "at": "2026-12-08T20:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-accuracy-and-bounds-calculation-bounds",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/bounds) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers and bounds checked by hand. AB3 (Nov 2025 P2 Q6(b) type): bound of a sum, product, difference or quotient of two measurements; B1 B1 for the bounds used, A1. 3 s.f. asked only when the answer is not exact. Fixed in review: run-on wording, mistakes hidden or shown unrounded when the answer is exact.",
+    "reviewer": "claude",
+    "at": "2026-12-08T20:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-accuracy-and-bounds-formula-bounds",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/bounds) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers and bounds checked by hand. AB4 (Nov 2024 P1 Q21, May 2026 P1 Q16 type): bound through a formula with three measurements, one or two of which must take the opposite bound (division, subtraction, arcsin); B1 per bound used, A1. Fixed in review: wording too close to a past paper (11-word overlap), 3 s.f. values shown as written (1.10).",
+    "reviewer": "claude",
+    "at": "2026-12-08T20:00:00.000Z"
+  },
+  {
+    "templateId": "mb2-accuracy-and-bounds-journey-bounds",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/bounds) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers and bounds checked by hand. AB2/AB4 on Paper 2: distance bounds or the time's error interval, then a speed bound with the time in minutes (B1 distance bound, M1 with the right time bound, A1); hard: upper bound of the difference of two speeds (Nov 2026 P2 Q10(d) type). Fixed in review: mark-scheme line with no box, working showed '14...' for an exact 14.",
+    "reviewer": "claude",
+    "at": "2026-12-08T20:00:00.000Z"
+  },
+  {
+    "templateId": "mb2-accuracy-and-bounds-solid-bounds",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/bounds) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers and bounds checked by hand. AB4 on Paper 2: volume from the given values, then a bound of the volume, of a density (cylinder) or of a side x = sqrt(V/h) (May 2026 P2R Q1(e) type); method boxes for every mark-scheme line. Fixed in review: a method mark with no box (height bound).",
+    "reviewer": "claude",
+    "at": "2026-12-08T20:00:00.000Z"
   }
 ]

@@ -1,5 +1,5 @@
 // FP4: percentage change, percentage of, percentage profit (pattern catalogue: fractions-percentages-ratio.md).
-// Paper 1 is non-calculator, so the numbers are friendly.
+// Friendly numbers: Paper 1 questions on this pattern are short (calculators are allowed on both papers).
 // Easy: increase or decrease by a percentage (M1 the change or the multiplier, A1).
 // Medium: percentage change from one value to another (M1 change ÷ original, A1).
 // Hard: percentage profit with the cost and takings built from parts (M1 cost, M1 takings, A1).

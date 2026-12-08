@@ -1,7 +1,7 @@
 // FP5: reverse percentages (pattern catalogue: fractions-percentages-ratio.md).
 // Pearson: M1 value ÷ multiplier (e.g. ÷ 0.8, or value ÷ 80 × 100), A1 cao; 3 marks when the
-// after-value is built first (M1 the after-value, M1 ÷ multiplier, A1). Paper 1, no calculator:
-// the method box is 1% of the original, the usual non-calculator route.
+// after-value is built first (M1 the after-value, M1 ÷ multiplier, A1). The method box is
+// 1% of the original, the usual working route (value ÷ percentage × 100).
 import { defineTemplate } from "@/features/content/template";
 import { NAMES, money, moneySpec, POUND, DOLLAR, EURO } from "../../../lib/measures";
 
