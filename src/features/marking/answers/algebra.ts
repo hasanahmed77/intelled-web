@@ -69,12 +69,29 @@ function divisors(n: number): number[] {
   return out;
 }
 
+/** The number multiplying a term: 12 in 12xy, 1 in x^2 (null if the term isn't a simple product). */
+function numberInFront(term: MathNode): number | null {
+  let k = 1;
+  for (const f of topLevelFactors(term)) {
+    const u = unwrap(f);
+    if (u.type === "ConstantNode") k *= Number((u as unknown as { value: number }).value);
+    else if (symbolsIn(u).size === 0) return null;
+  }
+  return k;
+}
+
 /** A sum factor that can't be factorised further over the integers. */
 function isIrreducibleFactor(factor: MathNode, variables: string[]): boolean {
   const terms = topLevelTerms(factor);
   // common variable in every term: x^2 + 3x still has x in common
   for (const v of variables) {
     if (terms.every((t) => symbolsIn(t).has(v))) return false;
+  }
+  // whole numbers only, with no common factor: 9 + 12xy still has 3 in common; x + 0.5 isn't over the integers
+  const numbers = terms.map(numberInFront);
+  if (numbers.every((n) => n !== null)) {
+    if (numbers.some((n) => !Number.isInteger(n))) return false;
+    if (numbers.reduce((g: number, n) => gcd(g, n as number), 0) > 1) return false;
   }
   const coeffs = integerCoefficients(factor);
   if (!coeffs) return true; // multi-variable or non-polynomial: accept if no common factor above
@@ -141,7 +158,8 @@ function meetsForm(node: MathNode, expected: MathNode, form: ExpressionForm, var
     case "any":
       return true;
     case "expanded":
-      return isExpanded(node);
+      // no brackets left and like terms collected (no more terms than the expected answer)
+      return isExpanded(node) && topLevelTerms(node).length <= topLevelTerms(expected).length;
     case "factorised":
       return isFullyFactorised(node, variables);
     case "simplified":

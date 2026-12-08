@@ -49,7 +49,12 @@ export type ExactSpec = {
 
 export type SurdForm = "a+b√c" | "a+√b";
 
-/** "prime-factors": a product of primes with any powers, e.g. 2^2 × 3^(x+1) (not 4 × 3^(x+1)). */
+/**
+ * "expanded": no brackets and like terms collected ("expand and simplify").
+ * "factorised": fully factorised over the integers: no common factor left in a bracket (x(9 + 12xy) isn't).
+ * "simplified": no more complicated than the expected answer.
+ * "prime-factors": a product of primes with any powers, e.g. 2^2 × 3^(x+1) (not 4 × 3^(x+1)).
+ */
 export type ExpressionForm = "any" | "expanded" | "factorised" | "simplified" | "prime-factors";
 
 export type ExpressionSpec = {

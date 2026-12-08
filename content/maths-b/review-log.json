@@ -439,5 +439,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/standard-form, marking number form) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. SF5 (from the specification, 'solve problems involving standard form'; no sitting in our set): everyday and science contexts with standard form data; one step (M1 A1), two steps or a unit change (M1 M1 A1), every method mark has a box; standard form asked only when the answer is very large or small, otherwise 3 s.f. Fixed in review: answers like 1.72 x 10^1 hours, an unrounded A1 value, a two-question part.",
     "reviewer": "claude",
     "at": "2026-12-08T22:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-algebraic-manipulation-index-laws",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/algebra, marking expression forms and the count rule) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. AM1: easy two one-law parts (B1 each: multiply, divide with 1/u^k or u^-k both accepted, power of a power, zero power); medium a power of a monomial in the form ku^mv^n, B2 with B1 for two of three (count rule); hard a fraction of monomials with a negative power (M1 one, M1 two, A1) or a fractional power (B2/B1). Fixed in review: a power of a power where the wrong and right answers were equal (2,2), k*n = k^n for k = n = 2, u^1 shown in mark schemes, a decimal common error for fractional powers.",
+    "reviewer": "claude",
+    "at": "2026-12-08T23:10:00.000Z"
+  },
+  {
+    "templateId": "mb1-algebraic-manipulation-expand",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/algebra, marking expression forms and the count rule) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. AM2: easy two single brackets added or subtracted (M1 working box, A1 simplified, factorised also accepted); medium (ax+b)(cx+d) (M1 four terms, A1 expanded); hard three brackets (M1 two brackets, M1 all three, A1), each method mark has a box. Fixed in review: mark-scheme line for the second M1 now says how we mark it.",
+    "reviewer": "claude",
+    "at": "2026-12-08T23:11:00.000Z"
+  },
+  {
+    "templateId": "mb1-algebraic-manipulation-factorise-common",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/algebra, marking expression forms and the count rule) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. AM3: B1 HCF box and B2 fully factorised (marking engine rejects a bracket with a common number factor); easy number and one letter, medium powers of one letter, hard two letters with powers and sometimes three terms; common error the highest power instead of the lowest. Fixed in review: answer strings read as plain algebra, explanation names the number HCF correctly.",
+    "reviewer": "claude",
+    "at": "2026-12-08T23:12:00.000Z"
+  },
+  {
+    "templateId": "mb1-algebraic-manipulation-factorise-quadratic",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/algebra, marking expression forms and the count rule) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. AM4: easy x^2+bx+c, medium ax^2+bx+c with a = 2, 3, 5, hard a common factor first (difference of two squares or a trinomial); M1 box is the two numbers (product ac, sum b) or the bracket left after taking out the common factor, A1 factorised; common errors swapped signs, wrong pairing, common factor not taken out. Fixed in review: mark-scheme lines now describe our method boxes, not Pearson's 'two of three terms', and '1y' in the split.",
+    "reviewer": "claude",
+    "at": "2026-12-08T23:13:00.000Z"
+  },
+  {
+    "templateId": "mb2-algebraic-manipulation-shape-expressions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/algebra, marking expression forms and the count rule) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. AM5 (from the specification, Paper 2): easy rectangle perimeter and area (M1 A1 each), medium a border round a photo (difference of areas, M1 A1) then factorise fully (B1), hard cuboid volume and surface area (M1 A1 each). Fixed in review: wording overlapped a past paper by 10 words (reworded), medium had too few distinct questions (photo x or 2x wide, border 1-4 cm).",
+    "reviewer": "claude",
+    "at": "2026-12-08T23:14:00.000Z"
+  },
+  {
+    "templateId": "mb2-algebraic-manipulation-three-brackets",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/algebra, marking expression forms and the count rule) pass; read 5-10 samples per difficulty (seeds 1-5, 20-24); answers checked by hand. AM6 (from the specification, Paper 2): easy (x+a)(x+b)(x+c), medium (px+a)(x+b)(x+c), hard (px+q)^3; M1 two brackets, M1 all three, A1, then B1 for a coefficient or P+Q+R+S (x = 1). Fixed in review: a bracket with a common factor in medium, (-1)^3 written without brackets, more variety in hard.",
+    "reviewer": "claude",
+    "at": "2026-12-08T23:15:00.000Z"
   }
 ]

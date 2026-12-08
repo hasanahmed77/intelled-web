@@ -38,6 +38,11 @@ describe("isFullyFactorised", () => {
     ["(x^2-4)^2", ["x"], false],
     ["3a(b+2c)", ["a", "b", "c"], true],
     ["a(ab+ac)", ["a", "b", "c"], false],
+    ["7b(4a+3)", ["a", "b"], true],
+    ["x(9+12xy)", ["x", "y"], false],
+    ["3x(3+4xy)", ["x", "y"], true],
+    ["5p^2q^2(2q^2-3pq)", ["p", "q"], false],
+    ["2(x+0.5)(x-5)", ["x"], false],
     ["5", ["x"], false],
     ["2x", ["x"], false]
   ])("%s -> %s", (input, vars, expected) => {
@@ -68,6 +73,10 @@ describe("checkExpression", () => {
     expect(checkExpression(factorise, "(x+1)(x-2)")).toEqual({ correct: true });
     expect(checkExpression(factorise, "(x-2)(x+1)")).toEqual({ correct: true });
     expect(checkExpression(factorise, "x^2-x-2")).toEqual({ correct: false, reason: "form" });
+    const expandSimplify: ExpressionSpec = { type: "expression", value: "x^2 + 2x - 15", variables: ["x"], form: "expanded" };
+    expect(checkExpression(expandSimplify, "x^2+2x-15")).toEqual({ correct: true });
+    expect(checkExpression(expandSimplify, "x^2-3x+5x-15")).toEqual({ correct: false, reason: "form" });
+    expect(checkExpression(expandSimplify, "(x+5)(x-3)")).toEqual({ correct: false, reason: "form" });
 
     const expand: ExpressionSpec = { ...spec, form: "expanded" };
     expect(checkExpression(expand, "x^2-x-2")).toEqual({ correct: true });

@@ -125,6 +125,28 @@ describe("markPart: all and each", () => {
     expect(marksAvailable(each.rule)).toBe(3);
   });
 
+  it("count: partial marks by how many boxes are right (B1 for 2 of 3)", () => {
+    // (2x^2y^3)^3 = 8x^6y^9 in the form a x^m y^n
+    const count: MarkablePart = {
+      id: "e",
+      boxes: [
+        { id: "a", answer: { type: "number", value: 8 } },
+        { id: "m", answer: { type: "number", value: 6 } },
+        { id: "n", answer: { type: "number", value: 9 } }
+      ],
+      rule: { kind: "count", marks: 2, partial: [{ minCorrect: 2, marks: 1 }] }
+    };
+    expect(validatePart(count)).toEqual([]);
+    expect(markPart(count, { a: "8", m: "6", n: "9" }).awarded).toBe(2);
+    expect(markPart(count, { a: "2", m: "6", n: "9" }).awarded).toBe(1);
+    expect(markPart(count, { a: "2", m: "5", n: "9" }).awarded).toBe(0);
+    expect(marksAvailable(count.rule)).toBe(2);
+    expect(validatePart({ ...count, rule: { kind: "count", marks: 2, partial: [{ minCorrect: 3, marks: 1 }] } })).toEqual([
+      "part e: partial steps must go down in both boxes and marks"
+    ]);
+    expect(validatePart({ ...count, boxes: count.boxes.slice(0, 1), rule: { kind: "count", marks: 0, partial: [{ minCorrect: 0, marks: 0 }] } }).length).toBe(4);
+  });
+
   it("gives general feedback by reason", () => {
     const surd: MarkablePart = {
       id: "d",

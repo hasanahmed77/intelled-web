@@ -33,10 +33,13 @@ export type AnswerBox = {
  *          `final` may list several boxes (minutes and seconds): all must be correct.
  * - regions: a Venn box; all regions correct earns `marks`, otherwise the
  *          first `partial` step whose minimum is met (e.g. B2 for 5–7 of 8).
+ * - count: every box correct earns `marks`, otherwise the first `partial` step
+ *          whose minimum number of correct boxes is met ("B1 for 2 of 3 parts correct").
  */
 export type MarkRule =
   | { kind: "all"; marks: number }
   | { kind: "regions"; box: string; marks: number; partial: Array<{ minCorrect: number; marks: number }> }
+  | { kind: "count"; marks: number; partial: Array<{ minCorrect: number; marks: number }> }
   | { kind: "each"; marks: Record<string, number> }
   | { kind: "final"; final: string | string[]; marks: number; method?: Array<{ box: string; marks: number }> };
 
@@ -124,6 +127,17 @@ export function validatePart(part: MarkablePart): string[] {
       }
       previous = step;
     }
+  } else if (rule.kind === "count") {
+    if (!positive(rule.marks)) errors.push(`part ${part.id}: marks must be a positive whole number`);
+    if (part.boxes.length < 2) errors.push(`part ${part.id}: a count part needs at least two boxes`);
+    let previous = { minCorrect: part.boxes.length, marks: rule.marks };
+    for (const step of rule.partial) {
+      if (!positive(step.marks) || !positive(step.minCorrect)) errors.push(`part ${part.id}: partial steps need positive whole numbers`);
+      if (step.minCorrect >= previous.minCorrect || step.marks >= previous.marks) {
+        errors.push(`part ${part.id}: partial steps must go down in both boxes and marks`);
+      }
+      previous = step;
+    }
   } else if (rule.kind === "each") {
     for (const id of ids) if (!(id in rule.marks)) errors.push(`part ${part.id}: box ${id} has no marks`);
     for (const [id, m] of Object.entries(rule.marks)) {
@@ -193,6 +207,9 @@ export function markPart(
     const box = boxes.find((b) => b.boxId === rule.box);
     const right = Object.values(box?.regions ?? {}).filter(Boolean).length;
     awarded = box?.correct ? rule.marks : (rule.partial.find((step) => right >= step.minCorrect)?.marks ?? 0);
+  } else if (rule.kind === "count") {
+    const right = boxes.filter((b) => b.correct).length;
+    awarded = right === boxes.length ? rule.marks : (rule.partial.find((step) => right >= step.minCorrect)?.marks ?? 0);
   } else if (rule.kind === "each") {
     awarded = Object.entries(rule.marks).reduce((sum, [id, m]) => sum + (correct(id) ? m : 0), 0);
   } else if (finalBoxes(rule).every(correct)) {
