@@ -81,6 +81,26 @@ describe("markPart: final answer or method", () => {
     expect(markPart(simple, { x: "3" }).awarded).toBe(2);
     expect(markPart(simple, { x: "2" }).awarded).toBe(0);
   });
+
+  it("can need several final boxes (minutes and seconds)", () => {
+    const time: MarkablePart = {
+      id: "t",
+      boxes: [
+        { id: "working", answer: { type: "number", value: 2.4 } },
+        { id: "minutes", answer: { type: "number", value: 2 } },
+        { id: "seconds", answer: { type: "number", value: 24 } }
+      ],
+      rule: { kind: "final", final: ["minutes", "seconds"], marks: 2, method: [{ box: "working", marks: 1 }] }
+    };
+    expect(validatePart(time)).toEqual([]);
+    expect(markPart(time, { minutes: "2", seconds: "24" }).awarded).toBe(2);
+    expect(markPart(time, { working: "2.4", minutes: "2", seconds: "40" }).awarded).toBe(1);
+    expect(markPart(time, { minutes: "2", seconds: "40" }).awarded).toBe(0);
+    expect(validatePart({ ...time, rule: { kind: "final", final: [], marks: 2 } })).toContain("part t: no final box");
+    expect(
+      validatePart({ ...time, rule: { kind: "final", final: ["minutes", "working"], marks: 2, method: [{ box: "working", marks: 1 }] } })
+    ).toEqual(["part t: the final box can't also be a method box", "part t: box seconds earns no marks"]);
+  });
 });
 
 describe("markPart: all and each", () => {

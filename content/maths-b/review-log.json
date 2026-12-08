@@ -236,5 +236,61 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 10-14, 20-24). IS9 (Paper 2, from spec 1C). Easy M1 the number as a power, A1; medium/hard M1 each side as a power of the base (expression boxes), A1 x (hard: fraction in simplest form, as the stem asks). Solutions checked by hand. Feedback for multiplying only the x term by the power. Fixed while authoring: medium converts both sides; no equation with identical brackets; working shown as 2(x - 3), not 1*(1*x + -3).",
     "reviewer": "claude",
     "at": "2026-12-08T02:53:41.081Z"
+  },
+  {
+    "templateId": "mb1-measures-and-money-average-speed",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 1-5, 20-24 or 30-34); answers checked by hand. MM1 (May 2026 P1R Q1 style). Speed or distance: M1 time in hours (working box), A1 cao, as Pearson. Hard: time in hours and minutes, final rule on both boxes (M-8). Feedback for km per minute, 2 h 24 min read as 2.24 h, and 2.6 h read as 2 h 60 min. Fixed while authoring: no 20/40-minute easy times (recurring hours), no half-hour medium/hard times, hours/minutes wording.",
+    "reviewer": "claude",
+    "at": "2026-12-08T03:37:30.000Z"
+  },
+  {
+    "templateId": "mb1-measures-and-money-journey-speed",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 1-5, 20-24 or 30-34); answers checked by hand. MM2 (May 2025 P1R Q13). 4 marks: M1 a stage distance, M1 total distance, M1 total time, A1, all as working boxes; hard adds three stages, a stage given by distance, or a missing stage speed. Mean-of-speeds feedback from the examiner report; questions where the mean is right are rejected. Fixed while authoring: last speed chosen so the average is whole (non-calculator), 'first hour' wording, answers never equal a given speed, no given distance over a whole hour.",
+    "reviewer": "claude",
+    "at": "2026-12-08T03:37:30.000Z"
+  },
+  {
+    "templateId": "mb1-measures-and-money-unit-conversions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 1-5, 20-24 or 30-34); answers checked by hand. MM3, written from spec 1G (no sitting asks it alone). Easy length/mass/capacity, medium area and volume (B1 each), hard km/h to m/s (B2, all-or-nothing, mark scheme says so) and a cuboid tank in litres (M1 volume, A1). Feedback for converting areas and volumes with the length factor and for multiplying by 3.6 the wrong way. Fixed while authoring: grouped big numbers in LaTeX, honest B2 line.",
+    "reviewer": "claude",
+    "at": "2026-12-08T03:37:30.000Z"
+  },
+  {
+    "templateId": "mb1-measures-and-money-exchange-rates",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 1-5, 20-24 or 30-34); answers checked by hand. MM5 + MM6 on Paper 1: friendly realistic rates per currency pair. Easy B1 each way; medium which country is cheaper and by how much (M1 a price converted, then both country and difference needed); hard a rate from a paired price (M1 rate, A1) or a missing delivery charge (May 2025 P1R Q10 structure, our own numbers). Fixed while authoring: realistic rates, rates shown to 2 dp, hire items for the rate variant, country name aliases.",
+    "reviewer": "claude",
+    "at": "2026-12-08T03:37:30.000Z"
+  },
+  {
+    "templateId": "mb2-measures-and-money-travel",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 1-5, 20-24 or 30-34); answers checked by hand. MM1 + MM2 on Paper 2 (May 2026 P2 Q9(b) style). (a) M1 time, M1 speed x time, A1 (3 s.f. when not exact); (b) return-trip speed (easy), round trip (medium), round trip with a wait (hard), ft from (a). Later answers accept work from (a) exact or to 3 s.f. Feedback for averaging speeds, leaving out the wait, and one-way distance. Fixed while authoring: ft consistency for rounded (a), mistakes only fire outside the accepted range.",
+    "reviewer": "claude",
+    "at": "2026-12-08T03:37:30.000Z"
+  },
+  {
+    "templateId": "mb2-measures-and-money-rates-of-flow",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 1-5, 20-24 or 30-34); answers checked by hand. MM4 (May 2026 P2R Q2 structure). Answers in minutes and seconds (M-8 final rule on both boxes) with working boxes for each Pearson method mark: one tap 2 marks, litres per second, draining with the tap on (3), two taps together (4). Feedback for 2.4 min as 2 min 40 s and for adding/averaging fill times. Excludes the past paper's own numbers (12 and 15 minutes; 240 litres at 100 litres per minute) and keeps volumes inside each container's range.",
+    "reviewer": "claude",
+    "at": "2026-12-08T03:37:30.000Z"
+  },
+  {
+    "templateId": "mb2-measures-and-money-currency",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 1-5, 20-24 or 30-34); answers checked by hand. MM5 + MM6 on Paper 2 with realistic 2 dp rates. Easy B1 conversions (nearest cent, nearest whole unit) and a difference (M1 convert, A1); medium a rate from a paired price (May 2026 P2 Q9(c) structure: M1 rate, M1, A1); hard the cheaper of two suppliers with offers and delivery (Nov 2024 P2 Q8(e) style, our own offers): M1 each cost, M1 one currency, then supplier and difference. Answers built from rounded amounts accept either rounding.",
+    "reviewer": "claude",
+    "at": "2026-12-08T03:37:30.000Z"
+  },
+  {
+    "templateId": "mb2-measures-and-money-cost-models",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests pass; read 10 samples per difficulty (seeds 1-5, 20-24 or 30-34); answers checked by hand. MM7 (May 2025 P2R Q5(a), Nov 2026 P2 Q1(b) structures). Easy/medium hire cost (M1 days cost, M1 all three, A1) and the most km for a budget (rounded down); hard stall profit (M1, A1), smallest number for a profit (B2, rounded up) and the minutes where two plans cost the same (B2) and the cheaper plan (B1). Feedback for a missing component, pence as pounds, a fixed charge counted once for several vehicles, and rounding the wrong way.",
+    "reviewer": "claude",
+    "at": "2026-12-08T03:37:30.000Z"
   }
 ]

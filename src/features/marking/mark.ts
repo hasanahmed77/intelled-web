@@ -30,6 +30,7 @@ export type AnswerBox = {
  * - each:  each correct box earns its own marks (independent B marks).
  * - final: a correct `final` box earns full marks (as in Pearson mark schemes);
  *          otherwise correct `method` boxes earn their marks, up to marks − 1.
+ *          `final` may list several boxes (minutes and seconds): all must be correct.
  * - regions: a Venn box; all regions correct earns `marks`, otherwise the
  *          first `partial` step whose minimum is met (e.g. B2 for 5–7 of 8).
  */
@@ -37,7 +38,7 @@ export type MarkRule =
   | { kind: "all"; marks: number }
   | { kind: "regions"; box: string; marks: number; partial: Array<{ minCorrect: number; marks: number }> }
   | { kind: "each"; marks: Record<string, number> }
-  | { kind: "final"; final: string; marks: number; method?: Array<{ box: string; marks: number }> };
+  | { kind: "final"; final: string | string[]; marks: number; method?: Array<{ box: string; marks: number }> };
 
 export type MarkablePart = {
   id: string;
@@ -87,6 +88,11 @@ export const REASON_FEEDBACK: Record<WrongReason, string | null> = {
   count: "Check how many values the answer needs."
 };
 
+/** The box ids a `final` rule needs for full marks. */
+export function finalBoxes(rule: Extract<MarkRule, { kind: "final" }>): string[] {
+  return typeof rule.final === "string" ? [rule.final] : rule.final;
+}
+
 export function marksAvailable(rule: MarkRule): number {
   return rule.kind === "each" ? Object.values(rule.marks).reduce((a, b) => a + b, 0) : rule.marks;
 }
@@ -126,17 +132,19 @@ export function validatePart(part: MarkablePart): string[] {
     }
   } else {
     if (!positive(rule.marks)) errors.push(`part ${part.id}: marks must be a positive whole number`);
-    if (!has(rule.final)) errors.push(`part ${part.id}: final box ${rule.final} doesn't exist`);
+    const finals = finalBoxes(rule);
+    if (finals.length === 0) errors.push(`part ${part.id}: no final box`);
+    for (const id of finals) if (!has(id)) errors.push(`part ${part.id}: final box ${id} doesn't exist`);
     const method = rule.method ?? [];
     for (const m of method) {
       if (!has(m.box)) errors.push(`part ${part.id}: method box ${m.box} doesn't exist`);
-      if (m.box === rule.final) errors.push(`part ${part.id}: the final box can't also be a method box`);
+      if (finals.includes(m.box)) errors.push(`part ${part.id}: the final box can't also be a method box`);
       if (!positive(m.marks)) errors.push(`part ${part.id}: method box ${m.box} marks must be a positive whole number`);
       // Method marks may add up to more than marks − 1 ("B1 for a correct numerator or denominator"):
       // markPart caps them at marks − 1, so only the final answer earns full marks.
       else if (m.marks >= rule.marks) errors.push(`part ${part.id}: method box ${m.box} must be worth less than the part's marks`);
     }
-    const used = new Set([rule.final, ...method.map((m) => m.box)]);
+    const used = new Set([...finals, ...method.map((m) => m.box)]);
     for (const id of ids) if (!used.has(id)) errors.push(`part ${part.id}: box ${id} earns no marks`);
   }
   return errors;
@@ -187,7 +195,7 @@ export function markPart(
     awarded = box?.correct ? rule.marks : (rule.partial.find((step) => right >= step.minCorrect)?.marks ?? 0);
   } else if (rule.kind === "each") {
     awarded = Object.entries(rule.marks).reduce((sum, [id, m]) => sum + (correct(id) ? m : 0), 0);
-  } else if (correct(rule.final)) {
+  } else if (finalBoxes(rule).every(correct)) {
     awarded = rule.marks;
   } else {
     const method = (rule.method ?? []).reduce((sum, m) => sum + (correct(m.box) ? m.marks : 0), 0);

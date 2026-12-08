@@ -192,6 +192,11 @@ As a student, I want my surd answers checked against the form the question asks 
 - Indices and surds (Paper 1 and 2, 30 worksheets each) published to production 2026-12-08.
 - Found by the Indices and surds pattern catalogue (`content/maths-b/analysis/patterns/indices-and-surds.md`): Pearson's rationalising questions (IS6, IS7) and the "a + √b" B1.
 
+**M-8 · A final answer in two boxes (minutes and seconds)** · P0 · XS · ✅ done 2026-12-08 (Sprint 9, with Measures, speed and money)
+As a student, I want "give your answer in minutes and seconds" marked like Pearson (method mark for the working, full marks only when both are right), so that time answers aren't one awkward box.
+- The `final` rule's `final` can list several boxes (`final: ["minutes", "seconds"]`): all of them correct earns full marks; otherwise method boxes earn their marks, capped at marks − 1.
+- Found by the Measures, speed and money pattern catalogue (`content/maths-b/analysis/patterns/measures-and-money.md`): MM1 hard (hours and minutes) and MM4 (minutes and seconds).
+
 ### E6 Content format and tooling
 
 **C-1 · Template format** · P0 · M
