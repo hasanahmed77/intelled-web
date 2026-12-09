@@ -212,5 +212,39 @@
       "2/factor-theorem": 30,
       "2/equations": 30
     }
+  },
+  {
+    "at": "2026-12-09T07:35:30.544Z",
+    "target": "pplpuevpgehsnwfbadof.supabase.co",
+    "worksheets": {
+      "1/number-and-factors": 30,
+      "1/indices-and-surds": 30,
+      "1/measures-and-money": 30,
+      "1/fractions-percentages-ratio": 30,
+      "1/accuracy-and-bounds": 30,
+      "1/standard-form": 30,
+      "1/sets": 30,
+      "1/algebraic-manipulation": 30,
+      "1/formulae": 30,
+      "1/algebraic-fractions": 30,
+      "1/factor-theorem": 30,
+      "1/equations": 30,
+      "1/simultaneous-equations": 30,
+      "1/inequalities": 30,
+      "2/number-and-factors": 30,
+      "2/indices-and-surds": 30,
+      "2/measures-and-money": 30,
+      "2/fractions-percentages-ratio": 30,
+      "2/accuracy-and-bounds": 30,
+      "2/standard-form": 30,
+      "2/sets": 30,
+      "2/algebraic-manipulation": 30,
+      "2/formulae": 30,
+      "2/algebraic-fractions": 30,
+      "2/factor-theorem": 30,
+      "2/equations": 30,
+      "2/simultaneous-equations": 30,
+      "2/inequalities": 30
+    }
   }
 ]
