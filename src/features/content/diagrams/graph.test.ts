@@ -32,6 +32,31 @@ describe("renderGraph", () => {
     expect(both).toContain(">O<");
   });
 
+  it("draws grid steps and axis names", () => {
+    const svg = renderGraph({ x: [0, 280], y: [0, 25], step: { x: 20, y: 5 }, axisNames: { x: "t", y: "v" }, lines: [{ a: 1, b: -10, c: 0 }] });
+    expect(svg).toContain(">280<");
+    expect(svg).toContain(">20<");
+    expect(svg).toContain(">t<");
+    expect(svg).toContain(">v<");
+    // 14 cells across and 5 up: 15 + 6 grid lines
+    expect(svg.match(/stroke-width="0.4"/g)).toHaveLength(21);
+    // more than 14 cells: numbers on every other line
+    const wide = renderGraph({ x: [0, 300], y: [0, 25], step: { x: 20, y: 5 } });
+    expect(wide).toContain(">40<");
+    expect(wide).not.toContain(">60<");
+    expect(validateGraph({ x: [0, 35], y: [0, 10], step: { x: 10 } })).toEqual(["x range must be multiples of the step, min < max"]);
+    expect(validateGraph({ x: [0, 400], y: [0, 10], step: { x: 10 } })).toEqual(["x range too wide: at most 30 grid lines"]);
+    expect(validateGraph({ x: [0, 4], y: [0, 10], step: { y: 0 } })).toEqual(["y step must be positive"]);
+  });
+
+  it("stretches cells to fill the plot and labels every n units", () => {
+    const svg = renderGraph({ x: [-3, 3], y: [-10, 30], step: { x: 0.5, y: 5 }, cells: "fill", labelEvery: { x: 1 } });
+    expect(svg).toContain('viewBox="0 0 360 360"');
+    expect(svg).toContain(">2<");
+    expect(svg).not.toContain(">2.5<");
+    expect(svg).toContain(">25<");
+  });
+
   it("refuses graphs it can't draw", () => {
     expect(validateGraph({ x: [3, 3], y: [0, 40], lines: [{ a: 0, b: 0, c: 1 }], region: { polygon: [[0, 0]] } })).toHaveLength(4);
     expect(() => renderGraph({ x: [0.5, 3], y: [0, 3] })).toThrow();

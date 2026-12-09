@@ -85,7 +85,9 @@ export function renderFigure(figure: Figure): string {
   const ys = extents.map((p) => p[1]);
   const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   const bottom = figure.notAccurate === false ? 0 : 22;
-  const k = Math.min((WIDTH - 2 * PAD) / (maxX - minX || 1), (HEIGHT - 2 * PAD - bottom) / (maxY - minY || 1));
+  // side labels sit outside the shape: leave room for a label like "24.6 cm" beside a vertical side
+  const padX = figure.sideLabels?.length ? 64 : PAD;
+  const k = Math.min((WIDTH - 2 * padX) / (maxX - minX || 1), (HEIGHT - 2 * PAD - bottom) / (maxY - minY || 1));
   const offX = (WIDTH - (maxX - minX) * k) / 2;
   const offY = (HEIGHT - bottom - (maxY - minY) * k) / 2;
   // screen position (y down)
@@ -98,7 +100,7 @@ export function renderFigure(figure: Figure): string {
     return scale(all.reduce(add, [0, 0]), 1 / all.length);
   })();
   const text = (p: Vec, value: string, extra = "") =>
-    `<text x="${round(p[0])}" y="${round(p[1])}" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" stroke="none"${extra}>${escapeXml(value)}</text>`;
+    `<text x="${round(p[0])}" y="${round(p[1])}"${extra.includes("font-size") ? "" : ' font-size="16"'} text-anchor="middle" dominant-baseline="middle" fill="currentColor" stroke="none"${extra}>${escapeXml(value)}</text>`;
 
   const parts: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}" role="img" font-family="serif" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">`
@@ -143,8 +145,10 @@ export function renderFigure(figure: Figure): string {
     const mid = scale(add(a, b), 0.5);
     const d = unit(sub(b, a));
     let normal: Vec = [-d[1], d[0]];
-    // put the label on the side away from the middle of the figure
-    if ((mid[0] - centroid[0]) * normal[0] + (mid[1] - centroid[1]) * normal[1] < 0) normal = scale(normal, -1);
+    // put the label on the side away from the middle of the shape the side belongs to (else of the figure)
+    const own = figure.polygons?.find((poly) => poly.includes(s.from) && poly.includes(s.to));
+    const c = own ? scale(own.map(at).reduce(add, [0, 0] as Vec), 1 / own.length) : centroid;
+    if ((mid[0] - c[0]) * normal[0] + (mid[1] - c[1]) * normal[1] < 0) normal = scale(normal, -1);
     // clear the line by half the text's box in the normal direction (about 7px per character at size 14)
     const halfWidth = (s.text.length * 7) / 2;
     const clearance = 6 + Math.abs(normal[0]) * halfWidth + Math.abs(normal[1]) * 8;

@@ -40,6 +40,21 @@ describe("renderFigure", () => {
     expect(Number(label[2])).toBeLessThan(Number(a[2]));
   });
 
+  it("puts a side label outside its own shape when there are two shapes", () => {
+    // left triangle's sloping side CB: the label goes up-right of it, not down into the triangle
+    const svg = renderFigure({
+      points: { A: [0, 0], B: [4, 0], C: [2, 2], P: [6, 0], Q: [12, 0], R: [9, 3] },
+      polygons: [["A", "B", "C"], ["P", "Q", "R"]],
+      sideLabels: [{ from: "C", to: "B", text: "side" }],
+      showPointNames: false
+    });
+    const label = svg.match(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>side</)!;
+    const tri = svg.match(/<polygon points="([\d.]+),([\d.]+) ([\d.]+),([\d.]+) ([\d.]+),([\d.]+)"/)!.slice(1).map(Number);
+    const mid = [(tri[2] + tri[4]) / 2, (tri[3] + tri[5]) / 2];
+    expect(Number(label[1])).toBeGreaterThan(mid[0]);
+    expect(Number(label[2])).toBeLessThan(mid[1]);
+  });
+
   it("escapes text and can drop the note", () => {
     const svg = renderFigure({ points: { P: [0, 0], Q: [1, 1] }, segments: [{ from: "P", to: "Q", dashed: true }], sideLabels: [{ from: "P", to: "Q", text: "<b>&" }], notAccurate: false });
     expect(svg).toContain("&lt;b&gt;&amp;");
