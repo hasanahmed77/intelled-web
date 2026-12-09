@@ -642,5 +642,33 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; read samples per difficulty (seeds 1-4); answers checked by hand. EQ7: sharing a cost (k more people) and a journey (s km/h faster, t minutes less); (a) M1 equation with fractions, M1 A1 the quadratic; (b) M1 solutions, A1 the amount / time in minutes (whole numbers). Fixed in review: time in hours was a recurring decimal (now minutes).",
     "reviewer": "claude",
     "at": "2026-12-09T03:06:00.000Z"
+  },
+  {
+    "templateId": "mb1-simultaneous-equations-linear",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/simultaneous) pass; read samples per difficulty (seeds 1-4); answers checked by hand. SE1: easy matching coefficients, medium multiply one equation, hard multiply both with decimal right-hand sides and half/fifth solutions (shown as decimals). Marked 2 per correct value (M1 M1 A1 A1 with method implied by each value). Fixed in review: hard picks too rare (now built from the solution).",
+    "reviewer": "claude",
+    "at": "2026-12-09T06:52:19.377Z"
+  },
+  {
+    "templateId": "mb1-simultaneous-equations-line-curve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/simultaneous) pass; read samples per difficulty (seeds 1-4); answers checked by hand. SE3: easy y = parabola with y = mx + n (5 marks), medium circle with a line through two lattice points, hard parabola with a line 2y or 3y so one solution is fractional (6 marks). M2 the quadratic (any multiple), M1 the x values, A1 A1 the pairs (ordered by x; common error: pairing x with the wrong y).",
+    "reviewer": "claude",
+    "at": "2026-12-09T06:53:19.377Z"
+  },
+  {
+    "templateId": "mb2-simultaneous-equations-context",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/simultaneous) pass; read samples per difficulty (seeds 1-4); answers checked by hand. SE2: two orders of two items; M1 M1 the equations, M1 A1 both prices; medium in cents, hard adds the cost of a third order (5 marks).",
+    "reviewer": "claude",
+    "at": "2026-12-09T06:54:19.377Z"
+  },
+  {
+    "templateId": "mb2-simultaneous-equations-curve-line",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/simultaneous) pass; read samples per difficulty (seeds 1-4); answers checked by hand. SE3 on Paper 2: a line meets a parabola, xy = k or Ax^2 - y^2 = K at A and B: (a) 6 marks as line-curve, (b) length AB to 3 s.f. (M1 A1, never a whole number). Fixed in review: hard curve built through a chosen point so lattice points exist.",
+    "reviewer": "claude",
+    "at": "2026-12-09T06:55:19.377Z"
   }
 ]
