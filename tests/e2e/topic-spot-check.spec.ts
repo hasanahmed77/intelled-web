@@ -12,11 +12,20 @@ test("published topics: a guided worksheet renders and marks", async ({ page }) 
   test.setTimeout(60_000 + 30_000 * 40);
   const admin = adminClient();
   const only = process.env.SPOT_TOPIC;
-  const [{ data: worksheets, error }, { data: papers }] = await Promise.all([
-    admin.from("practice_worksheets").select("subject_id, paper, topic_id").eq("active", true),
-    admin.from("practice_papers").select("subject_id, paper, questions_per_worksheet")
-  ]);
-  expect(error).toBeNull();
+  // PostgREST returns at most 1000 rows per request: filter to the one topic, else read in pages
+  const worksheets: Array<{ subject_id: string; paper: number; topic_id: string }> = [];
+  for (let from = 0; ; from += 1000) {
+    let query = admin.from("practice_worksheets").select("subject_id, paper, topic_id").eq("active", true);
+    if (only) {
+      const [subject, paper, topic] = only.split("/");
+      query = query.eq("subject_id", subject).eq("paper", Number(paper)).eq("topic_id", topic);
+    }
+    const { data, error } = await query.order("id").range(from, from + 999);
+    expect(error).toBeNull();
+    worksheets.push(...(data ?? []));
+    if ((data ?? []).length < 1000) break;
+  }
+  const { data: papers } = await admin.from("practice_papers").select("subject_id, paper, questions_per_worksheet");
   const topics = [...new Set((worksheets ?? []).map((w) => `${w.subject_id}/${w.paper}/${w.topic_id}`))]
     .filter((t) => !only || t === only)
     .sort();

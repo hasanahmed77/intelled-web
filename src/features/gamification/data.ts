@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
+import { readAll } from "@/shared/supabase/read-all";
 import { createSupabaseServerClient } from "@/shared/supabase/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseAdminClient } from "@/shared/supabase/admin";
@@ -94,8 +95,8 @@ export const fetchCurrentChallengeProgress = cache(
  */
 export async function fetchActivityDates(client: SupabaseClient, userId: string): Promise<Array<{ created_at: string }>> {
   const [legacy, worksheets] = await Promise.all([
-    client.from("worksheet_attempts").select("created_at").eq("user_id", userId),
-    client.from("practice_attempts").select("submitted_at").eq("user_id", userId)
+    readAll((from, to) => client.from("worksheet_attempts").select("created_at").eq("user_id", userId).order("id").range(from, to)),
+    readAll((from, to) => client.from("practice_attempts").select("submitted_at").eq("user_id", userId).order("id").range(from, to))
   ]);
   if (legacy.error) throw new Error(legacy.error.message);
   if (worksheets.error) throw new Error(worksheets.error.message);

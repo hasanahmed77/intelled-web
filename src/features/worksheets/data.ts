@@ -17,6 +17,7 @@ import type {
 } from "@/features/worksheets/types";
 import { createSupabaseAdminClient } from "@/shared/supabase/admin";
 import { createSupabasePublicServerClient } from "@/shared/supabase/public-server";
+import { readAll } from "@/shared/supabase/read-all";
 import { createSupabaseServerClient } from "@/shared/supabase/server";
 
 /**
@@ -65,8 +66,8 @@ export const fetchCatalogue = unstable_cache(async (): Promise<CatalogueSubject[
     supabase.from("practice_subjects").select("id, name, qualification, code, sort_order").order("sort_order"),
     supabase.from("practice_papers").select("subject_id, paper, name, questions_per_worksheet").order("paper"),
     supabase.from("practice_topics").select("subject_id, id, label, section, sort_order").order("sort_order"),
-    // one row per worksheet is small (30 per topic and paper); count in code
-    supabase.from("practice_worksheets").select("subject_id, paper, topic_id").eq("active", true)
+    // one row per worksheet is small (30 per topic and paper); count in code. More than 1000 rows: read in pages
+    readAll((from, to) => supabase.from("practice_worksheets").select("subject_id, paper, topic_id").eq("active", true).order("id").range(from, to))
   ]);
   if (subjects.error) fail("subjects", subjects.error);
   if (papers.error) fail("papers", papers.error);
@@ -279,8 +280,12 @@ export type TopicStanding = { done: number; level: Difficulty; mastered: boolean
 export async function fetchTopicStandings(userId: string): Promise<Record<string, TopicStanding>> {
   const supabase = await createSupabaseServerClient();
   const [worksheets, attempts] = await Promise.all([
-    supabase.from("practice_worksheets").select("id, subject_id, paper, topic_id, difficulty, number").eq("active", true),
-    supabase.from("practice_attempts").select("worksheet_id, awarded, available, submitted_at").eq("user_id", userId)
+    readAll((from, to) =>
+      supabase.from("practice_worksheets").select("id, subject_id, paper, topic_id, difficulty, number").eq("active", true).order("id").range(from, to)
+    ),
+    readAll((from, to) =>
+      supabase.from("practice_attempts").select("worksheet_id, awarded, available, submitted_at").eq("user_id", userId).order("id").range(from, to)
+    )
   ]);
   if (worksheets.error) fail("worksheets", worksheets.error);
   if (attempts.error) fail("progress", attempts.error);
