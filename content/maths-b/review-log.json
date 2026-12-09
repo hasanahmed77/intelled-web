@@ -593,5 +593,54 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/cubics) pass; read samples per difficulty (seeds 1-7, 21-22); answers checked by hand. FT1 'show that' is marked through its working: M1 the value of x substituted (common error: the opposite sign), A1 f of it = 0. FT5 + FT4 on Paper 2: unknown x^2 coefficient; (a) M1 h(root) in terms of a, A1 a; (b) solve h(x) = 0 (M2 quadratic factor, M1 A1 all three; common error: only two roots). Fixed in review: wording overlap, and the same cubics as curve-crossings for a seed (one rng draw skipped).",
     "reviewer": "claude",
     "at": "2026-12-09T02:04:00.000Z"
+  },
+  {
+    "templateId": "mb1-equations-linear",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; read samples per difficulty (seeds 1-4); answers checked by hand. EQ1: brackets / unknowns both sides; M1 A1 (both for the solution, fraction in simplest form). Common errors: bracket not fully expanded, sign of a negative bracket, dividing the wrong way round. Fixed in review: '1x' shown.",
+    "reviewer": "claude",
+    "at": "2026-12-09T03:00:00.000Z"
+  },
+  {
+    "templateId": "mb1-equations-linear-fractions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; read samples per difficulty (seeds 1-4); answers checked by hand. EQ2: easy one fraction (M1 A1); medium/hard two fractions, M2 for L x the left-hand side expanded (an expression box, so copying the question can't earn it), A1. Hard subtracts: sign-slip common error on the working box.",
+    "reviewer": "claude",
+    "at": "2026-12-09T03:01:00.000Z"
+  },
+  {
+    "templateId": "mb1-equations-linear-context",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; read samples per difficulty (seeds 1-4); answers checked by hand. EQ3: perimeter, triangle/quadrilateral angles, trapezium area; M1 equation (any correct form), M1 isolate, A1. Common error: trapezium area without the 1/2.",
+    "reviewer": "claude",
+    "at": "2026-12-09T03:02:00.000Z"
+  },
+  {
+    "templateId": "mb1-equations-quadratic-factorise",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; read samples per difficulty (seeds 1-4); answers checked by hand. EQ4: easy M1 factorised A1; medium/hard rearrange first (M1 the 3-term quadratic as an expression with positive x^2 coefficient, M1 factorised, A1). Common error: solution signs flipped. Fixed in review: the factorised box label gave away the rearranged quadratic.",
+    "reviewer": "claude",
+    "at": "2026-12-09T03:03:00.000Z"
+  },
+  {
+    "templateId": "mb1-equations-quadratic-formula",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; read samples per difficulty (seeds 1-4); answers checked by hand. EQ5: formula to 3 s.f. (M1 b^2 - 4ac, M1 A1 both solutions; common error -b^2); hard completing the square (B1 p, B1 q; M1 (x + p)^2 = -q, A1 exact a +- sqrt(b), square-free b). Fixed in review: explanation LaTeX for negatives.",
+    "reviewer": "claude",
+    "at": "2026-12-09T03:04:00.000Z"
+  },
+  {
+    "templateId": "mb2-equations-quadratic-problem",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; read samples per difficulty (seeds 1-4); answers checked by hand. EQ6: rectangle area, triangle area, Pythagoras with x the shortest or the middle side; (a) M1 equation, A1 the primitive quadratic; (b) M1 both solutions, M1 A1 the length/perimeter with the other solution rejected (only one valid solution guaranteed). Common error: giving x instead of the length asked for.",
+    "reviewer": "claude",
+    "at": "2026-12-09T03:05:00.000Z"
+  },
+  {
+    "templateId": "mb2-equations-fraction-quadratic",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; read samples per difficulty (seeds 1-4); answers checked by hand. EQ7: sharing a cost (k more people) and a journey (s km/h faster, t minutes less); (a) M1 equation with fractions, M1 A1 the quadratic; (b) M1 solutions, A1 the amount / time in minutes (whole numbers). Fixed in review: time in hours was a recurring decimal (now minutes).",
+    "reviewer": "claude",
+    "at": "2026-12-09T03:06:00.000Z"
   }
 ]
