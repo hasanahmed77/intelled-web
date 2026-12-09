@@ -712,5 +712,103 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/inequalities, marking inequality, graph diagrams) pass; read samples per difficulty (seeds 1-3); answers checked by hand; diagrams rendered and inspected. I4 on Paper 2: three inequalities given, lines drawn and labelled, four marked points; which points lie in R (B2, replaces shading), integer y values on x = k (B1), hard also the count of integer points in R (B2). Points chosen off the lines; at least one in and two out.",
     "reviewer": "claude",
     "at": "2026-12-09T07:22:30.589Z"
+  },
+  {
+    "templateId": "mb1-sequences-nth-term",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: reworded the multiply-then-add rule and 'the sum of' phrasing to clear shared-wording warnings. SQ1: easy three terms of a linear nth term (B2), medium a sum of two terms with a negative n coefficient, hard the difference of two terms of a quadratic nth term (M1 A1, working box holds both terms).",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:43:10.034Z"
+  },
+  {
+    "templateId": "mb1-sequences-find-nth",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: reworded the multiply-then-add rule and 'the sum of' phrasing to clear shared-wording warnings. SQ2, SQ3: nth term from five terms (common-difference working box, B2) then a far term (B1); hard asks whether N is a term (n solved as a fraction, yes/no). Checked the explanations for decreasing sequences.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:44:10.034Z"
+  },
+  {
+    "templateId": "mb1-sequences-rules",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: reworded the multiply-then-add rule and 'the sum of' phrasing to clear shared-wording warnings. SQ4, SQ5: easy next three terms from a multiply-then-add rule (B2); medium square/cube-based sequences (next two terms, nth term); hard d and k from three terms. Fixed in review: easy third term was built from an undefined term (invalid answer).",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:45:10.034Z"
+  },
+  {
+    "templateId": "mb2-sequences-rule",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: reworded the multiply-then-add rule and 'the sum of' phrasing to clear shared-wording warnings. SQ1, SQ4 on Paper 2: easy d and k from three numbers then the 5th term; medium a difference of quadratic-sequence terms and algebraic first two terms (equation, x, 3rd term); hard three algebraic terms leading to a quadratic in d with the positive integer root (5 marks, working boxes per equation). Fixed in review: hard accept referenced a missing parameter.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:46:10.034Z"
+  },
+  {
+    "templateId": "mb1-functions-evaluate",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: reworded the excluded-value question to clear a shared-wording warning. F1, F2: f(p), composites with the inner value as a working box, excluded values for rational f, solving f(x) = k. Fixed in review: easy no longer allows g(q) = 0 (a trivial composite).",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:43:10.064Z"
+  },
+  {
+    "templateId": "mb1-functions-inverse",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: reworded the excluded-value question to clear a shared-wording warning. F4: inverse with a working box for x in terms of y (2) and the inverse (3); easy linear over a constant, medium a/(x + b) + c, hard (ax + b)/(x + c). Fixed in review: medium excludes self-inverse functions (b = -c).",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:44:10.064Z"
+  },
+  {
+    "templateId": "mb2-functions-composite",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: reworded the excluded-value question to clear a shared-wording warning. F3, F5 on Paper 2: fg(x) and solving gf(x) = k (set of two roots); medium range of g on x > 0 and gf(x) = f(x) rejecting the root outside the domain; hard hh(x) as a single fraction (equivalent forms accepted) and hh(x) = k.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:45:10.064Z"
+  },
+  {
+    "templateId": "mb2-functions-range-inverse",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: reworded the excluded-value question to clear a shared-wording warning. F3, F4, F6 on Paper 2: range on a domain (inequality answer), inverse, domain of the inverse; hard completes the square first and takes the positive root (x >= -p). Variety across templates is enough for 10 worksheets per difficulty.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:46:10.064Z"
+  },
+  {
+    "templateId": "mb1-variation-formula",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: 'Express ... in terms of ...' replaces a phrase shared with a past paper. V1, V3: constant working box (2) and formula (3); then values; medium also x for a given y; hard y proportional to a root or reciprocal power with the value where y = x.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:43:10.090Z"
+  },
+  {
+    "templateId": "mb1-variation-linked",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: 'Express ... in terms of ...' replaces a phrase shared with a past paper. V2: two proportions combined into one formula (a working box per constant, 4 marks for the formula); medium and hard give squared and fourth powers.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:44:10.090Z"
+  },
+  {
+    "templateId": "mb2-variation-context",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: 'Express ... in terms of ...' replaces a phrase shared with a past paper. V1, V4 on Paper 2 in context (falling stone, magnets, light): formula then values; hard the percentage change (dp accuracy). Fixed in review: medium part (c) could repeat the given pair.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:45:10.090Z"
+  },
+  {
+    "templateId": "mb1-straight-line-graphs-equation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: reworded the line-through-points and y = mx + c instructions to clear shared-wording warnings. L1, L2: line through two points with gradient and intercept working boxes (all 3 marks for the equation; any equivalent form). Fractions in hard shown and accepted as fractions.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:43:10.117Z"
+  },
+  {
+    "templateId": "mb1-straight-line-graphs-parallel",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: reworded the line-through-points and y = mx + c instructions to clear shared-wording warnings. L3, L5: gradient and intercept from y = mx + c or ax + by = c; the parallel line through P; hard reads L1 from a grid (diagram rendered and checked: gradient readable from lattice points) and the x-axis crossing.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:44:10.117Z"
+  },
+  {
+    "templateId": "mb2-straight-line-graphs-coordinates",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: reworded the line-through-points and y = mx + c instructions to clear shared-wording warnings. L2, L3, L4 on Paper 2: midpoint, length to 3 s.f., the parallel line through C, area of the triangle with the axes. Fixed in review: C kept off the axes so the triangle is never degenerate.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:45:10.117Z"
   }
 ]
