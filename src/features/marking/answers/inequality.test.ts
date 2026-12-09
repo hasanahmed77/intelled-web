@@ -3,6 +3,7 @@ import {
   canonicalInequality,
   checkInequality,
   parseInequality,
+  parseLinearInequality,
   sameIntervals
 } from "@/features/marking/answers/inequality";
 import type { InequalitySpec } from "@/features/marking/types";
@@ -68,5 +69,44 @@ describe("checkInequality", () => {
 
   it("throws on a broken spec", () => {
     expect(() => checkInequality({ type: "inequality", variable: "x", value: "x ? 3" }, "x > 3")).toThrow();
+  });
+});
+
+describe("linear inequalities in two letters (regions)", () => {
+  const spec: InequalitySpec = { type: "inequality", variable: "y", value: "y <= x + 3", variables: ["x", "y"] };
+
+  it("accepts any rearrangement or positive multiple", () => {
+    expect(checkInequality(spec, "y <= x + 3")).toEqual({ correct: true });
+    expect(checkInequality(spec, "y - x ≤ 3")).toEqual({ correct: true });
+    expect(checkInequality(spec, "x + 3 >= y")).toEqual({ correct: true });
+    expect(checkInequality(spec, "2y <= 2x + 6")).toEqual({ correct: true });
+    expect(checkInequality(spec, "y \\le x + 3")).toEqual({ correct: true });
+  });
+
+  it("rejects the wrong side, the wrong line and strictness unless condoned", () => {
+    expect(checkInequality(spec, "y >= x + 3")).toEqual({ correct: false, reason: "wrong" });
+    expect(checkInequality(spec, "-y <= -x - 3")).toEqual({ correct: false, reason: "wrong" });
+    expect(checkInequality(spec, "y <= x + 4")).toEqual({ correct: false, reason: "wrong" });
+    expect(checkInequality(spec, "y < x + 3")).toEqual({ correct: false, reason: "wrong" });
+    expect(checkInequality({ ...spec, condoneStrict: true }, "y < x + 3")).toEqual({ correct: true });
+  });
+
+  it("works for one letter in a region too", () => {
+    const xOnly: InequalitySpec = { type: "inequality", variable: "x", value: "x <= 4", variables: ["x", "y"] };
+    expect(checkInequality(xOnly, "4 >= x")).toEqual({ correct: true });
+    expect(checkInequality(xOnly, "x - 4 <= 0")).toEqual({ correct: true });
+    expect(checkInequality(xOnly, "x >= 4")).toEqual({ correct: false, reason: "wrong" });
+  });
+
+  it("rejects unreadable answers and other letters", () => {
+    expect(checkInequality(spec, "y <= x + z")).toEqual({ correct: false, reason: "unreadable" });
+    expect(checkInequality(spec, "y = x + 3")).toEqual({ correct: false, reason: "unreadable" });
+    expect(checkInequality(spec, "x < y < 3")).toEqual({ correct: false, reason: "unreadable" });
+    expect(checkInequality(spec, "y <= (x")).toEqual({ correct: false, reason: "unreadable" });
+    expect(parseLinearInequality("y <= x + 3", ["x", "y"])?.strict).toBe(false);
+  });
+
+  it("throws on a broken spec", () => {
+    expect(() => checkInequality({ ...spec, value: "y = x" }, "y <= x")).toThrow();
   });
 });

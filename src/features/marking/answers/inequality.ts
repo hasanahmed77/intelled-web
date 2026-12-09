@@ -1,4 +1,5 @@
-import { close, evalReal, parseMath, symbolsIn } from "@/features/marking/expr";
+import type { MathNode } from "mathjs";
+import { close, equivalentAt, evalReal, parseMath, symbolsIn } from "@/features/marking/expr";
 import { latexToText } from "@/features/marking/normalize";
 import { CORRECT, wrong, type CheckResult, type InequalitySpec } from "@/features/marking/types";
 
@@ -112,8 +113,45 @@ export function sameIntervals(a: Interval[], b: Interval[]): boolean {
   );
 }
 
+/** A linear inequality in several letters, as "f <= 0" or "f < 0": f and whether it's strict. */
+export function parseLinearInequality(raw: string, variables: readonly string[]): { f: MathNode; strict: boolean } | null {
+  const parts = normalizeOps(raw).split(OPS).map((p) => p.trim());
+  if (parts.length !== 3) return null;
+  const [left, op, right] = parts;
+  const l = parseMath(left);
+  const r = parseMath(right);
+  if (!l || !r) return null;
+  for (const node of [l, r]) for (const name of symbolsIn(node)) if (!variables.includes(name)) return null;
+  // "a < b" and "a <= b" become a - b < 0; "a > b" becomes b - a < 0
+  const f = op.startsWith("<") ? `(${l.toString()}) - (${r.toString()})` : `(${r.toString()}) - (${l.toString()})`;
+  const node = parseMath(f);
+  return node ? { f: node, strict: !op.includes("=") } : null;
+}
+
+function checkLinearInequality(spec: InequalitySpec & { variables: string[] }, raw: string): CheckResult {
+  const student = parseLinearInequality(raw, spec.variables);
+  if (!student) return wrong("unreadable");
+  const expected = parseLinearInequality(spec.value, spec.variables);
+  if (!expected) throw new Error(`inequality spec value can't be parsed: ${spec.value}`);
+  if (student.strict !== expected.strict && !spec.condoneStrict) return wrong("wrong");
+  // the same region: f is a positive multiple of the expected f
+  let ratio: number | null = null;
+  const samePositiveMultiple = (x: number, y: number) => {
+    if (close(y, 0, 1e-12)) return close(x, 0, 1e-9);
+    const k = x / y;
+    if (ratio === null) {
+      if (!(k > 0)) return false;
+      ratio = k;
+      return true;
+    }
+    return close(k, ratio, 1e-7);
+  };
+  return equivalentAt(student.f, expected.f, spec.variables, samePositiveMultiple) && ratio !== null ? CORRECT : wrong("wrong");
+}
+
 export function checkInequality(spec: InequalitySpec, raw: string): CheckResult {
   if (!raw.trim()) return wrong("empty");
+  if (spec.variables) return checkLinearInequality({ ...spec, variables: spec.variables }, raw);
   const student = parseInequality(raw, spec.variable);
   if (!student) return wrong("unreadable");
   const expected = parseInequality(spec.value, spec.variable);

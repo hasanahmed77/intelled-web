@@ -79,6 +79,14 @@ export type InequalitySpec = {
   variable: string;
   /** e.g. "x > 3", "-2 < x <= 5", "x < -1 or x >= 4". */
   value: string;
+  /**
+   * A linear inequality in several letters (a region on a graph), e.g. "y <= x + 3" with
+   * ["x", "y"]: any rearrangement or positive multiple is accepted ("y - x <= 3", "x >= y - 3").
+   * `variable` is then just the letter the answer box starts with.
+   */
+  variables?: string[];
+  /** With `variables`: accept < for <= and > for >= (Pearson condones strict inequalities for regions). */
+  condoneStrict?: boolean;
 };
 
 export type TextSpec = {

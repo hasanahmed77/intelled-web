@@ -1,0 +1,57 @@
+import { describe, expect, it } from "vitest";
+import { renderGraph, renderNumberLine, validateGraph } from "./graph";
+
+describe("renderGraph", () => {
+  it("draws axes, a grid, clipped lines, a curve, a shaded region and points", () => {
+    const svg = renderGraph({
+      x: [-2, 6],
+      y: [-2, 8],
+      lines: [
+        { a: 1, b: 0, c: 4, label: "x = 4" },
+        { a: -1, b: 1, c: 3, dashed: true, label: "y = x + 3" },
+        { a: 1, b: 1, c: 40 } // misses the grid
+      ],
+      curves: [{ points: [[0, 0], [1, 1], [2, 4], [3, 9]], label: "y = x²" }, { points: [[10, 10]] }],
+      region: { polygon: [[0, 3], [4, 7], [4, 0], [0, 0]], label: "R" },
+      points: [{ at: [1, 2], label: "A" }, { at: [2, 2] }]
+    });
+    expect(svg.startsWith("<svg")).toBe(true);
+    expect(svg).toContain("x = 4");
+    expect(svg).toContain("stroke-dasharray");
+    expect(svg).toContain("fill-opacity");
+    expect(svg).toContain(">R<");
+    expect(svg).toContain(">A<");
+    expect(svg).toContain("y = x²");
+    expect(svg).toMatchSnapshot();
+  });
+
+  it("draws a graph without the origin and with a wide range", () => {
+    const svg = renderGraph({ x: [2, 20], y: [3, 9], lines: [{ a: 0, b: 1, c: 5 }] });
+    expect(svg).not.toContain(">O<");
+    const both = renderGraph({ x: [-15, 15], y: [-1, 20] });
+    expect(both).toContain(">O<");
+  });
+
+  it("refuses graphs it can't draw", () => {
+    expect(validateGraph({ x: [3, 3], y: [0, 40], lines: [{ a: 0, b: 0, c: 1 }], region: { polygon: [[0, 0]] } })).toHaveLength(4);
+    expect(() => renderGraph({ x: [0.5, 3], y: [0, 3] })).toThrow();
+  });
+});
+
+describe("renderNumberLine", () => {
+  it("draws closed and open circles and arrows", () => {
+    const svg = renderNumberLine({
+      min: -5,
+      max: 5,
+      segments: [
+        { from: -Infinity, to: -2, toClosed: true },
+        { from: 3, fromClosed: false, to: Infinity }
+      ]
+    });
+    expect(svg).toContain('fill="currentColor"');
+    expect(svg).toContain('fill="none"');
+    expect(svg).toContain("polyline");
+    expect(svg).toMatchSnapshot();
+    expect(() => renderNumberLine({ min: 0, max: 30, segments: [] })).toThrow();
+  });
+});

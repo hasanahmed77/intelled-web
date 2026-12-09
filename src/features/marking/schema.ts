@@ -49,7 +49,9 @@ const equationSpec = z.object({
 const inequalitySpec = z.object({
   type: z.literal("inequality"),
   variable: z.string().regex(/^[a-zA-Z]$/),
-  value: z.string().min(1)
+  value: z.string().min(1),
+  variables: z.array(z.string().regex(/^[a-zA-Z]$/)).min(2).optional(),
+  condoneStrict: z.boolean().optional()
 }).strict();
 
 const textSpec = z.object({

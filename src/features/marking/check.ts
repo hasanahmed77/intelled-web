@@ -1,7 +1,7 @@
 import { canonicalAlgebra, checkEquation, checkExpression } from "@/features/marking/answers/algebra";
 import { checkMatrix, checkSet, checkTuple } from "@/features/marking/answers/collections";
 import { canonicalExact, checkExact } from "@/features/marking/answers/exact";
-import { canonicalInequality, checkInequality, parseInequality } from "@/features/marking/answers/inequality";
+import { canonicalInequality, checkInequality, parseInequality, parseLinearInequality } from "@/features/marking/answers/inequality";
 import { canonicalNumber, checkNumber } from "@/features/marking/answers/number";
 import { canonicalIrrational, checkIrrational } from "@/features/marking/answers/irrational";
 import { checkVenn, validateVenn } from "@/features/marking/answers/venn";
@@ -180,7 +180,9 @@ export function validateSpec(spec: AnswerSpec): string[] {
       break;
     }
     case "inequality":
-      if (!parseInequality(spec.value, spec.variable)) problems.push(`can't parse inequality "${spec.value}"`);
+      if (spec.variables ? !parseLinearInequality(spec.value, spec.variables) : !parseInequality(spec.value, spec.variable)) {
+        problems.push(`can't parse inequality "${spec.value}"`);
+      }
       break;
     case "text":
       break;

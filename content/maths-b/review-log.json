@@ -670,5 +670,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/simultaneous) pass; read samples per difficulty (seeds 1-4); answers checked by hand. SE3 on Paper 2: a line meets a parabola, xy = k or Ax^2 - y^2 = K at A and B: (a) 6 marks as line-curve, (b) length AB to 3 s.f. (M1 A1, never a whole number). Fixed in review: hard curve built through a chosen point so lattice points exist.",
     "reviewer": "claude",
     "at": "2026-12-09T06:55:19.377Z"
+  },
+  {
+    "templateId": "mb1-inequalities-linear",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/inequalities, marking inequality, graph diagrams) pass; read samples per difficulty (seeds 1-3); answers checked by hand; diagrams rendered and inspected. I1: easy x terms collect positive, medium a minus bracket so the sign reverses, hard a fraction (multiply first). M1 A1 with both marks for the correct inequality; common errors: sign not reversed, constant not multiplied, sign slip moving a term.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:17:30.589Z"
+  },
+  {
+    "templateId": "mb1-inequalities-number-line",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/inequalities, marking inequality, graph diagrams) pass; read samples per difficulty (seeds 1-3); answers checked by hand; diagrams rendered and inspected. I2: drawing on a number line can't be marked, so we show the number line and ask for the inequality (B1 one-sided, B2 double, all-or-nothing: noted in the mark scheme), then integers (B1). Hard adds solving a double linear inequality with a fractional end (M1 A1). Common error: open/closed circles swapped, ends included wrongly.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:18:30.589Z"
+  },
+  {
+    "templateId": "mb1-inequalities-quadratic",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/inequalities, marking inequality, graph diagrams) pass; read samples per difficulty (seeds 1-3); answers checked by hand; diagrams rendered and inspected. I5/I6: critical values working box (M1 A1, 2 marks) and the region (A1; all 3 for the correct answer). Outside regions accepted as two inequalities joined by or. Medium needs rearranging; hard has a leading coefficient 2 or 3 and (b) combines with a linear inequality (B2). Common error: inside/outside swapped.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:19:30.589Z"
+  },
+  {
+    "templateId": "mb1-inequalities-region",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/inequalities, marking inequality, graph diagrams) pass; read samples per difficulty (seeds 1-3); answers checked by hand; diagrams rendered and inspected. I4: shaded triangle on a grid, write the three inequalities (B1 each; any rearrangement or positive multiple, strict condoned, as Pearson), then the integer y values on x = k with boundaries included (B1). Easy lines labelled with equations; medium/hard labelled L1-L3 so the line's equation must be found. Common error: inequality the wrong way round.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:20:30.589Z"
+  },
+  {
+    "templateId": "mb2-inequalities-solve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/inequalities, marking inequality, graph diagrams) pass; read samples per difficulty (seeds 1-3); answers checked by hand; diagrams rendered and inspected. I1, I5, I6 on Paper 2: (a) linear (M1 A1; medium reverses the sign, hard has a fraction), (b) quadratic between its critical values (M1 A1 A1, hard rearranged), (c) integers satisfying both (B2, 2-5 integers).",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:21:30.589Z"
+  },
+  {
+    "templateId": "mb2-inequalities-region",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) and unit tests (lib/inequalities, marking inequality, graph diagrams) pass; read samples per difficulty (seeds 1-3); answers checked by hand; diagrams rendered and inspected. I4 on Paper 2: three inequalities given, lines drawn and labelled, four marked points; which points lie in R (B2, replaces shading), integer y values on x = k (B1), hard also the count of integer points in R (B2). Points chosen off the lines; at least one in and two out.",
+    "reviewer": "claude",
+    "at": "2026-12-09T07:22:30.589Z"
   }
 ]
