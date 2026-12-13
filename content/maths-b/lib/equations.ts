@@ -12,7 +12,7 @@ export function reduced(p: number, q: number): [number, number] {
 /** An answer p/q: a whole number, or a fraction in its simplest form (decimals that equal it are accepted). */
 export function solutionSpec(p: number, q: number): NumberSpec | ExactSpec {
   const [n, d] = reduced(p, q);
-  return d === 1 ? { type: "number", value: n } : { type: "exact", value: `${n}/${d}`, simplestFraction: true };
+  return d === 1 ? { type: "number", value: n } : { type: "exact", value: `${n}/${d}`, simplestFraction: true, decimalOk: true };
 }
 
 /** p/q as LaTeX: -\frac{7}{3}, 4. */

@@ -9,7 +9,7 @@ describe("equations helpers", () => {
 
   it("makes answer specs and LaTeX", () => {
     expect(solutionSpec(8, 4)).toEqual({ type: "number", value: 2 });
-    expect(solutionSpec(-6, 4)).toEqual({ type: "exact", value: "-3/2", simplestFraction: true });
+    expect(solutionSpec(-6, 4)).toEqual({ type: "exact", value: "-3/2", simplestFraction: true, decimalOk: true });
     expect(solutionLatex(-6, 4)).toBe("-\\frac{3}{2}");
     expect(signed(-3)).toBe(" - 3");
     expect(signed(3)).toBe(" + 3");

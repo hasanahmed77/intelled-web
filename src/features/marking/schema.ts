@@ -25,6 +25,7 @@ const exactSpec = z.object({
   type: z.literal("exact"),
   value: z.string().min(1),
   simplestFraction: z.boolean().optional(),
+  decimalOk: z.boolean().optional(),
   simplestSurd: z.boolean().optional(),
   rationalised: z.boolean().optional(),
   form: z.enum(["a+b√c", "a+√b"]).optional()

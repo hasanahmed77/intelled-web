@@ -117,6 +117,9 @@ export function isSurdForm(node: MathNode, form: SurdForm): boolean {
   return wholes <= 1 && radicands.length <= maxSurds && new Set(radicands).size === radicands.length;
 }
 
+/** A single decimal number such as 1.5, -0.25 or .75 (already known to equal the answer). */
+const plainDecimal = (raw: string) => /^\s*[-\u2212]?\s*\d*\.\d+\s*$/.test(raw);
+
 export function checkExact(spec: ExactSpec, raw: string): CheckResult {
   if (!raw.trim()) return wrong("empty");
   const node = parseMath(raw);
@@ -138,7 +141,7 @@ export function checkExact(spec: ExactSpec, raw: string): CheckResult {
   }
   if (!close(student, expected)) return wrong("wrong");
 
-  if (spec.simplestFraction && !isSimplestFraction(node)) return wrong("form");
+  if (spec.simplestFraction && !(spec.decimalOk && plainDecimal(raw)) && !isSimplestFraction(node)) return wrong("form");
   if (spec.simplestSurd && !isSimplestSurd(node)) return wrong("form");
   if (spec.rationalised && !isRationalised(node)) return wrong("form");
   if (spec.form && !isSurdForm(node, spec.form)) return wrong("form");

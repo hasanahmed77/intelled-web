@@ -575,7 +575,7 @@ Every spec point now has questions on both papers (`content:status`: none uncove
 - 13 new templates: Paper 1 grouped averages, independent events, without replacement and conditional probability, coordinates (midpoints, lengths, areas), tangent gradients; Paper 2 kinds of number and a four-operations problem, calculator rounding, set symbols, functions as mappings, identity and zero matrices, symmetry of regular polygons, similar and congruent triangles, averages from frequency tables.
 - 5 approved templates had spec refs widened where they already test the point (catalogue mapping): P1 functions 4B, P2 vectors 8A/8C, P2 angles 6A, P2 loci 6N.
 - Published questions are now immutable (migration `immutable_practice_questions`): a changed question is a new row at the same position and the old row is retired, so past attempts still show the questions they were marked on. This let the release go out without changing anyone's results.
-- Found: exact answers with `simplestFraction` (from `solutionSpec`, about 28 templates) reject an equal terminating decimal, e.g. 1.5 for \(\frac{3}{2}\), where Pearson's mark scheme says "oe". The new templates avoid it; the fix belongs in the marking engine.
+- Fixed the same day: fraction answers from `solutionSpec` (18 templates, 935 questions) now accept an equal terminating decimal (`decimalOk`), as Pearson's "oe" does. Questions that tell the student to give a fraction (index values, mixed numbers) stay strict.
 
 ## Decisions
 

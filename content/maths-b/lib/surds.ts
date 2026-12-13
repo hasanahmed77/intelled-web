@@ -75,7 +75,7 @@ export function fracValue(p: number, q: number): string {
   return d === 1 ? `${n}` : `${n}/${d}`;
 }
 
-/** A value as a simplest fraction or whole number. */
+/** A value as a simplest fraction or whole number (for questions that ask for a fraction: no decimals). */
 export const fractionSpec = (p: number, q: number): ExactSpec => ({ type: "exact", value: fracValue(p, q), simplestFraction: true });
 
 /** base^(p/q) in LaTeX, the power reduced: "8^{\frac{2}{3}}", "2^{-3}", "5^{0}". */

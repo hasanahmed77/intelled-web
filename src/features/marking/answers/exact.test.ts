@@ -95,6 +95,19 @@ describe("checkExact", () => {
     expect(result({ type: "exact", value: "sqrt(3)/3", rationalised: true }, "√3/3")).toEqual({ correct: true });
   });
 
+  it("accepts an equal terminating decimal only when decimalOk", () => {
+    const strict: ExactSpec = { type: "exact", value: "3/2", simplestFraction: true };
+    const oe: ExactSpec = { ...strict, decimalOk: true };
+    expect(result(strict, "1.5")).toEqual({ correct: false, reason: "form" });
+    expect(result(oe, "1.5")).toEqual({ correct: true });
+    expect(result({ ...oe, value: "-1/4" }, "−0.25")).toEqual({ correct: true });
+    expect(result({ ...oe, value: "-1/4" }, "-.25")).toEqual({ correct: true });
+    expect(result(oe, "6/4")).toEqual({ correct: false, reason: "form" });
+    expect(result(oe, "1.5/1")).toEqual({ correct: false, reason: "form" });
+    expect(result(oe, "1.4")).toEqual({ correct: false, reason: "wrong" });
+    expect(result({ ...oe, value: "1/3" }, "0.333")).toEqual({ correct: false, reason: "wrong" });
+  });
+
   it("explains other wrong answers", () => {
     const spec: ExactSpec = { type: "exact", value: "2sqrt(3)" };
     expect(result(spec, "")).toEqual({ correct: false, reason: "empty" });

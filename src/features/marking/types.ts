@@ -34,6 +34,8 @@ export type ExactSpec = {
   value: string;
   /** Fraction must be in its lowest terms (mixed or improper both fine). */
   simplestFraction?: boolean;
+  /** With simplestFraction: an equal terminating decimal is also right (Pearson's "oe"), e.g. 1.5 for 3/2. */
+  decimalOk?: boolean;
   /** Surds must be simplified: √12 → 2√3. */
   simplestSurd?: boolean;
   /** No surd left in a denominator. */
