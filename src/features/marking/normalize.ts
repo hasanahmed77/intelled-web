@@ -12,6 +12,9 @@
 export const FUNCTIONS = new Set(["sqrt", "nthRoot", "sin", "cos", "tan", "abs", "ln", "log", "exp"]);
 const CONSTANTS = new Set(["pi"]);
 
+/** Functions a student may write without brackets (\sin 2x, ln x) or run into a word (sinx). */
+const WORD_FUNCTIONS = ["sin", "cos", "tan", "ln", "log", "exp"];
+
 const SUPERSCRIPTS: Record<string, string> = {
   "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-"
 };
@@ -38,6 +41,10 @@ export function latexToText(input: string): string {
     .replace(/\\(?:cdot|times)/g, "*")
     .replace(/\\div/g, "/")
     .replace(/\\pi/g, "pi")
+    // Euler's number from a math keyboard
+    .replace(/\\exponentialE|\\mathrm\{e\}|\\mathrm\s+e\b/g, "e")
+    .replace(/\\operatorname\{(sin|cos|tan|ln|log|exp)\}/g, " $1 ")
+    .replace(/\\(sin|cos|tan|ln|log|exp)(?![a-zA-Z])/g, " $1 ")
     .replace(/\\(?:dfrac|tfrac)/g, "\\frac")
     .replace(/\\(?:,|:|;|!|>|quad|qquad| )/g, " ")
     .replace(/~/g, " ")
@@ -116,16 +123,94 @@ function unicodeToText(input: string): string {
   return s;
 }
 
+/** "sinx" -> sin, x; "2pir" -> 2, pi, r; "xy" -> x, y. Whole function names stay whole. */
+function splitName(name: string): string[] {
+  if (FUNCTIONS.has(name) || CONSTANTS.has(name)) return [name];
+  const pieces: string[] = [];
+  let rest = name;
+  while (rest.length) {
+    const word = [...WORD_FUNCTIONS, "pi"].find((w) => rest.startsWith(w));
+    const piece = word ?? rest[0];
+    pieces.push(piece);
+    rest = rest.slice(piece.length);
+  }
+  return pieces;
+}
+
+const isName = (t: string | undefined) => t !== undefined && /^[a-zA-Z]+$/.test(t) && !FUNCTIONS.has(t);
+const isNumber = (t: string | undefined) => t !== undefined && /^[\d.]+$/.test(t);
+
+/** Index of the token that ends the group starting at i: its matching ")" or the token itself. Throws if unclosed. */
+function groupEnd(tokens: string[], i: number): number {
+  if (tokens[i] !== "(") return i;
+  let depth = 0;
+  for (let j = i; j < tokens.length; j += 1) {
+    if (tokens[j] === "(") depth += 1;
+    else if (tokens[j] === ")" && --depth === 0) return j;
+  }
+  throw new Error("unclosed bracket");
+}
+
+/**
+ * Gives every function call explicit brackets, the way it is read on paper:
+ *   sin 2x      -> sin(2x)          cos^2 x   -> (cos(x))^2
+ *   ln x^2      -> ln(x^2)          log_2 8   -> log(8, 2)
+ *   sin x cos x -> sin(x) cos(x)
+ * Without brackets the argument is a number and letters (each with an optional power).
+ */
+function bracketFunctions(tokens: string[]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < tokens.length; i += 1) {
+    const fn = tokens[i];
+    if (!FUNCTIONS.has(fn)) {
+      out.push(fn);
+      continue;
+    }
+    let j = i + 1;
+    let base: string[] | null = null;
+    let power: string[] | null = null;
+    if (tokens[j] === "_") {
+      const end = groupEnd(tokens, j + 1);
+      base = tokens.slice(j + 1, end + 1);
+      j = end + 1;
+    }
+    if (tokens[j] === "^") {
+      const end = groupEnd(tokens, j + 1);
+      power = tokens.slice(j + 1, end + 1);
+      j = end + 1;
+    }
+    let arg: string[];
+    if (tokens[j] === "(") {
+      const end = groupEnd(tokens, j);
+      arg = tokens.slice(j + 1, end);
+      j = end + 1;
+    } else {
+      const start = j;
+      if (isNumber(tokens[j])) j += 1;
+      while (isName(tokens[j])) {
+        j += 1;
+        if (tokens[j] === "^") j = groupEnd(tokens, j + 1) + 1;
+      }
+      arg = tokens.slice(start, j);
+    }
+    const call = [fn, "(", ...bracketFunctions(arg), ...(base ? [",", ...bracketFunctions(base)] : []), ")"];
+    out.push(...(power ? ["(", ...call, ")", "^", ...power] : call));
+    i = j - 1;
+  }
+  return out;
+}
+
 /**
  * Splits runs of letters that aren't known functions into single-letter
- * variables and makes multiplication explicit where mathjs would otherwise
- * see a function call.
+ * variables, brackets function arguments, and makes multiplication explicit
+ * where mathjs would otherwise see a function call.
  */
 function explicitProducts(input: string): string {
-  const tokens: string[] = [];
+  const raw: string[] = [];
   const re = /[a-zA-Z]+|\d*\.\d+|\d+|\S/g;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(input))) tokens.push(m[0]);
+  while ((m = re.exec(input))) raw.push(...(/^[a-zA-Z]+$/.test(m[0]) ? splitName(m[0]) : [m[0]]));
+  const tokens = bracketFunctions(raw);
 
   const out: string[] = [];
   const kind = (t: string | undefined) => {
@@ -137,34 +222,15 @@ function explicitProducts(input: string): string {
     return "op";
   };
 
-  for (let i = 0; i < tokens.length; i += 1) {
-    const t = tokens[i];
-    let pieces = [t];
-    if (kind(t) === "name" && !CONSTANTS.has(t)) {
-      // "xy" -> x * y, but keep "pi" inside e.g. "2pir" -> 2 * pi * r
-      pieces = [];
-      let rest = t;
-      while (rest.length) {
-        if (rest.startsWith("pi")) {
-          pieces.push("pi");
-          rest = rest.slice(2);
-        } else {
-          pieces.push(rest[0]);
-          rest = rest.slice(1);
-        }
-      }
-    }
-    for (const piece of pieces) {
-      const prev = out[out.length - 1];
-      const pk = kind(prev);
-      const ck = kind(piece);
-      const needsTimes =
-        (pk === "num" || pk === "name" || pk === "close") &&
-        (ck === "num" || ck === "name" || ck === "fn" || ck === "open");
-      // number directly after number would be a different number ("1 3" is handled elsewhere)
-      if (needsTimes && !(pk === "num" && ck === "num")) out.push("*");
-      out.push(piece);
-    }
+  for (const piece of tokens) {
+    const pk = kind(out[out.length - 1]);
+    const ck = kind(piece);
+    const needsTimes =
+      (pk === "num" || pk === "name" || pk === "close") &&
+      (ck === "num" || ck === "name" || ck === "fn" || ck === "open");
+    // number directly after number would be a different number ("1 3" is handled elsewhere)
+    if (needsTimes && !(pk === "num" && ck === "num")) out.push("*");
+    out.push(piece);
   }
   return out.join("");
 }

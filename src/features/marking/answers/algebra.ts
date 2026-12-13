@@ -265,16 +265,49 @@ function withoutSubject(raw: string, subject: string | undefined): string {
   return raw;
 }
 
+/** The constant of integration's letter in a canonical answer: c, unless the question uses c. */
+function constantLetter(variables: readonly string[]): string {
+  return ["c", "k", "A"].find((l) => !variables.includes(l)) as string;
+}
+
+/** The node with every `letter` replaced by a number. */
+function substitute(node: MathNode, letter: string, value: number): MathNode {
+  return node.transform((n) =>
+    n.type === "SymbolNode" && (n as unknown as { name: string }).name === letter ? new math.ConstantNode(value) : n
+  );
+}
+
+/** True if f(k = 1) − f(k = 0) is the same non-zero number everywhere: k is added, as + c is. */
+function addsConstant(node: MathNode, letter: string, variables: string[]): boolean {
+  const difference = math.parse(`(${substitute(node, letter, 1).toString()}) - (${substitute(node, letter, 0).toString()})`);
+  let step: number | null = null;
+  return equivalentAt(difference, math.parse("1"), variables, (x) => {
+    if (close(x, 0)) return false;
+    step ??= x;
+    return close(x, step, 1e-7);
+  });
+}
+
 export function checkExpression(spec: ExpressionSpec, input: string): CheckResult {
   const raw = withoutSubject(input, spec.subject);
   if (!raw.trim()) return wrong("empty");
   if (raw.includes("=")) return wrong("unreadable");
   const node = parseMath(raw);
   if (!node) return wrong("unreadable");
-  for (const name of symbolsIn(node)) {
-    if (!spec.variables.includes(name)) return wrong("unknown-variable");
-  }
+  const others = [...symbolsIn(node)].filter((name) => !spec.variables.includes(name));
+  if (others.length > (spec.plusConstant ? 1 : 0)) return wrong("unknown-variable");
   const expected = parseExpected(spec.value);
+
+  if (spec.plusConstant) {
+    const [letter] = others;
+    const withoutConstant = letter ? substitute(node, letter, 0) : node;
+    if (!equivalentAt(withoutConstant, expected, spec.variables)) return wrong("wrong");
+    if (!letter || !addsConstant(node, letter, spec.variables)) return wrong("constant");
+    const expectedWithConstant = parseExpected(`${spec.value} + ${letter}`);
+    if (!meetsForm(node, expectedWithConstant, spec.form ?? "any", spec.variables)) return wrong("form");
+    return CORRECT;
+  }
+
   if (!equivalentAt(node, expected, spec.variables)) return wrong("wrong");
   if (!meetsForm(node, expected, spec.form ?? "any", spec.variables)) return wrong(spec.form === "prime-factors" ? "prime-factors" : "form");
   return CORRECT;
@@ -286,6 +319,16 @@ function sides(raw: string): [MathNode, MathNode] | null {
   const left = parseMath(parts[0]);
   const right = parseMath(parts[1]);
   return left && right ? [left, right] : null;
+}
+
+/** Only whole numbers written: no division, decimals, functions (surds, logs), π or e. */
+export function writtenWithIntegers(node: MathNode): boolean {
+  return !some(node, (n) => {
+    if (n.type === "ConstantNode") return !Number.isInteger(Number((n as unknown as { value: unknown }).value));
+    if (n.type === "FunctionNode") return true;
+    if (n.type === "SymbolNode") return ["pi", "e"].includes((n as unknown as { name: string }).name);
+    return asOperator(n)?.fn === "divide";
+  });
 }
 
 /** Same equation if (lhs − rhs) of one is a non-zero constant multiple of the other's. */
@@ -316,9 +359,12 @@ export function checkEquation(spec: EquationSpec, raw: string): CheckResult {
     return close(r, ratio, 1e-7);
   };
   if (spec.variables.length === 0 && evalReal(s) === null) return wrong("unreadable");
-  return equivalentAt(s, e, spec.variables, sameUpToMultiple) && ratio !== null ? CORRECT : wrong("wrong");
+  if (!equivalentAt(s, e, spec.variables, sameUpToMultiple) || ratio === null) return wrong("wrong");
+  if (spec.integerCoefficients && !student.every(writtenWithIntegers)) return wrong("form");
+  return CORRECT;
 }
 
 export function canonicalAlgebra(spec: ExpressionSpec | EquationSpec): string {
+  if (spec.type === "expression" && spec.plusConstant) return `${spec.value} + ${constantLetter(spec.variables)}`;
   return spec.value;
 }

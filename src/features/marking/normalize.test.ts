@@ -73,3 +73,25 @@ describe("latexToText", () => {
     expect(latexToText("1 \\lt x \\gt 0")).toBe("1 < x > 0");
   });
 });
+
+describe("functions written the way they are on paper (M-10)", () => {
+  it.each([
+    ["\\sin 2x", "sin(2*x)"],
+    ["3\\cos 3x", "3*cos(3*x)"],
+    ["\\cos^2 x", "(cos(x))^2"],
+    ["\\cos^{2}x", "(cos(x))^(2)"],
+    ["\\sin x\\cos x", "sin(x)*cos(x)"],
+    ["sinxcosx", "sin(x)*cos(x)"],
+    ["\\ln x^2", "ln(x^2)"],
+    ["\\ln\\left(x+1\\right)", "ln(x+1)"],
+    ["\\operatorname{ln}x", "ln(x)"],
+    ["\\log_2 8", "log(8,2)"],
+    ["\\log_{3}x", "log(x,(3))"],
+    ["\\tan\\frac{x}{2}", "tan((x)/(2))"],
+    ["\\exponentialE^{2x}", "e^(2*x)"],
+    ["\\mathrm{e}^x", "e^x"],
+    ["2\\sin(\\cos x)", "2*sin(cos(x))"]
+  ])("%s -> %s", (input, expected) => {
+    expect(normalizeExpression(input)).toBe(expected);
+  });
+});

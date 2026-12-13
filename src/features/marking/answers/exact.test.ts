@@ -71,6 +71,14 @@ describe("surd forms", () => {
   });
 });
 
+describe("checkExact with e and logs", () => {
+  it("accepts exact e and ln values and refuses their decimals", () => {
+    expect(checkExact({ type: "exact", value: "e^2" }, "\\exponentialE^2").correct).toBe(true);
+    expect(checkExact({ type: "exact", value: "e^2" }, "7.389056099")).toEqual({ correct: false, reason: "not-exact" });
+    expect(checkExact({ type: "exact", value: "ln(3)" }, "1.098612289")).toEqual({ correct: false, reason: "not-exact" });
+  });
+});
+
 describe("checkExact", () => {
   it("accepts equivalent exact values", () => {
     const spec: ExactSpec = { type: "exact", value: "2sqrt(3)" };

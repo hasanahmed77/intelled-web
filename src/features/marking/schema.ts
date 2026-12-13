@@ -36,15 +36,18 @@ const variables = z.array(z.string().regex(/^[a-zA-Z]$/, "variables are single l
 const expressionSpec = z.object({
   type: z.literal("expression"),
   value: z.string().min(1),
-  variables,
+  // none: a value such as (e^6 - 1)/3 or 2ln 3, marked by value
+  variables: z.array(z.string().regex(/^[a-zA-Z]$/, "variables are single letters")),
   form: z.enum(["any", "expanded", "factorised", "simplified", "prime-factors", "fraction"]).optional(),
-  subject: z.string().regex(/^[a-zA-Z]$/, "the subject is a single letter").optional()
+  subject: z.string().regex(/^[a-zA-Z]$/, "the subject is a single letter").optional(),
+  plusConstant: z.boolean().optional()
 }).strict();
 
 const equationSpec = z.object({
   type: z.literal("equation"),
   value: z.string().includes("="),
-  variables
+  variables,
+  integerCoefficients: z.boolean().optional()
 }).strict();
 
 const inequalitySpec = z.object({

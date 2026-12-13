@@ -14,7 +14,11 @@ export function parseMath(input: string): MathNode | null {
   }
 }
 
-/** Variable names used in an expression (not functions, not pi). */
+/**
+ * Variable names used in an expression (not functions, not pi, not e).
+ * e is Euler's number unless a spec lists it as a variable: equivalentAt then
+ * gives it values like any other letter.
+ */
 export function symbolsIn(node: MathNode): Set<string> {
   const names = new Set<string>();
   node.traverse((n, _path, parent) => {
@@ -22,7 +26,7 @@ export function symbolsIn(node: MathNode): Set<string> {
     const name = (n as unknown as { name: string }).name;
     const isCallee =
       parent?.type === "FunctionNode" && (parent as unknown as { fn: MathNode }).fn === n;
-    if (isCallee || FUNCTIONS.has(name) || name === "pi") return;
+    if (isCallee || FUNCTIONS.has(name) || name === "pi" || name === "e") return;
     names.add(name);
   });
   return names;

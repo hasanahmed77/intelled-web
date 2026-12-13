@@ -21,7 +21,15 @@ const isSqrt = (n: MathNode) =>
 const isPi = (n: MathNode) =>
   n.type === "SymbolNode" && (n as unknown as { name: string }).name === "pi";
 
-const isIrrationalForm = (node: MathNode) => some(node, (n) => isSqrt(n) || isPi(n));
+const isE = (n: MathNode) =>
+  n.type === "SymbolNode" && (n as unknown as { name: string }).name === "e";
+
+const isTranscendental = (n: MathNode) =>
+  n.type === "FunctionNode" &&
+  ["ln", "log", "exp"].includes((n as unknown as { fn: { name?: string } }).fn.name ?? "");
+
+/** Written with a surd, π, e or a logarithm: a calculator decimal of it isn't exact. */
+const isIrrationalForm = (node: MathNode) => some(node, (n) => isSqrt(n) || isPi(n) || isE(n) || isTranscendental(n));
 
 function gcd(a: number, b: number): number {
   let x = Math.abs(a);

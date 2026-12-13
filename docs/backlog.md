@@ -209,7 +209,7 @@ As a student, I want to draw my answer on the diagram and have it marked, so tha
   - Combined probability: "complete the tree diagram" (now: the trials described in words, a working box for one branch).
 - Found by the pattern catalogues (`content/maths-b/analysis/patterns/`): every past-paper loci question is a drawing task.
 
-**M-10 · Calculus and trig notation in expression answers** · P0 · M · next (Further Pure)
+**M-10 · Calculus and trig notation in expression answers** · P0 · M · ✅ 2026-12-13
 As a Further Pure student, I want answers like 2e^{2x}(x² + x + 1), −3 sin 3t, cos² A, 4 ln 2 or (e⁶ − 1)/3 marked, so that calculus and trig questions work with the maths keyboard.
 - Checked 2026-12-13: plain `sin(3x)` works, but the LaTeX MathLive sends (`\sin x`, `\sin 3x`, `\cos^2 x`, `\ln x`) is unreadable, also in a template's expected value, and `e` is an unknown variable.
 - Read `\sin`, `\cos`, `\tan`, `\ln`, `\log_a`, `\exp` with or without brackets (`\sin 3x` = sin(3x), `\cos^2 x` = (cos x)²); `e` is Euler's number (never a variable) in `expression`, `equation` and `exact`.
@@ -217,11 +217,13 @@ As a Further Pure student, I want answers like 2e^{2x}(x² + x + 1), −3 sin 3t
 - `plusConstant: true` for indefinite integrals: the answer must differ from the expected one by a constant and include one (+ c, + k, + A).
 - Unit tests for each form; seeded sampling stays away from log/root domain edges (positive x where a log or root needs it).
 - Found by the Further Pure catalogues: differentiation-and-integration, calculus-applications, addition-formulae (about 25–35 marks a paper).
+- Done: `normalize.ts` brackets function arguments the way they are read on paper (`\sin x\cos x` = sin(x)·cos(x), `\ln x^2` = ln(x²), `\log_2 8` = log(8, 2), `sinx` too) and reads `\exponentialE` / `\mathrm{e}`. `e` is Euler's number unless a spec lists it as a variable (kept for old Maths B letters). `expression` may have `variables: []`. `plusConstant` marks a missing constant as `constant` ("add + c"); its canonical answer ends `+ c`. `exact` treats e and logs like surds (a decimal is `not-exact`). Points where a log or root is undefined are skipped by the sampler (at least 6 of 12 must be defined).
 
-**M-11 · Equations with integer coefficients** · P1 · XS · next (Further Pure)
+**M-11 · Equations with integer coefficients** · P1 · XS · ✅ 2026-12-13
 As a student, I want "give your answer in the form ax + by + c = 0 where a, b and c are integers" marked as Pearson does, so that fractions in the final equation lose the mark.
 - `integerCoefficients: true` on `equation`: after moving everything to one side, every coefficient must be an integer (any integer multiple still accepted).
 - Found by the Further Pure catalogues: roots-of-quadratics RQ2 ("form a quadratic equation with integer coefficients"), coordinate-geometry, tangents-and-normals.
+- Done: with `integerCoefficients`, a right equation written with a fraction, decimal, surd, π or e is marked `form`.
 
 ### E6 Content format and tooling
 
@@ -339,7 +341,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
 - Order (owner, 2026-12-13): **Further Pure Mathematics 4PM1**, then **Physics 4PH1**, then **Chemistry 4CH1** (all Pearson Edexcel International GCSE). Then Biology 4BI1, then A Level.
 - **Further Pure 4PM1:** mostly fits the current engine (logs, calculus, series, binomial, trig identities, vectors). "Prove/show that" is asked as a value with method marks, as in Maths B.
   - Analysis ✅ 2026-12-13: all 22 pattern catalogues (`content/further-pure/analysis/patterns/`), from every sitting Nov 2023 – Nov 2026. `content:gaps -- further-pure` lists the needs: **M-10** (calculus and trig notation), **M-11** (integer coefficients), **C-5** (diagrams); M-9 (drawing) covers the sketch and shading marks, asked as values until then.
-  - Order: build M-10, M-11 and C-5 first; then topics that need none of them (logarithms, surds, quadratics, factor-theorem, equations-and-inequalities, series, binomial, linear-programming, graphs) can be authored while the calculus and trig topics wait for M-10.
+  - Order: M-10 and M-11 done ✅ 2026-12-13; C-5 next; then topics that need none of them (logarithms, surds, quadratics, factor-theorem, equations-and-inequalities, series, binomial, linear-programming, graphs) can be authored while the calculus and trig topics wait for M-10.
 - **Physics 4PH1:** calculations with units fit. Likely new: multiple choice, select-all, choosing words for a sentence, reading graphs, completing circuit diagrams.
 - **Chemistry 4CH1:** needs a chemical formula / balanced equation answer type (state symbols, ionic equations). Organic structures asked as names and formulae.
 - **Owner decision before Physics:** "explain/describe" answers and 6-mark questions (roughly a quarter to a third of science marks) can't be marked without AI. Options: leave them out; self-marking against the mark-scheme points (not counted in scores, XP or the guided path); rewrite as choices ("Which two statements explain…"). Recommendation: self-marking plus choices.

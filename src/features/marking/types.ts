@@ -67,6 +67,11 @@ export type ExpressionSpec = {
   form?: ExpressionForm; // default any
   /** The letter this expression is a formula for (change of subject): "d = …" or "… = d" is also accepted. Not one of the variables. */
   subject?: string;
+  /**
+   * An indefinite integral: the answer must add a constant (+ c, + C, + k: any letter that isn't
+   * a variable or e). `value` is written without it. A missing constant is marked "constant".
+   */
+  plusConstant?: boolean;
 };
 
 export type EquationSpec = {
@@ -74,6 +79,11 @@ export type EquationSpec = {
   /** e.g. "y = 2x + 3". Any rearrangement or non-zero multiple is accepted. */
   value: string;
   variables: string[];
+  /**
+   * "with integer coefficients": every number written is a whole number, with no fractions,
+   * decimals, surds, π or e (2x² − 7x + 3 = 0, not x² − 3.5x + 1.5 = 0). Marked "form" otherwise.
+   */
+  integerCoefficients?: boolean;
 };
 
 export type InequalitySpec = {
@@ -165,6 +175,7 @@ export type WrongReason =
   | "rational" // a rational number where an irrational one is asked for
   | "units" // a unit that isn't accepted
   | "unknown-variable" // uses a letter the question doesn't
+  | "constant" // an indefinite integral without + c
   | "count"; // wrong number of items in a set, list or matrix
 
 /** Per-region results, for answers marked region by region (Venn diagrams). */

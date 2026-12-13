@@ -135,6 +135,45 @@ describe("checkExpression", () => {
   });
 });
 
+describe("calculus and trig answers (M-10)", () => {
+  const spec = (value: string, variables: string[] = ["x"], extra: Partial<ExpressionSpec> = {}): ExpressionSpec =>
+    ({ type: "expression", value, variables, ...extra });
+
+  it("reads trig, ln and e as a math keyboard sends them", () => {
+    expect(checkExpression(spec("3cos(3x)"), "3\\cos 3x").correct).toBe(true);
+    expect(checkExpression(spec("cos(x)^2 - sin(x)^2"), "\\cos 2x").correct).toBe(true);
+    expect(checkExpression(spec("e^(2x)(2x+1)"), "\\exponentialE^{2x}\\left(2x+1\\right)").correct).toBe(true);
+    expect(checkExpression(spec("1/x + ln(x)"), "\\frac{1}{x}+\\ln x").correct).toBe(true);
+    expect(checkExpression(spec("sin(x)"), "\\cos x")).toEqual({ correct: false, reason: "wrong" });
+  });
+
+  it("marks an expression with no letters by value", () => {
+    expect(checkExpression(spec("(e^6 - 1)/3", []), "\\frac{e^6-1}{3}").correct).toBe(true);
+    expect(checkExpression(spec("2ln(3)", []), "\\ln 9").correct).toBe(true);
+    expect(checkExpression(spec("3", []), "\\log_2 8").correct).toBe(true);
+    expect(checkExpression(spec("2ln(3)", []), "x")).toEqual({ correct: false, reason: "unknown-variable" });
+  });
+
+  it("still treats e as a letter when the question uses it", () => {
+    expect(checkExpression(spec("2e + 1", ["e"]), "2e+1").correct).toBe(true);
+    expect(checkExpression(spec("2e + 1", ["e"]), "2e+2").correct).toBe(false);
+  });
+
+  it("needs + c on an indefinite integral", () => {
+    const integral = spec("x^3/3 - 2x", ["x"], { plusConstant: true });
+    expect(checkExpression(integral, "\\frac{x^3}{3}-2x+c").correct).toBe(true);
+    expect(checkExpression(integral, "\\frac{1}{3}x^3-2x+C").correct).toBe(true);
+    expect(checkExpression(integral, "\\frac{x^3}{3}-2x")).toEqual({ correct: false, reason: "constant" });
+    expect(checkExpression(integral, "\\frac{x^3}{3}-2x+cx")).toEqual({ correct: false, reason: "constant" });
+    expect(checkExpression(integral, "x^3-2x+c")).toEqual({ correct: false, reason: "wrong" });
+    expect(checkExpression(integral, "x^3/3-2x+c+k")).toEqual({ correct: false, reason: "unknown-variable" });
+    expect(checkExpression(spec("x^2", ["x"], { plusConstant: true, form: "expanded" }), "x(x+1)-x+c")).toEqual({ correct: false, reason: "form" });
+    expect(checkExpression(spec("x^2", ["x"], { plusConstant: true, form: "expanded" }), "x^2+c").correct).toBe(true);
+    expect(canonicalAlgebra(integral)).toBe("x^3/3 - 2x + c");
+    expect(canonicalAlgebra(spec("c^2/2", ["c"], { plusConstant: true }))).toBe("c^2/2 + k");
+  });
+});
+
 describe("checkEquation", () => {
   const spec: EquationSpec = { type: "equation", value: "y = 2x + 3", variables: ["x", "y"] };
 
@@ -167,6 +206,20 @@ describe("checkEquation", () => {
 
   it("canonical answer marks as correct", () => {
     expect(checkEquation(spec, canonicalAlgebra(spec))).toEqual({ correct: true });
+  });
+});
+
+describe("equations with integer coefficients (M-11)", () => {
+  const spec: EquationSpec = { type: "equation", value: "6x^2 - 19x + 10 = 0", variables: ["x"], integerCoefficients: true };
+  it("accepts whole numbers only", () => {
+    expect(checkEquation(spec, "6x^2-19x+10=0").correct).toBe(true);
+    expect(checkEquation(spec, "12x^2-38x+20=0").correct).toBe(true);
+    expect(checkEquation(spec, "6x^2+10=19x").correct).toBe(true);
+    expect(checkEquation(spec, "x^2-\\frac{19}{6}x+\\frac{5}{3}=0")).toEqual({ correct: false, reason: "form" });
+    expect(checkEquation(spec, "x^2-3.1666666667x+1.6666666667=0").correct).toBe(false);
+    expect(checkEquation({ ...spec, value: "x^2 - 2 = 0" }, "x^2-\\sqrt{4}=0")).toEqual({ correct: false, reason: "form" });
+    expect(checkEquation({ ...spec, value: "x^2 - 3 = 0" }, "x^2-\\pi=0")).toEqual({ correct: false, reason: "wrong" });
+    expect(checkEquation({ ...spec, integerCoefficients: undefined }, "x^2-\\frac{19}{6}x+\\frac{5}{3}=0").correct).toBe(true);
   });
 });
 

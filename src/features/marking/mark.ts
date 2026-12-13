@@ -88,6 +88,7 @@ export const REASON_FEEDBACK: Record<WrongReason, string | null> = {
   rational: "That number is rational: it can be written as a fraction of two whole numbers. Irrational numbers include square roots of non-square numbers and π.",
   units: "Check the units.",
   "unknown-variable": "Your answer uses a letter that isn't in the question.",
+  constant: "The integral is right apart from the constant: add + c.",
   count: "Check how many values the answer needs."
 };
 
