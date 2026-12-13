@@ -197,6 +197,12 @@ As a student, I want "give your answer in minutes and seconds" marked like Pears
 - The `final` rule's `final` can list several boxes (`final: ["minutes", "seconds"]`): all of them correct earns full marks; otherwise method boxes earn their marks, capped at marks − 1.
 - Found by the Measures, speed and money pattern catalogue (`content/maths-b/analysis/patterns/measures-and-money.md`): MM1 hard (hours and minutes) and MM4 (minutes and seconds).
 
+**M-9 · Drawing answers for loci and constructions** · P2 · L
+As a student, I want to draw a locus or a construction on the diagram (arcs, lines, a shaded region) and have it marked, so that I can practise Pearson's ruler-and-compasses questions.
+- A drawing input on a figure (points, segments, arcs, shaded region) and marking within a tolerance (Pearson allows about ±2 mm); construction arcs shown as method.
+- Until then Loci and constructions is practised with region decisions (which labelled grid points are in a region) and coordinate loci (perpendicular bisector, circle equations).
+- Found by the Loci and constructions pattern catalogue (`content/maths-b/analysis/patterns/loci-and-constructions.md`): every past-paper loci question is a drawing task.
+
 ### E6 Content format and tooling
 
 **C-1 · Template format** · P0 · M
