@@ -2,6 +2,12 @@ import { describe, expect, it } from "vitest";
 import { renderGraph, renderNumberLine, validateGraph } from "./graph";
 
 describe("renderGraph", () => {
+  it("draws labelled shapes", () => {
+    const svg = renderGraph({ x: [-4, 4], y: [-4, 4], shapes: [{ polygon: [[1, 1], [3, 1], [1, 2]], label: "A" }, { polygon: [[-1, -1], [-3, -1], [-1, -2]] }] });
+    expect(svg.match(/<polygon /g)).toHaveLength(2);
+    expect(svg).toMatch(/font-weight="bold"[^>]*>A</);
+  });
+
   it("draws axes, a grid, clipped lines, a curve, a shaded region and points", () => {
     const svg = renderGraph({
       x: [-2, 6],
@@ -59,6 +65,7 @@ describe("renderGraph", () => {
 
   it("refuses graphs it can't draw", () => {
     expect(validateGraph({ x: [3, 3], y: [0, 40], lines: [{ a: 0, b: 0, c: 1 }], region: { polygon: [[0, 0]] } })).toHaveLength(4);
+    expect(validateGraph({ x: [0, 4], y: [0, 4], shapes: [{ polygon: [[0, 0], [1, 1]] }] })).toEqual(["a shape needs at least 3 corners"]);
     expect(() => renderGraph({ x: [0.5, 3], y: [0, 3] })).toThrow();
   });
 });
@@ -78,5 +85,12 @@ describe("renderNumberLine", () => {
     expect(svg).toContain("polyline");
     expect(svg).toMatchSnapshot();
     expect(() => renderNumberLine({ min: 0, max: 30, segments: [] })).toThrow();
+  });
+  it("accepts decimal steps that don't divide exactly in floating point", () => {
+    const graph = { x: [0, 60] as [number, number], y: [0, 0.35] as [number, number], step: { x: 10, y: 0.05 } };
+    expect(validateGraph(graph)).toEqual([]);
+    const svg = renderGraph(graph);
+    // 7 + 1 horizontal grid lines and 6 + 1 vertical ones
+    expect((svg.match(/stroke-width="0.4"/g) ?? []).length).toBe(15);
   });
 });

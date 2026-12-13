@@ -20,8 +20,8 @@ export type Figure = {
   /** Angle at `at` between rays to `from` and `to`: an arc with text, or a square for a right angle. */
   angles?: Array<{ at: string; from: string; to: string; text?: string; right?: boolean }>;
   circles?: Array<{ centre: string; radius: number }>;
-  /** Point names shown next to their points (default: all). */
-  showPointNames?: boolean;
+  /** Point names shown next to their points: all (default), none (false), or only those listed. */
+  showPointNames?: boolean | string[];
   /** Default true. */
   notAccurate?: boolean;
 };
@@ -64,6 +64,7 @@ export function validateFigure(figure: Figure): string[] {
     [a.at, a.from, a.to].forEach((n) => known(n, `angle at ${a.at}`));
     if (!a.text && !a.right) problems.push(`angle at ${a.at} needs text or right: true`);
   });
+  if (Array.isArray(figure.showPointNames)) figure.showPointNames.forEach((n) => known(n, "point names"));
   figure.circles?.forEach((c) => {
     known(c.centre, "circle");
     if (!(c.radius > 0)) problems.push(`circle at ${c.centre} needs a positive radius`);
@@ -155,7 +156,8 @@ export function renderFigure(figure: Figure): string {
     parts.push(text(add(mid, scale(normal, clearance)), s.text, ' font-size="14"'));
   }
   if (figure.showPointNames !== false) {
-    for (const name of Object.keys(figure.points)) {
+    const shown = Array.isArray(figure.showPointNames) ? figure.showPointNames : Object.keys(figure.points);
+    for (const name of shown) {
       const p = at(name);
       const away = unit(sub(p, centroid));
       parts.push(text(add(p, scale(length(away) ? away : [0, -1], 14)), name, ' font-style="italic"'));

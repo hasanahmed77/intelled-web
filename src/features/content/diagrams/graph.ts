@@ -27,6 +27,8 @@ export type Graph = {
   /** A shaded region (polygon in grid units) and an optional label at its centre, e.g. "R". */
   region?: { polygon: Pt[]; label?: string };
   points?: Array<{ at: Pt; label?: string }>;
+  /** Outlined shapes (polygons in grid units), each with an optional label at its centre, e.g. "A". */
+  shapes?: Array<{ polygon: Pt[]; label?: string }>;
 };
 
 const SIZE = 360;
@@ -38,17 +40,21 @@ function escapeXml(text: string): string {
 
 const round = (n: number) => Math.round(n * 10) / 10;
 
+/** Whether a ratio is a whole number, allowing for rounding in decimal steps such as 0.05. */
+const whole = (v: number) => Math.abs(v - Math.round(v)) < 1e-9;
+
 /** Problems that stop the graph being drawn. Empty if drawable. */
 export function validateGraph(graph: Graph): string[] {
   const problems: string[] = [];
   for (const [name, [lo, hi]] of [["x", graph.x], ["y", graph.y]] as const) {
     const step = graph.step?.[name] ?? 1;
     if (!(step > 0)) problems.push(`${name} step must be positive`);
-    else if (!Number.isInteger(lo / step) || !Number.isInteger(hi / step) || lo >= hi) problems.push(`${name} range must be multiples of the step, min < max`);
-    else if ((hi - lo) / step > 30) problems.push(`${name} range too wide: at most 30 grid lines`);
+    else if (!whole(lo / step) || !whole(hi / step) || lo >= hi) problems.push(`${name} range must be multiples of the step, min < max`);
+    else if (Math.round((hi - lo) / step) > 30) problems.push(`${name} range too wide: at most 30 grid lines`);
   }
   for (const l of graph.lines ?? []) if (l.a === 0 && l.b === 0) problems.push("a line needs a or b");
   if (graph.region && graph.region.polygon.length < 3) problems.push("a region needs at least 3 corners");
+  for (const shape of graph.shapes ?? []) if (shape.polygon.length < 3) problems.push("a shape needs at least 3 corners");
   return problems;
 }
 
@@ -101,12 +107,12 @@ export function renderGraph(graph: Graph): string {
     parts.push(`<polygon points="${pts(graph.region.polygon)}" fill="currentColor" fill-opacity="0.15" stroke="none"/>`);
   }
   // grid
-  for (let i = 0; i <= (x1 - x0) / sx; i++) {
+  for (let i = 0; i <= Math.round((x1 - x0) / sx); i++) {
     const x = x0 + i * sx;
     const [a, b] = [at([x, y0]), at([x, y1])];
     parts.push(`<line x1="${round(a[0])}" y1="${round(a[1])}" x2="${round(b[0])}" y2="${round(b[1])}" stroke-width="0.4" stroke-opacity="0.5"/>`);
   }
-  for (let i = 0; i <= (y1 - y0) / sy; i++) {
+  for (let i = 0; i <= Math.round((y1 - y0) / sy); i++) {
     const y = y0 + i * sy;
     const [a, b] = [at([x0, y]), at([x1, y])];
     parts.push(`<line x1="${round(a[0])}" y1="${round(a[1])}" x2="${round(b[0])}" y2="${round(b[1])}" stroke-width="0.4" stroke-opacity="0.5"/>`);
@@ -121,7 +127,7 @@ export function renderGraph(graph: Graph): string {
     parts.push(`<line x1="${round(a[0])}" y1="${round(a[1])}" x2="${round(b[0])}" y2="${round(b[1])}" stroke-width="1.5"/>`);
     parts.push(text([b[0] + 12 + (names.x.length - 1) * 4, b[1]], names.x, ' font-style="italic"'));
     const ex = graph.labelEvery?.x ?? every(x0, x1, sx);
-    for (let i = 0; i <= (x1 - x0) / sx; i++) {
+    for (let i = 0; i <= Math.round((x1 - x0) / sx); i++) {
       const x = x0 + i * sx;
       if (x !== 0 && Number.isInteger(Math.round((x / ex) * 1e6) / 1e6)) parts.push(text([at([x, 0])[0], at([x, 0])[1] + 12], fmt(x), ' font-size="11"'));
     }
@@ -131,7 +137,7 @@ export function renderGraph(graph: Graph): string {
     parts.push(`<line x1="${round(a[0])}" y1="${round(a[1])}" x2="${round(b[0])}" y2="${round(b[1])}" stroke-width="1.5"/>`);
     parts.push(text([b[0], b[1] - 12], names.y, ' font-style="italic"'));
     const ey = graph.labelEvery?.y ?? every(y0, y1, sy);
-    for (let i = 0; i <= (y1 - y0) / sy; i++) {
+    for (let i = 0; i <= Math.round((y1 - y0) / sy); i++) {
       const y = y0 + i * sy;
       if (y !== 0 && Number.isInteger(Math.round((y / ey) * 1e6) / 1e6)) parts.push(text([at([0, y])[0] - 12 - Math.max(0, fmt(y).length - 2) * 3, at([0, y])[1]], fmt(y), ' font-size="11"'));
     }
@@ -168,6 +174,14 @@ export function renderGraph(graph: Graph): string {
     if (c.label) {
       const last = at(inside[inside.length - 1]);
       parts.push(text([last[0] - 8, last[1] + (last[1] < height / 2 ? 14 : -14)], c.label, ' font-size="12"'));
+    }
+  }
+  for (const shape of graph.shapes ?? []) {
+    parts.push(`<polygon points="${pts(shape.polygon)}" stroke-width="2" fill="none"/>`);
+    if (shape.label) {
+      const poly = shape.polygon;
+      const centre: Pt = [poly.reduce((s, p) => s + p[0], 0) / poly.length, poly.reduce((s, p) => s + p[1], 0) / poly.length];
+      parts.push(text(at(centre), shape.label, ' font-size="14" font-weight="bold"'));
     }
   }
   if (graph.region?.label) {

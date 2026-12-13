@@ -55,6 +55,14 @@ describe("renderFigure", () => {
     expect(Number(label[2])).toBeLessThan(mid[1]);
   });
 
+  it("shows only the point names listed", () => {
+    const svg = renderFigure({ points: { A: [0, 0], B: [4, 0], M: [2, 0], C: [2, 3] }, polygons: [["A", "B", "C"]], showPointNames: ["A", "B", "C"] });
+    expect(svg).toMatch(/>A</);
+    expect(svg).toMatch(/>C</);
+    expect(svg).not.toMatch(/>M</);
+    expect(validateFigure({ points: { A: [0, 0] }, showPointNames: ["Z"] })).toEqual(["point names: unknown point Z"]);
+  });
+
   it("escapes text and can drop the note", () => {
     const svg = renderFigure({ points: { P: [0, 0], Q: [1, 1] }, segments: [{ from: "P", to: "Q", dashed: true }], sideLabels: [{ from: "P", to: "Q", text: "<b>&" }], notAccurate: false });
     expect(svg).toContain("&lt;b&gt;&amp;");
