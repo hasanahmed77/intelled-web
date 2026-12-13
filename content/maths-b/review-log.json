@@ -810,5 +810,390 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. Copying check: reworded the line-through-points and y = mx + c instructions to clear shared-wording warnings. L2, L3, L4 on Paper 2: midpoint, length to 3 s.f., the parallel line through C, area of the triangle with the axes. Fixed in review: C kept off the axes so the triangle is never degenerate.",
     "reviewer": "claude",
     "at": "2026-12-09T07:45:10.117Z"
+  },
+  {
+    "templateId": "mb1-differentiation-derivative",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. D1, D2: dy/dx of a cubic (B2), with a k/x term (M1 rewriting as a power, A1) and of a product plus k/x^2 (expanded-y working box); the gradient at a point (fractions where they arise). Common error: the constant kept / sign of the negative power.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:21:17.449Z"
+  },
+  {
+    "templateId": "mb1-differentiation-stationary",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. D3, D4: turning point of a quadratic (dy/dx working box), two whole-number stationary points of a cubic (dy/dx and the x values as working, one tuple per point ordered by x, 5 marks), and b from a stationary point of ax^2 + b/x with its y-coordinate.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:22:17.449Z"
+  },
+  {
+    "templateId": "mb2-differentiation-optimise",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. D5: open box, closed box (x by 2x base) and closed cylinder with a fixed volume: h, S in one variable, dS/dx, the minimising value and least S (3 s.f. with pi). Fixed in review: the closed-box volume is always whole and variety widened.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:23:17.449Z"
+  },
+  {
+    "templateId": "mb2-differentiation-turning",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. D3 on Paper 2: dy/dx, the turning points of a cubic to 2 d.p. via the formula (awrt ranges), the maximum point (y awrt 0.01), and on hard (negative x^3) the nature of the smaller-x point. Added in review so Paper 2 has enough variety.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:24:17.449Z"
+  },
+  {
+    "templateId": "mb1-kinematics-calculus",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. K1: v by differentiating and a at a time; the two times at rest (v working box) and the acceleration then; next time at rest from s = d + pt^2 - kt^3, the displacement and acceleration then. Fixed in review: variety (a scale factor and a starting position).",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:21:17.478Z"
+  },
+  {
+    "templateId": "mb1-kinematics-graphs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. K4: distance-time trip (out, stop, home): speed out in km/h, length of the stop, speed home, average speed including the stop (3 s.f.); speed-time graph: acceleration and area. Graphs rendered and checked (grid steps); cycling speeds kept between 8 and 30 km/h.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:22:17.478Z"
+  },
+  {
+    "templateId": "mb2-kinematics-calculus",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. K1-K3 on Paper 2: acceleration when the particle changes direction (working boxes for v, t and a) and its distance from O; the t interval where v exceeds a value and the range of a (inequality answers); k from AB with the distance OA (5 marks). Fixed in review: a missing \\) in the medium stem.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:23:17.478Z"
+  },
+  {
+    "templateId": "mb2-kinematics-journey",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. K4, K5 on Paper 2: three-stage journey drawn as a speed-time graph (acceleration, area) or in words (acceleration, stopping time, distance), and the steady time T from the total distance with the average speed (3 s.f.). Graph rendered and checked.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:24:17.478Z"
+  },
+  {
+    "templateId": "mb1-graphs-of-functions-table",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. G1, G2, G5: a table of values (three blanks, B1 each; 1 d.p. for ax + b/x) above the drawn curve (fill grid with half-unit x lines), then the solutions of f(x) = k read from the graph, one box per solution within +-0.15 (true roots never on grid halves). Drawing itself is not marked (catalogue note).",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:21:17.503Z"
+  },
+  {
+    "templateId": "mb2-graphs-of-functions-line",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. G1, G3, G4 on Paper 2: two table blanks, a tangent gradient (true derivative +- max(0.5, 20%), matching Pearson's wide ranges) and solving an equation by drawing y = mx + n (the line as an equation answer, B1, and each solution +-0.15). Reworded the tangent instruction to clear a shared-wording warning; the hard graph starts at x = 0 so the y-axis shows.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:22:17.503Z"
+  },
+  {
+    "templateId": "mb1-matrices-operations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. MX1, MX2: kA - mB (B2, common error adding mB) and AB (row by column; common error entry by entry); medium kA + B with an entry in terms of a letter (expression entry), BC with a column vector and the order of DB (text, several spellings); hard p from AB = C and then BA (common error AB).",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:21:17.529Z"
+  },
+  {
+    "templateId": "mb1-matrices-inverse",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. MX3, MX4: determinant (common error ad + bc) and inverse with exact fraction entries; AX = C with the inverse as a working box (X = A^-1 C, common error C A^-1 when whole); hard x from a given determinant then the inverse (coefficient of x at least 2).",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:22:17.529Z"
+  },
+  {
+    "templateId": "mb2-matrices-determinants",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. MX5, MX3, MX1 on Paper 2: two stalls' sales times prices (NP and total takings); a zero determinant giving a quadratic (determinant expression as working, both roots; diagonal and off-diagonal positions vary); kA - mB and det(BC) = det B x det C giving x > 0 (equation working box).",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:23:17.529Z"
+  },
+  {
+    "templateId": "mb1-matrix-transformations-combine",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. MT1, MT3, MT4: the matrix of a described transformation (common error rows for columns) and an image point; the single matrix for T1 then T2 (common error wrong order); P = (NM)^-1 mapping back, with NM as a working box (matrices built with determinant +-1 or +-2). Reworded the set-up to clear a shared-wording warning.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:21:17.554Z"
+  },
+  {
+    "templateId": "mb1-matrix-transformations-describe",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. MT2, MT4, MT5: describe a standard matrix as boxes (type: text with a short accept list; mirror line as an equation, or angle and direction, or scale factor); image vertices of a triangle and the image area (|det| x area); a point from its image (inverse) and an object area from an image area. Easy has 13 variants (one per standard transformation); the other template supplies variety.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:22:17.554Z"
+  },
+  {
+    "templateId": "mb2-matrix-transformations-combined",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. MT1, MT3, MT5 on Paper 2: the matrix for T1 then T2 and an image; k from det P = det M x det N (equation working box) with an image vertex; hard adds the matrix mapping D back to F (P = MN as working, its inverse). Hard parameters built so P is unimodular.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:23:17.554Z"
+  },
+  {
+    "templateId": "mb1-angles-and-polygons-parallel",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked against the numbers. AP3: diagrams built from coordinates. Easy: corresponding, alternate or co-interior angle (common error for the wrong relation). Medium: alternate angle then isosceles apex (or the reverse); M1 working box. Hard: alternate angle, exterior angle of an isosceles triangle halved, subtraction; two working boxes.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:21:17.581Z"
+  },
+  {
+    "templateId": "mb1-angles-and-polygons-regular",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked against the numbers. AP1, AP2: exterior/interior angle and rotational symmetry; number of sides from the interior angle and the angle sum; two regular polygons with x and x + d sides, a quadratic (equation working box) and the positive root. Only n with whole-number exterior angles.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:22:17.581Z"
+  },
+  {
+    "templateId": "mb1-angles-and-polygons-quadrilaterals",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked against the numbers. AP6 (spec 6D, from the specification): name a quadrilateral from properties (text with accepted alternatives) and use a property; parallelogram/kite/rhombus angle equations in x; kite with three angles in x and the angle sum.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:23:17.581Z"
+  },
+  {
+    "templateId": "mb2-angles-and-polygons-diagrams",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked against the numbers. AP4, AP5: part of a regular polygon drawn from its vertices; interior angle, a base angle or its complement in the cut-off isosceles triangle, the angle between two diagonals (k x 180/n, n up to 24 so the drawing stays readable); a square or equilateral triangle on one side and the isosceles triangle it makes.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:24:17.581Z"
+  },
+  {
+    "templateId": "mb2-angles-and-polygons-sum",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked against the numbers. AP2: missing angle from the angle sum; angles as expressions in x (built so every angle is between 50 and 175 degrees): x with an equation working box, the largest angle, and on Hard the smallest exterior angle (ft).",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:25:17.581Z"
+  },
+  {
+    "templateId": "mb1-pythagoras-two-d",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. PY1, PY2, PY4: hypotenuse or shorter side (exact when it is, else 3 s.f.; common error for the wrong operation); isosceles height and area (area accepts values from a rounded height), rhombus perimeter from its diagonals, distance between points; altitude splitting a triangle, and the radius from a chord at right angles to a diameter (equation working box). Reworded the circle set-up to clear a shared-wording warning.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:21:17.609Z"
+  },
+  {
+    "templateId": "mb2-pythagoras-three-d",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. PY3: cuboid face diagonals; space diagonal (working box for AC) or square-pyramid height (working box for the half-diagonal); a missing edge from the surface area (equation working box) then the space diagonal. Oblique cuboid drawing with a minimum depth so short edges stay visible.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:22:17.609Z"
+  },
+  {
+    "templateId": "mb1-similarity-and-congruence-triangles",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. SC1, SC3: two similar triangles (scale factor, missing side, common error dividing); DE parallel to BC (BC, or DB through AB as a working box, common error giving AB); hourglass with parallel lines (CD, the area multiple) and the congruence condition from stated facts (text SSS/SAS/ASA/RHS). Triangles kept non-flat with sides of at least 5 so drawings are readable.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:21:17.636Z"
+  },
+  {
+    "templateId": "mb1-similarity-and-congruence-solids",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. SC2 on Paper 1: heights then area or volume (common error using the length factor); surface areas to a volume (length factor working box); volumes to an area and a height; areas and the total volume shared in the cube ratio (fraction working box). Values built from small coprime ratios so every answer is whole.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:22:17.636Z"
+  },
+  {
+    "templateId": "mb2-similarity-and-congruence-solids",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. SC2 with a calculator: volume from heights, volume from surface areas (length factor working box), the larger volume from areas and the total volume (volume ratio working box) and the height factor; all to 3 s.f. with awrt.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:23:17.636Z"
+  },
+  {
+    "templateId": "mb1-circle-theorems-angles",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked against the angles. CT1, CT2, CT3: one-fact angles (centre, cyclic quadrilateral, semicircle, same segment, each with a common error); two facts (tangent with an isosceles triangle, alternate segment then cyclic quadrilateral, reflex centre angle) with working boxes; three facts (cyclic quadrilateral with the centre; two tangents from a point). Diagrams built from the angles. Reworded stock phrases to clear shared-wording warnings.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:21:17.664Z"
+  },
+  {
+    "templateId": "mb1-circle-theorems-chords",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked against the angles. CT4: perpendicular from the centre (lengths from Pythagorean triples); crossing chords and tangent-secant lengths; radius from a diameter crossed by a chord, and two secants from a point (working boxes for EC/PD, common errors for the diameter and PD).",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:22:17.664Z"
+  },
+  {
+    "templateId": "mb2-circle-theorems-calculations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked against the angles. CT1, CT2, CT3, CT4 with a calculator: tangent length and angle (3 s.f., common error angle TOP); cyclic quadrilateral with angles in x (equation working box) and the alternate segment; chord angle at the centre, at the circumference and the distance from the centre (3 s.f.).",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:23:17.664Z"
+  },
+  {
+    "templateId": "mb1-loci-and-constructions-regions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. LC1, LC2, LC3 as region decisions (drawing answers are backlog M-9): labelled points on a cm grid; points on / inside a circle locus; equidistant from A and B (one point built on the bisector, placed at a random label) and a combined region; three conditions including the bisector y = x. Points too close to a boundary are rejected so every decision is clear-cut.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:21:17.693Z"
+  },
+  {
+    "templateId": "mb2-loci-and-constructions-coordinates",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. LC2, LC4 with coordinates: midpoint, gradient (working box) and equation of the perpendicular bisector; the point on an axis equidistant from A and B (PA^2 = PB^2 working box) and the distance; the circle locus equation and where it meets the y-axis (set, 3 s.f.).",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:22:17.693Z"
+  },
+  {
+    "templateId": "mb1-perimeter-and-area-shapes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. PA1, PA2, PA3: trapezium, triangle and parallelogram areas (common errors for the half); trapezium with an unknown side from its area (equation working box); L-shape area and perimeter; rectangle x by (x + d) with a given area (quadratic working box, common error for the negative root) and its perimeter.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:21:17.721Z"
+  },
+  {
+    "templateId": "mb2-perimeter-and-area-circles",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. PA4 with a calculator: circumference and area from a diameter (common errors 2 pi d and pi d^2); rectangle with a semicircle (perimeter without the inner side, area with half a circle); running track diameter from its perimeter (equation working box) and the enclosed area, all 3 s.f.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:22:17.721Z"
+  },
+  {
+    "templateId": "mb1-volume-and-surface-area-prisms",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. VS1, VS2, VS3 on Paper 1, exact where asked: cuboid volume and surface area (common error three faces); cylinder volume and total surface area in terms of pi (exact answers, common errors) or a right-triangle prism from a Pythagorean triple; cuboid x by (x + a) by h from its volume (quadratic working box) and its surface area.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:21:17.751Z"
+  },
+  {
+    "templateId": "mb2-volume-and-surface-area-solids",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand. VS4, VS5 with a calculator (formulae quoted as on the formula sheet): sphere or cone volume; cone on a hemisphere volume and the cone's curved surface area (slant height working box); water from a cylinder filling a cone, or a sphere recast as a cylinder (volume working box). Common errors only where they differ at 3 s.f.",
+    "reviewer": "claude",
+    "at": "2026-12-09T09:22:17.751Z"
+  },
+  {
+    "templateId": "mb1-arcs-and-sectors-exact",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. AS1, AS2 on Paper 1, exact in pi: arc length and area; perimeter as a + b pi (arc working box, common error without the radii); radius from a sector area (equation working box) then the perimeter, or the angle from an arc length (equation in x) then the area.",
+    "reviewer": "claude",
+    "at": "2026-12-12T21:13:05.725Z"
+  },
+  {
+    "templateId": "mb2-arcs-and-sectors-regions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. AS1, AS3, AS4 with a calculator, 3 s.f.: arc and area; segment area (triangle working box, common error the whole sector) and perimeter with the chord; region between a tangent and a sector (working boxes for CD and the sector, tangent perpendicular to the radius in the explanation).",
+    "reviewer": "claude",
+    "at": "2026-12-12T21:14:05.725Z"
+  },
+  {
+    "templateId": "mb1-vectors-geometry",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. V1, V3, V4 on Paper 1: hp + kq as a column vector and the exact magnitude of p + q; OP for a point dividing AB in a ratio (common errors BA and m/n); quadrilateral OABC: CB, OP, then y for OX parallel to OP (working box for the multiple k, exact fraction).",
+    "reviewer": "claude",
+    "at": "2026-12-12T21:13:05.779Z"
+  },
+  {
+    "templateId": "mb2-vectors-methods",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. V1, V2, V4: AB from position vectors (common error the reversed vector), magnitude to 3 s.f., midpoint; AC parallel to OB with a given length, same or opposite direction (working box AC); intersection of AM and ON by comparing coefficients (working box lambda, exact fraction; common error ON).",
+    "reviewer": "claude",
+    "at": "2026-12-12T21:14:05.779Z"
+  },
+  {
+    "templateId": "mb1-transformations-grid",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. TR1, TR2, TR3: images of P, Q, R under a reflection in an axis line or y = +-x, a rotation about the origin or a translation (B1 each); describe fully A onto B (type and one box per detail, B1 each; no half turns because they are also enlargements with scale factor -1); A onto B onto C: P on C (working box P on B) and the single transformation A onto C. Triangles scalene (no symmetry, so one description) and drawn apart.",
+    "reviewer": "claude",
+    "at": "2026-12-12T21:22:33.254Z"
+  },
+  {
+    "templateId": "mb2-transformations-grid",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. TR1, TR2, TR3 on Paper 2: images under reflections in y = x + c, rotations about any point, translations; describe fully including enlargements with scale factors 2, 3, -2 and 1/2, 1/3, -1/2 (the larger triangle drawn as A); B and C both images of A: P on each, then the single transformation B onto C (undo the first, do the second).",
+    "reviewer": "claude",
+    "at": "2026-12-12T21:23:33.254Z"
+  },
+  {
+    "templateId": "mb1-trigonometry-right-angled",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. TG1, TG2, TG3: a side from a side and an angle (common error the wrong ratio, only where it differs at 3 s.f.) or an angle to 1 d.p. from two sides; the height of a building from an observer's eye (working box for the rise, common error leaving out the eye height) or distances from an angle of depression; a tower's height from two angles of elevation (working box YF).",
+    "reviewer": "claude",
+    "at": "2026-12-12T21:26:47.429Z"
+  },
+  {
+    "templateId": "mb2-trigonometry-problems",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. TG1, TG3, TG4: a ladder's angle (common error the angle with the wall) and height; an isosceles triangle's base angle and area (working box the height) or both angles up to 180 degrees with a given sine (set answer); a cliff with an angle of depression and an angle of elevation: the distance between boats (working boxes CA, CB) and the elevation from the midpoint.",
+    "reviewer": "claude",
+    "at": "2026-12-12T21:27:47.429Z"
+  },
+  {
+    "templateId": "mb1-sine-and-cosine-rules-triangles",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. SR1, SR2, SR3: a side by the cosine rule (common error adding 2ab cos C) or by the sine rule; an angle from three sides (1 d.p.) and the area; a side from the area and the included angle, then the third side.",
+    "reviewer": "claude",
+    "at": "2026-12-12T21:29:33.609Z"
+  },
+  {
+    "templateId": "mb2-sine-and-cosine-rules-problems",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. SR1-SR4 with the rules quoted: an angle by the sine rule with the given angle opposite the longer side (unique acute answer); a cuboid's face diagonals and angle CAF by the cosine rule (working boxes AF, CF); a quadrilateral split by AC: AC, AD by the sine rule and the area (working box triangle ABC).",
+    "reviewer": "claude",
+    "at": "2026-12-12T21:30:33.609Z"
+  },
+  {
+    "templateId": "mb1-bearings-triangles",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. BR1, BR2, BR3: back bearings; the angle between two bearings from a lighthouse and the distance by the cosine rule; a two-leg journey: the turning angle, AC, and the bearing of C from A (working box angle BAC, kept acute so the sine rule is unique; wraps past 360).",
+    "reviewer": "claude",
+    "at": "2026-12-12T21:31:59.968Z"
+  },
+  {
+    "templateId": "mb2-bearings-components",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. BR1, BR4: east/west and north/south components of a course; distance and bearing from components (bearings kept away from compass points and half degrees) and the back bearing; a two-leg journey by components (working boxes, signed) then the bearing of C from A.",
+    "reviewer": "claude",
+    "at": "2026-12-12T21:32:59.968Z"
+  },
+  {
+    "templateId": "mb1-statistical-diagrams-histograms",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. SD1, SD2: unequal class widths; a missing frequency from its bar (common error the bar height) and the total; a frequency, the height of a missing bar and a probability above a class boundary; no scale on the axis: a frequency from one known class, and an estimate above a value inside a class (always a whole number).",
+    "reviewer": "claude",
+    "at": "2026-12-13T06:23:01.198Z"
+  },
+  {
+    "templateId": "mb2-statistical-diagrams-pie-charts",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. SD3: a sector angle from a frequency table (whole degrees); counts from angles and one known count, and the total; angles in terms of x (x whole, every angle at least 25 degrees) then a whole-number count from the total.",
+    "reviewer": "claude",
+    "at": "2026-12-13T06:24:01.198Z"
+  },
+  {
+    "templateId": "mb1-averages-discrete",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. AV1, AV2, AV3: median, mode (always unique) and mean of a list; the mean of a frequency table (working box total, common error dividing by 5) and its median; combined means of two classes (common error averaging the means) or the mean of scores added after more games.",
+    "reviewer": "claude",
+    "at": "2026-12-13T07:49:38.318Z"
+  },
+  {
+    "templateId": "mb2-averages-grouped",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. AV4: the modal class and the class containing the median (two number boxes for the class ends; the median never on a boundary); an estimate of the mean (working box sum of fm, common error using upper ends); a missing frequency x from the estimate of the mean (exact to 2 d.p.).",
+    "reviewer": "claude",
+    "at": "2026-12-13T07:50:38.318Z"
+  },
+  {
+    "templateId": "mb1-probability-tables",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. PR1, PR2, PR3: a complement and an expected number (whole); a table with a gap, an 'or' probability and an expected number; a table with kx and x, then 'or' and expected number. Values in hundredths, compared exactly after rounding floating point.",
+    "reviewer": "claude",
+    "at": "2026-12-13T07:51:47.642Z"
+  },
+  {
+    "templateId": "mb2-probability-dice",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. PR1, PR3, PR4: relative frequency of a drawing pin and an estimate in more drops (whole); a biased dice: P(even) with the missing P(6), and a six on both throws; a dice table with x, 2x, x + 0.05: x, then 2 and 5 in either order (common error one order only).",
+    "reviewer": "claude",
+    "at": "2026-12-13T07:52:47.642Z"
+  },
+  {
+    "templateId": "mb1-combined-probability-independent",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. CP1, CP2: both and neither of two independent events (common error adding); exactly once and at least once in two trials (working box one order, common error one order only); exactly twice and at least once in three trials (3 s.f.).",
+    "reviewer": "claude",
+    "at": "2026-12-13T07:54:14.199Z"
+  },
+  {
+    "templateId": "mb2-combined-probability-counters",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. CP3, CP4: with replacement: both one colour and different colours (working box one order); without replacement: same colour (working box, common error with replacement) and the second given the first; an unknown number n from P(both) = 1/k (quadratic with a whole root), then the complement.",
+    "reviewer": "claude",
+    "at": "2026-12-13T07:55:14.199Z"
   }
 ]
