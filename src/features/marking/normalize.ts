@@ -109,6 +109,21 @@ function unicodeToText(input: string): string {
     .replace(/[≤⩽]/g, "<=")
     .replace(/[≥⩾]/g, ">=");
 
+  // ∛ is the same as √ below, as a cube root: ∛4 -> nthRoot(4,3), -∛(x+1) -> -nthRoot(x+1,3)
+  s = s.replace(/∛\s*/g, "∛");
+  for (let guard = 0; guard < 100 && s.includes("∛"); guard += 1) {
+    const at = s.indexOf("∛");
+    if (s[at + 1] === "(") {
+      const close = matching(s, at + 1);
+      if (close === -1) throw new Error("bad ∛");
+      s = `${s.slice(0, at)}nthRoot(${s.slice(at + 2, close)},3)${s.slice(close + 1)}`;
+      continue;
+    }
+    const m = /^(-?\d+(?:\.\d+)?|[a-zA-Z])/.exec(s.slice(at + 1));
+    if (!m) throw new Error("bad ∛");
+    s = `${s.slice(0, at)}nthRoot(${m[1]},3)${s.slice(at + 1 + m[1].length)}`;
+  }
+
   // √ applies to a bracket, a number, or a single letter.
   s = s.replace(/√\s*/g, "√");
   for (let guard = 0; guard < 100 && s.includes("√"); guard += 1) {

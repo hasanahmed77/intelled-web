@@ -152,5 +152,61 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern and hand-checked the algebra on several per pattern. P1 and P2 share content/further-pure/lib/surds.ts. Marking engine now reads \\sqrt3 and \\text{or} (needed for these answers). S4. Checked b² − 4ac regions (outside for two roots, inside for none), simplified surd critical values, and the hard k-in-two-coefficients case with k ≠ 0 removed; errors for the opposite region and for keeping k = 0. Fixed in review: answer text in √ form.",
     "reviewer": "claude",
     "at": "2026-12-13T18:44:09.846Z"
+  },
+  {
+    "templateId": "fp1-quadratics-complete-square",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/quadratics.ts. QD1/QD2. Checked p(x + q)^2 + r for a > 0 and a < 0 (half q), A - B(x + C)^2 with fractional C, turning point value and x, line of symmetry and the horizontal tangent; r = c - a q^2 error and the sign-of-x error. Fixed in review: wording too close to a past paper; return type.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:58:28.978Z"
+  },
+  {
+    "templateId": "fp1-quadratics-hence",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/quadratics.ts. QD3. Checked max of k/f(x) = k/q at x = -p with the inverted-fraction error, and min of g(x) = f(x^3) with x = cube root of -p (exact). Fixed in review: cube-root answer shown as ∛n (engine now reads ∛).",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:58:29.978Z"
+  },
+  {
+    "templateId": "fp1-quadratics-discriminant",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/quadratics.ts. QD4. Checked equal roots k = b^2/4a, the quadratic in k with two integer roots, and the inside/outside region with the opposite-region error. Fixed in review: easy stem.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:58:30.978Z"
+  },
+  {
+    "templateId": "fp1-quadratics-cubic-one-root",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/quadratics.ts. QD5. Checked the expansion of (mx - a)(x^2 + bx + c), the quadratic factor in expanded form, negative discriminant, and p from the factor theorem (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:58:31.978Z"
+  },
+  {
+    "templateId": "fp2-quadratics-complete-square",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/quadratics.ts. QD1/QD2. Checked p(x + q)^2 + r for a > 0 and a < 0 (half q), A - B(x + C)^2 with fractional C, turning point value and x, line of symmetry and the horizontal tangent; r = c - a q^2 error and the sign-of-x error. Fixed in review: wording too close to a past paper; return type.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:58:32.978Z"
+  },
+  {
+    "templateId": "fp2-quadratics-hence",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/quadratics.ts. QD3. Checked max of k/f(x) = k/q at x = -p with the inverted-fraction error, and min of g(x) = f(x^3) with x = cube root of -p (exact). Fixed in review: cube-root answer shown as ∛n (engine now reads ∛).",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:58:33.978Z"
+  },
+  {
+    "templateId": "fp2-quadratics-discriminant",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/quadratics.ts. QD4. Checked equal roots k = b^2/4a, the quadratic in k with two integer roots, and the inside/outside region with the opposite-region error. Fixed in review: easy stem.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:58:34.978Z"
+  },
+  {
+    "templateId": "fp2-quadratics-cubic-one-root",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/quadratics.ts. QD5. Checked the expansion of (mx - a)(x^2 + bx + c), the quadratic factor in expanded form, negative discriminant, and p from the factor theorem (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:58:35.978Z"
   }
 ]

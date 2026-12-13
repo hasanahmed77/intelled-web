@@ -27,6 +27,11 @@ describe("normalizeExpression", () => {
     expect(normalizeExpression("x⁻¹")).toBe("x^(-1)");
     expect(normalizeExpression("6 ÷ 3 × 2")).toBe("6/3*2");
     expect(normalizeExpression("a·b")).toBe("a*b");
+    expect(normalizeExpression("∛4")).toBe("nthRoot(4,3)");
+    expect(normalizeExpression("∛-5")).toBe("nthRoot(-5,3)");
+    expect(normalizeExpression("2∛(x+1)")).toBe("2*nthRoot(x+1,3)");
+    expect(() => normalizeExpression("∛")).toThrow();
+    expect(() => normalizeExpression("∛(2")).toThrow();
   });
 
   it("reads 'x 10^' as times only in standard form", () => {
