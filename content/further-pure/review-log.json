@@ -306,5 +306,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/factor.ts. FT4 is covered by quadratics QD5. FT5. Checked the factorised quadratic, f = 0 at both of its roots, the other linear factor and the three roots (hard). Fixed in review: non-primitive other factor (2x - 2); hard now has a fractional third root so it differs from medium.",
     "reviewer": "claude",
     "at": "2026-12-13T19:54:27.151Z"
+  },
+  {
+    "templateId": "fp1-equations-and-inequalities-line-and-curve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/inequalities.ts. EI3 is surds S3. EI1. Checked substitution to one quadratic in x, both roots and the paired y values (points ordered by x), for y = mx + c, y + ax = d, and ax + by = d with a fractional root. Fixed in review: medium line shown as y + ax = d.",
+    "reviewer": "claude",
+    "at": "2026-12-13T20:09:49.092Z"
+  },
+  {
+    "templateId": "fp1-equations-and-inequalities-combined-inequalities",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/inequalities.ts. EI3 is surds S3. EI2. Checked critical values, inside/outside regions with strict and non-strict signs, the linear and double linear inequalities, the rearranged quadratic, and the overlap; opposite-region error. Fixed in review: wording too close to a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-13T20:09:50.092Z"
+  },
+  {
+    "templateId": "fp1-equations-and-inequalities-rectangle-conditions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/inequalities.ts. EI3 is surds S3. EI4. Checked perimeter bound, area quadratic and its critical values (integer, fractional, surd), the positive-length restriction and the combined range. Fixed in review: area working box asks for critical values (a quadratic inequality isn't an answer type).",
+    "reviewer": "claude",
+    "at": "2026-12-13T20:09:51.092Z"
+  },
+  {
+    "templateId": "fp2-equations-and-inequalities-line-and-curve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/inequalities.ts. EI3 is surds S3. EI1. Checked substitution to one quadratic in x, both roots and the paired y values (points ordered by x), for y = mx + c, y + ax = d, and ax + by = d with a fractional root. Fixed in review: medium line shown as y + ax = d.",
+    "reviewer": "claude",
+    "at": "2026-12-13T20:09:52.092Z"
+  },
+  {
+    "templateId": "fp2-equations-and-inequalities-combined-inequalities",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/inequalities.ts. EI3 is surds S3. EI2. Checked critical values, inside/outside regions with strict and non-strict signs, the linear and double linear inequalities, the rearranged quadratic, and the overlap; opposite-region error. Fixed in review: wording too close to a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-13T20:09:53.092Z"
+  },
+  {
+    "templateId": "fp2-equations-and-inequalities-rectangle-conditions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/inequalities.ts. EI3 is surds S3. EI4. Checked perimeter bound, area quadratic and its critical values (integer, fractional, surd), the positive-length restriction and the combined range. Fixed in review: area working box asks for critical values (a quadratic inequality isn't an answer type).",
+    "reviewer": "claude",
+    "at": "2026-12-13T20:09:54.092Z"
   }
 ]
