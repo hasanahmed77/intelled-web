@@ -53,7 +53,9 @@ describe("normalizeExpression", () => {
   it("throws on malformed input", () => {
     expect(() => normalizeExpression("\\frac{1}")).toThrow();
     expect(() => normalizeExpression("\\frac{1")).toThrow();
-    expect(() => normalizeExpression("\\sqrt 3")).toThrow();
+    expect(() => normalizeExpression("\\sqrt")).toThrow();
+    expect(() => normalizeExpression("\\sqrt+3")).toThrow();
+    expect(normalizeExpression("\\sqrt 3")).toBe("sqrt(3)");
     expect(() => normalizeExpression("\\sqrt[3{8}")).toThrow();
     expect(() => normalizeExpression("\\sqrt{3")).toThrow();
     expect(() => normalizeExpression("\\alpha")).toThrow();
@@ -90,8 +92,17 @@ describe("functions written the way they are on paper (M-10)", () => {
     ["\\tan\\frac{x}{2}", "tan((x)/(2))"],
     ["\\exponentialE^{2x}", "e^(2*x)"],
     ["\\mathrm{e}^x", "e^x"],
-    ["2\\sin(\\cos x)", "2*sin(cos(x))"]
+    ["2\\sin(\\cos x)", "2*sin(cos(x))"],
+    ["\\frac{2}{11}\\sqrt5", "((2)/(11))*sqrt(5)"],
+    ["\\frac{4}{\\sqrt3}", "((4)/(sqrt(3)))"]
   ])("%s -> %s", (input, expected) => {
     expect(normalizeExpression(input)).toBe(expected);
+  });
+});
+
+describe("words in a math box", () => {
+  it("keeps 'or' from \\text{or}", () => {
+    expect(latexToText("x<1\\text{ or }x>3")).toBe("x<1 or x>3");
+    expect(latexToText("x<1\\operatorname{or}x>3")).toBe("x<1 or x>3");
   });
 });

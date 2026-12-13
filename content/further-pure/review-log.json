@@ -96,5 +96,61 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL7. Checked every term as a power of p, x cancelling, common factor taken out of a difference, constant as a simplest fraction; error fires only when 'subtracting powers' gives a different value. Fixed in review: trivial p^x = p^x steps, 3^0 denominators.",
     "reviewer": "claude",
     "at": "2026-12-13T18:30:59.565Z"
+  },
+  {
+    "templateId": "fp1-surds-rationalise",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern and hand-checked the algebra on several per pattern. P1 and P2 share content/further-pure/lib/surds.ts. Marking engine now reads \\sqrt3 and \\text{or} (needed for these answers). S1. Checked conjugate products, numerator expansion, reduction to (a + b√c)/d with d > 0 and no common factor; hard simplifies √(m²c) first and asks for the prime c. Fixed in review: a common error that could equal the correct a.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:44:02.846Z"
+  },
+  {
+    "templateId": "fp1-surds-lengths",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern and hand-checked the algebra on several per pattern. P1 and P2 share content/further-pure/lib/surds.ts. Marking engine now reads \\sqrt3 and \\text{or} (needed for these answers). S2. Checked width = area ÷ length (easy), height = 2·area ÷ base (medium, with the missing-½ error), and the √3/√2 rectangle with √6 products (hard); every answer multiplies back to the given area. Fixed in review: rejected areas with a zero part ('(1) cm²').",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:44:03.846Z"
+  },
+  {
+    "templateId": "fp1-surds-inequalities",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern and hand-checked the algebra on several per pattern. P1 and P2 share content/further-pure/lib/surds.ts. Marking engine now reads \\sqrt3 and \\text{or} (needed for these answers). S3. Checked rationalised x-bounds, surd simplification, the coefficient working box, and that hard cases (negative coefficient) reverse the sign, with an error for not reversing. Fixed in review: answer text shown as (53 + 29√3)/11 instead of engine syntax; denominators capped at 30.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:44:04.846Z"
+  },
+  {
+    "templateId": "fp1-surds-discriminant-range",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern and hand-checked the algebra on several per pattern. P1 and P2 share content/further-pure/lib/surds.ts. Marking engine now reads \\sqrt3 and \\text{or} (needed for these answers). S4. Checked b² − 4ac regions (outside for two roots, inside for none), simplified surd critical values, and the hard k-in-two-coefficients case with k ≠ 0 removed; errors for the opposite region and for keeping k = 0. Fixed in review: answer text in √ form.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:44:05.846Z"
+  },
+  {
+    "templateId": "fp2-surds-rationalise",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern and hand-checked the algebra on several per pattern. P1 and P2 share content/further-pure/lib/surds.ts. Marking engine now reads \\sqrt3 and \\text{or} (needed for these answers). S1. Checked conjugate products, numerator expansion, reduction to (a + b√c)/d with d > 0 and no common factor; hard simplifies √(m²c) first and asks for the prime c. Fixed in review: a common error that could equal the correct a.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:44:06.846Z"
+  },
+  {
+    "templateId": "fp2-surds-lengths",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern and hand-checked the algebra on several per pattern. P1 and P2 share content/further-pure/lib/surds.ts. Marking engine now reads \\sqrt3 and \\text{or} (needed for these answers). S2. Checked width = area ÷ length (easy), height = 2·area ÷ base (medium, with the missing-½ error), and the √3/√2 rectangle with √6 products (hard); every answer multiplies back to the given area. Fixed in review: rejected areas with a zero part ('(1) cm²').",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:44:07.846Z"
+  },
+  {
+    "templateId": "fp2-surds-inequalities",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern and hand-checked the algebra on several per pattern. P1 and P2 share content/further-pure/lib/surds.ts. Marking engine now reads \\sqrt3 and \\text{or} (needed for these answers). S3. Checked rationalised x-bounds, surd simplification, the coefficient working box, and that hard cases (negative coefficient) reverse the sign, with an error for not reversing. Fixed in review: answer text shown as (53 + 29√3)/11 instead of engine syntax; denominators capped at 30.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:44:08.846Z"
+  },
+  {
+    "templateId": "fp2-surds-discriminant-range",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern and hand-checked the algebra on several per pattern. P1 and P2 share content/further-pure/lib/surds.ts. Marking engine now reads \\sqrt3 and \\text{or} (needed for these answers). S4. Checked b² − 4ac regions (outside for two roots, inside for none), simplified surd critical values, and the hard k-in-two-coefficients case with k ≠ 0 removed; errors for the opposite region and for keeping k = 0. Fixed in review: answer text in √ form.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:44:09.846Z"
   }
 ]

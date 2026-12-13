@@ -46,6 +46,10 @@ export function latexToText(input: string): string {
     .replace(/\\operatorname\{(sin|cos|tan|ln|log|exp)\}/g, " $1 ")
     .replace(/\\(sin|cos|tan|ln|log|exp)(?![a-zA-Z])/g, " $1 ")
     .replace(/\\(?:dfrac|tfrac)/g, "\\frac")
+    // words typed in a math box ("or" between inequalities): keep the word
+    .replace(/\\(?:text|mathrm|textrm|operatorname)\{\s*(or|and)\s*\}/g, " $1 ")
+    // \sqrt3 and \sqrt x: a single-character radicand without braces
+    .replace(/\\sqrt\s*([0-9a-zA-Z])/g, "\\sqrt{$1}")
     .replace(/\\(?:,|:|;|!|>|quad|qquad| )/g, " ")
     .replace(/~/g, " ")
     // \frac12 and \frac1x: single-character arguments without braces
