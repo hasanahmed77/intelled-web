@@ -14,3 +14,9 @@ export function hasPaidPlan(subscription: { plan_id: string; status: string; per
   if (!subscription || subscription.plan_id === "free" || subscription.status !== "active") return false;
   return !subscription.period_end || new Date(subscription.period_end).getTime() > now;
 }
+
+/**
+ * The paid plans on sale. AI practice was removed, so the AI-only and hybrid plans are retired
+ * (inactive, kept for anyone still on one until their period ends).
+ */
+export const PAID_PLAN_IDS = ["curated_essential", "curated_focus", "curated_scholar"] as const;

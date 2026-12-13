@@ -65,7 +65,7 @@ export const FALLBACK_PLANS: BillingPlan[] = [
     static_problem_sets_per_period: 0,
     ai_problem_sets_per_period: 20,
     lifetime_worksheet_limit: null,
-    active: true
+    active: false
   },
   {
     id: "ai_flow",
@@ -78,7 +78,7 @@ export const FALLBACK_PLANS: BillingPlan[] = [
     static_problem_sets_per_period: 0,
     ai_problem_sets_per_period: 45,
     lifetime_worksheet_limit: null,
-    active: true
+    active: false
   },
   {
     id: "ai_master",
@@ -91,7 +91,7 @@ export const FALLBACK_PLANS: BillingPlan[] = [
     static_problem_sets_per_period: 0,
     ai_problem_sets_per_period: 90,
     lifetime_worksheet_limit: null,
-    active: true
+    active: false
   },
   {
     id: "hybrid_plus",
@@ -104,7 +104,7 @@ export const FALLBACK_PLANS: BillingPlan[] = [
     static_problem_sets_per_period: 90,
     ai_problem_sets_per_period: 15,
     lifetime_worksheet_limit: null,
-    active: true
+    active: false
   },
   {
     id: "hybrid_pro",
@@ -117,7 +117,7 @@ export const FALLBACK_PLANS: BillingPlan[] = [
     static_problem_sets_per_period: 220,
     ai_problem_sets_per_period: 40,
     lifetime_worksheet_limit: null,
-    active: true
+    active: false
   },
   {
     id: "hybrid_elite",
@@ -130,7 +130,7 @@ export const FALLBACK_PLANS: BillingPlan[] = [
     static_problem_sets_per_period: 420,
     ai_problem_sets_per_period: 75,
     lifetime_worksheet_limit: null,
-    active: true
+    active: false
   }
 ];
 

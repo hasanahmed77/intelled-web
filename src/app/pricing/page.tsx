@@ -9,7 +9,7 @@ import type { BillingPlanId } from "@/features/billing/types";
 type Tier = {
   id: Exclude<BillingPlanId, "free">;
   name: string;
-  family: "Hybrid" | "Curated" | "AI";
+  family: "Curated";
   cadence: "/ month";
   primaryAllowance: string;
   secondaryAllowance: string;
@@ -77,114 +77,6 @@ const tierGroups: {
         ]
       }
     ]
-  },
-  {
-    title: "AI Only",
-    subtitle: "Designed for university students and independent learners who want on-demand practice across concepts, coursework, weak areas, and skill-building topics.",
-    tiers: [
-      {
-        id: "ai_spark",
-        name: "AI Spark",
-        family: "AI",
-        cadence: "/ month",
-        primaryAllowance: "20 AI practice sets",
-        secondaryAllowance: "Practice on almost any topic",
-        description: "A lightweight monthly plan for exploring AI practice without committing to a larger bundle.",
-        badge: null,
-        highlighted: false,
-        features: [
-          "Ideal for trying custom practice in a controlled way",
-          "Good for occasional targeted revision",
-          "A clean entry into AI-powered learning"
-        ]
-      },
-      {
-        id: "ai_flow",
-        name: "AI Flow",
-        family: "AI",
-        cadence: "/ month",
-        primaryAllowance: "45 AI practice sets",
-        secondaryAllowance: "Practice on almost any topic",
-        description: "A flexible monthly plan for learners who want AI support as a regular study companion.",
-        badge: "Best For Flexibility",
-        highlighted: false,
-        features: [
-          "Strong value for students who learn across many topics",
-          "Enough depth for weekly custom practice",
-          "Built for learners who want variety, not just syllabus repetition"
-        ]
-      },
-      {
-        id: "ai_master",
-        name: "AI Master",
-        family: "AI",
-        cadence: "/ month",
-        primaryAllowance: "90 AI practice sets",
-        secondaryAllowance: "Practice on almost any topic",
-        description: "The highest AI-only tier for learners who want on-demand practice at scale without switching plans.",
-        badge: null,
-        highlighted: false,
-        features: [
-          "Best for advanced users and fast-moving learners",
-          "High monthly capacity for targeted concept drilling",
-          "Premium AI access without paying for curated bundles"
-        ]
-      }
-    ]
-  },
-  {
-    title: "Curated + AI",
-    subtitle: "Ideal for learners who want strong board-exam preparation through curated practice, while also using AI to deepen concepts, revise beyond the syllabus, and explore topics independently.",
-    tiers: [
-      {
-        id: "hybrid_plus",
-        name: "Plus",
-        family: "Hybrid",
-        cadence: "/ month",
-        primaryAllowance: "90 curated practice sets",
-        secondaryAllowance: "15 AI practice sets",
-        description: "A smart entry plan for learners who want guided practice first and AI support when it matters.",
-        badge: null,
-        highlighted: false,
-        features: [
-          "Balanced monthly access for steady weekly study",
-          "Great for students who want structure first and flexibility second",
-          "A clean upgrade from Free without overpaying"
-        ]
-      },
-      {
-        id: "hybrid_pro",
-        name: "Pro",
-        family: "Hybrid",
-        cadence: "/ month",
-        primaryAllowance: "220 curated practice sets",
-        secondaryAllowance: "40 AI practice sets",
-        description: "Built for serious learners who want strong volume across both curated and AI modes without paying for excess.",
-        badge: "Most Popular",
-        highlighted: true,
-        features: [
-          "Strong monthly depth for exam prep and revision",
-          "Enough AI practice to sharpen weak areas fast",
-          "Best all-round plan for committed learners"
-        ]
-      },
-      {
-        id: "hybrid_elite",
-        name: "Elite",
-        family: "Hybrid",
-        cadence: "/ month",
-        primaryAllowance: "420 curated practice sets",
-        secondaryAllowance: "75 AI practice sets",
-        description: "Designed for heavy users who want premium volume, faster iteration, and room to practice without hesitation.",
-        badge: "Premium",
-        highlighted: false,
-        features: [
-          "High-capacity access for intense study cycles",
-          "Best for power users, top performers, and coaching-led routines",
-          "Built for learners who do not want limits getting in the way"
-        ]
-      }
-    ]
   }
 ];
 
@@ -243,8 +135,7 @@ export default async function PricingPage() {
           </div>
         </div>
 
-        {/* AI practice was retired; AI and hybrid plans stay in the data until billing is simplified (E14). */}
-        {tierGroups.filter((group) => group.tiers.every((tier) => tier.family === "Curated")).map((group) => (
+        {tierGroups.map((group) => (
           <section key={group.title} className="space-y-6">
             <div className="space-y-2">
               <p className="text-sm uppercase tracking-[0.22em] text-accent">{group.title}</p>

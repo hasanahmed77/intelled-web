@@ -2,21 +2,12 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { PAID_PLAN_IDS } from "@/features/billing/plan-access";
 import { activateDummySubscription, cancelCurrentSubscription } from "@/features/billing/data";
 import { requireUser } from "@/features/auth/server";
 
 const planSchema = z.object({
-  planId: z.enum([
-    "curated_essential",
-    "curated_focus",
-    "curated_scholar",
-    "ai_spark",
-    "ai_flow",
-    "ai_master",
-    "hybrid_plus",
-    "hybrid_pro",
-    "hybrid_elite"
-  ])
+  planId: z.enum(PAID_PLAN_IDS)
 });
 
 export async function subscribeToPlanAction(formData: FormData) {

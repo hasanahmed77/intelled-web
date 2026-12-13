@@ -8,4 +8,3 @@ export {
   activateManualSubscription,
   cancelCurrentSubscription
 } from "@/features/billing/subscriptions";
-export { consumeWorksheetCredit, refundWorksheetCredit } from "@/features/billing/credits";

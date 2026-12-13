@@ -67,8 +67,4 @@ export type ProfileDashboardProps = {
   planName: string;
   planStatus: string;
   periodEnd: string | null;
-  freeUsed: number;
-  freeLimit: number;
-  staticUsed: number;
-  staticLimit: number | null;
 };

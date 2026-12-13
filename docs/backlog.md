@@ -304,14 +304,14 @@ Production migration run (baseline marked as applied, new migrations pushed), co
 - ✅ Home page: says Edexcel IGCSE Maths B is live (it said O Level Maths and Physics; Physics isn't live) and no longer has the AI-era "Generation" card.
 - ✅ Free allowance decided (E14 B-1): Easy free; Medium, Hard and Guided mode paid. `/pricing` and the profile describe it.
 - Left for the owner: a signed-in student run on production (checklist in `docs/launch.md`); confirm Supabase backups; switch payments on when ready.
-- Found: the site's Content-Security-Policy blocks Cloudflare's analytics beacon (`static.cloudflareinsights.com`), so Cloudflare Web Analytics records nothing. Either allow it in the CSP or turn the beacon off in Cloudflare.
+- ✅ Fixed 2026-12-13: the Content-Security-Policy now allows Cloudflare's analytics beacon (`static.cloudflareinsights.com`, `cloudflareinsights.com`), so Cloudflare Web Analytics can record visits.
 
 ### E13 Full Maths B content
 
 **T-3 … · Remaining topics** · P1 · ✅ done 2026-12-13: all 40 topics on both papers (80 paper/topics) published to production.
 
 ### E14 Billing simplification (P2)
-- **B-1** Free allowance ✅ decided and built 2026-12-13 (owner): Easy sets free; Medium, Hard and Guided mode on paid plans (`src/features/billing/access.ts`). Still to do: remove the AI and hybrid plans and the old credit counters; decide whether the three paid tiers should differ now that none has a set limit.
+- **B-1** Free allowance ✅ decided and built 2026-12-13 (owner): Easy sets free; Medium, Hard and Guided mode on paid plans (`src/features/billing/access.ts`). Done 2026-12-13: AI and hybrid plans retired (inactive, existing subscribers keep them to period end), only the three curated plans are sold, credit code removed. Still to decide (owner): whether the three paid tiers should differ now that none has a set limit.
 - **B-2** Re-enable payments when ready.
 
 ### E15 Further subjects (P2)

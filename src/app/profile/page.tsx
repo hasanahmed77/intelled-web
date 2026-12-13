@@ -71,10 +71,6 @@ export default async function ProfilePage({
   const currentPlanId = (billing.subscription?.plan_id ?? "free") as BillingPlanId;
   const currentPlan =
     plans.find((p) => p.id === currentPlanId) ?? plans.find((p) => p.id === "free") ?? null;
-  const freeUsed = billing.usage?.free_static_problem_sets_used_lifetime ?? 0;
-  const staticUsed = billing.usage?.period_static_problem_sets_used ?? 0;
-  const staticLimit =
-    currentPlanId === "free" ? null : (currentPlan?.static_problem_sets_per_period ?? null);
 
   // XP / Level
   const totalXp = profile?.total_xp ?? 0;
@@ -154,10 +150,6 @@ export default async function ProfilePage({
       planName={getPlanDisplayName(currentPlanId, currentPlan?.name)}
       planStatus={billing.subscription?.status ?? "active"}
       periodEnd={billing.subscription?.period_end ?? null}
-      freeUsed={freeUsed}
-      freeLimit={currentPlan?.free_static_problem_sets_lifetime_limit ?? 5}
-      staticUsed={staticUsed}
-      staticLimit={staticLimit}
     />
   );
 }

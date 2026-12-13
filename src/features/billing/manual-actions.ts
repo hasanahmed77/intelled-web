@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { PAID_PLAN_IDS } from "@/features/billing/plan-access";
 import { requireAdminUser, requireUser } from "@/features/auth/server";
 import { isManualBillingEnabled } from "@/features/billing/config";
 import {
@@ -12,17 +13,7 @@ import {
 } from "@/features/billing/manual-payments";
 
 const createManualPaymentSchema = z.object({
-  planId: z.enum([
-    "curated_essential",
-    "curated_focus",
-    "curated_scholar",
-    "ai_spark",
-    "ai_flow",
-    "ai_master",
-    "hybrid_plus",
-    "hybrid_pro",
-    "hybrid_elite"
-  ]),
+  planId: z.enum(PAID_PLAN_IDS),
   payerNumber: z
     .string()
     .trim()
