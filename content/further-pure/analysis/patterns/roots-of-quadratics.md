@@ -65,7 +65,7 @@ Not found: Nov 2023 P1, May 2024 P1/P2R, Nov 2024 P2, May 2025 P1R/P2/P2R, Nov 2
 
 ## What this means for the build
 
-1. Needed: an **integer-coefficients check on `equation`** answers. Today `equation` accepts any non-zero multiple, so x² − (19/6)x + 1/4 = 0 would pass where Pearson asks for integer coefficients (12x² − 38x + 3 = 0, any integer multiple). Add `integerCoefficients: true` (all coefficients integers after moving everything to one side; any integer multiple accepted).
+1. Needed: **M-11**, an integer-coefficients check on `equation` answers. Today `equation` accepts any non-zero multiple, so x² − (19/6)x + 1/4 = 0 would pass where Pearson asks for integer coefficients (12x² − 38x + 3 = 0, any integer multiple). Add `integerCoefficients: true` (all coefficients integers after moving everything to one side; any integer multiple accepted).
 2. Pearson sometimes wants prime or specific-form coefficients; separate `number` boxes for a, b, c cover that.
 3. **Typical marks:** 8–13, mostly Paper 1.
 
