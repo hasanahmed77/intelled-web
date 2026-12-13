@@ -162,7 +162,13 @@ export function planPublish(topics: SubjectTopics, templates: Template<unknown>[
 }
 
 export type TableDiff = { insert: string[]; update: string[]; retire: string[]; unchanged: number };
-export type PublishDiff = { worksheets: TableDiff; questions: TableDiff };
+/**
+ * `questionIds` maps each planned question (worksheet id + position) to the row it is published as.
+ * Published questions never change: a question whose content changed gets a new row
+ * (`<worksheet>-qNN-<hash>`) and the old row is retired, so past attempts still show the questions
+ * they were marked on.
+ */
+export type PublishDiff = { worksheets: TableDiff; questions: TableDiff; questionIds: Record<string, string> };
 
 type LiveRow = { id: string; content_hash: string; active: boolean };
 
@@ -180,22 +186,66 @@ function diffRows(planned: Array<{ id: string; content_hash: string }>, live: Li
   return diff;
 }
 
+type LiveQuestion = LiveRow & { worksheet_id: string; position: number };
+
+/** Matches planned questions to live rows by worksheet, position and content; never rewrites a row. */
+export function diffQuestions(
+  planned: Array<{ id: string; worksheet_id: string; position: number; content_hash: string }>,
+  live: LiveQuestion[]
+): { diff: TableDiff; questionIds: Record<string, string> } {
+  const liveIds = new Set(live.map((r) => r.id));
+  const bySlot = new Map<string, LiveQuestion[]>();
+  for (const r of live) {
+    const slot = `${r.worksheet_id}#${r.position}`;
+    bySlot.set(slot, [...(bySlot.get(slot) ?? []), r]);
+  }
+  const diff: TableDiff = { insert: [], update: [], retire: [], unchanged: 0 };
+  const questionIds: Record<string, string> = {};
+  const kept = new Set<string>();
+  for (const q of planned) {
+    const same = (bySlot.get(`${q.worksheet_id}#${q.position}`) ?? []).filter((r) => r.content_hash === q.content_hash);
+    // the active row first, then the plain id, then any retired copy
+    const match = same.find((r) => r.active) ?? same.find((r) => r.id === q.id) ?? same[0];
+    if (match) {
+      questionIds[q.id] = match.id;
+      kept.add(match.id);
+      if (match.active) diff.unchanged += 1;
+      else diff.update.push(match.id); // reactivated, content unchanged
+      continue;
+    }
+    const id = liveIds.has(q.id) ? `${q.id}-${q.content_hash.slice(0, 10)}` : q.id;
+    questionIds[q.id] = id;
+    kept.add(id);
+    diff.insert.push(id);
+  }
+  for (const r of live) if (r.active && !kept.has(r.id)) diff.retire.push(r.id);
+  return { diff, questionIds };
+}
+
 /** The API returns at most 1000 rows per request, so read live rows page by page. */
 const PAGE = 1000;
 
-async function liveRows(client: SupabaseClient, table: string, subject: string): Promise<LiveRow[]> {
-  const rows: LiveRow[] = [];
+async function liveRows(client: SupabaseClient, table: string, subject: string): Promise<LiveQuestion[]> {
+  const rows: LiveQuestion[] = [];
   for (let from = 0; ; from += PAGE) {
     const query =
       table === "practice_worksheets"
         ? client.from(table).select("id, content_hash, active").eq("subject_id", subject)
         : client
             .from(table)
-            .select("id, content_hash, active, practice_worksheets!inner(subject_id)")
+            .select("id, content_hash, active, worksheet_id, position, practice_worksheets!inner(subject_id)")
             .eq("practice_worksheets.subject_id", subject);
     const { data, error } = await query.order("id").range(from, from + PAGE - 1);
     if (error) throw new Error(`${table}: ${error.message}`);
-    rows.push(...(data ?? []).map((r) => ({ id: r.id as string, content_hash: r.content_hash as string, active: r.active as boolean })));
+    rows.push(
+      ...(data ?? []).map((r) => ({
+        id: r.id as string,
+        content_hash: r.content_hash as string,
+        active: r.active as boolean,
+        worksheet_id: ((r as { worksheet_id?: string }).worksheet_id ?? r.id) as string,
+        position: ((r as { position?: number }).position ?? 0) as number
+      }))
+    );
     if (!data || data.length < PAGE) return rows;
   }
 }
@@ -205,7 +255,8 @@ export async function diffPublish(client: SupabaseClient, plan: PublishPlan): Pr
     liveRows(client, "practice_worksheets", plan.subject.id),
     liveRows(client, "practice_questions", plan.subject.id)
   ]);
-  return { worksheets: diffRows(plan.worksheets, worksheets), questions: diffRows(plan.questions, questions) };
+  const { diff, questionIds } = diffQuestions(plan.questions, questions);
+  return { worksheets: diffRows(plan.worksheets, worksheets), questions: diff, questionIds };
 }
 
 const CHUNK = 200;
@@ -245,29 +296,38 @@ export async function applyPublish(client: SupabaseClient, plan: PublishPlan, di
     plan.worksheets.filter((w) => changedWorksheets.has(w.id)).map((w) => ({ ...w, active: true })),
     "id"
   );
-  const changedQuestions = new Set([...diff.questions.insert, ...diff.questions.update]);
+  // retire first: only one active question may hold a worksheet position
+  await retire(client, "practice_questions", diff.questions.retire);
+  const idOf = (id: string) => diff.questionIds[id] ?? id;
+  const inserted = new Set(diff.questions.insert);
+  const reactivated = new Set(diff.questions.update);
+  // new rows, then their keys (the key table references the question)
   await upsert(
     client,
     "practice_questions",
-    plan.questions.filter((q) => changedQuestions.has(q.id)).map((q) => ({ ...q, active: true })),
+    plan.questions.filter((q) => inserted.has(idOf(q.id))).map((q) => ({ ...q, id: idOf(q.id), active: true })),
     "id"
   );
   await upsert(
     client,
     "practice_answer_keys",
-    plan.answerKeys.filter((k) => changedQuestions.has(k.question_id)),
+    plan.answerKeys.filter((k) => inserted.has(idOf(k.question_id))).map((k) => ({ ...k, question_id: idOf(k.question_id) })),
     "question_id"
   );
+  // same content as before: only switched back on, never rewritten
+  for (const ids = [...reactivated]; ids.length; ) {
+    const { error } = await client.from("practice_questions").update({ active: true, updated_at: new Date().toISOString() }).in("id", ids.splice(0, RETIRE_CHUNK));
+    if (error) throw new Error(`practice_questions: ${error.message}`);
+  }
 
-  await retire(client, "practice_questions", diff.questions.retire);
   await retire(client, "practice_worksheets", diff.worksheets.retire);
 }
 
-export function summarizeDiff(diff: PublishDiff): string {
+export function summarizeDiff(diff: Pick<PublishDiff, "worksheets" | "questions">): string {
   const line = (name: string, d: TableDiff) =>
     `${name}: +${d.insert.length} new, ${d.update.length} changed, ${d.retire.length} retired, ${d.unchanged} unchanged`;
   return [line("worksheets", diff.worksheets), line("questions", diff.questions)].join("\n");
 }
 
-export const hasChanges = (diff: PublishDiff) =>
+export const hasChanges = (diff: Pick<PublishDiff, "worksheets" | "questions">) =>
   [diff.worksheets, diff.questions].some((d) => d.insert.length + d.update.length + d.retire.length > 0);

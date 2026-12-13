@@ -85,12 +85,24 @@ describe("publish", () => {
         return content;
       }
     });
+    const before = await admin.from("practice_questions").select("id, content").eq("template_id", "test-pub-a").eq("active", true).limit(1).single();
     const { diff } = await publish([edited, b]);
-    expect(diff.questions.update.length).toBeGreaterThan(0);
-    expect(diff.questions.insert).toEqual([]);
-    expect(diff.questions.retire).toEqual([]);
-    const { data } = await admin.from("practice_questions").select("content").eq("template_id", "test-pub-a").limit(1);
+    // published questions never change: each edited one is a new row, the old row is retired
+    expect(diff.questions.update).toEqual([]);
+    expect(diff.questions.insert.length).toBeGreaterThan(0);
+    expect(diff.questions.retire).toHaveLength(diff.questions.insert.length);
+    const old = await admin.from("practice_questions").select("content, active").eq("id", before.data!.id).single();
+    expect(old.data).toEqual({ content: before.data!.content, active: false });
+    const { data } = await admin.from("practice_questions").select("id, content").eq("template_id", "test-pub-a").eq("active", true).limit(1);
     expect(JSON.stringify(data)).toContain("If \\\\(");
+    expect(await count("practice_questions", true)).toBe(300);
+
+    // publishing the original again switches the old rows back on rather than adding more
+    const back = await publish([a, b]);
+    expect(back.diff.questions.insert).toEqual([]);
+    expect(back.diff.questions.update).toHaveLength(diff.questions.retire.length);
+    expect((await admin.from("practice_questions").select("active").eq("id", before.data!.id).single()).data).toEqual({ active: true });
+    expect(await count("practice_questions", true)).toBe(300);
   });
 
   it("retires content that's no longer produced, keeping attempts readable", async () => {
@@ -103,9 +115,10 @@ describe("publish", () => {
     const { diff } = await publish([]);
     expect(diff.worksheets.retire).toHaveLength(30);
     expect(diff.questions.retire).toHaveLength(300);
+    expect(await count("practice_questions", true)).toBe(0);
     expect(await count("practice_worksheets", true)).toBe(0);
     expect(await count("practice_worksheets", false)).toBe(30);
-    expect(await count("practice_answer_keys")).toBe(300); // kept for marking history
+    expect(await count("practice_answer_keys")).toBeGreaterThan(300); // every key kept, retired questions too
 
     const { data } = await admin.from("practice_attempts").select("worksheet_id").eq("user_id", studentId);
     expect(data).toEqual([{ worksheet_id: worksheet }]);

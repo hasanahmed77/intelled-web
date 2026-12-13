@@ -6,7 +6,7 @@ import { DIFFICULTIES, type Difficulty } from "@/features/content/template";
 import { AttemptResults } from "@/features/worksheets/components/attempt-results";
 import { StreakRefresh } from "@/features/gamification/components/streak-refresh";
 import { WorksheetHeader } from "@/features/worksheets/components/worksheet-header";
-import { fetchAnswerKeys, fetchAttempt, fetchAttemptHistory, fetchProgress, fetchTopicWorksheets, fetchWorksheet } from "@/features/worksheets/data";
+import { fetchAnswerKeys, fetchAttempt, fetchAttemptHistory, fetchAttemptQuestions, fetchProgress, fetchTopicWorksheets, fetchWorksheet } from "@/features/worksheets/data";
 import { attemptPath, DIFFICULTY_LABEL, topicPath, worksheetPath } from "@/features/worksheets/paths";
 import { guidedPath, pathChange, RULES } from "@/features/worksheets/progression";
 import { ViewportSection } from "@/shared/ui/viewport-section";
@@ -23,9 +23,13 @@ export default async function AttemptPage({ params }: { params: Params }) {
   const worksheet = await fetchWorksheet(worksheetId);
   if (!worksheet) notFound();
 
+  // the questions this attempt was marked on (a question changed later is a new row; the old one stays)
+  const markedIds = attempt.result.questions.map((r) => r.questionId);
+  const questionIds = markedIds.length ? markedIds : worksheet.questions.map((q) => q.id);
   // the student has submitted this worksheet, so the mark scheme can be shown
-  const [keys, progress, [topicWorksheets, history], paid] = await Promise.all([
-    fetchAnswerKeys(worksheet.questions.map((q) => q.id)),
+  const [questions, keys, progress, [topicWorksheets, history], paid] = await Promise.all([
+    fetchAttemptQuestions(questionIds),
+    fetchAnswerKeys(questionIds),
     fetchProgress(user.id, [worksheetId]),
     fetchTopicWorksheets(worksheet.subjectId, worksheet.paper, worksheet.topicId).then(
       async (ws) => [ws, await fetchAttemptHistory(user.id, ws.map((w) => w.id))] as const
@@ -92,7 +96,7 @@ export default async function AttemptPage({ params }: { params: Params }) {
           ) : null}
         </div>
       </div>
-      <AttemptResults attempt={attempt} questions={worksheet.questions} keys={keys} />
+      <AttemptResults attempt={attempt} questions={questions} keys={keys} />
     </ViewportSection>
   );
 }

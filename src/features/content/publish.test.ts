@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import mathsB from "../../../content/maths-b/topics.json";
-import { answerKey, boxShape, hasChanges, planPublish, publicContent, summarizeDiff } from "@/features/content/publish";
+import { answerKey, boxShape, diffQuestions, hasChanges, planPublish, publicContent, summarizeDiff } from "@/features/content/publish";
 import { defineTemplate, generateQuestion } from "@/features/content/template";
 import { commonBase } from "@/features/content/test-fixtures";
 import { subjectTopicsSchema } from "@/features/content/topics";
@@ -91,5 +91,34 @@ describe("summarizeDiff", () => {
     );
     expect(hasChanges(diff)).toBe(true);
     expect(hasChanges({ worksheets: empty, questions: empty })).toBe(false);
+  });
+});
+
+describe("diffQuestions", () => {
+  const q = (id: string, position: number, content_hash: string) => ({ id, worksheet_id: "w", position, content_hash });
+  const live = (id: string, position: number, content_hash: string, active = true) => ({ ...q(id, position, content_hash), active });
+
+  it("keeps unchanged questions and publishes new ones under their plain id", () => {
+    const { diff, questionIds } = diffQuestions([q("w-q01", 1, "a"), q("w-q02", 2, "b")], [live("w-q01", 1, "a")]);
+    expect(diff).toEqual({ insert: ["w-q02"], update: [], retire: [], unchanged: 1 });
+    expect(questionIds).toEqual({ "w-q01": "w-q01", "w-q02": "w-q02" });
+  });
+
+  it("never rewrites a published question: a change is a new row and the old one is retired", () => {
+    const { diff, questionIds } = diffQuestions([q("w-q01", 1, "new-hash-123")], [live("w-q01", 1, "old")]);
+    expect(diff).toEqual({ insert: ["w-q01-new-hash-1"], update: [], retire: ["w-q01"], unchanged: 0 });
+    expect(questionIds).toEqual({ "w-q01": "w-q01-new-hash-1" });
+  });
+
+  it("switches a retired copy with the same content back on instead of adding another", () => {
+    const rows = [live("w-q01", 1, "old", false), live("w-q01-new", 1, "new")];
+    const { diff, questionIds } = diffQuestions([q("w-q01", 1, "old")], rows);
+    expect(diff).toEqual({ insert: [], update: ["w-q01"], retire: ["w-q01-new"], unchanged: 0 });
+    expect(questionIds).toEqual({ "w-q01": "w-q01" });
+  });
+
+  it("retires questions no longer produced", () => {
+    const { diff } = diffQuestions([], [live("w-q01", 1, "a"), live("w-q02", 2, "b", false)]);
+    expect(diff.retire).toEqual(["w-q01"]);
   });
 });

@@ -12,6 +12,7 @@ import type {
   Worksheet,
   WorksheetProgress,
   WorksheetResponses,
+  WorksheetQuestion,
   WorksheetSummary,
   StudentQuestionContent
 } from "@/features/worksheets/types";
@@ -185,6 +186,19 @@ export const fetchWorksheet = cache(async (worksheetId: string): Promise<Workshe
     }))
   };
 });
+
+/**
+ * The questions an attempt was marked on, by id, retired ones included (a question that changed after
+ * the attempt is a new row; the old one stays for its attempts). Call only for an attempt already
+ * read as the student's own: the service role reads past RLS, which shows active questions only.
+ */
+export async function fetchAttemptQuestions(questionIds: string[]): Promise<WorksheetQuestion[]> {
+  if (questionIds.length === 0) return [];
+  const admin = createSupabaseAdminClient();
+  const { data, error } = await admin.from("practice_questions").select("id, position, marks, content").in("id", questionIds).order("position");
+  if (error) fail("attempt questions", error);
+  return data.map((q) => ({ id: q.id as string, position: q.position as number, marks: q.marks as number, content: q.content as StudentQuestionContent }));
+}
 
 /** Answer keys for a worksheet's active questions. Server only (service role). */
 export async function fetchAnswerKeys(questionIds: string[]): Promise<KeyedQuestion[]> {
