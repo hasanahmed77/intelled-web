@@ -41,6 +41,9 @@ npm run dev
 | `npm run content:status -- maths-b` | Where every paper/topic is: patterns, draft/approved templates, missing difficulties, uncovered spec points, latest production publish |
 | `npm run content:new -- maths-b topic <topic>` / `template <paper> <topic> <name> ["<pattern>"]` | Start a pattern catalogue or a draft template from a starter file (never overwrites) |
 | `npm run content:pipeline -- maths-b <paper> <topic> [--no-e2e]` | check → build → publish to the local database → e2e spot check for that topic |
+| `npm run content:stress -- maths-b [topic] [--seeds 300]` | Many seeds per difficulty per template: failing seeds and difficulties with too little variety |
+| `npm run content:approve -- maths-b <notes.json>` | Approve reviewed drafts and log why (stress-checked first; writes nothing unless all pass) |
+| `npm run content:gaps -- maths-b` | Answer types used and needs flagged across every pattern catalogue (run before writing templates) |
 | `npm run content:check -- maths-b` | Check every question template (topic/spec refs, generation, self-checks, LaTeX, variety; copying against past papers if fetched) |
 | `npm run content:sample -- <template file> <difficulty> [seed] [count]` | Print generated questions with answers, mark scheme and explanation (for authoring) |
 | `npm run content:build -- maths-b <paper> <topic> [--include-drafts]` | Build one topic's worksheets and show the mix (no database) |

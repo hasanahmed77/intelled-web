@@ -1,0 +1,547 @@
+{
+  "subject": "further-pure",
+  "name": "Further Pure Mathematics",
+  "qualification": "O Level",
+  "code": "4PM1",
+  "specification": "Pearson Edexcel International GCSE (9-1) Further Pure Mathematics (4PM1), Issue 1, January 2016",
+  "worksheetsPerDifficulty": 10,
+  "papers": [
+    {
+      "id": 1,
+      "name": "Paper 1",
+      "durationMinutes": 120,
+      "marks": 100,
+      "questions": "about 10-11",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 2,
+      "name": "Paper 2",
+      "durationMinutes": 120,
+      "marks": 100,
+      "questions": "about 10-11",
+      "questionsPerWorksheet": 5
+    }
+  ],
+  "sections": [
+    {
+      "id": 1,
+      "title": "Logarithmic functions and indices",
+      "points": [
+        {
+          "ref": "1A",
+          "title": "The functions aˣ and log_b x"
+        },
+        {
+          "ref": "1B",
+          "title": "Indices and logarithms, including change of base"
+        },
+        {
+          "ref": "1C",
+          "title": "Simple manipulation of surds"
+        },
+        {
+          "ref": "1D",
+          "title": "Rationalising the denominator"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "The quadratic function",
+      "points": [
+        {
+          "ref": "2A",
+          "title": "Manipulation of quadratic expressions"
+        },
+        {
+          "ref": "2B",
+          "title": "The roots of a quadratic equation"
+        },
+        {
+          "ref": "2C",
+          "title": "Functions of the roots of a quadratic equation"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Identities and inequalities",
+      "points": [
+        {
+          "ref": "3A",
+          "title": "Simple algebraic division"
+        },
+        {
+          "ref": "3B",
+          "title": "The factor and remainder theorems"
+        },
+        {
+          "ref": "3C",
+          "title": "Solving equations, including one linear and one quadratic simultaneously"
+        },
+        {
+          "ref": "3D",
+          "title": "Simple linear and quadratic inequalities"
+        },
+        {
+          "ref": "3E",
+          "title": "Linear inequalities in two variables, shown graphically"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Graphs",
+      "points": [
+        {
+          "ref": "4A",
+          "title": "Graphs of polynomials and rational functions with linear denominators"
+        },
+        {
+          "ref": "4B",
+          "title": "Solving equations by graphical methods"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Series",
+      "points": [
+        {
+          "ref": "5A",
+          "title": "The ∑ notation"
+        },
+        {
+          "ref": "5B",
+          "title": "Arithmetic and geometric series"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "The binomial series",
+      "points": [
+        {
+          "ref": "6A",
+          "title": "The binomial series (1 + x)ⁿ"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Scalar and vector quantities",
+      "points": [
+        {
+          "ref": "7A",
+          "title": "Adding, subtracting and scaling coplanar vectors"
+        },
+        {
+          "ref": "7B",
+          "title": "Components and resolved parts of a vector"
+        },
+        {
+          "ref": "7C",
+          "title": "Magnitude of a vector"
+        },
+        {
+          "ref": "7D",
+          "title": "Position vectors"
+        },
+        {
+          "ref": "7E",
+          "title": "Unit vectors"
+        },
+        {
+          "ref": "7F",
+          "title": "Vectors and simple properties of geometrical figures"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Rectangular Cartesian coordinates",
+      "points": [
+        {
+          "ref": "8A",
+          "title": "The distance between two points"
+        },
+        {
+          "ref": "8B",
+          "title": "The point dividing a line in a given ratio"
+        },
+        {
+          "ref": "8C",
+          "title": "Gradient of a line through two points"
+        },
+        {
+          "ref": "8D",
+          "title": "The straight line and its equation"
+        },
+        {
+          "ref": "8E",
+          "title": "Parallel and perpendicular lines"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Calculus",
+      "points": [
+        {
+          "ref": "9A",
+          "title": "Differentiating and integrating sums of powers of x, sin ax, cos ax and eᵃˣ"
+        },
+        {
+          "ref": "9B",
+          "title": "Differentiating a product, a quotient and a function of a function"
+        },
+        {
+          "ref": "9C",
+          "title": "Kinematics, areas and volumes of revolution"
+        },
+        {
+          "ref": "9D",
+          "title": "Stationary points and turning points"
+        },
+        {
+          "ref": "9E",
+          "title": "Maxima and minima"
+        },
+        {
+          "ref": "9F",
+          "title": "Tangents and normals to a curve"
+        },
+        {
+          "ref": "9G",
+          "title": "Rates of change and connected rates of change"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Trigonometry",
+      "points": [
+        {
+          "ref": "10A",
+          "title": "Radian measure, arc length and sector area"
+        },
+        {
+          "ref": "10B",
+          "title": "Trigonometric ratios of any angle and their graphs"
+        },
+        {
+          "ref": "10C",
+          "title": "Problems in two and three dimensions"
+        },
+        {
+          "ref": "10D",
+          "title": "The sine and cosine rules"
+        },
+        {
+          "ref": "10E",
+          "title": "The identity cos²θ + sin²θ = 1"
+        },
+        {
+          "ref": "10F",
+          "title": "The identity tan θ = sin θ / cos θ"
+        },
+        {
+          "ref": "10G",
+          "title": "The addition formulae"
+        },
+        {
+          "ref": "10H",
+          "title": "Simple trigonometric equations in a given interval"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "logarithms",
+      "label": "Indices and logarithms",
+      "section": 1,
+      "specRefs": [
+        "1A",
+        "1B"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "surds",
+      "label": "Surds",
+      "section": 1,
+      "specRefs": [
+        "1C",
+        "1D"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "quadratics",
+      "label": "Quadratics and the discriminant",
+      "section": 2,
+      "specRefs": [
+        "2A",
+        "2B"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "roots-of-quadratics",
+      "label": "Roots of quadratic equations (α and β)",
+      "section": 2,
+      "specRefs": [
+        "2C"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "factor-theorem",
+      "label": "Algebraic division, factor and remainder theorems",
+      "section": 3,
+      "specRefs": [
+        "3A",
+        "3B"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "equations-and-inequalities",
+      "label": "Equations and inequalities",
+      "section": 3,
+      "specRefs": [
+        "3C",
+        "3D"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "linear-programming",
+      "label": "Inequalities in two variables and linear programming",
+      "section": 3,
+      "specRefs": [
+        "3E"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "graphs",
+      "label": "Graphs, asymptotes and graphical solutions",
+      "section": 4,
+      "specRefs": [
+        "4A",
+        "4B"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "series",
+      "label": "Arithmetic and geometric series",
+      "section": 5,
+      "specRefs": [
+        "5A",
+        "5B"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "binomial",
+      "label": "The binomial series",
+      "section": 6,
+      "specRefs": [
+        "6A"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "vectors",
+      "label": "Vectors",
+      "section": 7,
+      "specRefs": [
+        "7A",
+        "7B",
+        "7C",
+        "7D",
+        "7E",
+        "7F"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "coordinate-geometry",
+      "label": "Coordinate geometry",
+      "section": 8,
+      "specRefs": [
+        "8A",
+        "8B",
+        "8C",
+        "8D",
+        "8E"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "differentiation-and-integration",
+      "label": "Differentiation and integration",
+      "section": 9,
+      "specRefs": [
+        "9A",
+        "9B"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "calculus-applications",
+      "label": "Kinematics, areas and volumes",
+      "section": 9,
+      "specRefs": [
+        "9C"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "stationary-points",
+      "label": "Stationary points, maxima and minima",
+      "section": 9,
+      "specRefs": [
+        "9D",
+        "9E"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "tangents-and-normals",
+      "label": "Tangents and normals",
+      "section": 9,
+      "specRefs": [
+        "9F"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "rates-of-change",
+      "label": "Rates of change",
+      "section": 9,
+      "specRefs": [
+        "9G"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "radians",
+      "label": "Radians, arcs and sectors",
+      "section": 10,
+      "specRefs": [
+        "10A"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "trig-ratios-and-identities",
+      "label": "Trigonometric ratios, graphs and identities",
+      "section": 10,
+      "specRefs": [
+        "10B",
+        "10E",
+        "10F"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "triangles-and-3d",
+      "label": "Sine and cosine rules, 2D and 3D problems",
+      "section": 10,
+      "specRefs": [
+        "10C",
+        "10D"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "addition-formulae",
+      "label": "Addition formulae",
+      "section": 10,
+      "specRefs": [
+        "10G"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "trig-equations",
+      "label": "Trigonometric equations",
+      "section": 10,
+      "specRefs": [
+        "10H"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -27,7 +27,10 @@
     "content:review": "tsx scripts/content-review.ts",
     "content:status": "tsx scripts/content-status.ts",
     "content:new": "tsx scripts/content-new.ts",
-    "content:pipeline": "tsx scripts/content-pipeline.ts"
+    "content:pipeline": "tsx scripts/content-pipeline.ts",
+    "content:stress": "tsx scripts/content-stress.ts",
+    "content:approve": "tsx scripts/content-approve.ts",
+    "content:gaps": "tsx scripts/content-gaps.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",

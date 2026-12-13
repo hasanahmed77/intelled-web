@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import furtherPure from "../../../content/further-pure/topics.json";
 import mathsB from "../../../content/maths-b/topics.json";
 import { subjectTopicsSchema, topicsForPaper, type SubjectTopics } from "@/features/content/topics";
 
@@ -13,28 +14,34 @@ function errorsFor(data: unknown) {
   return result.success ? [] : result.error.issues.map((i) => i.message);
 }
 
-describe("Maths B topics.json", () => {
+// Points whose letter the PDF text puts on a line of its own (checked by hand against the PDF).
+const LAYOUT_MISSES: Record<string, string[]> = { "further-pure": ["10E"] };
+
+describe.each([
+  ["maths-b", mathsB],
+  ["further-pure", furtherPure]
+])("%s topics.json", (subject, json) => {
   it("is valid", () => {
-    expect(errorsFor(mathsB)).toEqual([]);
+    expect(errorsFor(json)).toEqual([]);
   });
 
   it("covers all 10 specification sections", () => {
-    const data = subjectTopicsSchema.parse(mathsB);
+    const data = subjectTopicsSchema.parse(json);
     expect(data.sections.map((s) => s.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 
   it("lists topics for both papers", () => {
-    const data = subjectTopicsSchema.parse(mathsB);
+    const data = subjectTopicsSchema.parse(json);
     expect(topicsForPaper(data, 1).length).toBeGreaterThan(0);
     expect(topicsForPaper(data, 2).length).toBeGreaterThan(0);
   });
 
   // Runs only where the git-ignored source pack has been fetched and extracted
-  // (npm run sources:fetch -- maths-b; pdftotext -layout specification.pdf).
-  const specText = join(process.cwd(), "sources/maths-b/pearson/specification.txt");
+  // (npm run sources:fetch -- <subject>; npm run sources:extract -- <subject>).
+  const specText = join(process.cwd(), `sources/${subject}/pearson/specification.txt`);
   it.skipIf(!existsSync(specText))("has every lettered point that appears in the specification", () => {
     const text = readFileSync(specText, "utf8");
-    const data = subjectTopicsSchema.parse(mathsB);
+    const data = subjectTopicsSchema.parse(json);
     const ours = new Set(data.sections.flatMap((s) => s.points.map((p) => p.ref)));
 
     // Each content section starts with "<n>  <Title>" and lists points as "A   ...", "B   ...".
@@ -51,6 +58,7 @@ describe("Maths B topics.json", () => {
         found.push(`${section.id}${match[1]}`);
       }
     }
+    found.push(...(LAYOUT_MISSES[subject] ?? []));
     const missing = [...new Set(found)].filter((ref) => !ours.has(ref));
     expect(missing).toEqual([]);
     expect(ours.size).toBe(new Set(found).size);

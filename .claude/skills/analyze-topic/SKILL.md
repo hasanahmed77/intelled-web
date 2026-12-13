@@ -17,10 +17,10 @@ description: Write the pattern catalogue for one syllabus topic from the past pa
 5. **Group into patterns** (id = the starter's letters + number, e.g. SE1, SE2). For each pattern:
    - **Setup** and **Asked**: in our own words, describing the structure, never the past-paper text or numbers.
    - **Marks**: from the `_ms.txt` mark scheme: B/M/A marks, what earns each method mark, `ft` (follow-through), `cao`, `isw`, accepted forms.
-   - **Answer type**: one of the marking engine's types (number, exact, expression, equation, inequality, set, tuple, matrix, text, venn). If none fits, say what's missing.
+   - **Answer type**: one of the marking engine's types (number, exact, expression, equation, inequality, set, tuple, matrix, text, venn). Name engine types in backticks (`content:gaps` counts them). If none fits, write "needed:" and what's missing (e.g. "needed: a balanced chemical equation type"), so `content:gaps` lists it.
    - **Common mistakes**: from the `_er.txt` examiner reports, as specific as they are.
    - **Difficulty**: what makes Easy, Medium and Hard versions differ.
-6. **What this means for the build**: new answer types, mark rules, diagrams or inputs the patterns need, and typical marks per paper. Flag anything the app can't do yet; that becomes a story in `docs/backlog.md` before templates are written.
+6. **What this means for the build**: new answer types, mark rules, diagrams or inputs the patterns need, and typical marks per paper. Write "needed" for anything the app can't do yet, so `npm run content:gaps -- <subject>` picks it up; it becomes a story in `docs/backlog.md` before templates are written.
 7. **Spec coverage** table: every spec point maps to at least one pattern. If a point never appears in a paper, write one pattern for it from the specification and say so.
 
 ## Rules

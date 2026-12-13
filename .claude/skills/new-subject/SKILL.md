@@ -19,4 +19,10 @@ description: Set up a new subject (e.g. Physics 4PH1) for content production —
 
 - The subject's topics and sources are committed and valid, sources are fetched and extracted, and status lists every topic.
 
-**Person checkpoint:** the owner confirms the topic split (which spec points go together) before the first `analyze-topic`. Then for each topic: `analyze-topic` → `author-topic` → `review-topic` → `content:pipeline` → production publish with the owner's go-ahead.
+**Person checkpoint:** the owner confirms the topic split (which spec points go together) before the first `analyze-topic`.
+
+**Then, in this order:**
+1. `analyze-topic` for **every** topic first (independent topics can run in parallel sessions).
+2. `npm run content:gaps -- <subject>`: the answer types the patterns use and every need they flag. Turn each missing answer type, diagram or input into a backlog story and build it (marking engine tests, ≥ 95% coverage) before writing templates for the topics that need it. Maths B found these gaps topic by topic, which left drawing questions as workarounds (M-9); don't repeat that.
+3. Per topic: `author-topic` → `review-topic` (`content:stress`, `content:approve`) → `content:pipeline`.
+4. Release: full suite, then production `content:publish` in one batch (appends to `publish-log.json`; commit it).

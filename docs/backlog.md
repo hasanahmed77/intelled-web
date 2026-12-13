@@ -315,8 +315,12 @@ Production migration run (baseline marked as applied, new migrations pushed), co
 - **B-2** Re-enable payments when ready.
 
 ### E15 Further subjects (P2)
-- Physics 4PH1 (needs diagram work and the "explain" marking decision), Chemistry 4CH1, Biology 4BI1, then A Level.
-- With E16 in place, adding a subject means: a subject config, `sources:fetch`, then the same skills and commands as Maths B.
+- Order (owner, 2026-12-13): **Further Pure Mathematics 4PM1**, then **Physics 4PH1**, then **Chemistry 4CH1** (all Pearson Edexcel International GCSE). Then Biology 4BI1, then A Level.
+- **Further Pure 4PM1:** mostly fits the current engine (logs, calculus, series, binomial, trig identities, vectors). "Prove/show that" is asked as a value with method marks, as in Maths B.
+- **Physics 4PH1:** calculations with units fit. Likely new: multiple choice, select-all, choosing words for a sentence, reading graphs, completing circuit diagrams.
+- **Chemistry 4CH1:** needs a chemical formula / balanced equation answer type (state symbols, ionic equations). Organic structures asked as names and formulae.
+- **Owner decision before Physics:** "explain/describe" answers and 6-mark questions (roughly a quarter to a third of science marks) can't be marked without AI. Options: leave them out; self-marking against the mark-scheme points (not counted in scores, XP or the guided path); rewrite as choices ("Which two statements explain…"). Recommendation: self-marking plus choices.
+- **SW-1 Subject workflow** ✅ 2026-12-13: `content:stress` (300 seeds per difficulty), `content:approve` (stress-gated approve and log from a notes file), `content:gaps` (answer types and flagged needs across all catalogues); `new-subject` now runs every `analyze-topic` first, then `content:gaps`, then builds the missing engine pieces before any templates.
 
 ### E16 Content production automation
 

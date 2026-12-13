@@ -1,7 +1,8 @@
 import "server-only";
 
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join, normalize, sep } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import * as files from "@/features/content/review-files";
 import type { ReviewSnapshot } from "@/features/content/review-snapshot";
 
 /**
@@ -26,42 +27,13 @@ export function readReviewSnapshot(subject: string): ReviewSnapshot | null {
   return JSON.parse(readFileSync(path, "utf8")) as ReviewSnapshot;
 }
 
-export type ReviewDecision = { templateId: string; decision: "approved" | "rejected"; note: string; reviewer: string; at: string };
+export type { ReviewDecision } from "@/features/content/review-files";
 
-/** Absolute path of a template file from the snapshot, refusing anything outside content/<subject>/templates. */
-function templatePath(subject: string, file: string): string {
-  const base = join(root(), "content", subject, "templates") + sep;
-  const path = normalize(join(root(), file));
-  if (!path.startsWith(base) || !path.endsWith(".ts")) throw new Error(`not a template file: ${file}`);
-  return path;
-}
-
-/** Current status written in the template file (the snapshot may be older). */
-export function fileStatus(subject: string, file: string): "draft" | "approved" | null {
-  const path = templatePath(subject, file);
-  if (!existsSync(path)) return null;
-  const match = /\bstatus:\s*"(draft|approved)"/.exec(readFileSync(path, "utf8"));
-  return match ? (match[1] as "draft" | "approved") : null;
-}
-
-export function reviewLog(subject: string): ReviewDecision[] {
-  const path = join(root(), "content", subject, "review-log.json");
-  return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as ReviewDecision[]) : [];
-}
-
+export const fileStatus = (subject: string, file: string) => files.fileStatus(root(), subject, file);
+export const reviewLog = (subject: string) => files.reviewLog(root(), subject);
 /**
  * Approve: status becomes "approved". Reject: status stays (or goes back to)
  * "draft". Either way the decision and note are logged.
  */
-export function recordDecision(subject: string, file: string, entry: Omit<ReviewDecision, "at">): void {
-  const path = templatePath(subject, file);
-  const text = readFileSync(path, "utf8");
-  if (!/\bstatus:\s*"(draft|approved)"/.test(text)) throw new Error(`no status line in ${file}`);
-  const status = entry.decision === "approved" ? "approved" : "draft";
-  writeFileSync(path, text.replace(/\bstatus:\s*"(draft|approved)"/, `status: "${status}"`));
-
-  const logPath = join(root(), "content", subject, "review-log.json");
-  const log = reviewLog(subject);
-  log.push({ ...entry, at: new Date().toISOString() });
-  writeFileSync(logPath, JSON.stringify(log, null, 2) + "\n");
-}
+export const recordDecision = (subject: string, file: string, entry: Omit<files.ReviewDecision, "at">) =>
+  files.recordDecision(root(), subject, file, entry);

@@ -24,6 +24,7 @@ Read first: `CLAUDE.md` (Writing templates, Venn answers, marking engine), `src/
 4. **Iterate until clean:**
    - `npm run content:sample -- <template file> <easy|medium|hard> [seed] [count]`: read the questions and answers yourself.
    - `npm run content:check -- <subject>`: 0 errors and 0 warnings (generation, self-marking, LaTeX, variety, copying against past papers).
+   - `npm run content:stress -- <subject> <topic>`: 300 seeds per difficulty, no failing seed and at least 5 distinct questions (content:check samples only a few seeds).
    - `npm run content:build -- <subject> <paper> <topic> --include-drafts`: every difficulty builds `worksheetsPerDifficulty` worksheets with no repeated question.
    - `npm test` for any new lib code.
 5. **Leave them as `status: "draft"`.** Approval is a separate review step.

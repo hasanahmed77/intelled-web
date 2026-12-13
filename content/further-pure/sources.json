@@ -1,0 +1,263 @@
+{
+  "subject": "further-pure",
+  "qualification": "Pearson Edexcel International GCSE (9-1) Further Pure Mathematics",
+  "code": "4PM1",
+  "note": "Source list only. The files are Pearson's copyrighted material: downloaded into the git-ignored sources/ folder for internal reference, never committed or served. Collected 2026-12-13. May/June 2025 mark schemes and most examiner reports were not available.",
+  "files": [
+    {
+      "path": "pearson/specification.pdf",
+      "kind": "specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Further%20Pure%20Mathematics/2016/Specification%20and%20sample%20assessments/international-gcse-in-further-pure-mathematics-spec.pdf"
+    },
+    {
+      "path": "pearson/sample-assessments.pdf",
+      "kind": "sample-assessments",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Further%20Pure%20Mathematics/2016/Specification%20and%20sample%20assessments/international-gcse-in-further-pure-mathematics-sams.pdf"
+    },
+    {
+      "path": "2026-11/p1_qp.pdf",
+      "series": "2026-11",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202026/IGCSE_FURTHER_PURE_MATHS_2026_Nov_P1_QP_1795620528294.pdf"
+    },
+    {
+      "path": "2026-05/p1_qp.pdf",
+      "series": "2026-05",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/May%202026/IGCSE_FURTHER_PURE_MATHS_2026_May_P1_QP_1789831793100.pdf"
+    },
+    {
+      "path": "2026-05/p1_ms.pdf",
+      "series": "2026-05",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/May%202026/IGCSE_FURTHER_PURE_MATHS_2026_May_P1_MS_1789831792049.pdf"
+    },
+    {
+      "path": "2026-05/p1r_qp.pdf",
+      "series": "2026-05",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/May%202026/IGCSE_FURTHER_PURE_MATHS_2026_May_P1R_QP_1789831794568.pdf"
+    },
+    {
+      "path": "2026-05/p1r_ms.pdf",
+      "series": "2026-05",
+      "paper": "P1R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/May%202026/IGCSE_FURTHER_PURE_MATHS_2026_May_P1R_MS_1789831793829.pdf"
+    },
+    {
+      "path": "2026-05/p2_qp.pdf",
+      "series": "2026-05",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/May%202026/IGCSE_FURTHER_PURE_MATHS_2026_May_P2_QP_1789831796048.pdf"
+    },
+    {
+      "path": "2026-05/p2_ms.pdf",
+      "series": "2026-05",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/May%202026/IGCSE_FURTHER_PURE_MATHS_2026_May_P2_MS_1789831795281.pdf"
+    },
+    {
+      "path": "2026-05/p2r_qp.pdf",
+      "series": "2026-05",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/May%202026/IGCSE_FURTHER_PURE_MATHS_2026_May_P2R_QP_1789831797741.pdf"
+    },
+    {
+      "path": "2026-05/p2r_ms.pdf",
+      "series": "2026-05",
+      "paper": "P2R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/May%202026/IGCSE_FURTHER_PURE_MATHS_2026_May_P2R_MS_1789831796825.pdf"
+    },
+    {
+      "path": "2025-11/p1_qp.pdf",
+      "series": "2025-11",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202025/IGCSE_FURTHER_PURE_MATHEMATICS_2025_Nov_P1_QP.pdf"
+    },
+    {
+      "path": "2025-11/p1_ms.pdf",
+      "series": "2025-11",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202025/IGCSE_FURTHER_PURE_MATHEMATICS_2025_Nov_P1_MS.pdf"
+    },
+    {
+      "path": "2025-11/p2_qp.pdf",
+      "series": "2025-11",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202025/IGCSE_FURTHER_PURE_MATHEMATICS_2025_Nov_P2_QP.pdf"
+    },
+    {
+      "path": "2025-11/p2_ms.pdf",
+      "series": "2025-11",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202025/IGCSE_FURTHER_PURE_MATHEMATICS_2025_Nov_P2_MS.pdf"
+    },
+    {
+      "path": "2025-05/p1_qp.pdf",
+      "series": "2025-05",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/MayJune%202025/IGCSE_FURTHER_PURE_MATHEMATICS_2025_MayJune_P1_QP.pdf"
+    },
+    {
+      "path": "2025-05/p1r_qp.pdf",
+      "series": "2025-05",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/MayJune%202025/IGCSE_FURTHER_PURE_MATHEMATICS_2025_MayJune_P1R_QP.pdf"
+    },
+    {
+      "path": "2025-05/p2_qp.pdf",
+      "series": "2025-05",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/MayJune%202025/IGCSE_FURTHER_PURE_MATHEMATICS_2025_MayJune_P2_QP.pdf"
+    },
+    {
+      "path": "2025-05/p2r_qp.pdf",
+      "series": "2025-05",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/MayJune%202025/IGCSE_FURTHER_PURE_MATHEMATICS_2025_MayJune_P2R_QP.pdf"
+    },
+    {
+      "path": "2024-11/p1_qp.pdf",
+      "series": "2024-11",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202024/IGCSE_FURTHER_PURE_MATHS_2024_Nov_P1_QP_1778816484892.pdf"
+    },
+    {
+      "path": "2024-11/p1_ms.pdf",
+      "series": "2024-11",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202024/IGCSE_FURTHER_PURE_MATHS_2024_Nov_P1_MS_1778816483950.pdf"
+    },
+    {
+      "path": "2024-11/p1_er.pdf",
+      "series": "2024-11",
+      "paper": "P1",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202024/IGCSE_FURTHER_PURE_MATHS_2024_Nov_P1_ER_1778816481015.pdf"
+    },
+    {
+      "path": "2024-11/p2_qp.pdf",
+      "series": "2024-11",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202024/IGCSE_FURTHER_PURE_MATHS_2024_Nov_P2_QP_1778816489979.pdf"
+    },
+    {
+      "path": "2024-11/p2_ms.pdf",
+      "series": "2024-11",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202024/IGCSE_FURTHER_PURE_MATHS_2024_Nov_P2_MS_1778816487591.pdf"
+    },
+    {
+      "path": "2024-11/p2_er.pdf",
+      "series": "2024-11",
+      "paper": "P2",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202024/IGCSE_FURTHER_PURE_MATHS_2024_Nov_P2_ER_1778816486789.pdf"
+    },
+    {
+      "path": "2024-05/p1_qp.pdf",
+      "series": "2024-05",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/MayJune%202024/IGCSE_FURTHER_PURE_MATHEMATICS_2024_MayJune_P1_QP.pdf"
+    },
+    {
+      "path": "2024-05/p1_ms.pdf",
+      "series": "2024-05",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/MayJune%202024/IGCSE_FURTHER_PURE_MATHEMATICS_2024_MayJune_P1_MS.pdf"
+    },
+    {
+      "path": "2024-05/p1r_qp.pdf",
+      "series": "2024-05",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/MayJune%202024/IGCSE_FURTHER_PURE_MATHEMATICS_2024_MayJune_P1R_QP.pdf"
+    },
+    {
+      "path": "2024-05/p1r_ms.pdf",
+      "series": "2024-05",
+      "paper": "P1R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/MayJune%202024/IGCSE_FURTHER_PURE_MATHEMATICS_2024_MayJune_P1R_MS.pdf"
+    },
+    {
+      "path": "2024-05/p2_qp.pdf",
+      "series": "2024-05",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/MayJune%202024/IGCSE_FURTHER_PURE_MATHEMATICS_2024_MayJune_P2_QP.pdf"
+    },
+    {
+      "path": "2024-05/p2_ms.pdf",
+      "series": "2024-05",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/MayJune%202024/IGCSE_FURTHER_PURE_MATHEMATICS_2024_MayJune_P2_MS.pdf"
+    },
+    {
+      "path": "2024-05/p2r_qp.pdf",
+      "series": "2024-05",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/MayJune%202024/IGCSE_FURTHER_PURE_MATHEMATICS_2024_MayJune_P2R_QP.pdf"
+    },
+    {
+      "path": "2024-05/p2r_ms.pdf",
+      "series": "2024-05",
+      "paper": "P2R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/MayJune%202024/IGCSE_FURTHER_PURE_MATHEMATICS_2024_MayJune_P2R_MS.pdf"
+    },
+    {
+      "path": "2023-11/p1_qp.pdf",
+      "series": "2023-11",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202023/IGCSE_FURTHER_PURE_MATHEMATICS_2023_Nov_P1_QP.pdf"
+    },
+    {
+      "path": "2023-11/p1_ms.pdf",
+      "series": "2023-11",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202023/IGCSE_FURTHER_PURE_MATHEMATICS_2023_Nov_P1_MS.pdf"
+    },
+    {
+      "path": "2023-11/p2_qp.pdf",
+      "series": "2023-11",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202023/IGCSE_FURTHER_PURE_MATHEMATICS_2023_Nov_P2_QP.pdf"
+    },
+    {
+      "path": "2023-11/p2_ms.pdf",
+      "series": "2023-11",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Further%20Pure%20Maths/Nov%202023/IGCSE_FURTHER_PURE_MATHEMATICS_2023_Nov_P2_MS.pdf"
+    }
+  ]
+}
