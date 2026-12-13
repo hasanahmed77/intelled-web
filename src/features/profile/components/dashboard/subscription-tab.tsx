@@ -28,16 +28,9 @@ export function SubscriptionTab({ props }: { props: ProfileDashboardProps }) {
             </p>
           </div>
           <div>
-            <p className="text-xs text-muted">
-              {props.planId === "free" ? "Curated sets used" : "Static sets used"}
-            </p>
+            <p className="text-xs text-muted">What you can practise</p>
             <p className="mt-2 text-base font-medium">
-              {props.planId === "free" ? props.freeUsed : props.staticUsed}
-              {props.planId === "free"
-                ? ` / ${props.freeLimit}`
-                : props.staticLimit !== null
-                ? ` / ${props.staticLimit}`
-                : ""}
+              {props.planId === "free" ? "Every Easy set" : "Every set (Easy, Medium and Hard) and Guided mode"}
             </p>
           </div>
         </div>
@@ -47,7 +40,7 @@ export function SubscriptionTab({ props }: { props: ProfileDashboardProps }) {
           <div>
             <p className="font-semibold">Upgrade your plan</p>
             <p className="mt-1 text-sm text-muted">
-              Unlock larger curated practice quotas.
+              Unlock Medium and Hard sets in every topic, and Guided mode.
             </p>
           </div>
           <Link href="/pricing" className="button button-primary">

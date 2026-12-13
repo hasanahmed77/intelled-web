@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/features/auth/server";
+import { canPractisePaidSets } from "@/features/billing/access";
 import { ChooseSets } from "@/features/worksheets/components/choose-sets";
 import { GuidedPanel } from "@/features/worksheets/components/guided-panel";
 import { ModeTabs } from "@/features/worksheets/components/mode-tabs";
+import { PAID_SETS_TEXT, PaidLock } from "@/features/worksheets/components/paid-lock";
 import { fetchAttemptHistory, fetchCatalogue, fetchProgress, fetchTopicWorksheets } from "@/features/worksheets/data";
 import { cataloguePath, topicPath } from "@/features/worksheets/paths";
 import { guidedPath } from "@/features/worksheets/progression";
@@ -26,7 +28,7 @@ export default async function TopicPage({ params, searchParams }: { params: Para
   if (!s || !p || !t) notFound();
 
   const ids = worksheets.map((w) => w.id);
-  const [progress, history] = await Promise.all([fetchProgress(user.id, ids), fetchAttemptHistory(user.id, ids)]);
+  const [progress, history, paid] = await Promise.all([fetchProgress(user.id, ids), fetchAttemptHistory(user.id, ids), canPractisePaidSets(user)]);
   const path = guidedPath(worksheets, history);
   return (
     <ViewportSection innerClassName="space-y-8 pt-6 pb-20">
@@ -41,10 +43,22 @@ export default async function TopicPage({ params, searchParams }: { params: Para
       </div>
 
       <ModeTabs
-        initial={mode === "choose" ? "choose" : "guided"}
+        initial={mode === "choose" || (!paid && mode !== "guided") ? "choose" : "guided"}
         basePath={topicPath(subject, paper, topic)}
-        guided={<GuidedPanel path={path} worksheets={worksheets} progress={progress} questionsPerWorksheet={p.questionsPerWorksheet} />}
-        choose={<ChooseSets worksheets={worksheets} progress={progress} level={path.level} />}
+        guided={
+          paid ? (
+            <GuidedPanel path={path} worksheets={worksheets} progress={progress} questionsPerWorksheet={p.questionsPerWorksheet} />
+          ) : (
+            <PaidLock
+              testId="guided-locked"
+              title="Guided mode is part of the paid plans"
+              body={`Guided mode picks your next set and moves you from Easy to Hard as you improve. ${PAID_SETS_TEXT}`}
+              backHref={`${topicPath(subject, paper, topic)}?mode=choose`}
+              backLabel="Practise Easy sets"
+            />
+          )
+        }
+        choose={<ChooseSets worksheets={worksheets} progress={progress} level={paid ? path.level : null} paid={paid} />}
       />
     </ViewportSection>
   );

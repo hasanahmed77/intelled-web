@@ -19,6 +19,13 @@ export const TEST_USER = {
   fullName: "E2E Student"
 };
 
+/** A student on the Free plan: Easy sets only, no Guided mode. */
+export const FREE_USER = {
+  email: "e2e-free@intelled.test",
+  password: "e2e-Free-Password-123",
+  fullName: "E2E Free Student"
+};
+
 /** Service-role client for test setup and assertions. Local Supabase only. */
 export function adminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -55,4 +62,19 @@ export async function signIn(page: Page, redirect = "/practice", user: { email: 
   await page.getByPlaceholder("Password").fill(user.password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`${redirect.replace(/\//g, "\\/")}(\\?|$)`));
+}
+
+/** Puts a user on an active paid plan for a month (the main test student practises every difficulty). */
+export async function givePaidPlan(email: string) {
+  const admin = adminClient();
+  const { data, error } = await admin.auth.admin.listUsers();
+  if (error) throw error;
+  const user = data.users.find((u) => u.email === email);
+  if (!user) throw new Error(`${email} missing`);
+  const now = new Date();
+  const end = new Date(now.getTime() + 30 * 24 * 3600 * 1000);
+  const { error: upsertError } = await admin
+    .from("user_subscriptions")
+    .upsert({ user_id: user.id, plan_id: "curated_focus", status: "active", period_start: now.toISOString(), period_end: end.toISOString(), provider: "internal" }, { onConflict: "user_id" });
+  if (upsertError) throw upsertError;
 }

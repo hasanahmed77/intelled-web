@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { canonicalAnswer } from "@/features/marking/check";
 import type { AnswerSpec } from "@/features/marking/types";
-import { adminClient, getTestUserId, resetSubmitLimit, signIn } from "./helpers";
+import { adminClient, FREE_USER, getTestUserId, resetSubmitLimit, signIn } from "./helpers";
 
 type PublicBox = { id: string; shape: { type: string } };
 type PublicPart = { id: string; boxes: PublicBox[] };
@@ -208,4 +208,26 @@ test("switching between Guided and Choose myself is instant (no server request)"
   await page.getByRole("link", { name: "Choose myself" }).click();
   await page.reload();
   await expect(page.getByRole("link", { name: "Choose myself" })).toHaveAttribute("aria-current", "page");
+});
+
+test("the Free plan has every Easy set; Guided mode, Medium and Hard are locked", async ({ page }) => {
+  await signIn(page, "/practice/topics/maths-b/2/sets", FREE_USER);
+  // opens on Choose myself, with the plan note and locked Medium/Hard tiles
+  await expect(page.getByRole("link", { name: "Choose myself" })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByTestId("free-plan-note")).toBeVisible();
+  await expect(page.getByTestId("worksheet-maths-b-p2-sets-easy-01")).toHaveAttribute("href", "/practice/worksheets/maths-b-p2-sets-easy-01");
+  await expect(page.getByTestId("worksheet-maths-b-p2-sets-medium-01")).toHaveAttribute("data-locked", "true");
+  await expect(page.getByTestId("worksheet-maths-b-p2-sets-hard-01")).toHaveAttribute("href", "/pricing");
+
+  // Guided shows the plans instead of the path
+  await page.getByRole("link", { name: "Guided" }).click();
+  await expect(page.getByTestId("guided-locked")).toBeVisible();
+  await expect(page.getByTestId("guided")).toHaveCount(0);
+
+  // a Medium set opened directly is locked; an Easy set opens
+  await page.goto("/practice/worksheets/maths-b-p2-sets-medium-01");
+  await expect(page.getByTestId("worksheet-locked")).toBeVisible();
+  await expect(page.getByTestId("question-1")).toHaveCount(0);
+  await page.goto("/practice/worksheets/maths-b-p2-sets-easy-01");
+  await expect(page.getByTestId("question-1")).toBeVisible();
 });

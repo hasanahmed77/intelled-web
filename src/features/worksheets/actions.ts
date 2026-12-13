@@ -3,6 +3,7 @@
 import { revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/features/auth/server";
+import { canPractisePaidSets, isFreeDifficulty } from "@/features/billing/access";
 import { awardBadges, fetchGamificationSnapshot, type GamificationSnapshot } from "@/features/gamification/data";
 import { notifyAttemptChanges } from "@/features/notifications/data";
 import {
@@ -47,6 +48,11 @@ export async function submitWorksheetAction(worksheetId: string, rawResponses: u
 
   const worksheet = await fetchWorksheet(worksheetId);
   if (!worksheet) return { ok: false, error: "This worksheet isn't available any more." };
+  // Easy is free; Medium and Hard (and the guided path's badges) need a paid plan
+  const paid = await canPractisePaidSets(user);
+  if (!isFreeDifficulty(worksheet.difficulty) && !paid) {
+    return { ok: false, error: "Medium and Hard sets are part of the paid plans. See the plans page to upgrade." };
+  }
 
   const questionIds = worksheet.questions.map((q) => q.id);
   // the guided path and gamification state before this attempt, read alongside the keys
@@ -72,7 +78,7 @@ export async function submitWorksheetAction(worksheetId: string, rawResponses: u
   if (before) {
     try {
       const attempt: PathAttempt = { worksheetId, awarded: marked.awarded, available: marked.available, submittedAt: new Date().toISOString() };
-      await awardBadges(user.id, guidedPathBadges(before.topicWorksheets, before.history, attempt));
+      if (paid) await awardBadges(user.id, guidedPathBadges(before.topicWorksheets, before.history, attempt));
       await notifyAttemptChanges(user.id, before.snapshot, await fetchGamificationSnapshot(user.id));
     } catch (error) {
       console.error("worksheet gamification follow-up failed", error);

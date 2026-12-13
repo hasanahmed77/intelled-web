@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/features/auth/server";
+import { canPractisePaidSets } from "@/features/billing/access";
 import { DIFFICULTIES, type Difficulty } from "@/features/content/template";
 import { AttemptResults } from "@/features/worksheets/components/attempt-results";
 import { StreakRefresh } from "@/features/gamification/components/streak-refresh";
@@ -23,18 +24,21 @@ export default async function AttemptPage({ params }: { params: Params }) {
   if (!worksheet) notFound();
 
   // the student has submitted this worksheet, so the mark scheme can be shown
-  const [keys, progress, [topicWorksheets, history]] = await Promise.all([
+  const [keys, progress, [topicWorksheets, history], paid] = await Promise.all([
     fetchAnswerKeys(worksheet.questions.map((q) => q.id)),
     fetchProgress(user.id, [worksheetId]),
     fetchTopicWorksheets(worksheet.subjectId, worksheet.paper, worksheet.topicId).then(
       async (ws) => [ws, await fetchAttemptHistory(user.id, ws.map((w) => w.id))] as const
-    )
+    ),
+    canPractisePaidSets(user)
   ]);
   // the guided path just before and just after this attempt, and as it stands now
   const upTo = history.filter((a) => a.submittedAt <= attempt.submittedAt);
   const before = guidedPath(topicWorksheets, upTo.filter((a) => a.submittedAt < attempt.submittedAt));
-  const change = pathChange(before, guidedPath(topicWorksheets, upTo));
-  const nextSet = guidedPath(topicWorksheets, history).next;
+  // the guided path (level changes, its next set) is a paid feature; free plans get the next untried Easy set
+  const change = paid ? pathChange(before, guidedPath(topicWorksheets, upTo)) : null;
+  const tried = new Set(history.map((a) => a.worksheetId));
+  const nextSet = paid ? guidedPath(topicWorksheets, history).next : topicWorksheets.find((w) => w.difficulty === "easy" && !tried.has(w.id));
   const nextSummary = nextSet ? topicWorksheets.find((w) => w.id === nextSet.id) : undefined;
   const p = progress[worksheetId];
   const percent = Math.round((100 * attempt.awarded) / attempt.available);

@@ -296,15 +296,22 @@ Rewired to new attempts; badges updated for the new structure.
 **L-1 · Migrate existing users** · P1 · M · ✅ done 2026-12-07
 As an existing student, I want to keep my account, XP and streak, so that the change doesn't reset my progress. Old AI/curated attempts archived, not deleted.
 
-**L-2 · Production launch** · P1 · M
+**L-2 · Production launch** · P1 · M · in progress (2026-12-13)
 Production migration run (baseline marked as applied, new migrations pushed), content published, rollback plan written.
+- ✅ Migrations: all 28 applied on production, in step with the repo.
+- ✅ Content: Maths B, all 80 paper/topics published; a dry run shows nothing left to publish.
+- ✅ Rollback plan: `docs/launch.md` (content, app deploy, migration, backup restore).
+- ✅ Home page: says Edexcel IGCSE Maths B is live (it said O Level Maths and Physics; Physics isn't live) and no longer has the AI-era "Generation" card.
+- ✅ Free allowance decided (E14 B-1): Easy free; Medium, Hard and Guided mode paid. `/pricing` and the profile describe it.
+- Left for the owner: a signed-in student run on production (checklist in `docs/launch.md`); confirm Supabase backups; switch payments on when ready.
+- Found: the site's Content-Security-Policy blocks Cloudflare's analytics beacon (`static.cloudflareinsights.com`), so Cloudflare Web Analytics records nothing. Either allow it in the CSP or turn the beacon off in Cloudflare.
 
 ### E13 Full Maths B content
 
 **T-3 … · Remaining topics** · P1 · ✅ done 2026-12-13: all 40 topics on both papers (80 paper/topics) published to production.
 
 ### E14 Billing simplification (P2)
-- **B-1** One credit type; remove AI and hybrid plans; decide free allowance (e.g. Easy worksheets free).
+- **B-1** Free allowance ✅ decided and built 2026-12-13 (owner): Easy sets free; Medium, Hard and Guided mode on paid plans (`src/features/billing/access.ts`). Still to do: remove the AI and hybrid plans and the old credit counters; decide whether the three paid tiers should differ now that none has a set limit.
 - **B-2** Re-enable payments when ready.
 
 ### E15 Further subjects (P2)
@@ -570,4 +577,5 @@ Goal met: every Maths B topic is live on both papers.
 
 ## Open decisions
 
-- Free allowance under the new structure (E14).
+- The three paid tiers (Essential ৳149, Focus ৳249, Scholar ৳449) now give the same access; their set limits were never enforced. Keep one tier, or make them differ (e.g. by length)? (E14)
+- Payments are off (`ENABLE_MANUAL_BILLING`), so no new student can reach Medium, Hard or Guided mode until they're switched on.

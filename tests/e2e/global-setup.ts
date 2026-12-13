@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ADMIN_USER, E2E_CONTENT_ROOT, adminClient, TEST_USER } from "./helpers";
+import { ADMIN_USER, E2E_CONTENT_ROOT, FREE_USER, adminClient, givePaidPlan, TEST_USER } from "./helpers";
 
 /** Recreates a user so every run starts from a clean account. */
 async function recreateUser(user: { email: string; password: string; fullName: string }) {
@@ -41,6 +41,8 @@ function publishContent() {
 export default async function globalSetup() {
   publishContent();
   await recreateUser(TEST_USER);
+  await givePaidPlan(TEST_USER.email);
+  await recreateUser(FREE_USER);
   await recreateUser(ADMIN_USER);
   prepareContentCopy();
 }

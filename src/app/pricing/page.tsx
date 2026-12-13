@@ -3,6 +3,7 @@ import { ViewportSection } from "@/shared/ui/viewport-section";
 import { getUser } from "@/features/auth/server";
 import { isManualBillingEnabled } from "@/features/billing/config";
 import { getCurrentSubscription, listActivePlans } from "@/features/billing/data";
+import { canPractisePaidSets } from "@/features/billing/access";
 import type { BillingPlanId } from "@/features/billing/types";
 
 type Tier = {
@@ -32,15 +33,15 @@ const tierGroups: {
         name: "Essential",
         family: "Curated",
         cadence: "/ month",
-        primaryAllowance: "80 curated practice sets",
-        secondaryAllowance: "Instant marking with feedback",
+        primaryAllowance: "Easy, Medium and Hard sets in every topic",
+        secondaryAllowance: "Guided mode from Easy to Hard, with instant marking",
         description: "A focused monthly plan for consistent syllabus-based practice at the most accessible paid entry point.",
         badge: null,
         highlighted: false,
         features: [
-          "Simple, lower-cost access for disciplined daily practice",
-          "Good for students who mainly want guided sets",
-          "A strong step up from the free experience"
+          "Every Medium and Hard set in all 40 Maths B topics",
+          "Guided mode picks your next set and moves you up",
+          "A step up from the free Easy sets"
         ]
       },
       {
@@ -48,15 +49,15 @@ const tierGroups: {
         name: "Focus",
         family: "Curated",
         cadence: "/ month",
-        primaryAllowance: "200 curated practice sets",
-        secondaryAllowance: "Instant marking with feedback",
+        primaryAllowance: "Easy, Medium and Hard sets in every topic",
+        secondaryAllowance: "Guided mode from Easy to Hard, with instant marking",
         description: "A stronger curated plan for learners who want more volume, more revision, and noticeably better value than the entry tier.",
         badge: "Best For Revision",
         highlighted: false,
         features: [
-          "More depth for topic-by-topic improvement",
-          "Ideal during mocks, exam season, or catch-up phases",
-          "Built for learners who want guided practice volume"
+          "Every Medium and Hard set in all 40 Maths B topics",
+          "Guided mode picks your next set and moves you up",
+          "Ideal during mocks, exam season or catch-up"
         ]
       },
       {
@@ -64,15 +65,15 @@ const tierGroups: {
         name: "Scholar",
         family: "Curated",
         cadence: "/ month",
-        primaryAllowance: "360 curated practice sets",
-        secondaryAllowance: "Instant marking with feedback",
+        primaryAllowance: "Easy, Medium and Hard sets in every topic",
+        secondaryAllowance: "Guided mode from Easy to Hard, with instant marking",
         description: "Our highest curated tier for learners who want large-volume syllabus practice with no compromise on pace.",
         badge: null,
         highlighted: false,
         features: [
-          "Large monthly runway for relentless practice",
-          "Best for high-frequency learners and academic centers",
-          "Our largest curated practice allowance"
+          "Every Medium and Hard set in all 40 Maths B topics",
+          "Guided mode picks your next set and moves you up",
+          "Best for high-frequency learners and academic centres"
         ]
       }
     ]
@@ -216,11 +217,7 @@ export default async function PricingPage() {
   const planById = new Map(plans.map((plan) => [plan.id, plan]));
   const currentPlan = planById.get(currentPlanId) ?? planById.get("free") ?? null;
 
-  const freeStaticUsed = billing.usage?.free_static_problem_sets_used_lifetime ?? 0;
-  const freeStaticLimit = currentPlan?.free_static_problem_sets_lifetime_limit ?? 5;
-  const curatedUsed = billing.usage?.period_static_problem_sets_used ?? 0;
-  const curatedLimit =
-    currentPlanId === "free" ? null : (currentPlan?.static_problem_sets_per_period ?? null);
+  const paid = user ? await canPractisePaidSets(user) : false;
 
   return (
     <ViewportSection center>
@@ -228,7 +225,7 @@ export default async function PricingPage() {
         <div className="space-y-4 text-center">
           <h1 className="text-4xl font-semibold">Choose the practice plan that fits how you learn.</h1>
           <p className="mx-auto max-w-3xl text-muted">
-            Start free, then upgrade when you want more curated practice each month.
+            Easy sets are free in every topic. Upgrade for Medium and Hard sets and Guided mode.
           </p>
         </div>
 
@@ -239,16 +236,10 @@ export default async function PricingPage() {
               {getPlanDisplayName(currentPlanId, currentPlan?.name)}
             </p>
           </div>
-          <div className="card p-6">
-            <p className="text-sm text-muted">Curated sets used</p>
-            <p className="mt-3 text-2xl font-semibold">
-              {currentPlanId === "free" ? freeStaticUsed : curatedUsed}
-              {currentPlanId === "free"
-                ? ` / ${freeStaticLimit}`
-                : curatedLimit !== null
-                  ? ` / ${curatedLimit}`
-                  : ""}
-            </p>
+          <div className="card p-6" data-testid="plan-access">
+            <p className="text-sm text-muted">What you can practise</p>
+            <p className="mt-3 text-2xl font-semibold">{paid ? "Every set, and Guided mode" : "Every Easy set"}</p>
+            {paid ? null : <p className="mt-1 text-sm text-muted">Medium and Hard sets and Guided mode come with a paid plan.</p>}
           </div>
         </div>
 

@@ -1,24 +1,40 @@
 import Link from "next/link";
 import { DIFFICULTIES, type Difficulty } from "@/features/content/template";
 import { percent, scoreTone } from "@/features/worksheets/components/score-tone";
+import { isFreeDifficulty } from "@/features/billing/plan-access";
+import { PAID_SETS_TEXT } from "@/features/worksheets/components/paid-lock";
 import { DIFFICULTY_LABEL, worksheetPath } from "@/features/worksheets/paths";
 import type { WorksheetProgress, WorksheetSummary } from "@/features/worksheets/types";
 
-/** One row per difficulty: how far you've got, then the sets as numbered tiles coloured by your best score. */
+/**
+ * One row per difficulty: how far you've got, then the sets as numbered tiles coloured by your best score.
+ * Without a paid plan, Medium and Hard rows are locked and link to the plans.
+ */
 export function ChooseSets({
   worksheets,
   progress,
-  level
+  level,
+  paid
 }: {
   worksheets: WorksheetSummary[];
   progress: Record<string, WorksheetProgress>;
-  level: Difficulty;
+  level: Difficulty | null;
+  paid: boolean;
 }) {
   return (
     <div className="space-y-4">
+      {paid ? null : (
+        <p className="card flex flex-wrap items-center justify-between gap-3 p-4 text-sm text-muted" data-testid="free-plan-note">
+          <span>{PAID_SETS_TEXT}</span>
+          <Link href="/pricing" className="text-accent underline">
+            See plans
+          </Link>
+        </p>
+      )}
       {DIFFICULTIES.map((difficulty) => {
         const list = worksheets.filter((w) => w.difficulty === difficulty);
         if (list.length === 0) return null;
+        const locked = !paid && !isFreeDifficulty(difficulty);
         const tried = list.filter((w) => progress[w.id]);
         const average = tried.length
           ? Math.round(tried.reduce((sum, w) => sum + percent(progress[w.id].best), 0) / tried.length)
@@ -31,6 +47,7 @@ export function ChooseSets({
                 {difficulty === level ? (
                   <span className="rounded-full border border-accent/40 px-2 py-0.5 text-[11px] text-accent">Your level</span>
                 ) : null}
+                {locked ? <span className="rounded-full border border-ink-600 px-2 py-0.5 text-[11px] text-muted">🔒 Paid plans</span> : null}
               </div>
               <p className="text-sm text-muted">
                 {tried.length} of {list.length} tried
@@ -44,21 +61,24 @@ export function ChooseSets({
               {list.map((w) => {
                 const p = progress[w.id];
                 const best = p ? percent(p.best) : null;
-                const title = p
-                  ? `Set ${w.number}: best ${p.best.awarded}/${p.best.available}, latest ${p.latest.awarded}/${p.latest.available}${p.attempts > 1 ? `, ${p.attempts} tries` : ""}`
-                  : `Set ${w.number}: ${w.marks} marks, not started`;
+                const title = locked
+                  ? `Set ${w.number}: part of the paid plans`
+                  : p
+                    ? `Set ${w.number}: best ${p.best.awarded}/${p.best.available}, latest ${p.latest.awarded}/${p.latest.available}${p.attempts > 1 ? `, ${p.attempts} tries` : ""}`
+                    : `Set ${w.number}: ${w.marks} marks, not started`;
                 return (
                   <li key={w.id}>
                     <Link
-                      href={worksheetPath(w.id)}
+                      href={locked ? "/pricing" : worksheetPath(w.id)}
                       title={title}
                       aria-label={title}
-                      className={`flex h-16 flex-col items-center justify-center rounded-xl border transition ${scoreTone(p ? p.best.awarded / p.best.available : null)}`}
+                      className={`flex h-16 flex-col items-center justify-center rounded-xl border transition ${locked ? "border-ink-800 text-muted opacity-60" : scoreTone(p ? p.best.awarded / p.best.available : null)}`}
                       data-testid={`worksheet-${w.id}`}
                       data-tries={p?.attempts ?? 0}
+                      data-locked={locked ? "true" : undefined}
                     >
                       <span className="text-lg font-semibold leading-none">{w.number}</span>
-                      <span className="mt-1 text-[11px] leading-none opacity-80">{best === null ? `${w.marks} marks` : `${best}%`}</span>
+                      <span className="mt-1 text-[11px] leading-none opacity-80">{locked ? "🔒" : best === null ? `${w.marks} marks` : `${best}%`}</span>
                     </Link>
                   </li>
                 );
