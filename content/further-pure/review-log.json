@@ -1,0 +1,100 @@
+[
+  {
+    "templateId": "fp1-logarithms-evaluate",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL1. Checked index-form conversion, fractional powers (base c^q), negative powers and log(mx + c) = n including n = -1; working box marks the index-form equation (M1). Fixed in review: 'a^(3/1)' working answer, '1y' in explanation.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:30:46.565Z"
+  },
+  {
+    "templateId": "fp1-logarithms-change-of-base",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL2. Checked change of base to a (1/e factors, power law inside), collected coefficient and log_a x values, x as a power; hard: unknown base b = p^(J/K) with the reciprocal and log-of-sum errors. Fixed in review: '1 log' coefficients, trivial steps, easy mark-scheme lines matching 4 marks.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:30:47.565Z"
+  },
+  {
+    "templateId": "fp1-logarithms-log-quadratic",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL3. Checked y + c/y = K quadratics (easy reciprocal roots, medium mixed sign/fraction roots, hard RHS evaluated from c log_{g^v} g^u, B1), exact x as powers; error fires for giving the log values. Fixed in review: '2 1/y' in explanation, hard stem wording.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:30:48.565Z"
+  },
+  {
+    "templateId": "fp1-logarithms-simultaneous",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL4. Checked x = a^n y (easy), change of base with power law (medium, x - y from the second log), and x = a^2 y^2 leading to a quadratic with the negative root rejected (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:30:49.565Z"
+  },
+  {
+    "templateId": "fp1-logarithms-graphs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL5. Checked asymptotes (x = 0, x = -k, y = -k) with wrong-axis errors, intercepts, exact log x-intercept for a^x - k. Sketch marks left for M-9 (values only).",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:30:50.565Z"
+  },
+  {
+    "templateId": "fp1-logarithms-combine-and-solve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL6. Checked quotient law (linear), product law with the negative root rejected, and change of base + power law to a quadratic answered to 3 s.f. with invalid roots removed. Fixed in review: quadratic canonical form, placeholder error replaced by the log(m - n) slip.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:30:51.565Z"
+  },
+  {
+    "templateId": "fp1-logarithms-index-laws",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL7. Checked every term as a power of p, x cancelling, common factor taken out of a difference, constant as a simplest fraction; error fires only when 'subtracting powers' gives a different value. Fixed in review: trivial p^x = p^x steps, 3^0 denominators.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:30:52.565Z"
+  },
+  {
+    "templateId": "fp2-logarithms-evaluate",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL1. Checked index-form conversion, fractional powers (base c^q), negative powers and log(mx + c) = n including n = -1; working box marks the index-form equation (M1). Fixed in review: 'a^(3/1)' working answer, '1y' in explanation.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:30:53.565Z"
+  },
+  {
+    "templateId": "fp2-logarithms-change-of-base",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL2. Checked change of base to a (1/e factors, power law inside), collected coefficient and log_a x values, x as a power; hard: unknown base b = p^(J/K) with the reciprocal and log-of-sum errors. Fixed in review: '1 log' coefficients, trivial steps, easy mark-scheme lines matching 4 marks.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:30:54.565Z"
+  },
+  {
+    "templateId": "fp2-logarithms-log-quadratic",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL3. Checked y + c/y = K quadratics (easy reciprocal roots, medium mixed sign/fraction roots, hard RHS evaluated from c log_{g^v} g^u, B1), exact x as powers; error fires for giving the log values. Fixed in review: '2 1/y' in explanation, hard stem wording.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:30:55.565Z"
+  },
+  {
+    "templateId": "fp2-logarithms-simultaneous",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL4. Checked x = a^n y (easy), change of base with power law (medium, x - y from the second log), and x = a^2 y^2 leading to a quadratic with the negative root rejected (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:30:56.565Z"
+  },
+  {
+    "templateId": "fp2-logarithms-graphs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL5. Checked asymptotes (x = 0, x = -k, y = -k) with wrong-axis errors, intercepts, exact log x-intercept for a^x - k. Sketch marks left for M-9 (values only).",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:30:57.565Z"
+  },
+  {
+    "templateId": "fp2-logarithms-combine-and-solve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL6. Checked quotient law (linear), product law with the negative root rejected, and change of base + power law to a quadratic answered to 3 s.f. with invalid roots removed. Fixed in review: quadratic canonical form, placeholder error replaced by the log(m - n) slip.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:30:58.565Z"
+  },
+  {
+    "templateId": "fp2-logarithms-index-laws",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 10 samples per difficulty (seeds 10-14, 20-24) of each pattern. P1 and P2 share the pattern code in content/further-pure/lib/logs*.ts. IL7. Checked every term as a power of p, x cancelling, common factor taken out of a difference, constant as a simplest fraction; error fires only when 'subtracting powers' gives a different value. Fixed in review: trivial p^x = p^x steps, 3^0 denominators.",
+    "reviewer": "claude",
+    "at": "2026-12-13T18:30:59.565Z"
+  }
+]
