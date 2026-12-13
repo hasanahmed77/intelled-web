@@ -250,5 +250,61 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/roots.ts. RQ3. Checked the linear condition in k for squares and cubes, and the hard quadratic in k (both values give real roots, alpha^2 + beta^2 > 0). Fixed in review: hard cases with complex roots or negative alpha^2 + beta^2; working text '2k/1'.",
     "reviewer": "claude",
     "at": "2026-12-13T19:11:11.420Z"
+  },
+  {
+    "templateId": "fp1-factor-theorem-find-unknown",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/factor.ts. FT4 is covered by quadratics QD5. FT1. Checked f(root) = 0 linear in k for (x - a), (bx - a) with fractional roots, and k in two places; the wrong-sign-root error. Fixed in review: non-primitive factors like (2x + 4); hard picking; equation text.",
+    "reviewer": "claude",
+    "at": "2026-12-13T19:54:20.151Z"
+  },
+  {
+    "templateId": "fp1-factor-theorem-factorise-and-solve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/factor.ts. FT4 is covered by quadratics QD5. FT2. Checked the quadratic quotient, full factorisation (factorised form) and roots, including a fractional root (medium) and surd roots via the formula (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-13T19:54:21.151Z"
+  },
+  {
+    "templateId": "fp1-factor-theorem-remainders",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/factor.ts. FT4 is covered by quadratics QD5. FT3. Checked the remainder theorem equation for one unknown, and the two simultaneous equations from a factor and a remainder of f (medium) or of f'(x) (hard); hand-solved several. Fixed in review: wording too close to a past paper; equation text.",
+    "reviewer": "claude",
+    "at": "2026-12-13T19:54:22.151Z"
+  },
+  {
+    "templateId": "fp1-factor-theorem-quadratic-factor",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/factor.ts. FT4 is covered by quadratics QD5. FT5. Checked the factorised quadratic, f = 0 at both of its roots, the other linear factor and the three roots (hard). Fixed in review: non-primitive other factor (2x - 2); hard now has a fractional third root so it differs from medium.",
+    "reviewer": "claude",
+    "at": "2026-12-13T19:54:23.151Z"
+  },
+  {
+    "templateId": "fp2-factor-theorem-find-unknown",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/factor.ts. FT4 is covered by quadratics QD5. FT1. Checked f(root) = 0 linear in k for (x - a), (bx - a) with fractional roots, and k in two places; the wrong-sign-root error. Fixed in review: non-primitive factors like (2x + 4); hard picking; equation text.",
+    "reviewer": "claude",
+    "at": "2026-12-13T19:54:24.151Z"
+  },
+  {
+    "templateId": "fp2-factor-theorem-factorise-and-solve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/factor.ts. FT4 is covered by quadratics QD5. FT2. Checked the quadratic quotient, full factorisation (factorised form) and roots, including a fractional root (medium) and surd roots via the formula (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-13T19:54:25.151Z"
+  },
+  {
+    "templateId": "fp2-factor-theorem-remainders",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/factor.ts. FT4 is covered by quadratics QD5. FT3. Checked the remainder theorem equation for one unknown, and the two simultaneous equations from a factor and a remainder of f (medium) or of f'(x) (hard); hand-solved several. Fixed in review: wording too close to a past paper; equation text.",
+    "reviewer": "claude",
+    "at": "2026-12-13T19:54:26.151Z"
+  },
+  {
+    "templateId": "fp2-factor-theorem-quadratic-factor",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/factor.ts. FT4 is covered by quadratics QD5. FT5. Checked the factorised quadratic, f = 0 at both of its roots, the other linear factor and the three roots (hard). Fixed in review: non-primitive other factor (2x - 2); hard now has a fractional third root so it differs from medium.",
+    "reviewer": "claude",
+    "at": "2026-12-13T19:54:27.151Z"
   }
 ]
