@@ -85,8 +85,8 @@ export default function HomePage() {
 
           <div className="mt-10 grid w-full max-w-5xl gap-4 md:grid-cols-3">
             <div className="animate-card-fade card card-cracked p-5 shadow-[0_18px_36px_rgba(0,0,0,0.45)]">
-              <p className="text-xs uppercase tracking-[0.16em] text-muted">Generation</p>
-              <p className="mt-2 text-sm text-zinc-200">Topic-specific problem sets for exact exam goals.</p>
+              <p className="text-xs uppercase tracking-[0.16em] text-muted">Practice</p>
+              <p className="mt-2 text-sm text-zinc-200">Topic-by-topic sets written to the exam syllabus.</p>
             </div>
             <div className="animate-card-fade-delayed card card-cracked p-5 shadow-[0_18px_36px_rgba(0,0,0,0.45)]">
               <p className="text-xs uppercase tracking-[0.16em] text-muted">Evaluation</p>
@@ -168,22 +168,22 @@ export default function HomePage() {
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-accent">Built for Exam Prep</p>
               <h2 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
-                O Level Math and Physics are live now.
+                Edexcel IGCSE Maths B is live now.
                 <br />
                 More academic and test-prep tracks are on the way.
               </h2>
               <p className="mt-3 max-w-2xl text-sm text-zinc-300 sm:text-base">
-                Today, intellED is focused on O Level Math and Physics learners. Students can
-                practice by topic and difficulty inside curated sets and get every answer marked
-                straight away.
+                Every topic of Pearson Edexcel International GCSE Mathematics B (4MB1), on both
+                papers, at Easy, Medium and Hard. Students practise by topic, move up as they
+                improve and get every answer marked straight away.
               </p>
             </div>
 
             <div className="card p-4 sm:p-5">
               <p className="text-xs uppercase tracking-[0.16em] text-muted">Available now</p>
-              <p className="mt-2 text-xl font-semibold">O Level Math and Physics</p>
+              <p className="mt-2 text-xl font-semibold">Edexcel IGCSE Maths B</p>
               <p className="mt-2 text-sm leading-6 text-zinc-300">
-                Topic-based curated practice with manual difficulty selection or auto difficulty.
+                40 topics on Paper 1 and Paper 2, with a guided path from Easy to Hard or your own choice of level.
               </p>
             </div>
           </div>
@@ -199,7 +199,7 @@ export default function HomePage() {
 
             <div className="card p-4">
               <p className="text-xs uppercase tracking-[0.16em] text-muted">Coming soon</p>
-              <p className="mt-2 text-base font-semibold">A Level, IELTS, GRE, SAT, SSC, HSC</p>
+              <p className="mt-2 text-base font-semibold">Physics, Chemistry, Biology, then more exams</p>
               <p className="mt-2 text-sm leading-6 text-zinc-300">
                 More structured tracks are being added so learners can prepare across exams in one platform.
               </p>
