@@ -24,7 +24,7 @@ export default defineTemplate<Params>({
   subject: "maths-b",
   paper: 2,
   topic: "vectors",
-  specRefs: ["8B", "8D", "8E", "8F", "8G", "8H", "8I"],
+  specRefs: ["8A", "8B", "8C", "8D", "8E", "8F", "8G", "8H", "8I"],
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "V1, V2, V4: position vectors and magnitudes, a vector parallel to another with a given length, intersecting lines by comparing coefficients",

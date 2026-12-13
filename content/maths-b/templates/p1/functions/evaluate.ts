@@ -16,7 +16,7 @@ export default defineTemplate<Params>({
   subject: "maths-b",
   paper: 1,
   topic: "functions",
-  specRefs: ["4A", "4C", "4D", "4E"],
+  specRefs: ["4A", "4B", "4C", "4D", "4E"],
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "F1, F2: evaluate a function and a composite; the value excluded from the domain",

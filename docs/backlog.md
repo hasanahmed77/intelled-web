@@ -566,9 +566,16 @@ Goal met: every Maths B topic is live on both papers.
 - 40 topics, 80 paper/topics, 2400 worksheets and 18000 questions in production (`publish-log.json`). Each topic went patterns → templates → `content:check` 0/0 → review and approval (logged in `review-log.json`) → build → local publish → e2e spot check → production publish.
 - Marking and diagrams added on the way: M-6, M-7, M-8; graph steps, labels, shapes and decimal grid steps; value tables; selected point names; helpers for curves, matrices, transformations and vectors.
 - Workarounds until M-9: drawing questions are asked as coordinates, numbers or text (see M-9); tree diagrams are described in words.
-- Spec points left uncovered on one paper but covered on the other are listed by `content:status`; Paper 1 4K (tangent gradients) is Paper 2 only, on purpose.
+- Spec points left uncovered on one paper were filled on 2026-12-13 (see below); `content:status` now shows none.
 - Last release: 22 topics (sequences to combined probability), published 2026-12-13. Before publishing: content:check 0/0, every build clean, spot check per paper/topic, lint, typecheck, 503 unit, build, 33 integration, 25 e2e, CI and Vercel green.
 - Next: L-2 (launch: rollback plan, full student run on production); E14 needs the free-allowance decision.
+
+### Maths B spec gaps per paper (2026-12-13) · done
+Every spec point now has questions on both papers (`content:status`: none uncovered).
+- 13 new templates: Paper 1 grouped averages, independent events, without replacement and conditional probability, coordinates (midpoints, lengths, areas), tangent gradients; Paper 2 kinds of number and a four-operations problem, calculator rounding, set symbols, functions as mappings, identity and zero matrices, symmetry of regular polygons, similar and congruent triangles, averages from frequency tables.
+- 5 approved templates had spec refs widened where they already test the point (catalogue mapping): P1 functions 4B, P2 vectors 8A/8C, P2 angles 6A, P2 loci 6N.
+- **Not yet published to production.** The new templates mix into existing worksheets (390 of 2400 change). Questions are keyed by worksheet + position and the results page shows the current question with the attempt's saved answers, so publishing would put new questions next to students' old answers on past attempts. Publish only after published questions are immutable (a changed question gets a new row; the old one is retired and still shown with its attempts), or after confirming no production attempts exist on the changed worksheets.
+- Found: exact answers with `simplestFraction` (from `solutionSpec`, about 28 templates) reject an equal terminating decimal, e.g. 1.5 for \(\frac{3}{2}\), where Pearson's mark scheme says "oe". The new templates avoid it; the fix belongs in the marking engine.
 
 ## Decisions
 

@@ -17,7 +17,7 @@ export default defineTemplate<Params>({
   subject: "maths-b",
   paper: 1,
   topic: "functions",
-  specRefs: ["4F"],
+  specRefs: ["4B", "4F"],
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "F4: find the inverse of a linear or rational function",

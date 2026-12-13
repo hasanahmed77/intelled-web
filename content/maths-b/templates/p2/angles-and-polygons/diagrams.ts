@@ -25,7 +25,7 @@ export default defineTemplate<Params>({
   subject: "maths-b",
   paper: 2,
   topic: "angles-and-polygons",
-  specRefs: ["6B", "6D"],
+  specRefs: ["6A", "6B", "6D"],
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "AP4, AP5: angles in parts of regular polygons, between diagonals, and with a square on one side",

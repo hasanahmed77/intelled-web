@@ -1195,5 +1195,131 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors/0 warnings, content:build (both papers, every difficulty) pass; 300 seeds per difficulty generated without errors; read samples per difficulty; answers checked by hand; diagrams rendered and checked. CP3, CP4: with replacement: both one colour and different colours (working box one order); without replacement: same colour (working box, common error with replacement) and the second given the first; an unknown number n from P(both) = 1/k (quadratic with a whole root), then the complement.",
     "reviewer": "claude",
     "at": "2026-12-13T07:55:14.199Z"
+  },
+  {
+    "templateId": "mb1-averages-grouped",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. AV4 on Paper 1 (10C, 10D): modal and median class as two number boxes; mean only when it is whole or ends in .5 (no calculator); Hard finds a missing frequency from the total first. Common error for using class ends.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:22:51.622Z"
+  },
+  {
+    "templateId": "mb1-probability-independent",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. PR4, PR1 on Paper 1 (10G): a fair spinner and a bag of counters; products of fractions (oe accepted); Hard works back from P(both) to the number of red counters, then 'one or the other but not both' with a working box for M1.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:23:51.622Z"
+  },
+  {
+    "templateId": "mb1-combined-probability-without-replacement",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. CP3 on Paper 1 (10I, 10J): without replacement, the same kind, the very simple conditional (B1), and on Hard the conditional for combined events (both of one kind given both the same) with ft. Common error for treating the draw as with replacement.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:24:51.622Z"
+  },
+  {
+    "templateId": "mb1-straight-line-graphs-coordinates",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. L4 on Paper 1 (4H): midpoint (decimals or fractions accepted), length from a Pythagorean triple, B from A and the midpoint, a length as a simplified surd, area of a triangle with a horizontal side.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:25:51.622Z"
+  },
+  {
+    "templateId": "mb1-graphs-of-functions-tangent",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. G3 on Paper 1 (4K): curve drawn; gradient by a tangent accepted within the true gradient ± max(0.5, 20%) as on Paper 2; x where the gradient is zero ±0.15. The y-value at the point is rejected as a common error (and is never inside the accepted range). Wording reworded away from past papers. Graph rendered and checked.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:26:51.622Z"
+  },
+  {
+    "templateId": "mb2-accuracy-and-bounds-calculator-rounding",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. AB1 on Paper 2 (1I): a formula in context on the calculator, all figures (7 s.f.), then s.f. and d.p. as written text so trailing zeros count; Hard always needs a kept zero. Common errors for dropped zeros and d.p./s.f. mix-ups.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:27:51.622Z"
+  },
+  {
+    "templateId": "mb2-number-and-factors-kinds-and-operations",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. NPF6, NPF7, NPF8 on Paper 2 (1A, 1F): kinds of number from a list (Hard with a rational trap such as 22/7 or 3.14), an irrational number in a range that narrows with difficulty, and a multi-step money problem with working box (Hard adds a percentage kept by the website); shares come out in whole cents.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:28:51.622Z"
+  },
+  {
+    "templateId": "mb2-sets-symbols",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. S9, S1 on Paper 2 (2G, 2I): a universal set with irrationals; members of B, n(A'), ∈/∉/⊂/∅ statements, n((A ∪ B)') on Hard. Only terminating decimals are shown as decimals.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:29:51.622Z"
+  },
+  {
+    "templateId": "mb2-functions-mapping",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. F1, F2 on Paper 2 (4A, 4B): functions in mapping notation f : x ↦ …; values, gf/fg with working boxes and a do-the-other-first common error, an excluded value, f(x) = k, and f(x) = g(x) by the formula to 3 s.f. Answers to 3 s.f. keep trailing zeros in the mark scheme.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:30:51.622Z"
+  },
+  {
+    "templateId": "mb2-matrices-identity",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. MX2, MX4 on Paper 2 (5D): A² = kI and the zero matrix; A² = pA + qI with a working box (final rule needs both p and q); A² = I giving x = ±s and A⁻¹ = A. bc = 1 − s² is built in pick so Hard always generates.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:31:51.622Z"
+  },
+  {
+    "templateId": "mb2-angles-and-polygons-symmetry",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. AP1 on Paper 2 (6C, 6E): exterior/interior angles, rotational and line symmetry; n from the interior angle or the angle sum; Hard from 'interior is k times exterior' or 'd° more than exterior'. Only sides with whole-number angles on Medium/Hard.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:32:51.622Z"
+  },
+  {
+    "templateId": "mb2-similarity-and-congruence-triangles",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. SC1, SC3 on Paper 2 (6H, 6I, 6J): similar triangles from parallel lines with calculator lengths (3 s.f.), area of the trapezium from the area scale factor, and the congruence condition as text with every valid condition accepted (e.g. SSS/SAS/ASA for a parallelogram); the explanation gives the full reasons since a proof can't be marked. Diagrams rendered and checked.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:33:51.622Z"
+  },
+  {
+    "templateId": "mb2-averages-discrete",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. AV1, AV2, AV3 on Paper 2 (10B): mode, range and mean from a frequency table (common error dividing by the number of columns), a missing frequency k from the mean then the median, combined means (common error averaging the means), and five numbers from mode, median, mean and range (unique by construction; B3 all correct).",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:34:51.622Z"
+  },
+  {
+    "templateId": "mb1-functions-evaluate",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. Spec refs widened to include 4B (catalogue: F1 covers 4B). No change to questions.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:35:51.622Z"
+  },
+  {
+    "templateId": "mb1-functions-inverse",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. Spec refs widened to include 4B (catalogue: F4 covers 4B). No change to questions.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:36:51.622Z"
+  },
+  {
+    "templateId": "mb2-vectors-methods",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. Spec refs widened to include 8A, 8C (V1: AB from position vectors and its magnitude). No change to questions.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:37:51.622Z"
+  },
+  {
+    "templateId": "mb2-angles-and-polygons-diagrams",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. Spec refs widened to include 6A (catalogue: AP4, AP5 cover 6A, 6B). No change to questions.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:38:51.622Z"
+  },
+  {
+    "templateId": "mb2-loci-and-constructions-coordinates",
+    "decision": "approved",
+    "note": "Spec gaps per paper (2026-12-13). Reviewed against docs/content-review.md: check-content 0 errors/0 warnings, 300 seeds per difficulty without errors, samples read per difficulty, answers checked by hand, mark schemes match the boxes and rules. Spec refs widened to include 6N (catalogue: constructions are tested through their loci until M-9; the perpendicular bisector is LC2). No change to questions.",
+    "reviewer": "claude",
+    "at": "2026-12-13T10:39:51.622Z"
   }
 ]

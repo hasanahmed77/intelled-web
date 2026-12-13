@@ -25,7 +25,7 @@ export default defineTemplate<Params>({
   subject: "maths-b",
   paper: 2,
   topic: "loci-and-constructions",
-  specRefs: ["6M"],
+  specRefs: ["6M", "6N"],
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "LC2, LC4: loci described with coordinates: the perpendicular bisector, equidistant points on an axis, a circle",
