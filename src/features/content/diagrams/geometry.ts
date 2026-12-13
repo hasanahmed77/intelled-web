@@ -1,6 +1,8 @@
 /**
- * Geometry diagrams for questions, as SVG strings (backlog C-4): points,
- * segments, polygons, side and angle labels, right-angle marks, circles.
+ * Geometry diagrams for questions, as SVG strings (backlog C-4, C-5): points,
+ * segments (with arrowheads for vectors), polygons, shaded regions, side and
+ * angle labels, right-angle marks, circles, arcs, sectors and segments of a
+ * circle, ellipses (circular faces of 3D solids), and `project` for 3D points.
  * Drawn from the question's own numbers, scaled to fit, and labelled
  * "Diagram NOT accurately drawn" as on Pearson papers. Uses currentColor so
  * it follows the page's text colour. All text is escaped.
@@ -13,8 +15,23 @@ export type Figure = {
   points: Record<string, Vec>;
   /** Closed shapes, by point names. */
   polygons?: string[][];
-  /** Lines between two points; `dashed` for construction lines. */
-  segments?: Array<{ from: string; to: string; dashed?: boolean }>;
+  /**
+   * Lines between two points; `dashed` for construction lines and hidden edges.
+   * `arrow` draws a vector's arrowhead at the end or half way along.
+   */
+  segments?: Array<{ from: string; to: string; dashed?: boolean; arrow?: "end" | "middle" }>;
+  /** Regions filled with a light tint, by point names (a triangle, a trapezium). */
+  shaded?: string[][];
+  /**
+   * Part of a circle: angles in degrees anticlockwise from the positive x-axis, `from` to `to`.
+   * arc: just the curve; sector: with both radii; segment: with the chord. `shaded` tints it.
+   */
+  arcs?: Array<{ centre: string; radius: number; from: number; to: number; kind?: "arc" | "sector" | "segment"; shaded?: boolean; dashed?: boolean }>;
+  /**
+   * A circle seen at a slant (the base of a cone or cylinder): radii rx across and ry up.
+   * `hiddenBack` dashes the far (upper) half, as for a solid's base.
+   */
+  ellipses?: Array<{ centre: string; rx: number; ry: number; hiddenBack?: boolean }>;
   /** Text beside a side, on the outside of the figure. */
   sideLabels?: Array<{ from: string; to: string; text: string }>;
   /** Angle at `at` between rays to `from` and `to`: an arc with text, or a square for a right angle. */
@@ -35,6 +52,25 @@ function escapeXml(text: string): string {
 }
 
 const round = (n: number) => Math.round(n * 10) / 10;
+const DEG = Math.PI / 180;
+
+export type Vec3 = [number, number, number];
+
+/**
+ * 3D points to figure points, drawn the way textbooks do (oblique view): x across,
+ * z up, y going back into the page at `angle` degrees, shortened by `depth`.
+ * Mark the edges you can't see `dashed` in the figure's segments.
+ */
+export function project(points: Record<string, Vec3>, options: { angle?: number; depth?: number } = {}): Record<string, Vec> {
+  const angle = (options.angle ?? 35) * DEG;
+  const depth = options.depth ?? 0.5;
+  return Object.fromEntries(
+    Object.entries(points).map(([name, [x, y, z]]) => [name, [x + depth * y * Math.cos(angle), z + depth * y * Math.sin(angle)]])
+  );
+}
+
+/** A point on the circle around `c`, `degrees` anticlockwise from the positive x-axis. */
+const onCircle = (c: Vec, r: number, degrees: number): Vec => [c[0] + r * Math.cos(degrees * DEG), c[1] + r * Math.sin(degrees * DEG)];
 const sub = (a: Vec, b: Vec): Vec => [a[0] - b[0], a[1] - b[1]];
 const add = (a: Vec, b: Vec): Vec => [a[0] + b[0], a[1] + b[1]];
 const scale = (a: Vec, k: number): Vec => [a[0] * k, a[1] * k];
@@ -69,6 +105,20 @@ export function validateFigure(figure: Figure): string[] {
     known(c.centre, "circle");
     if (!(c.radius > 0)) problems.push(`circle at ${c.centre} needs a positive radius`);
   });
+  figure.shaded?.forEach((poly, i) => {
+    if (poly.length < 3) problems.push(`shaded region ${i + 1} needs at least 3 points`);
+    poly.forEach((n) => known(n, `shaded region ${i + 1}`));
+  });
+  figure.arcs?.forEach((a) => {
+    known(a.centre, "arc");
+    if (!(a.radius > 0)) problems.push(`arc at ${a.centre} needs a positive radius`);
+    const sweep = a.to - a.from;
+    if (!(sweep > 0 && sweep < 360)) problems.push(`arc at ${a.centre} needs 0 < to − from < 360`);
+  });
+  figure.ellipses?.forEach((e) => {
+    known(e.centre, "ellipse");
+    if (!(e.rx > 0 && e.ry > 0)) problems.push(`ellipse at ${e.centre} needs positive radii`);
+  });
   return problems;
 }
 
@@ -81,6 +131,13 @@ export function renderFigure(figure: Figure): string {
   for (const c of figure.circles ?? []) {
     const [x, y] = figure.points[c.centre];
     extents.push([x - c.radius, y - c.radius], [x + c.radius, y + c.radius]);
+  }
+  for (const a of figure.arcs ?? []) {
+    for (let t = 0; t <= 16; t += 1) extents.push(onCircle(figure.points[a.centre], a.radius, a.from + ((a.to - a.from) * t) / 16));
+  }
+  for (const e of figure.ellipses ?? []) {
+    const [x, y] = figure.points[e.centre];
+    extents.push([x - e.rx, y - e.ry], [x + e.rx, y + e.ry]);
   }
   const xs = extents.map((p) => p[0]);
   const ys = extents.map((p) => p[1]);
@@ -107,12 +164,46 @@ export function renderFigure(figure: Figure): string {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}" role="img" font-family="serif" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">`
   ];
 
+  // figure units to screen, for positions that aren't named points
+  const toScreen = (p: Vec): Vec => [offX + (p[0] - minX) * k, HEIGHT - bottom - offY - (p[1] - minY) * k];
+  const xy = (p: Vec) => `${round(p[0])} ${round(p[1])}`;
+  const TINT = ' fill="currentColor" fill-opacity="0.15"';
+  const DASH = ' stroke-dasharray="6 4"';
+
+  for (const poly of figure.shaded ?? []) {
+    parts.push(`<polygon points="${poly.map((n) => at(n).map(round).join(",")).join(" ")}"${TINT} stroke="none"/>`);
+  }
+  for (const a of figure.arcs ?? []) {
+    const c = figure.points[a.centre];
+    const [start, end] = [toScreen(onCircle(c, a.radius, a.from)), toScreen(onCircle(c, a.radius, a.to))];
+    const r = round(a.radius * k);
+    // anticlockwise in figure units still looks anticlockwise on screen: SVG sweep flag 0
+    const curve = `A ${r} ${r} 0 ${a.to - a.from > 180 ? 1 : 0} 0 ${xy(end)}`;
+    const kind = a.kind ?? "arc";
+    const d =
+      kind === "sector" ? `M ${xy(toScreen(c))} L ${xy(start)} ${curve} Z` : kind === "segment" ? `M ${xy(start)} ${curve} Z` : `M ${xy(start)} ${curve}`;
+    parts.push(`<path d="${d}"${a.shaded ? TINT : ""}${a.dashed ? DASH : ""}/>`);
+  }
+  for (const e of figure.ellipses ?? []) {
+    const c = figure.points[e.centre];
+    const [left, right] = [toScreen([c[0] - e.rx, c[1]]), toScreen([c[0] + e.rx, c[1]])];
+    const [rx, ry] = [round(e.rx * k), round(e.ry * k)];
+    // front (lower) half, then the back (upper) half
+    parts.push(`<path d="M ${xy(left)} A ${rx} ${ry} 0 0 0 ${xy(right)}"/>`);
+    parts.push(`<path d="M ${xy(right)} A ${rx} ${ry} 0 0 0 ${xy(left)}"${e.hiddenBack ? DASH : ""}/>`);
+  }
   for (const poly of figure.polygons ?? []) {
     parts.push(`<polygon points="${poly.map((n) => at(n).map(round).join(",")).join(" ")}"/>`);
   }
   for (const s of figure.segments ?? []) {
     const [a, b] = [at(s.from), at(s.to)];
-    parts.push(`<line x1="${round(a[0])}" y1="${round(a[1])}" x2="${round(b[0])}" y2="${round(b[1])}"${s.dashed ? ' stroke-dasharray="6 4"' : ""}/>`);
+    parts.push(`<line x1="${round(a[0])}" y1="${round(a[1])}" x2="${round(b[0])}" y2="${round(b[1])}"${s.dashed ? DASH : ""}/>`);
+    if (s.arrow) {
+      const tip = s.arrow === "end" ? b : add(scale(add(a, b), 0.5), scale(unit(sub(b, a)), 5));
+      const back = scale(unit(sub(b, a)), -10);
+      const side = scale([-back[1], back[0]], 0.45);
+      parts.push(`<polygon points="${[tip, add(add(tip, back), side), add(sub(tip, side), back)].map((p) => p.map(round).join(",")).join(" ")}" fill="currentColor" stroke-width="1"/>`);
+    }
   }
   for (const c of figure.circles ?? []) {
     const [x, y] = at(c.centre);

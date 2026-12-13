@@ -246,12 +246,13 @@ As a student, I want 10 distinct worksheets per difficulty, so that I can keep p
 As a student, I want geometry questions to have clear diagrams, so that I can answer them like on the real paper.
 - SVG drawn from the question's numbers, labelled "Diagram NOT accurately drawn".
 
-**C-5 · Diagrams for Further Pure** · P1 · M · next (Further Pure)
+**C-5 · Diagrams for Further Pure** · P1 · M · ✅ 2026-12-14
 As a Further Pure student, I want the figures Pearson prints (sectors and segments, vector diagrams, pyramids, prisms, cones), so that the questions look like the real paper.
 - `renderFigure`: arcs and sectors (centre, radius, start and end angle), a shaded region (polygon or sector/segment), arrowheads on segments (vectors).
 - 3D: a projection helper turning 3D points into figure points (hidden edges dashed) for pyramids, prisms and tetrahedra; ellipses for the circular faces of cones, cylinders and hemispheres.
 - Snapshot tests like C-4. Graph plots (curves, asymptotes as dashed lines, shaded regions) already exist in `renderGraph`.
 - Found by the Further Pure catalogues: radians, vectors, triangles-and-3d, rates-of-change.
+- Done: `renderFigure` takes `arcs` (arc, sector or segment, optionally shaded or dashed), `shaded` polygons, `arrow: "end" | "middle"` on segments and `ellipses` (`hiddenBack` dashes the far half); `project()` turns 3D points into figure points (oblique view). Hidden edges are marked `dashed` by the template.
 
 ### E7 New data model
 
@@ -341,7 +342,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
 - Order (owner, 2026-12-13): **Further Pure Mathematics 4PM1**, then **Physics 4PH1**, then **Chemistry 4CH1** (all Pearson Edexcel International GCSE). Then Biology 4BI1, then A Level.
 - **Further Pure 4PM1:** mostly fits the current engine (logs, calculus, series, binomial, trig identities, vectors). "Prove/show that" is asked as a value with method marks, as in Maths B.
   - Analysis ✅ 2026-12-13: all 22 pattern catalogues (`content/further-pure/analysis/patterns/`), from every sitting Nov 2023 – Nov 2026. `content:gaps -- further-pure` lists the needs: **M-10** (calculus and trig notation), **M-11** (integer coefficients), **C-5** (diagrams); M-9 (drawing) covers the sketch and shading marks, asked as values until then.
-  - Order: M-10 and M-11 done ✅ 2026-12-13; C-5 next; then topics that need none of them (logarithms, surds, quadratics, factor-theorem, equations-and-inequalities, series, binomial, linear-programming, graphs) can be authored while the calculus and trig topics wait for M-10.
+  - Order: M-10, M-11 and C-5 done ✅ 2026-12-14; now author topics: then topics that need none of them (logarithms, surds, quadratics, factor-theorem, equations-and-inequalities, series, binomial, linear-programming, graphs) can be authored while the calculus and trig topics wait for M-10.
 - **Physics 4PH1:** calculations with units fit. Likely new: multiple choice, select-all, choosing words for a sentence, reading graphs, completing circuit diagrams.
 - **Chemistry 4CH1:** needs a chemical formula / balanced equation answer type (state symbols, ionic equations). Organic structures asked as names and formulae.
 - **Owner decision before Physics:** "explain/describe" answers and 6-mark questions (roughly a quarter to a third of science marks) can't be marked without AI. Options: leave them out; self-marking against the mark-scheme points (not counted in scores, XP or the guided path); rewrite as choices ("Which two statements explain…"). Recommendation: self-marking plus choices.

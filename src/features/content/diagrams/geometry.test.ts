@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderFigure, validateFigure, type Figure } from "@/features/content/diagrams/geometry";
+import { project, renderFigure, validateFigure, type Figure } from "@/features/content/diagrams/geometry";
 
 const triangle: Figure = {
   points: { A: [0, 0], B: [8, 0], C: [0, 6] },
@@ -97,5 +97,66 @@ describe("renderFigure", () => {
     ]);
     expect(() => renderFigure(bad)).toThrow(/can't draw figure/);
     expect(validateFigure({ points: {} })).toEqual(["a figure needs at least one point"]);
+  });
+});
+
+describe("Further Pure figures (C-5)", () => {
+  it("draws a shaded sector, a segment and an arc inside the canvas", () => {
+    const svg = renderFigure({
+      points: { O: [0, 0], A: [5, 0], B: [5 * Math.cos(1.2), 5 * Math.sin(1.2)] },
+      arcs: [
+        { centre: "O", radius: 5, from: 0, to: (1.2 * 180) / Math.PI, kind: "sector", shaded: true },
+        { centre: "O", radius: 5, from: 200, to: 300, kind: "segment" },
+        { centre: "O", radius: 3, from: 90, to: 400 - 60, dashed: true }
+      ]
+    });
+    expect(svg.match(/<path d="M [^"]+ L [^"]+ A [^"]+ Z" fill="currentColor"/)).not.toBeNull(); // sector, tinted
+    expect(svg).toMatch(/<path d="M [\d. ]+ A [\d. ]+ 0 0 0 [\d. ]+ Z"\/>/); // segment closed by its chord
+    expect(svg).toMatch(/A [\d.]+ [\d.]+ 0 1 0 [^"]+" stroke-dasharray/); // a reflex arc takes the long way round
+    expect(coords(svg).every((n) => n >= 0 && n <= 400)).toBe(true);
+    expect(svg).toMatchSnapshot();
+  });
+
+  it("puts arrowheads on vectors and tints shaded regions", () => {
+    const svg = renderFigure({
+      points: { O: [0, 0], A: [4, 1], B: [1, 3] },
+      segments: [{ from: "O", to: "A", arrow: "middle" }, { from: "O", to: "B", arrow: "end" }],
+      shaded: [["O", "A", "B"]]
+    });
+    expect(svg.match(/fill="currentColor" stroke-width="1"/g)).toHaveLength(2);
+    expect(svg).toContain('fill-opacity="0.15" stroke="none"');
+  });
+
+  it("projects a cuboid and draws a cylinder base with its back half hidden", () => {
+    const p = project({ A: [0, 0, 0], B: [4, 0, 0], E: [0, 3, 0], H: [0, 0, 2] });
+    expect(p.A).toEqual([0, 0]);
+    expect(p.B).toEqual([4, 0]);
+    expect(p.H).toEqual([0, 2]);
+    expect(p.E[0]).toBeCloseTo(1.5 * Math.cos((35 * Math.PI) / 180));
+    expect(p.E[1]).toBeCloseTo(1.5 * Math.sin((35 * Math.PI) / 180));
+    expect(project({ P: [0, 2, 0] }, { angle: 90, depth: 1 }).P[1]).toBeCloseTo(2);
+
+    const svg = renderFigure({ points: { C: [0, 0], T: [0, 5] }, ellipses: [{ centre: "C", rx: 3, ry: 1, hiddenBack: true }] });
+    const halves = svg.match(/<path d="M [^"]+"( stroke-dasharray="6 4")?\/>/g)!;
+    expect(halves).toHaveLength(2);
+    expect(halves[0]).not.toContain("dasharray");
+    expect(halves[1]).toContain("dasharray");
+  });
+
+  it("reports bad arcs, ellipses and shaded regions", () => {
+    expect(
+      validateFigure({
+        points: { O: [0, 0], A: [1, 0] },
+        arcs: [{ centre: "O", radius: 0, from: 10, to: 10 }],
+        ellipses: [{ centre: "Q", rx: 1, ry: 0 }],
+        shaded: [["O", "A"]]
+      })
+    ).toEqual([
+      "shaded region 1 needs at least 3 points",
+      "arc at O needs a positive radius",
+      "arc at O needs 0 < to − from < 360",
+      "ellipse: unknown point Q",
+      "ellipse at Q needs positive radii"
+    ]);
   });
 });
