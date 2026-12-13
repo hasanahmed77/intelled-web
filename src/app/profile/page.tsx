@@ -1,4 +1,5 @@
-import { requireUser } from "@/features/auth/server";
+import { isAdminEmail, requireUser } from "@/features/auth/server";
+import { hasPaidPlan } from "@/features/billing/plan-access";
 import { getCurrentSubscription, listActivePlans } from "@/features/billing/data";
 import { fetchProfile, fetchUserLearningStats } from "@/features/profile/data";
 import { fetchWorksheets } from "@/features/practice/data";
@@ -56,6 +57,8 @@ export default async function ProfilePage({
       fetchCurrentChallengeProgress(user.id),
     ]);
 
+  // the same rule as canPractisePaidSets, from the subscription already read above
+  const paid = isAdminEmail(user.email) || hasPaidPlan(billing.subscription);
   const displayName = profile?.full_name?.trim() || fallbackName;
   const goalText = profile?.primary_learning_goal?.trim()
     ? `Focused on ${profile.primary_learning_goal}.`
@@ -147,6 +150,7 @@ export default async function ProfilePage({
       worksheets={worksheetItems}
       totalWorksheets={totalWorksheets}
       planId={currentPlanId}
+      showLevels={paid}
       planName={getPlanDisplayName(currentPlanId, currentPlan?.name)}
       planStatus={billing.subscription?.status ?? "active"}
       periodEnd={billing.subscription?.period_end ?? null}

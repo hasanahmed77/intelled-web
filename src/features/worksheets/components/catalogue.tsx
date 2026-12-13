@@ -4,7 +4,7 @@ import { DIFFICULTY_LABEL, topicPath } from "@/features/worksheets/paths";
 import type { CatalogueSubject } from "@/features/worksheets/types";
 
 /** Subjects → papers → topics, each with the student's guided level and sets tried. Standings are keyed "subject/paper/topic". */
-export function Catalogue({ subjects, standings }: { subjects: CatalogueSubject[]; standings: Record<string, TopicStanding> }) {
+export function Catalogue({ subjects, standings, showLevels }: { subjects: CatalogueSubject[]; standings: Record<string, TopicStanding>; showLevels: boolean }) {
   if (subjects.length === 0) {
     return <p className="text-muted">No worksheets are published yet. Check back soon.</p>;
   }
@@ -41,9 +41,11 @@ export function Catalogue({ subjects, standings }: { subjects: CatalogueSubject[
                                 <span>
                                   {standing.done} of {topic.worksheets} tried
                                 </span>
-                                <span className="rounded-full border border-accent/40 px-2 py-0.5 text-accent" data-testid="topic-level">
-                                  {standing.mastered ? "Mastered" : DIFFICULTY_LABEL[standing.level]}
-                                </span>
+                                {showLevels ? (
+                                  <span className="rounded-full border border-accent/40 px-2 py-0.5 text-accent" data-testid="topic-level">
+                                    {standing.mastered ? "Mastered" : DIFFICULTY_LABEL[standing.level]}
+                                  </span>
+                                ) : null}
                               </>
                             ) : (
                               <span>Not started</span>

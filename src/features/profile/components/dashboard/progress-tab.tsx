@@ -64,7 +64,7 @@ export function ProgressTab({ props }: { props: ProfileDashboardProps }) {
       </div>
 
       <div className="space-y-4">
-        <SectionHeading title="Topics" meta="Your level in guided practice" />
+        <SectionHeading title="Topics" meta={props.showLevels ? "Your level in guided practice" : "Sets tried in each topic"} />
         {props.topics.length === 0 ? (
           <div className="card p-8 text-center text-sm text-muted">
             Try a worksheet in any topic to see your progress here.{" "}
@@ -85,13 +85,15 @@ export function ProgressTab({ props }: { props: ProfileDashboardProps }) {
                     {topic.done} of {topic.total} sets tried
                   </p>
                 </div>
-                <span
-                  className={`shrink-0 rounded-full border px-3 py-1 text-xs uppercase tracking-widest ${
-                    topic.mastered ? "border-accent/60 text-accent" : "border-ink-700 text-zinc-300"
-                  }`}
-                >
-                  {topic.mastered ? "Mastered" : LEVEL_LABEL[topic.level]}
-                </span>
+                {props.showLevels ? (
+                  <span
+                    className={`shrink-0 rounded-full border px-3 py-1 text-xs uppercase tracking-widest ${
+                      topic.mastered ? "border-accent/60 text-accent" : "border-ink-700 text-zinc-300"
+                    }`}
+                  >
+                    {topic.mastered ? "Mastered" : LEVEL_LABEL[topic.level]}
+                  </span>
+                ) : null}
               </Link>
             ))}
           </div>

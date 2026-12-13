@@ -54,6 +54,8 @@ export type ProfileDashboardProps = {
   challengeCompleted: boolean;
   challengePct: number;
   topics: TopicProgressItem[];
+  /** Guided levels are shown on paid plans only (Guided mode is paid). */
+  showLevels: boolean;
   // Badges
   earnedBadges: BadgeItem[];
   lockedBadges: BadgeItem[];
