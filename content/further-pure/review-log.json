@@ -208,5 +208,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/quadratics.ts. QD5. Checked the expansion of (mx - a)(x^2 + bx + c), the quadratic factor in expanded form, negative discriminant, and p from the factor theorem (hard).",
     "reviewer": "claude",
     "at": "2026-12-13T18:58:35.978Z"
+  },
+  {
+    "templateId": "fp1-roots-of-quadratics-symmetric-functions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/roots.ts. RQ1/RQ4. Checked alpha+beta = -b/a, alpha*beta = c/a, and the identities for squares, reciprocals, cubes, fourth powers, alpha^2/beta + beta^2/alpha and alpha - beta (positive surd root); hand-checked several values. Fixed in review: given equations with a common factor; '1√145' shown as √145.",
+    "reviewer": "claude",
+    "at": "2026-12-13T19:11:06.420Z"
+  },
+  {
+    "templateId": "fp1-roots-of-quadratics-new-roots",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/roots.ts. RQ2. Checked new sum and product for 2alpha, alpha+m, 1/alpha, alpha^2, alpha/beta^2, alpha+1/beta, and the integer-coefficient equation (integerCoefficients); the sign-of-sum error. Fixed in review: wording too close to a past paper; common-factor equations.",
+    "reviewer": "claude",
+    "at": "2026-12-13T19:11:07.420Z"
+  },
+  {
+    "templateId": "fp1-roots-of-quadratics-unknown-coefficient",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/roots.ts. RQ3. Checked the linear condition in k for squares and cubes, and the hard quadratic in k (both values give real roots, alpha^2 + beta^2 > 0). Fixed in review: hard cases with complex roots or negative alpha^2 + beta^2; working text '2k/1'.",
+    "reviewer": "claude",
+    "at": "2026-12-13T19:11:08.420Z"
+  },
+  {
+    "templateId": "fp2-roots-of-quadratics-symmetric-functions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/roots.ts. RQ1/RQ4. Checked alpha+beta = -b/a, alpha*beta = c/a, and the identities for squares, reciprocals, cubes, fourth powers, alpha^2/beta + beta^2/alpha and alpha - beta (positive surd root); hand-checked several values. Fixed in review: given equations with a common factor; '1√145' shown as √145.",
+    "reviewer": "claude",
+    "at": "2026-12-13T19:11:09.420Z"
+  },
+  {
+    "templateId": "fp2-roots-of-quadratics-new-roots",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/roots.ts. RQ2. Checked new sum and product for 2alpha, alpha+m, 1/alpha, alpha^2, alpha/beta^2, alpha+1/beta, and the integer-coefficient equation (integerCoefficients); the sign-of-sum error. Fixed in review: wording too close to a past paper; common-factor equations.",
+    "reviewer": "claude",
+    "at": "2026-12-13T19:11:10.420Z"
+  },
+  {
+    "templateId": "fp2-roots-of-quadratics-unknown-coefficient",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 7 samples per difficulty (seeds 10-13, 20-22) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/roots.ts. RQ3. Checked the linear condition in k for squares and cubes, and the hard quadratic in k (both values give real roots, alpha^2 + beta^2 > 0). Fixed in review: hard cases with complex roots or negative alpha^2 + beta^2; working text '2k/1'.",
+    "reviewer": "claude",
+    "at": "2026-12-13T19:11:11.420Z"
   }
 ]
