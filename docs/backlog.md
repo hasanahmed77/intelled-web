@@ -197,11 +197,17 @@ As a student, I want "give your answer in minutes and seconds" marked like Pears
 - The `final` rule's `final` can list several boxes (`final: ["minutes", "seconds"]`): all of them correct earns full marks; otherwise method boxes earn their marks, capped at marks − 1.
 - Found by the Measures, speed and money pattern catalogue (`content/maths-b/analysis/patterns/measures-and-money.md`): MM1 hard (hours and minutes) and MM4 (minutes and seconds).
 
-**M-9 · Drawing answers for loci and constructions** · P2 · L
-As a student, I want to draw a locus or a construction on the diagram (arcs, lines, a shaded region) and have it marked, so that I can practise Pearson's ruler-and-compasses questions.
-- A drawing input on a figure (points, segments, arcs, shaded region) and marking within a tolerance (Pearson allows about ±2 mm); construction arcs shown as method.
-- Until then Loci and constructions is practised with region decisions (which labelled grid points are in a region) and coordinate loci (perpendicular bisector, circle equations).
-- Found by the Loci and constructions pattern catalogue (`content/maths-b/analysis/patterns/loci-and-constructions.md`): every past-paper loci question is a drawing task.
+**M-9 · Drawing answers** · P2 · L · later (owner, 2026-12-13)
+As a student, I want to draw my answer on the diagram and have it marked, so that I can practise Pearson's drawing questions (about 2–3 per paper).
+- A drawing input on a figure or grid: points, segments, arcs and circles, a shaded region, histogram bars, pie-chart sectors, and filling in the probabilities on a tree diagram.
+- Marking within a tolerance (Pearson allows about ±2 mm); construction arcs shown as method marks.
+- Then rewrite the templates that work around it now, in Pearson's wording:
+  - Loci and constructions: "construct", "shade the region" (now: which labelled grid points are in a region, coordinate loci).
+  - Transformations: "draw the image" (now: the coordinates of the image's vertices).
+  - Histograms: "complete the histogram" (now: the height of the missing bar).
+  - Pie charts: "draw a pie chart" (now: the sector angle).
+  - Combined probability: "complete the tree diagram" (now: the trials described in words, a working box for one branch).
+- Found by the pattern catalogues (`content/maths-b/analysis/patterns/`): every past-paper loci question is a drawing task.
 
 ### E6 Content format and tooling
 
@@ -295,8 +301,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
 
 ### E13 Full Maths B content
 
-**T-3 … · Remaining topics** · P1 · repeated
-3–5 topics per content sprint, each through patterns → templates → checks → review → publish.
+**T-3 … · Remaining topics** · P1 · ✅ done 2026-12-13: all 40 topics on both papers (80 paper/topics) published to production.
 
 ### E14 Billing simplification (P2)
 - **B-1** One credit type; remove AI and hybrid plans; decide free allowance (e.g. Easy worksheets free).
@@ -363,7 +368,7 @@ As the owner, I want to know when a new series is released, so that patterns sta
 | **6** | First worksheets in a student's hands | P-1, P-2, P-3, T-2, C-4 (rest), P-4 | Full Playwright flow on production for Sets Paper 1 and Paper 2 (pick, solve incl. Venn input, results); all previous suites |
 | **7** ✅ | Ready to launch | G-1, G-1b, G-2, L-1, R-3 | Migration rehearsal on a copy of production data; gamification unit tests; full regression |
 | **8** ✅ | Content production automation | AU-1, AU-3, AU-4, AU-5, AU-6, AU-7 (AU-2 already done by `sources:fetch`) | `content:status` lists all 40 topics; `sources:extract` and `content:new` tested; `content:pipeline -- maths-b 1 sets` runs check → build → local publish → e2e spot check; skills written; all previous suites |
-| **9+** | Content sprints | T-3… (3–5 topics each, using the E16 skills), S-4 before the first, L-2 when enough topics are live | Content checks + review sign-off per topic; e2e spot check per published topic |
+| **9+** ✅ | Content sprints | T-3… (3–5 topics each, using the E16 skills), S-4 before the first, L-2 when enough topics are live | Content checks + review sign-off per topic; e2e spot check per published topic |
 
 S-4 (sample questions) and the E16 automation stories are in the backlog but not yet assigned to a sprint; they get pulled in at sprint planning.
 
@@ -548,6 +553,15 @@ Goal met: making a topic is a fixed sequence of skills and commands.
 - **AU-7:** `content:status` per paper/topic: stage, templates, missing difficulties, uncovered spec points, latest production publish from `publish-log.json` (written by `content:publish --apply` to a non-local target; seeded with the Sets publish).
 - Tests: 333 unit ✓ (status, sources, scaffold, pipeline, extract on a fixture PDF) · 25 e2e ✓ (spot check) · content:check 0/0 · lint ✓ · typecheck ✓. `content:pipeline -- maths-b 1 sets` ran end to end.
 - AU-8 (new-series watch, P2) not started.
+
+### Sprints 9+ — Maths B content (2026-12-07 to 2026-12-13) · done
+Goal met: every Maths B topic is live on both papers.
+- 40 topics, 80 paper/topics, 2400 worksheets and 18000 questions in production (`publish-log.json`). Each topic went patterns → templates → `content:check` 0/0 → review and approval (logged in `review-log.json`) → build → local publish → e2e spot check → production publish.
+- Marking and diagrams added on the way: M-6, M-7, M-8; graph steps, labels, shapes and decimal grid steps; value tables; selected point names; helpers for curves, matrices, transformations and vectors.
+- Workarounds until M-9: drawing questions are asked as coordinates, numbers or text (see M-9); tree diagrams are described in words.
+- Spec points left uncovered on one paper but covered on the other are listed by `content:status`; Paper 1 4K (tangent gradients) is Paper 2 only, on purpose.
+- Last release: 22 topics (sequences to combined probability), published 2026-12-13. Before publishing: content:check 0/0, every build clean, spot check per paper/topic, lint, typecheck, 503 unit, build, 33 integration, 25 e2e, CI and Vercel green.
+- Next: L-2 (launch: rollback plan, full student run on production); E14 needs the free-allowance decision.
 
 ## Decisions
 
