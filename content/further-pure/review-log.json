@@ -432,5 +432,61 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 4 samples per difficulty (seeds 10-11, 20-21) of each pattern and hand-checked the arithmetic. P1 and P2 share content/further-pure/lib/series.ts. SR6. Checked which term equals V, the quadratic in n for S_n = V, and S_(2n) - kU_n = V, with the other root not a positive whole number.",
     "reviewer": "claude",
     "at": "2026-12-14T02:10:36.505Z"
+  },
+  {
+    "templateId": "fp1-binomial-expand-and-validity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern and hand-checked coefficients and estimates. P1 and P2 share content/further-pure/lib/binomial.ts. BN1/BN4. Checked binomial coefficients for integer and fractional n, (kx)^2 squaring, x^2 arguments (to x^6), taking out a^n first (hard), and |kx| < 1 ranges; errors for not squaring k, for a instead of a^n, and an inverted range. Fixed in review: wording too close to a past paper; more variety (fractional k).",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:57:26.897Z"
+  },
+  {
+    "templateId": "fp1-binomial-find-n-and-k",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern and hand-checked coefficients and estimates. P1 and P2 share content/further-pure/lib/binomial.ts. BN2. Checked nk = A and n(n-1)k^2/2 = B (eliminating k = A - 2B/A), the next coefficient, and k from C = lambda B via (n - 2)k/3 = lambda. Fixed in review: '- 1x^2' display; box ids.",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:57:27.897Z"
+  },
+  {
+    "templateId": "fp1-binomial-product-coefficients",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern and hand-checked coefficients and estimates. P1 and P2 share content/further-pure/lib/binomial.ts. BN3. Checked the expansion terms, the cross term in the product, q from the x^2 coefficient, and p, q from two coefficients (A^2 != B so solvable). Fixed in review: wording too close to a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:57:28.897Z"
+  },
+  {
+    "templateId": "fp1-binomial-approximate",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern and hand-checked coefficients and estimates. P1 and P2 share content/further-pure/lib/binomial.ts. BN5. Checked series values at the given or chosen x (inside the range), and the term-by-term integral to 4 dp. Fixed in review: wording too close to a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:57:29.897Z"
+  },
+  {
+    "templateId": "fp2-binomial-expand-and-validity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern and hand-checked coefficients and estimates. P1 and P2 share content/further-pure/lib/binomial.ts. BN1/BN4. Checked binomial coefficients for integer and fractional n, (kx)^2 squaring, x^2 arguments (to x^6), taking out a^n first (hard), and |kx| < 1 ranges; errors for not squaring k, for a instead of a^n, and an inverted range. Fixed in review: wording too close to a past paper; more variety (fractional k).",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:57:30.897Z"
+  },
+  {
+    "templateId": "fp2-binomial-find-n-and-k",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern and hand-checked coefficients and estimates. P1 and P2 share content/further-pure/lib/binomial.ts. BN2. Checked nk = A and n(n-1)k^2/2 = B (eliminating k = A - 2B/A), the next coefficient, and k from C = lambda B via (n - 2)k/3 = lambda. Fixed in review: '- 1x^2' display; box ids.",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:57:31.897Z"
+  },
+  {
+    "templateId": "fp2-binomial-product-coefficients",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern and hand-checked coefficients and estimates. P1 and P2 share content/further-pure/lib/binomial.ts. BN3. Checked the expansion terms, the cross term in the product, q from the x^2 coefficient, and p, q from two coefficients (A^2 != B so solvable). Fixed in review: wording too close to a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:57:32.897Z"
+  },
+  {
+    "templateId": "fp2-binomial-approximate",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern and hand-checked coefficients and estimates. P1 and P2 share content/further-pure/lib/binomial.ts. BN5. Checked series values at the given or chosen x (inside the range), and the term-by-term integral to 4 dp. Fixed in review: wording too close to a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:57:33.897Z"
   }
 ]
