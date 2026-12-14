@@ -348,5 +348,89 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 5 samples per difficulty (seeds 10-12, 20-21) of each pattern and hand-checked the algebra. P1 and P2 share content/further-pure/lib/inequalities.ts. EI3 is surds S3. EI4. Checked perimeter bound, area quadratic and its critical values (integer, fractional, surd), the positive-length restriction and the combined range. Fixed in review: area working box asks for critical values (a quadratic inequality isn't an answer type).",
     "reviewer": "claude",
     "at": "2026-12-13T20:09:54.092Z"
+  },
+  {
+    "templateId": "fp1-series-sigma-sums",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 4 samples per difficulty (seeds 10-11, 20-21) of each pattern and hand-checked the arithmetic. P1 and P2 share content/further-pure/lib/series.ts. SR1. Checked the number of terms (incl. from a middle value), AP sums, the infinite GP from r = 1, and the greatest n with S_n below a limit (checked against S_n and S_(n+1)).",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:10:25.505Z"
+  },
+  {
+    "templateId": "fp1-series-arithmetic-conditions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 4 samples per difficulty (seeds 10-11, 20-21) of each pattern and hand-checked the arithmetic. P1 and P2 share content/further-pure/lib/series.ts. SR2. Checked a and d from two terms and from a sum and a term, the requested term/sum, and a, d, U_n from S_n = an^2 + bn. Fixed in review: wording too close to a past paper; U_n text.",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:10:26.505Z"
+  },
+  {
+    "templateId": "fp1-series-geometric-conditions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 4 samples per difficulty (seeds 10-11, 20-21) of each pattern and hand-checked the arithmetic. P1 and P2 share content/further-pure/lib/series.ts. SR3. Checked r from a ratio of terms (cube for easy, square with the sign condition for medium), and r^2 = S4/S2 - 1 with a from S2 (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:10:27.505Z"
+  },
+  {
+    "templateId": "fp1-series-sum-to-infinity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 4 samples per difficulty (seeds 10-11, 20-21) of each pattern and hand-checked the arithmetic. P1 and P2 share content/further-pure/lib/series.ts. SR4. Checked a/(1 - r) for positive and negative fractional r, and the rationalised sum for r = 1/sqrt(c); the a/(r - 1) error.",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:10:28.505Z"
+  },
+  {
+    "templateId": "fp1-series-least-n",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 4 samples per difficulty (seeds 10-11, 20-21) of each pattern and hand-checked the arithmetic. P1 and P2 share content/further-pure/lib/series.ts. SR5. Checked the log bounds (sign reversal for log r < 0), the GP sum condition below S-infinity, the AP quadratic, and rounding up; bounds kept away from whole numbers. Fixed in review: wording too close to a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:10:29.505Z"
+  },
+  {
+    "templateId": "fp1-series-sums-and-terms",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 4 samples per difficulty (seeds 10-11, 20-21) of each pattern and hand-checked the arithmetic. P1 and P2 share content/further-pure/lib/series.ts. SR6. Checked which term equals V, the quadratic in n for S_n = V, and S_(2n) - kU_n = V, with the other root not a positive whole number.",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:10:30.505Z"
+  },
+  {
+    "templateId": "fp2-series-sigma-sums",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 4 samples per difficulty (seeds 10-11, 20-21) of each pattern and hand-checked the arithmetic. P1 and P2 share content/further-pure/lib/series.ts. SR1. Checked the number of terms (incl. from a middle value), AP sums, the infinite GP from r = 1, and the greatest n with S_n below a limit (checked against S_n and S_(n+1)).",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:10:31.505Z"
+  },
+  {
+    "templateId": "fp2-series-arithmetic-conditions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 4 samples per difficulty (seeds 10-11, 20-21) of each pattern and hand-checked the arithmetic. P1 and P2 share content/further-pure/lib/series.ts. SR2. Checked a and d from two terms and from a sum and a term, the requested term/sum, and a, d, U_n from S_n = an^2 + bn. Fixed in review: wording too close to a past paper; U_n text.",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:10:32.505Z"
+  },
+  {
+    "templateId": "fp2-series-geometric-conditions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 4 samples per difficulty (seeds 10-11, 20-21) of each pattern and hand-checked the arithmetic. P1 and P2 share content/further-pure/lib/series.ts. SR3. Checked r from a ratio of terms (cube for easy, square with the sign condition for medium), and r^2 = S4/S2 - 1 with a from S2 (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:10:33.505Z"
+  },
+  {
+    "templateId": "fp2-series-sum-to-infinity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 4 samples per difficulty (seeds 10-11, 20-21) of each pattern and hand-checked the arithmetic. P1 and P2 share content/further-pure/lib/series.ts. SR4. Checked a/(1 - r) for positive and negative fractional r, and the rationalised sum for r = 1/sqrt(c); the a/(r - 1) error.",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:10:34.505Z"
+  },
+  {
+    "templateId": "fp2-series-least-n",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 4 samples per difficulty (seeds 10-11, 20-21) of each pattern and hand-checked the arithmetic. P1 and P2 share content/further-pure/lib/series.ts. SR5. Checked the log bounds (sign reversal for log r < 0), the GP sum condition below S-infinity, the AP quadratic, and rounding up; bounds kept away from whole numbers. Fixed in review: wording too close to a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:10:35.505Z"
+  },
+  {
+    "templateId": "fp2-series-sums-and-terms",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 4 samples per difficulty (seeds 10-11, 20-21) of each pattern and hand-checked the arithmetic. P1 and P2 share content/further-pure/lib/series.ts. SR6. Checked which term equals V, the quadratic in n for S_n = V, and S_(2n) - kU_n = V, with the other root not a positive whole number.",
+    "reviewer": "claude",
+    "at": "2026-12-14T02:10:36.505Z"
   }
 ]
