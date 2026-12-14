@@ -63,7 +63,8 @@ export function requestBody(model: string, request: SecondOpinionRequest) {
   return {
     model,
     store: false,
-    max_completion_tokens: 1000,
+    // room for a reasoning model's (e.g. gpt-5-mini) hidden reasoning as well as the verdicts
+    max_completion_tokens: 4000,
     response_format: RESPONSE_FORMAT,
     messages: [
       { role: "system", content: SYSTEM_PROMPT },

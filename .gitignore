@@ -23,3 +23,4 @@ next-env.d.ts
 # Review page snapshots (npm run content:review)
 /.content-review/
 src/features/content/scaffold-tmp-*
+.vercel
