@@ -614,5 +614,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3+ samples per difficulty (seeds 10, 11, 20, plus 1-6 for chain rule) and hand-checked every answer. P1 and P2 share content/further-pure/lib/calculus.ts. DI4. Checked integration of f' (quadratic, negative powers, trig/exp), the constant from the point, and the missing-constant error.",
     "reviewer": "claude",
     "at": "2026-12-14T04:27:46.172Z"
+  },
+  {
+    "templateId": "fp1-calculus-applications-kinematics",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20), rendered the figures, and hand-checked answers. P1 and P2 share content/further-pure/lib/applications.ts. CA1. Checked rest times, acceleration at a time, displacement with s(0) = 0, the distance with a change of direction (split at the rest time; the displacement error fires), and the never-at-rest discriminant, positive-acceleration range and least speed. Fixed in review: discriminant wording.",
+    "reviewer": "claude",
+    "at": "2026-12-14T05:05:17.876Z"
+  },
+  {
+    "templateId": "fp1-calculus-applications-areas",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20), rendered the figures, and hand-checked answers. P1 and P2 share content/further-pure/lib/applications.ts. CA2. Checked roots and areas for a parabola and the x-axis, curve-and-line meeting points and the area between, and both regions of a cubic (net-area error fires); figures shade the right region. Fixed in review: terms ordered by power; figures always show the y-axis; more variety at hard.",
+    "reviewer": "claude",
+    "at": "2026-12-14T05:05:18.876Z"
+  },
+  {
+    "templateId": "fp1-calculus-applications-volumes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20), rendered the figures, and hand-checked answers. P1 and P2 share content/further-pure/lib/applications.ts. CA3. Checked pi times the integral of y^2 for y^2 = kx(n - x), (ax^2 + c)^2 with the middle term (term-by-term squaring error fires), and h from a given volume (negative root rejected). Fixed in review: more variety.",
+    "reviewer": "claude",
+    "at": "2026-12-14T05:05:19.876Z"
+  },
+  {
+    "templateId": "fp2-calculus-applications-kinematics",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20), rendered the figures, and hand-checked answers. P1 and P2 share content/further-pure/lib/applications.ts. CA1. Checked rest times, acceleration at a time, displacement with s(0) = 0, the distance with a change of direction (split at the rest time; the displacement error fires), and the never-at-rest discriminant, positive-acceleration range and least speed. Fixed in review: discriminant wording.",
+    "reviewer": "claude",
+    "at": "2026-12-14T05:05:20.876Z"
+  },
+  {
+    "templateId": "fp2-calculus-applications-areas",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20), rendered the figures, and hand-checked answers. P1 and P2 share content/further-pure/lib/applications.ts. CA2. Checked roots and areas for a parabola and the x-axis, curve-and-line meeting points and the area between, and both regions of a cubic (net-area error fires); figures shade the right region. Fixed in review: terms ordered by power; figures always show the y-axis; more variety at hard.",
+    "reviewer": "claude",
+    "at": "2026-12-14T05:05:21.876Z"
+  },
+  {
+    "templateId": "fp2-calculus-applications-volumes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20), rendered the figures, and hand-checked answers. P1 and P2 share content/further-pure/lib/applications.ts. CA3. Checked pi times the integral of y^2 for y^2 = kx(n - x), (ax^2 + c)^2 with the middle term (term-by-term squaring error fires), and h from a given volume (negative root rejected). Fixed in review: more variety.",
+    "reviewer": "claude",
+    "at": "2026-12-14T05:05:22.876Z"
   }
 ]
