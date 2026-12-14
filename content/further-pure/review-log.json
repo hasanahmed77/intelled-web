@@ -768,5 +768,355 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/tangents.ts. TN4. Checked the point with a given gradient and its tangent, the parallel tangent's point on a cubic, and p, q from a normal given in integer form. Fixed in review: wording too close to a past paper.",
     "reviewer": "claude",
     "at": "2026-12-14T06:03:19.264Z"
+  },
+  {
+    "templateId": "fp1-rates-of-change-connected-rates",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. RC1. Checked dV/dh, dh/dt = (dV/dt)/(dV/dh) for kh^3 and ph^2+qh, the sphere's dr/dt = A/(4r^2) (radius from the volume first), and the inverted cone V = (lambda^2/3) pi h^3 with dh/dt and the surface-area rate 2A/h pi. Fixed in review: radius never 1 at medium; wording close to a past paper; clearer hard wording.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:12:55.191Z"
+  },
+  {
+    "templateId": "fp2-rates-of-change-connected-rates",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. RC1. Checked dV/dh, dh/dt = (dV/dt)/(dV/dh) for kh^3 and ph^2+qh, the sphere's dr/dt = A/(4r^2) (radius from the volume first), and the inverted cone V = (lambda^2/3) pi h^3 with dh/dt and the surface-area rate 2A/h pi. Fixed in review: radius never 1 at medium; wording close to a past paper; clearer hard wording.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:12:56.191Z"
+  },
+  {
+    "templateId": "fp1-rates-of-change-percentage-change",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. RC2. Checked delta y = (dy/dx) delta x with delta x = p% of x: n p % for ax^n, p(2x+b)/(x+b) for x^2+bx, and p(kx+m) for x^m e^{kx} (product or quotient rule). Fixed in review: hard generalised to x^m e^{kx} for variety; cleaner answer strings.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:12:57.191Z"
+  },
+  {
+    "templateId": "fp2-rates-of-change-percentage-change",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. RC2. Checked delta y = (dy/dx) delta x with delta x = p% of x: n p % for ax^n, p(2x+b)/(x+b) for x^2+bx, and p(kx+m) for x^m e^{kx} (product or quotient rule). Fixed in review: hard generalised to x^m e^{kx} for variety; cleaner answer strings.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:12:58.191Z"
+  },
+  {
+    "templateId": "fp1-radians-sectors",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. RD1. Checked arc length, perimeter and area from r and theta (or theta from s), exact theta and area from a perimeter, and the quadratic r^2 - (P/2) r + A = 0 with theta < 1 rejecting a root. 3 s.f. answers accept either rounding at a half-way value.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:12:59.191Z"
+  },
+  {
+    "templateId": "fp2-radians-sectors",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. RD1. Checked arc length, perimeter and area from r and theta (or theta from s), exact theta and area from a perimeter, and the quadratic r^2 - (P/2) r + A = 0 with theta < 1 rejecting a root. 3 s.f. answers accept either rounding at a half-way value.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:00.191Z"
+  },
+  {
+    "templateId": "fp1-radians-conditions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. RD2. Checked 0 < r < b from a perimeter bound, a < r < b from area and perimeter, and r > 2(2+theta)/theta from area > perimeter. Fixed in review: smaller, realistic sizes.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:01.191Z"
+  },
+  {
+    "templateId": "fp2-radians-conditions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. RD2. Checked 0 < r < b from a perimeter bound, a < r < b from area and perimeter, and r > 2(2+theta)/theta from area > perimeter. Fixed in review: smaller, realistic sizes.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:02.191Z"
+  },
+  {
+    "templateId": "fp1-radians-segments",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. RD3. Checked segment = sector - triangle in radian mode (degree-mode slip has feedback), overlap of two equal circles r^2(theta - sin theta) with theta = 2 arccos(d/2r), and exact theta, area and perimeter from a chord of r, r sqrt2 or r sqrt3. Fixed in review: figure angle capped so its label stays clear; tidy exact strings.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:03.191Z"
+  },
+  {
+    "templateId": "fp2-radians-segments",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. RD3. Checked segment = sector - triangle in radian mode (degree-mode slip has feedback), overlap of two equal circles r^2(theta - sin theta) with theta = 2 arccos(d/2r), and exact theta, area and perimeter from a chord of r, r sqrt2 or r sqrt3. Fixed in review: figure angle capped so its label stays clear; tidy exact strings.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:04.191Z"
+  },
+  {
+    "templateId": "fp1-trig-ratios-and-identities-exact-values",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TI1. Checked exact sin, cos and tan of 30/45/60 in every quadrant, degrees and radians, including negative angles and angles past 2 pi; sign slips have feedback. Fixed in review: more variety (second quadrant at easy, extra turns at hard).",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:05.191Z"
+  },
+  {
+    "templateId": "fp2-trig-ratios-and-identities-exact-values",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TI1. Checked exact sin, cos and tan of 30/45/60 in every quadrant, degrees and radians, including negative angles and angles past 2 pi; sign slips have feedback. Fixed in review: more variety (second quadrant at easy, extra turns at hard).",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:06.191Z"
+  },
+  {
+    "templateId": "fp1-trig-ratios-and-identities-from-one-ratio",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TI2. Checked the other ratio and tan from sin^2 + cos^2 = 1 with the quadrant sign (acute, obtuse, third quadrant), surd cases, and sin 2A, cos 2A. Fixed in review: clean answer strings; third-quadrant variant for variety.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:07.191Z"
+  },
+  {
+    "templateId": "fp2-trig-ratios-and-identities-from-one-ratio",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TI2. Checked the other ratio and tan from sin^2 + cos^2 = 1 with the quadrant sign (acute, obtuse, third quadrant), surd cases, and sin 2A, cos 2A. Fixed in review: clean answer strings; third-quadrant variant for variety.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:08.191Z"
+  },
+  {
+    "templateId": "fp1-trig-ratios-and-identities-rewrite",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TI3. Checked tan from p sin = q cos, the quadratic in cos from n sin^2 + B cos = R (out-of-range root rejected), and the quadratic in sin from a tan = b cos.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:09.191Z"
+  },
+  {
+    "templateId": "fp2-trig-ratios-and-identities-rewrite",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TI3. Checked tan from p sin = q cos, the quadratic in cos from n sin^2 + B cos = R (out-of-range root rejected), and the quadratic in sin from a tan = b cos.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:10.191Z"
+  },
+  {
+    "templateId": "fp1-triangles-and-3d-sine-cosine-rules",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TD1. Checked cosine rule and sine rule sides, both angles in the ambiguous case, and the cosine rule as a quadratic with 60 or 120 degrees giving an exact surd (negative root has feedback). Fixed in review: avoid C near 90 where the sign-slip feedback matched; simplified surd display.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:11.191Z"
+  },
+  {
+    "templateId": "fp2-triangles-and-3d-sine-cosine-rules",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TD1. Checked cosine rule and sine rule sides, both angles in the ambiguous case, and the cosine rule as a quadratic with 60 or 120 degrees giving an exact surd (negative root has feedback). Fixed in review: avoid C near 90 where the sign-slip feedback matched; simplified surd display.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:12.191Z"
+  },
+  {
+    "templateId": "fp1-triangles-and-3d-areas",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TD2. Checked (1/2)ab sin C, the angle from three sides then the area (answers allow a rounded angle), and both areas in the ambiguous case.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:13.191Z"
+  },
+  {
+    "templateId": "fp2-triangles-and-3d-areas",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TD2. Checked (1/2)ab sin C, the angle from three sides then the area (answers allow a rounded angle), and both areas in the ambiguous case.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:14.191Z"
+  },
+  {
+    "templateId": "fp1-triangles-and-3d-three-d",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TD3. Checked the cuboid diagonal and its angle with the base, a square pyramid's edge and face angles with the base, and the angle between two sloping faces via AX perpendicular to EB and the cosine rule. Figures checked.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:15.191Z"
+  },
+  {
+    "templateId": "fp2-triangles-and-3d-three-d",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TD3. Checked the cuboid diagonal and its angle with the base, a square pyramid's edge and face angles with the base, and the angle between two sloping faces via AX perpendicular to EB and the cosine rule. Figures checked.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:16.191Z"
+  },
+  {
+    "templateId": "fp1-addition-formulae-exact-values",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. AF2. Checked sin(A+B), cos(A-B) and tan(A+B) from Pythagorean triples with quadrant signs, and exact sin/cos/tan of 15, 75, 105, 165, 195, 255, 285, 345 degrees from two different splits. Fixed in review: sqrt6 terms supported; more angles and splits for variety.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:17.191Z"
+  },
+  {
+    "templateId": "fp2-addition-formulae-exact-values",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. AF2. Checked sin(A+B), cos(A-B) and tan(A+B) from Pythagorean triples with quadrant signs, and exact sin/cos/tan of 15, 75, 105, 165, 195, 255, 285, 345 degrees from two different splits. Fixed in review: sqrt6 terms supported; more angles and splits for variety.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:18.191Z"
+  },
+  {
+    "templateId": "fp1-addition-formulae-solve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. AF3. Checked p cos 2x = q cos x + r as a quadratic in cos, sin(x + alpha) = k cos x as tan x = (k - sin alpha)/cos alpha, and the sin 3theta / cos 3theta cubics with every solution of 3theta in range. Fixed in review: range feedback only when it differs from the answer.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:19.191Z"
+  },
+  {
+    "templateId": "fp2-addition-formulae-solve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. AF3. Checked p cos 2x = q cos x + r as a quadratic in cos, sin(x + alpha) = k cos x as tan x = (k - sin alpha)/cos alpha, and the sin 3theta / cos 3theta cubics with every solution of 3theta in range. Fixed in review: range feedback only when it differs from the answer.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:20.191Z"
+  },
+  {
+    "templateId": "fp1-addition-formulae-integrate",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. AF4. Checked integrals of cos^2 and sin^2 via cos 2x, and of sin^3 and cos^3 via sin 3x / cos 3x, with limits at multiples of pi/6 and pi/4 and multipliers. Fixed in review: limits and multipliers for variety.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:21.191Z"
+  },
+  {
+    "templateId": "fp2-addition-formulae-integrate",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. AF4. Checked integrals of cos^2 and sin^2 via cos 2x, and of sin^3 and cos^3 via sin 3x / cos 3x, with limits at multiples of pi/6 and pi/4 and multipliers. Fixed in review: limits and multipliers for variety.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:22.191Z"
+  },
+  {
+    "templateId": "fp1-trig-equations-basic",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TE1. Checked every solution of sin, cos or tan of (ax + b) = k in the interval: decimals to 1 dp at easy and medium, exact multiples of pi at hard (solver unit-tested). Stopping at the first solution has feedback.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:23.191Z"
+  },
+  {
+    "templateId": "fp2-trig-equations-basic",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TE1. Checked every solution of sin, cos or tan of (ax + b) = k in the interval: decimals to 1 dp at easy and medium, exact multiples of pi at hard (solver unit-tested). Stopping at the first solution has feedback.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:24.191Z"
+  },
+  {
+    "templateId": "fp1-trig-equations-quadratic",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TE2. Checked factorising p sin x cos x = q sin x (sin x = 0 kept; dividing by sin x has feedback), quadratics in cos from sin^2 (out-of-range roots rejected), and exact solutions of quadratics in sin or cos in [0, 2 pi). Fixed in review: scaled coefficients for variety.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:25.191Z"
+  },
+  {
+    "templateId": "fp2-trig-equations-quadratic",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. TE2. Checked factorising p sin x cos x = q sin x (sin x = 0 kept; dividing by sin x has feedback), quadratics in cos from sin^2 (out-of-range roots rejected), and exact solutions of quadratics in sin or cos in [0, 2 pi). Fixed in review: scaled coefficients for variety.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:26.191Z"
+  },
+  {
+    "templateId": "fp1-vectors-express",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. VE1. Checked AB = b - a style answers, a point dividing AB in m : n, and a route through a trapezium. Direction slips and m/n instead of m/(m+n) have feedback.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:27.191Z"
+  },
+  {
+    "templateId": "fp2-vectors-express",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. VE1. Checked AB = b - a style answers, a point dividing AB in m : n, and a route through a trapezium. Direction slips and m/n instead of m/(m+n) have feedback.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:28.191Z"
+  },
+  {
+    "templateId": "fp1-vectors-magnitude",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. VE2. Checked |v| as a simplified surd, unit vectors with whole magnitudes, and k from |AB| with a sign condition rejecting a root. Fixed in review: surd stored in simplest form.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:29.191Z"
+  },
+  {
+    "templateId": "fp2-vectors-magnitude",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. VE2. Checked |v| as a simplified surd, unit vectors with whole magnitudes, and k from |AB| with a sign condition rejecting a root. Fixed in review: surd stored in simplest form.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:30.191Z"
+  },
+  {
+    "templateId": "fp1-vectors-parallel",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. VE3. Checked collinear points (AC = k AB), trapezia (SR = k PQ), and lambda and a fractional k from a parallel condition. Fixed in review: no zero position vectors.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:31.191Z"
+  },
+  {
+    "templateId": "fp2-vectors-parallel",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. VE3. Checked collinear points (AC = k AB), trapezia (SR = k PQ), and lambda and a fractional k from a parallel condition. Fixed in review: no zero position vectors.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:32.191Z"
+  },
+  {
+    "templateId": "fp1-vectors-intersection",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. VE4/VE5. Checked MN for ratio points, the intersection of AQ and BP (lambda = (1 - p)/(1 - pq)), the ratio AX : XQ and the area of AXB as a fraction of OAB. Fixed in review: general ratio points at easy and medium for variety.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:33.191Z"
+  },
+  {
+    "templateId": "fp2-vectors-intersection",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. VE4/VE5. Checked MN for ratio points, the intersection of AQ and BP (lambda = (1 - p)/(1 - pq)), the ratio AX : XQ and the area of AXB as a fraction of OAB. Fixed in review: general ratio points at easy and medium for variety.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:34.191Z"
+  },
+  {
+    "templateId": "fp1-coordinate-geometry-distance",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. CG1. Checked whole-number and simplified-surd distances, and a point found as the intersection of two lines first.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:35.191Z"
+  },
+  {
+    "templateId": "fp2-coordinate-geometry-distance",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. CG1. Checked whole-number and simplified-surd distances, and a point found as the intersection of two lines first.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:36.191Z"
+  },
+  {
+    "templateId": "fp1-coordinate-geometry-lines",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. CG2. Checked y = mx + c and whole-number ax + by + c = 0 through two points, and p, q in px + qy = r from two points. Fixed in review: upside-down gradient feedback only when it differs.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:37.191Z"
+  },
+  {
+    "templateId": "fp2-coordinate-geometry-lines",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. CG2. Checked y = mx + c and whole-number ax + by + c = 0 through two points, and p, q in px + qy = r from two points. Fixed in review: upside-down gradient feedback only when it differs.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:38.191Z"
+  },
+  {
+    "templateId": "fp1-coordinate-geometry-ratio-point",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. CG3. Checked midpoints and points dividing AB in m : n, with whole-number and fractional coordinates; m/n instead of m/(m+n) has feedback.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:39.191Z"
+  },
+  {
+    "templateId": "fp2-coordinate-geometry-ratio-point",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. CG3. Checked midpoints and points dividing AB in m : n, with whole-number and fractional coordinates; m/n instead of m/(m+n) has feedback.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:40.191Z"
+  },
+  {
+    "templateId": "fp1-coordinate-geometry-perpendicular",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. CG4. Checked perpendicular gradients and lines through a point, through a ratio point in integer form, and where it meets the x-axis with the exact length. Fixed in review: simplified length display.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:41.191Z"
+  },
+  {
+    "templateId": "fp2-coordinate-geometry-perpendicular",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. CG4. Checked perpendicular gradients and lines through a point, through a ratio point in integer form, and where it meets the x-axis with the exact length. Fixed in review: simplified length display.",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:42.191Z"
+  },
+  {
+    "templateId": "fp1-coordinate-geometry-areas-and-points",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. CG5. Checked right-angled triangle areas from perpendicular gradients, a point at a given distance along a perpendicular, and a point on a line from an area with the negative root rejected (shoelace).",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:43.191Z"
+  },
+  {
+    "templateId": "fp2-coordinate-geometry-areas-and-points",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and unit tests pass; read samples at seeds 10, 11 and 20 per difficulty and hand-checked the answers. P1 and P2 share the topic's lib file. CG5. Checked right-angled triangle areas from perpendicular gradients, a point at a given distance along a perpendicular, and a point on a line from an area with the negative root rejected (shoelace).",
+    "reviewer": "claude",
+    "at": "2026-12-14T13:13:44.191Z"
   }
 ]

@@ -1,0 +1,15 @@
+// CG1: distances and exact lengths (pattern catalogue: coordinate-geometry.md). Shared logic: content/further-pure/lib/coordinates.ts.
+import { defineTemplate } from "@/features/content/template";
+import { cg1 } from "../../../lib/coordinates";
+
+export default defineTemplate({
+  id: "fp1-coordinate-geometry-distance",
+  subject: "further-pure",
+  paper: 1,
+  topic: "coordinate-geometry",
+  specRefs: ["8A"],
+  difficulties: ["easy", "medium", "hard"],
+  status: "approved",
+  modelledOn: "CG1: distances and exact lengths",
+  ...cg1
+});
