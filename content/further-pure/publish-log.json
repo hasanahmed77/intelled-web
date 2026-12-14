@@ -176,5 +176,35 @@
       "2/binomial": 30,
       "2/differentiation-and-integration": 30
     }
+  },
+  {
+    "at": "2026-12-14T05:20:27.838Z",
+    "target": "pplpuevpgehsnwfbadof.supabase.co",
+    "worksheets": {
+      "1/logarithms": 30,
+      "1/surds": 30,
+      "1/quadratics": 30,
+      "1/roots-of-quadratics": 30,
+      "1/factor-theorem": 30,
+      "1/equations-and-inequalities": 30,
+      "1/linear-programming": 30,
+      "1/graphs": 30,
+      "1/series": 30,
+      "1/binomial": 30,
+      "1/differentiation-and-integration": 30,
+      "1/calculus-applications": 30,
+      "2/logarithms": 30,
+      "2/surds": 30,
+      "2/quadratics": 30,
+      "2/roots-of-quadratics": 30,
+      "2/factor-theorem": 30,
+      "2/equations-and-inequalities": 30,
+      "2/linear-programming": 30,
+      "2/graphs": 30,
+      "2/series": 30,
+      "2/binomial": 30,
+      "2/differentiation-and-integration": 30,
+      "2/calculus-applications": 30
+    }
   }
 ]
