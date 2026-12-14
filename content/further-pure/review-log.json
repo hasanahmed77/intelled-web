@@ -488,5 +488,33 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern and hand-checked coefficients and estimates. P1 and P2 share content/further-pure/lib/binomial.ts. BN5. Checked series values at the given or chosen x (inside the range), and the term-by-term integral to 4 dp. Fixed in review: wording too close to a past paper.",
     "reviewer": "claude",
     "at": "2026-12-14T02:57:33.897Z"
+  },
+  {
+    "templateId": "fp1-linear-programming-region-inequalities",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern, rendered the diagrams, and hand-checked vertices. P1 and P2 share content/further-pure/lib/linear-programming.ts. LP1/LP2 (drawing asked as values until M-9). Checked the shaded triangle and labelled lines render correctly, each line's inequality points the right way (tested with the centroid), strict forms condoned, and the hard integer-point maximum is unique.",
+    "reviewer": "claude",
+    "at": "2026-12-14T03:30:54.037Z"
+  },
+  {
+    "templateId": "fp1-linear-programming-objective",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern, rendered the diagrams, and hand-checked vertices. P1 and P2 share content/further-pure/lib/linear-programming.ts. LP3. Checked the vertices by solving each pair of boundary lines (integer, one fractional, two fractional), P at each vertex, unique greatest and least values, and the negative-coefficient case; diagrams render with labelled lines. Fixed in review: parameter picking rebuilt from vertices and directions so every seed gives a usable triangle.",
+    "reviewer": "claude",
+    "at": "2026-12-14T03:30:55.037Z"
+  },
+  {
+    "templateId": "fp2-linear-programming-region-inequalities",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern, rendered the diagrams, and hand-checked vertices. P1 and P2 share content/further-pure/lib/linear-programming.ts. LP1/LP2 (drawing asked as values until M-9). Checked the shaded triangle and labelled lines render correctly, each line's inequality points the right way (tested with the centroid), strict forms condoned, and the hard integer-point maximum is unique.",
+    "reviewer": "claude",
+    "at": "2026-12-14T03:30:56.037Z"
+  },
+  {
+    "templateId": "fp2-linear-programming-objective",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern, rendered the diagrams, and hand-checked vertices. P1 and P2 share content/further-pure/lib/linear-programming.ts. LP3. Checked the vertices by solving each pair of boundary lines (integer, one fractional, two fractional), P at each vertex, unique greatest and least values, and the negative-coefficient case; diagrams render with labelled lines. Fixed in review: parameter picking rebuilt from vertices and directions so every seed gives a usable triangle.",
+    "reviewer": "claude",
+    "at": "2026-12-14T03:30:57.037Z"
   }
 ]
