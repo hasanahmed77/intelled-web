@@ -70,7 +70,22 @@ export const itemSpecSchema: z.ZodType<ItemSpec> = z.discriminatedUnion("type", 
   textSpec
 ]);
 
+const phrasings = z.array(z.array(z.string().min(1)).min(1));
+
+export const writtenSpecSchema = z
+  .object({
+    type: z.literal("written"),
+    points: z
+      .array(
+        z.object({ id: z.string().regex(/^[a-z0-9-]+$/), text: z.string().min(1), accept: phrasings.min(1), reject: phrasings.optional() }).strict()
+      )
+      .min(1),
+    modelAnswer: z.string().min(1)
+  })
+  .strict();
+
 export const answerSpecSchema: z.ZodType<AnswerSpec> = z.union([
+  writtenSpecSchema,
   numberSpec,
   exactSpec,
   expressionSpec,

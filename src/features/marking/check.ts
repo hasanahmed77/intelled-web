@@ -5,6 +5,7 @@ import { canonicalInequality, checkInequality, parseInequality, parseLinearInequ
 import { canonicalNumber, checkNumber } from "@/features/marking/answers/number";
 import { canonicalIrrational, checkIrrational } from "@/features/marking/answers/irrational";
 import { checkVenn, validateVenn } from "@/features/marking/answers/venn";
+import { checkWritten, validateWritten } from "@/features/marking/answers/written";
 import { evalReal, parseMath, symbolsIn } from "@/features/marking/expr";
 import {
   CORRECT,
@@ -92,6 +93,10 @@ export function checkAnswer(spec: AnswerSpec, input: AnswerInput): CheckResult {
       if (typeof input !== "string" && !isNamed(input)) return wrong("unreadable");
       return checkVenn(spec, input, checkItem);
     }
+    case "written": {
+      const text = asText(input);
+      return text === null ? wrong("unreadable") : checkWritten(spec, text);
+    }
   }
 }
 
@@ -138,6 +143,8 @@ export function canonicalAnswer(spec: AnswerSpec): AnswerInput {
           region.type === "set" ? region.items.map(canonicalItem).join(", ") : canonicalItem(region)
         ])
       );
+    case "written":
+      return spec.modelAnswer;
   }
 }
 
@@ -199,6 +206,9 @@ export function validateSpec(spec: AnswerSpec): string[] {
     case "venn":
       problems.push(...validateVenn(spec));
       Object.values(spec.regions).forEach((region) => problems.push(...validateSpec(region)));
+      break;
+    case "written":
+      problems.push(...validateWritten(spec));
       break;
   }
   return problems;

@@ -1,7 +1,7 @@
 import { renderVenn } from "@/features/content/diagrams/venn";
 import { canonicalAnswer } from "@/features/marking/check";
 import type { BoxResult } from "@/features/marking/mark";
-import type { AnswerInput, AnswerSpec, VennLayout } from "@/features/marking/types";
+import type { AnswerInput, AnswerSpec, VennLayout, WrittenSpec } from "@/features/marking/types";
 import type { KeyedQuestion } from "@/features/worksheets/marking";
 import type { Attempt, BoxShape, WorksheetQuestion } from "@/features/worksheets/types";
 import { regionLabel } from "@/features/worksheets/venn-regions";
@@ -42,6 +42,41 @@ function VennAnswer({ value, shape, regions, title }: { value: Record<string, st
   );
 }
 
+/** A written answer: what the student wrote, then each mark-scheme point and how it was decided. */
+function WrittenOutcome({ spec, given, result }: { spec: WrittenSpec; given: AnswerInput | undefined; result: BoxResult | undefined }) {
+  const text = typeof given === "string" ? given.trim() : "";
+  return (
+    <div className="space-y-3">
+      {text ? <p className="whitespace-pre-wrap rounded-lg bg-ink-950/60 p-3 text-sm">{text}</p> : <span className="text-sm text-muted">(blank)</span>}
+      <ul className="space-y-1.5 text-sm" data-testid="written-points">
+        {spec.points.map((point) => {
+          const outcome = result?.points?.[point.id];
+          const met = outcome?.met === true;
+          return (
+            <li key={point.id} className="flex gap-2" data-testid="written-point" data-met={met ? "true" : "false"}>
+              <span className={met ? "text-emerald-400" : outcome?.by === "unchecked" ? "text-amber-300" : "text-red-400"} aria-hidden>
+                {met ? "✓" : outcome?.by === "unchecked" ? "?" : "✗"}
+              </span>
+              <span>
+                <span className={met ? "" : "text-muted"}>{point.text}</span>
+                {met && outcome?.quote ? <span className="text-muted"> — you wrote “{outcome.quote}”</span> : null}
+                {outcome?.by === "ai" ? <span className="ml-2 text-xs text-accent">checked by AI</span> : null}
+                {outcome?.by === "unchecked" ? <span className="ml-2 text-xs text-amber-300">couldn&apos;t be checked</span> : null}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      {result?.correct !== true ? (
+        <details className="text-sm">
+          <summary className="cursor-pointer text-muted">Model answer</summary>
+          <p className="mt-2 whitespace-pre-wrap">{spec.modelAnswer}</p>
+        </details>
+      ) : null}
+    </div>
+  );
+}
+
 function BoxOutcome({
   label,
   shape,
@@ -64,10 +99,12 @@ function BoxOutcome({
           {correct ? "✓" : "✗"}
         </span>
         {label ? <MathText content={label} className="inline text-muted" /> : null}
-        {shape.type !== "venn" ? <AnswerText value={given} shape={shape} /> : null}
+        {shape.type !== "venn" && spec.type !== "written" ? <AnswerText value={given} shape={shape} /> : null}
         {result?.followThrough ? <span className="text-xs text-accent">follow-through</span> : null}
       </div>
-      {shape.type === "venn" ? (
+      {spec.type === "written" ? (
+        <WrittenOutcome spec={spec} given={given} result={result} />
+      ) : shape.type === "venn" ? (
         <div className="grid gap-4 md:grid-cols-2">
           <VennAnswer title="Your diagram" value={(given as Record<string, string>) ?? {}} shape={shape} regions={result?.regions} />
           {!correct ? <VennAnswer title="Correct diagram" value={expected as Record<string, string>} shape={shape} /> : null}

@@ -5,7 +5,7 @@ import {
   type FollowThrough,
   type QuestionContext
 } from "@/features/marking/follow-through";
-import type { AnswerInput, AnswerSpec, WrongReason } from "@/features/marking/types";
+import type { AnswerInput, AnswerSpec, PointStatus, WrongReason } from "@/features/marking/types";
 
 /** A known wrong answer and what to tell a student who gives it. */
 export type CommonError = {
@@ -35,11 +35,14 @@ export type AnswerBox = {
  *          first `partial` step whose minimum is met (e.g. B2 for 5–7 of 8).
  * - count: every box correct earns `marks`, otherwise the first `partial` step
  *          whose minimum number of correct boxes is met ("B1 for 2 of 3 parts correct").
+ * - points: a written box; 1 mark per mark-scheme point met, up to `marks`
+ *          (Pearson's "any 2 from": a part worth 2 with 4 points).
  */
 export type MarkRule =
   | { kind: "all"; marks: number }
   | { kind: "regions"; box: string; marks: number; partial: Array<{ minCorrect: number; marks: number }> }
   | { kind: "count"; marks: number; partial: Array<{ minCorrect: number; marks: number }> }
+  | { kind: "points"; box: string; marks: number }
   | { kind: "each"; marks: Record<string, number> }
   | { kind: "final"; final: string | string[]; marks: number; method?: Array<{ box: string; marks: number }> };
 
@@ -55,11 +58,26 @@ export type BoxResult = {
   reason?: WrongReason;
   /** Per-region results for Venn boxes. */
   regions?: Record<string, boolean>;
+  /** Per-point results for written boxes. */
+  points?: Record<string, PointResult>;
   /** Marked correct by follow-through from an earlier answer. */
   followThrough?: true;
   /** Specific feedback for this box, if any. */
   feedback?: string;
 };
+
+/**
+ * How a written answer's point was decided: by the rules, by a second opinion
+ * (AI, quoting the student's words), or not at all (no second opinion was
+ * available, so it scored 0).
+ */
+export type PointResult = { met: boolean; by: "rules" | "ai" | "unchecked"; quote?: string };
+
+/** Second opinions on unsure points: "<partId>/<boxId>" → point id → verdict. */
+export type PointJudgements = Record<string, Record<string, { met: boolean; quote?: string }>>;
+
+export const UNCHECKED_FEEDBACK =
+  "Some points in this answer couldn't be checked automatically, so they scored 0. Try the worksheet again later.";
 
 export type PartResult = {
   partId: string;
@@ -139,6 +157,13 @@ export function validatePart(part: MarkablePart): string[] {
       }
       previous = step;
     }
+  } else if (rule.kind === "points") {
+    if (!positive(rule.marks)) errors.push(`part ${part.id}: marks must be a positive whole number`);
+    const box = part.boxes.find((b) => b.id === rule.box);
+    if (!box) errors.push(`part ${part.id}: points box ${rule.box} doesn't exist`);
+    else if (box.answer.type !== "written") errors.push(`part ${part.id}: points box ${rule.box} isn't a written answer`);
+    else if (rule.marks > box.answer.points.length) errors.push(`part ${part.id}: ${rule.marks} marks but only ${box.answer.points.length} points`);
+    if (part.boxes.length !== 1) errors.push(`part ${part.id}: a points part has exactly one box`);
   } else if (rule.kind === "each") {
     for (const id of ids) if (!(id in rule.marks)) errors.push(`part ${part.id}: box ${id} has no marks`);
     for (const [id, m] of Object.entries(rule.marks)) {
@@ -165,8 +190,35 @@ export function validatePart(part: MarkablePart): string[] {
   return errors;
 }
 
-function markBox(box: AnswerBox, input: AnswerInput | undefined, ctx?: QuestionContext): BoxResult {
+function markWrittenBox(
+  box: AnswerBox,
+  statuses: Record<string, PointStatus>,
+  empty: boolean,
+  judgement: Record<string, { met: boolean; quote?: string }> = {}
+): BoxResult {
+  const points: Record<string, PointResult> = {};
+  for (const [id, status] of Object.entries(statuses)) {
+    if (status !== "unsure") points[id] = { met: status === "met", by: "rules" };
+    else if (judgement[id]) points[id] = { met: judgement[id].met, by: "ai", ...(judgement[id].quote ? { quote: judgement[id].quote } : {}) };
+    else points[id] = { met: false, by: "unchecked" };
+  }
+  const correct = Object.values(points).every((p) => p.met);
+  if (correct) return { boxId: box.id, correct: true, points };
+  if (empty) return { boxId: box.id, correct: false, reason: "empty", feedback: REASON_FEEDBACK.empty ?? undefined, points };
+  const unchecked = Object.values(points).some((p) => p.by === "unchecked");
+  return { boxId: box.id, correct: false, reason: "wrong", ...(unchecked ? { feedback: UNCHECKED_FEEDBACK } : {}), points };
+}
+
+function markBox(
+  box: AnswerBox,
+  input: AnswerInput | undefined,
+  ctx?: QuestionContext,
+  judgement?: Record<string, { met: boolean; quote?: string }>
+): BoxResult {
   const result = checkAnswer(box.answer, input ?? "");
+  if (box.answer.type === "written" && result.points) {
+    return markWrittenBox(box, result.points, !result.correct && result.reason === "empty", judgement);
+  }
   const regions = result.regions ? { regions: result.regions } : {};
   if (result.correct) return { boxId: box.id, correct: true, ...regions };
 
@@ -194,9 +246,10 @@ function markBox(box: AnswerBox, input: AnswerInput | undefined, ctx?: QuestionC
 export function markPart(
   part: MarkablePart,
   responses: Record<string, AnswerInput | undefined>,
-  ctx?: QuestionContext
+  ctx?: QuestionContext,
+  judgements: PointJudgements = {}
 ): PartResult {
-  const boxes = part.boxes.map((box) => markBox(box, responses[box.id], ctx));
+  const boxes = part.boxes.map((box) => markBox(box, responses[box.id], ctx, judgements[`${part.id}/${box.id}`]));
   const correct = (id: string) => boxes.find((b) => b.boxId === id)?.correct === true;
   const rule = part.rule;
   const available = marksAvailable(rule);
@@ -211,6 +264,16 @@ export function markPart(
   } else if (rule.kind === "count") {
     const right = boxes.filter((b) => b.correct).length;
     awarded = right === boxes.length ? rule.marks : (rule.partial.find((step) => right >= step.minCorrect)?.marks ?? 0);
+  } else if (rule.kind === "points") {
+    const box = boxes.find((b) => b.boxId === rule.box);
+    const met = Object.values(box?.points ?? {}).filter((p) => p.met).length;
+    awarded = Math.min(met, rule.marks);
+    // "any 2 from 4": full marks is a correct answer even if some points weren't made
+    if (box && awarded === rule.marks && !box.correct) {
+      box.correct = true;
+      delete box.reason;
+      delete box.feedback;
+    }
   } else if (rule.kind === "each") {
     awarded = Object.entries(rule.marks).reduce((sum, [id, m]) => sum + (correct(id) ? m : 0), 0);
   } else if (finalBoxes(rule).every(correct)) {
@@ -225,14 +288,15 @@ export function markPart(
 /** Responses are keyed by "<partId>/<boxId>". */
 export function markQuestion(
   parts: MarkablePart[],
-  responses: Record<string, AnswerInput | undefined>
+  responses: Record<string, AnswerInput | undefined>,
+  judgements: PointJudgements = {}
 ): QuestionResult {
   const ctx: QuestionContext = { specs: new Map(), responses };
   for (const part of parts) for (const box of part.boxes) ctx.specs.set(`${part.id}/${box.id}`, box.answer);
   const results = parts.map((part) => {
     const own: Record<string, AnswerInput | undefined> = {};
     for (const box of part.boxes) own[box.id] = responses[`${part.id}/${box.id}`];
-    return markPart(part, own, ctx);
+    return markPart(part, own, ctx, judgements);
   });
   return {
     awarded: results.reduce((a, r) => a + r.awarded, 0),

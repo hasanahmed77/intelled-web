@@ -1,7 +1,8 @@
 import { z } from "zod";
-import { markQuestion } from "@/features/marking/mark";
+import { pointStatuses } from "@/features/marking/answers/written";
+import { markQuestion, type PointJudgements } from "@/features/marking/mark";
 import type { AnswerInput } from "@/features/marking/types";
-import { MAX_INPUT_CHARACTERS } from "@/features/worksheets/limits";
+import { MAX_INPUT_CHARACTERS, MAX_WRITTEN_CHARACTERS } from "@/features/worksheets/limits";
 import type { AnswerKey, AttemptResult, WorksheetResponses } from "@/features/worksheets/types";
 
 /**
@@ -12,7 +13,8 @@ import type { AnswerKey, AttemptResult, WorksheetResponses } from "@/features/wo
 
 const MAX_INPUTS_PER_QUESTION = 120;
 
-const text = z.string().max(MAX_INPUT_CHARACTERS);
+// the longest any box may be; overLongAnswer holds the other boxes to the shorter limit
+const text = z.string().max(MAX_WRITTEN_CHARACTERS);
 const input: z.ZodType<AnswerInput> = z.union([
   text,
   z.array(text).max(12),
@@ -44,15 +46,58 @@ function responsesFor(question: KeyedQuestion, responses: WorksheetResponses): R
   return out;
 }
 
+/** True if a box other than a written answer is longer than MAX_INPUT_CHARACTERS. */
+export function overLongAnswer(questions: KeyedQuestion[], responses: WorksheetResponses): boolean {
+  const tooLong = (input: AnswerInput): boolean =>
+    typeof input === "string" ? input.length > MAX_INPUT_CHARACTERS : Object.values(input).some((v) => tooLong(v as AnswerInput));
+  return questions.some((question) => {
+    const own = responsesFor(question, responses);
+    return question.key.parts.some((part) =>
+      part.boxes.some((box) => {
+        const input = own[`${part.id}/${box.id}`];
+        return box.answer.type !== "written" && input !== undefined && tooLong(input);
+      })
+    );
+  });
+}
+
+/** A written box whose rules left some points unsure, for a second opinion. */
+export type UnsureWrittenBox = {
+  questionId: string;
+  boxKey: string;
+  answer: string;
+  points: Extract<KeyedQuestion["key"]["parts"][number]["boxes"][number]["answer"], { type: "written" }>["points"];
+};
+
+/** Every written box in the submission with points the rules couldn't decide. */
+export function unsureWrittenBoxes(questions: KeyedQuestion[], responses: WorksheetResponses): UnsureWrittenBox[] {
+  const out: UnsureWrittenBox[] = [];
+  for (const question of questions) {
+    const own = responsesFor(question, responses);
+    for (const part of question.key.parts) {
+      for (const box of part.boxes) {
+        const boxKey = `${part.id}/${box.id}`;
+        const answer = own[boxKey];
+        if (box.answer.type !== "written" || typeof answer !== "string") continue;
+        const statuses = pointStatuses(box.answer, answer);
+        const points = box.answer.points.filter((p) => statuses[p.id] === "unsure");
+        if (points.length > 0) out.push({ questionId: question.id, boxKey, answer, points });
+      }
+    }
+  }
+  return out;
+}
+
 export function markWorksheet(
   questions: KeyedQuestion[],
-  responses: WorksheetResponses
+  responses: WorksheetResponses,
+  judgements: Record<string, PointJudgements> = {}
 ): { result: AttemptResult; responses: WorksheetResponses; awarded: number; available: number } {
   const kept: WorksheetResponses = {};
   const results = questions.map((question) => {
     const own = responsesFor(question, responses);
     kept[question.id] = own;
-    return { questionId: question.id, ...markQuestion(question.key.parts, own) };
+    return { questionId: question.id, ...markQuestion(question.key.parts, own, judgements[question.id]) };
   });
   return {
     result: { questions: results },

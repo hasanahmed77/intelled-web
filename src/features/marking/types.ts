@@ -147,7 +147,33 @@ export type VennSpec = {
   regions: Record<string, VennRegionSpec>;
 };
 
+/**
+ * One mark-scheme point of a written answer. `accept` and `reject` are
+ * phrasings: lists of concepts that must all appear in one sentence; a concept
+ * is alternatives separated by "|" (see answers/written.ts).
+ */
+export type WrittenPoint = {
+  id: string;
+  /** The mark-scheme point, shown to the student when they miss it. */
+  text: string;
+  accept: string[][];
+  /** Phrasings that cancel the point (a wrong idea stated alongside the right one). */
+  reject?: string[][];
+};
+
+/** An "explain/describe" answer in sentences, marked point by point (M-12). */
+export type WrittenSpec = {
+  type: "written";
+  points: WrittenPoint[];
+  /** An answer that meets every point by the rules alone; shown as the model answer. */
+  modelAnswer: string;
+};
+
+/** What the rules decided about one point; "unsure" points may get a second opinion. */
+export type PointStatus = "met" | "not-met" | "unsure";
+
 export type AnswerSpec =
+  | WrittenSpec
   | NumberSpec
   | ExactSpec
   | ExpressionSpec
@@ -182,8 +208,8 @@ export type WrongReason =
 export type RegionResults = Record<string, boolean>;
 
 export type CheckResult =
-  | { correct: true; regions?: RegionResults }
-  | { correct: false; reason: WrongReason; regions?: RegionResults };
+  | { correct: true; regions?: RegionResults; points?: Record<string, PointStatus> }
+  | { correct: false; reason: WrongReason; regions?: RegionResults; points?: Record<string, PointStatus> };
 
 export const CORRECT: CheckResult = { correct: true };
 export const wrong = (reason: WrongReason): CheckResult => ({ correct: false, reason });

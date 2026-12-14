@@ -14,9 +14,11 @@ import {
   fetchWorksheet,
   insertAttempt
 } from "@/features/worksheets/data";
-import { markWorksheet, responsesSchema } from "@/features/worksheets/marking";
+import { markWorksheet, overLongAnswer, responsesSchema, unsureWrittenBoxes } from "@/features/worksheets/marking";
+import { questionText } from "@/features/worksheets/question-text";
 import { attemptPath, worksheetPath } from "@/features/worksheets/paths";
 import { guidedPathBadges, type PathAttempt, type PathWorksheet } from "@/features/worksheets/progression";
+import { judgeWrittenAnswers } from "@/features/written-marking/server";
 import { assertRateLimit } from "@/shared/lib/rate-limit";
 
 /** Returned only when the attempt wasn't stored; on success the action redirects to the results. */
@@ -61,7 +63,18 @@ export async function submitWorksheetAction(worksheetId: string, rawResponses: u
     fetchQuestionHashes(questionIds),
     readBefore(user.id, worksheet)
   ]);
-  const marked = markWorksheet(keys, parsed.data);
+  if (overLongAnswer(keys, parsed.data)) {
+    return { ok: false, error: "Some answers couldn't be read. Shorten very long answers and try again." };
+  }
+
+  // written answers: the rules decide what they can; unsure points get a second opinion (M-12)
+  const contentById = new Map(worksheet.questions.map((q) => [q.id, q.content]));
+  const unsure = unsureWrittenBoxes(keys, parsed.data).map((box) => ({
+    ...box,
+    question: questionText(contentById.get(box.questionId), box.boxKey.split("/")[0])
+  }));
+  const judgements = await judgeWrittenAnswers(user.id, unsure);
+  const marked = markWorksheet(keys, parsed.data, judgements);
 
   // XP, streak, set badges, challenges and stats are applied by database triggers on insert
   const attemptId = await insertAttempt({

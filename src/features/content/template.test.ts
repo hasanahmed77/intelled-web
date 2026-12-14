@@ -83,6 +83,31 @@ describe("checkQuestion", () => {
     expect(checkQuestion(validContent())).toEqual([]);
   });
 
+  it("accepts a written answer marked by points, and rejects one whose model answer misses a point", () => {
+    const written = (modelAnswer: string) =>
+      validContent({
+        stem: "Explain why a heated gas's pressure rises.",
+        boxes: [
+          {
+            id: "v",
+            answer: {
+              type: "written",
+              points: [
+                { id: "faster", text: "particles move faster", accept: [["particle*", "faster"]] },
+                { id: "pressure", text: "pressure increases", accept: [["pressure", "increase*"]] }
+              ],
+              modelAnswer
+            }
+          }
+        ],
+        rule: { kind: "points", box: "v", marks: 2 },
+        markScheme: ["B1 particles move faster", "B1 pressure increases"],
+        explanation: "Faster particles hit the walls more often, so the pressure increases."
+      });
+    expect(checkQuestion(written("The particles move faster. So the pressure increases."))).toEqual([]);
+    expect(checkQuestion(written("The particles move faster.")).join()).toMatch(/doesn't meet point pressure/);
+  });
+
   it("rejects display LaTeX and bad ids", () => {
     expect(checkQuestion(validContent({ stem: "\\[3 + 4\\]" })).join()).toMatch(/inline LaTeX/);
     expect(checkQuestion(validContent({ stem: "Line one<br/>line two" })).join()).toMatch(/no HTML/);

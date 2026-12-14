@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { markWorksheet, responsesSchema, type KeyedQuestion } from "@/features/worksheets/marking";
+import { MAX_WRITTEN_CHARACTERS } from "@/features/worksheets/limits";
+import { markWorksheet, overLongAnswer, responsesSchema, unsureWrittenBoxes, type KeyedQuestion } from "@/features/worksheets/marking";
+import { questionText } from "@/features/worksheets/question-text";
 
 const questions: KeyedQuestion[] = [
   {
@@ -69,8 +71,77 @@ describe("responsesSchema", () => {
 
   it("rejects bad keys, huge answers and wrong types", () => {
     expect(responsesSchema.safeParse({ q: { "not a key": "1" } }).success).toBe(false);
-    expect(responsesSchema.safeParse({ q: { "a/x": "1".repeat(301) } }).success).toBe(false);
+    expect(responsesSchema.safeParse({ q: { "a/x": "1".repeat(MAX_WRITTEN_CHARACTERS + 1) } }).success).toBe(false);
     expect(responsesSchema.safeParse({ q: { "a/x": 5 } }).success).toBe(false);
     expect(responsesSchema.safeParse("nope").success).toBe(false);
+  });
+});
+
+describe("written answers in a worksheet", () => {
+  const written = {
+    id: "w-q03",
+    key: {
+      parts: [
+        {
+          id: "a",
+          rule: { kind: "points", box: "x", marks: 2 },
+          boxes: [
+            {
+              id: "x",
+              answer: {
+                type: "written",
+                points: [
+                  { id: "faster", text: "particles move faster", accept: [["particle*", "faster"]] },
+                  { id: "pressure", text: "pressure increases", accept: [["pressure", "increase*"]] }
+                ],
+                modelAnswer: "The particles move faster. The pressure increases."
+              }
+            }
+          ],
+          markScheme: ["B1 faster", "B1 pressure"],
+          explanation: "Faster particles, more pressure."
+        }
+      ]
+    }
+  } as unknown as KeyedQuestion;
+
+  it("lists only the boxes with unsure points, and only those points", () => {
+    expect(unsureWrittenBoxes([...questions, written], { "w-q03": { "a/x": "The particles move faster. This changes the pressure." } })).toEqual([
+      {
+        questionId: "w-q03",
+        boxKey: "a/x",
+        answer: "The particles move faster. This changes the pressure.",
+        points: [written.key.parts[0].boxes[0].answer.type === "written" ? written.key.parts[0].boxes[0].answer.points[1] : null]
+      }
+    ]);
+    expect(unsureWrittenBoxes([written], { "w-q03": { "a/x": "The particles move faster. The pressure increases." } })).toEqual([]);
+    expect(unsureWrittenBoxes([written], {})).toEqual([]);
+  });
+
+  it("marks with the second opinions it is given", () => {
+    const responses = { "w-q03": { "a/x": "The particles move faster. This changes the pressure." } };
+    expect(markWorksheet([written], responses).awarded).toBe(1);
+    expect(markWorksheet([written], responses, { "w-q03": { "a/x": { pressure: { met: true, quote: "changes the pressure" } } } }).awarded).toBe(2);
+  });
+
+  it("holds boxes other than written answers to the shorter limit", () => {
+    expect(overLongAnswer([...questions, written], { "w-q03": { "a/x": "a".repeat(MAX_WRITTEN_CHARACTERS) } })).toBe(false);
+    expect(overLongAnswer(questions, { "w-q01": { "a/n": "1".repeat(301) } })).toBe(true);
+    expect(overLongAnswer(questions, { "w-q01": { "a/members": ["1", "2".repeat(301)] } })).toBe(true);
+    expect(overLongAnswer(questions, { "w-q01": { "a/n": "1".repeat(300), "zz/ignored": "1".repeat(400) } })).toBe(false);
+  });
+
+  it("accepts written answers up to the written limit", () => {
+    expect(responsesSchema.safeParse({ q: { "a/x": "a".repeat(MAX_WRITTEN_CHARACTERS) } }).success).toBe(true);
+    expect(responsesSchema.safeParse({ q: { "a/x": "a".repeat(MAX_WRITTEN_CHARACTERS + 1) } }).success).toBe(false);
+  });
+});
+
+describe("questionText", () => {
+  const content = { stem: "A gas is heated.", parts: [{ id: "a", label: "(a)", stem: "Explain why the pressure rises.", marks: 2, boxes: [] }] };
+  it("joins the stem, the part and its marks", () => {
+    expect(questionText(content, "a")).toBe("A gas is heated.\n(a) Explain why the pressure rises.\n[2 marks]");
+    expect(questionText(content, "z")).toBe("A gas is heated.");
+    expect(questionText(undefined, "a")).toBe("");
   });
 });

@@ -4,7 +4,7 @@ import { createElement, useEffect, useRef, useState } from "react";
 import { renderVenn } from "@/features/content/diagrams/venn";
 import { SET_SYMBOLS } from "@/features/content/keypads";
 import type { AnswerInput, VennLayout } from "@/features/marking/types";
-import { MAX_INPUT_CHARACTERS } from "@/features/worksheets/limits";
+import { MAX_INPUT_CHARACTERS, MAX_WRITTEN_CHARACTERS } from "@/features/worksheets/limits";
 import type { BoxShape } from "@/features/worksheets/types";
 import { regionLabel } from "@/features/worksheets/venn-regions";
 import { Diagram } from "@/shared/ui/question-text";
@@ -32,6 +32,30 @@ function TextBox({ id, value, onChange, disabled, placeholder, mono }: InputProp
       spellCheck={false}
       onChange={(e) => onChange(e.target.value)}
     />
+  );
+}
+
+/** A written ("explain") answer in sentences. */
+function WrittenBox({ id, value, onChange, disabled }: InputProps<string>) {
+  const length = value?.length ?? 0;
+  return (
+    <div className="space-y-1">
+      <textarea
+        id={id}
+        className="input min-h-32 leading-relaxed"
+        rows={5}
+        value={value ?? ""}
+        maxLength={MAX_WRITTEN_CHARACTERS}
+        placeholder="Write your answer in full sentences."
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      {length > MAX_WRITTEN_CHARACTERS * 0.8 ? (
+        <p className="text-right text-xs text-muted">
+          {length}/{MAX_WRITTEN_CHARACTERS}
+        </p>
+      ) : null}
+    </div>
   );
 }
 
@@ -236,6 +260,8 @@ export function AnswerBoxInput({
       return <MatrixBox {...common} value={value as string[][] | undefined} rows={shape.rows} columns={shape.columns} />;
     case "venn":
       return <VennBox {...common} value={value as Record<string, string> | undefined} shape={shape} />;
+    case "written":
+      return <WrittenBox {...common} value={value as string | undefined} />;
     default:
       return <TextBox {...common} value={value as string | undefined} placeholder={PLACEHOLDER[shape.type]} mono />;
   }

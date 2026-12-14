@@ -129,3 +129,20 @@ describe("attempts", () => {
     otherId = "";
   });
 });
+
+describe("written marking cache (M-12)", () => {
+  it("only the server can read or write second-opinion verdicts", async () => {
+    const admin = serviceClient();
+    const { error } = await admin.from("written_marking_cache").upsert({ key: "k1", met: true, quote: "q", model: "m" });
+    expect(error).toBeNull();
+    expect((await admin.from("written_marking_cache").select("key, met").eq("key", "k1")).data).toEqual([{ key: "k1", met: true }]);
+
+    for (const client of [anonClient(), student]) {
+      const read = await client.from("written_marking_cache").select("key");
+      expect(read.error?.message ?? "").toMatch(/permission denied/);
+      const write = await client.from("written_marking_cache").insert({ key: "k2", met: true, model: "m" });
+      expect(write.error?.message ?? "").toMatch(/permission denied/);
+    }
+    await admin.from("written_marking_cache").delete().eq("key", "k1");
+  });
+});

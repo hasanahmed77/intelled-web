@@ -101,6 +101,8 @@ XP and 9 levels, badges, weekly challenges, daily streaks (time zone from `NEXT_
 | `ADMIN_EMAILS` | For admin | Comma-separated emails allowed into `/admin` |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Production | Cloudflare Turnstile site key. When set, the captcha is required on sign-in, sign-up and password reset |
 | `NEXT_PUBLIC_ENABLE_TURNSTILE` | No | `false` switches the captcha off even when a site key is set |
+| `OPENAI_API_KEY` | No | Turns on second opinions for written ("explain") answers (M-12), with `OPENAI_MARKING_MODEL`. Without both, written answers are marked by the rules alone |
+| `OPENAI_MARKING_MODEL` | No | The OpenAI model used for those second opinions |
 | `NEXT_PUBLIC_APP_TIME_ZONE` | No | Time zone for streak days (default `UTC`) |
 | `ENABLE_MANUAL_BILLING` | No | `true` to enable bKash manual payments |
 | `NEXT_PUBLIC_BKASH_PAYMENT_NUMBER` | With manual billing | bKash number shown to users |

@@ -17,6 +17,7 @@ import { buildTopicWorksheets, type Worksheet } from "@/features/content/workshe
 export type BoxShape =
   | { type: "number" | "exact" | "expression" | "equation" | "inequality" | "set" | "irrational" }
   | { type: "text"; palette?: "sets" }
+  | { type: "written" }
   | { type: "tuple"; length: number }
   | { type: "matrix"; rows: number; columns: number }
   | { type: "venn"; sets: string[]; layout: string; regions: string[]; entry: "elements" | "counts" };

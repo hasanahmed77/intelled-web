@@ -10,7 +10,7 @@ export type GapReport = { topics: TopicGaps[]; answerTypeCounts: Record<string, 
 
 /** Answer types the marking engine has (src/features/marking/types.ts). */
 export const KNOWN_ANSWER_TYPES = [
-  "number", "exact", "expression", "equation", "inequality", "set", "tuple", "matrix", "text", "irrational", "venn"
+  "number", "exact", "expression", "equation", "inequality", "set", "tuple", "matrix", "text", "irrational", "venn", "written"
 ];
 
 /** The section under a "## <title>" heading, up to the next "## ". */

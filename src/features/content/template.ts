@@ -61,6 +61,7 @@ const ruleSchema: z.ZodType<MarkRule> = z.discriminatedUnion("kind", [
     marks: z.number(),
     partial: z.array(z.object({ minCorrect: z.number(), marks: z.number() }))
   }),
+  z.object({ kind: z.literal("points"), box: z.string(), marks: z.number() }),
   z.object({ kind: z.literal("each"), marks: z.record(z.number()) }),
   z.object({
     kind: z.literal("final"),

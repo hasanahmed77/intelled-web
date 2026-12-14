@@ -25,10 +25,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - name: No AI in the app
+      - name: AI only in written-answer marking
         run: |
-          if grep -rniE "openai|anthropic|@ai-sdk" src; then
-            echo "::error::AI/LLM code found in src/. The app must not call AI at runtime."
+          if grep -rniE "openai|anthropic|@ai-sdk" src --exclude-dir=written-marking; then
+            echo "::error::AI/LLM code found outside src/features/written-marking/. AI is only for marking written answers (M-12)."
             exit 1
           fi
       - run: npm run lint
