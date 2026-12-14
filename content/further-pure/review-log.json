@@ -558,5 +558,61 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern, rendered the diagrams, and hand-checked answers. P1 and P2 share content/further-pure/lib/graphs.ts. GR4. Checked each given equation rearranges to f(x) = line (cubic, ln(x^n) via the power law, n e^{x/2}), the line marks in any equivalent form (and rejects -1/(2x)), roots by bisection with +-0.1 tolerance, and the printed curve renders. Fixed in review: line answer written with whole-number coefficients; more variety at hard.",
     "reviewer": "claude",
     "at": "2026-12-14T04:03:47.804Z"
+  },
+  {
+    "templateId": "fp1-differentiation-and-integration-terms",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3+ samples per difficulty (seeds 10, 11, 20, plus 1-6 for chain rule) and hand-checked every answer. P1 and P2 share content/further-pure/lib/calculus.ts. DI1. Checked derivatives and integrals of negative, half and whole powers (shown as roots and fractions), sin/cos/e^{ax} (cos sign error fires), + c required, and exact definite integrals with e and pi (Simpson agrees).",
+    "reviewer": "claude",
+    "at": "2026-12-14T04:27:39.172Z"
+  },
+  {
+    "templateId": "fp1-differentiation-and-integration-rules",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3+ samples per difficulty (seeds 10, 11, 20, plus 1-6 for chain rule) and hand-checked every answer. P1 and P2 share content/further-pure/lib/calculus.ts. DI2. Checked the chain rule on (ax+b)^n and e^{ax+b} with exact gradients, product (px+q)e^{ax} and quotient e^{ax}/x^k in the given forms, e^{ax}cos/sin bx and x sqrt(ax+b) constants. Fixed in review: e^{} display when the exponent is 1; exponential gradients kept small.",
+    "reviewer": "claude",
+    "at": "2026-12-14T04:27:40.172Z"
+  },
+  {
+    "templateId": "fp1-differentiation-and-integration-second-derivative",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3+ samples per difficulty (seeds 10, 11, 20, plus 1-6 for chain rule) and hand-checked every answer. P1 and P2 share content/further-pure/lib/calculus.ts. DI3. Checked y', y'' and N = -k^2 for p e^{kx} + q e^{-kx}, M = -2a, N = a^2 for (px+q)e^{ax}, and M = -2a, N = a^2 + b^2 for e^{ax} trig bx.",
+    "reviewer": "claude",
+    "at": "2026-12-14T04:27:41.172Z"
+  },
+  {
+    "templateId": "fp1-differentiation-and-integration-find-f",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3+ samples per difficulty (seeds 10, 11, 20, plus 1-6 for chain rule) and hand-checked every answer. P1 and P2 share content/further-pure/lib/calculus.ts. DI4. Checked integration of f' (quadratic, negative powers, trig/exp), the constant from the point, and the missing-constant error.",
+    "reviewer": "claude",
+    "at": "2026-12-14T04:27:42.172Z"
+  },
+  {
+    "templateId": "fp2-differentiation-and-integration-terms",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3+ samples per difficulty (seeds 10, 11, 20, plus 1-6 for chain rule) and hand-checked every answer. P1 and P2 share content/further-pure/lib/calculus.ts. DI1. Checked derivatives and integrals of negative, half and whole powers (shown as roots and fractions), sin/cos/e^{ax} (cos sign error fires), + c required, and exact definite integrals with e and pi (Simpson agrees).",
+    "reviewer": "claude",
+    "at": "2026-12-14T04:27:43.172Z"
+  },
+  {
+    "templateId": "fp2-differentiation-and-integration-rules",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3+ samples per difficulty (seeds 10, 11, 20, plus 1-6 for chain rule) and hand-checked every answer. P1 and P2 share content/further-pure/lib/calculus.ts. DI2. Checked the chain rule on (ax+b)^n and e^{ax+b} with exact gradients, product (px+q)e^{ax} and quotient e^{ax}/x^k in the given forms, e^{ax}cos/sin bx and x sqrt(ax+b) constants. Fixed in review: e^{} display when the exponent is 1; exponential gradients kept small.",
+    "reviewer": "claude",
+    "at": "2026-12-14T04:27:44.172Z"
+  },
+  {
+    "templateId": "fp2-differentiation-and-integration-second-derivative",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3+ samples per difficulty (seeds 10, 11, 20, plus 1-6 for chain rule) and hand-checked every answer. P1 and P2 share content/further-pure/lib/calculus.ts. DI3. Checked y', y'' and N = -k^2 for p e^{kx} + q e^{-kx}, M = -2a, N = a^2 for (px+q)e^{ax}, and M = -2a, N = a^2 + b^2 for e^{ax} trig bx.",
+    "reviewer": "claude",
+    "at": "2026-12-14T04:27:45.172Z"
+  },
+  {
+    "templateId": "fp2-differentiation-and-integration-find-f",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3+ samples per difficulty (seeds 10, 11, 20, plus 1-6 for chain rule) and hand-checked every answer. P1 and P2 share content/further-pure/lib/calculus.ts. DI4. Checked integration of f' (quadratic, negative powers, trig/exp), the constant from the point, and the missing-constant error.",
+    "reviewer": "claude",
+    "at": "2026-12-14T04:27:46.172Z"
   }
 ]
