@@ -516,5 +516,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern, rendered the diagrams, and hand-checked vertices. P1 and P2 share content/further-pure/lib/linear-programming.ts. LP3. Checked the vertices by solving each pair of boundary lines (integer, one fractional, two fractional), P at each vertex, unique greatest and least values, and the negative-coefficient case; diagrams render with labelled lines. Fixed in review: parameter picking rebuilt from vertices and directions so every seed gives a usable triangle.",
     "reviewer": "claude",
     "at": "2026-12-14T03:30:57.037Z"
+  },
+  {
+    "templateId": "fp1-graphs-asymptotes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern, rendered the diagrams, and hand-checked answers. P1 and P2 share content/further-pure/lib/graphs.ts. GR1 (sketch needs M-9). Checked asymptotes x = -d/c and y = a/c + k, both intercepts (with the + k folded into the numerator), and the hard case recovering a, b, d from the asymptotes and y-intercept. Fixed in review: wording too close to a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-14T04:03:42.804Z"
+  },
+  {
+    "templateId": "fp1-graphs-table-of-values",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern, rendered the diagrams, and hand-checked answers. P1 and P2 share content/further-pure/lib/graphs.ts. GR3 (drawing the curve needs M-9). Checked missing values for cubics (exact), a e^{bx} + c and a ln x + bx + c (2 dp) by hand; table renders with blanks. Fixed in review: e^{-1x} and e^{-0.5x} display.",
+    "reviewer": "claude",
+    "at": "2026-12-14T04:03:43.804Z"
+  },
+  {
+    "templateId": "fp1-graphs-line-for-roots",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern, rendered the diagrams, and hand-checked answers. P1 and P2 share content/further-pure/lib/graphs.ts. GR4. Checked each given equation rearranges to f(x) = line (cubic, ln(x^n) via the power law, n e^{x/2}), the line marks in any equivalent form (and rejects -1/(2x)), roots by bisection with +-0.1 tolerance, and the printed curve renders. Fixed in review: line answer written with whole-number coefficients; more variety at hard.",
+    "reviewer": "claude",
+    "at": "2026-12-14T04:03:44.804Z"
+  },
+  {
+    "templateId": "fp2-graphs-asymptotes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern, rendered the diagrams, and hand-checked answers. P1 and P2 share content/further-pure/lib/graphs.ts. GR1 (sketch needs M-9). Checked asymptotes x = -d/c and y = a/c + k, both intercepts (with the + k folded into the numerator), and the hard case recovering a, b, d from the asymptotes and y-intercept. Fixed in review: wording too close to a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-14T04:03:45.804Z"
+  },
+  {
+    "templateId": "fp2-graphs-table-of-values",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern, rendered the diagrams, and hand-checked answers. P1 and P2 share content/further-pure/lib/graphs.ts. GR3 (drawing the curve needs M-9). Checked missing values for cubics (exact), a e^{bx} + c and a ln x + bx + c (2 dp) by hand; table renders with blanks. Fixed in review: e^{-1x} and e^{-0.5x} display.",
+    "reviewer": "claude",
+    "at": "2026-12-14T04:03:46.804Z"
+  },
+  {
+    "templateId": "fp2-graphs-line-for-roots",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) of each pattern, rendered the diagrams, and hand-checked answers. P1 and P2 share content/further-pure/lib/graphs.ts. GR4. Checked each given equation rearranges to f(x) = line (cubic, ln(x^n) via the power law, n e^{x/2}), the line marks in any equivalent form (and rejects -1/(2x)), roots by bisection with +-0.1 tolerance, and the printed curve renders. Fixed in review: line answer written with whole-number coefficients; more variety at hard.",
+    "reviewer": "claude",
+    "at": "2026-12-14T04:03:47.804Z"
   }
 ]
