@@ -712,5 +712,61 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/stationary.ts. SP4. Checked a from one turning point and the other turning point, a and b from two, and c from the point on the curve. Fixed in review: sign display in explanations.",
     "reviewer": "claude",
     "at": "2026-12-14T05:31:03.841Z"
+  },
+  {
+    "templateId": "fp1-tangents-and-normals-tangent",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/tangents.ts. TN1. Checked gradients and tangent lines for polynomials, sqrt(ax+b), k/(x+d) and (ax+b)^3 (integer-form answers marked with integer coefficients) and p e^{kx} + qx^2 at x = 1/k with exact e terms. Fixed in review: integer-form answers stored in integer form; wording too close to a past paper; -k/(x+d) display.",
+    "reviewer": "claude",
+    "at": "2026-12-14T06:03:12.264Z"
+  },
+  {
+    "templateId": "fp1-tangents-and-normals-normal",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/tangents.ts. TN2. As TN1 with gradient -1/m; the tangent's gradient and line fire feedback; integer form checked by hand (e.g. 8x + 10y - 33 = 0). Fixed in review: as TN1.",
+    "reviewer": "claude",
+    "at": "2026-12-14T06:03:13.264Z"
+  },
+  {
+    "templateId": "fp1-tangents-and-normals-meets-again",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/tangents.ts. TN3. Checked the second intersection: normal to a parabola (sum of roots), tangent to a cubic (double root), normal to k/x (product of roots); P itself fires feedback. Fixed in review: divide-by-zero in accept; wording; more variety at hard.",
+    "reviewer": "claude",
+    "at": "2026-12-14T06:03:14.264Z"
+  },
+  {
+    "templateId": "fp1-tangents-and-normals-conditions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/tangents.ts. TN4. Checked the point with a given gradient and its tangent, the parallel tangent's point on a cubic, and p, q from a normal given in integer form. Fixed in review: wording too close to a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-14T06:03:15.264Z"
+  },
+  {
+    "templateId": "fp2-tangents-and-normals-tangent",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/tangents.ts. TN1. Checked gradients and tangent lines for polynomials, sqrt(ax+b), k/(x+d) and (ax+b)^3 (integer-form answers marked with integer coefficients) and p e^{kx} + qx^2 at x = 1/k with exact e terms. Fixed in review: integer-form answers stored in integer form; wording too close to a past paper; -k/(x+d) display.",
+    "reviewer": "claude",
+    "at": "2026-12-14T06:03:16.264Z"
+  },
+  {
+    "templateId": "fp2-tangents-and-normals-normal",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/tangents.ts. TN2. As TN1 with gradient -1/m; the tangent's gradient and line fire feedback; integer form checked by hand (e.g. 8x + 10y - 33 = 0). Fixed in review: as TN1.",
+    "reviewer": "claude",
+    "at": "2026-12-14T06:03:17.264Z"
+  },
+  {
+    "templateId": "fp2-tangents-and-normals-meets-again",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/tangents.ts. TN3. Checked the second intersection: normal to a parabola (sum of roots), tangent to a cubic (double root), normal to k/x (product of roots); P itself fires feedback. Fixed in review: divide-by-zero in accept; wording; more variety at hard.",
+    "reviewer": "claude",
+    "at": "2026-12-14T06:03:18.264Z"
+  },
+  {
+    "templateId": "fp2-tangents-and-normals-conditions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/tangents.ts. TN4. Checked the point with a given gradient and its tangent, the parallel tangent's point on a cubic, and p, q from a normal given in integer form. Fixed in review: wording too close to a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-14T06:03:19.264Z"
   }
 ]
