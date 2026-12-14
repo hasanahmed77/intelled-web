@@ -656,5 +656,61 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20), rendered the figures, and hand-checked answers. P1 and P2 share content/further-pure/lib/applications.ts. CA3. Checked pi times the integral of y^2 for y^2 = kx(n - x), (ax^2 + c)^2 with the middle term (term-by-term squaring error fires), and h from a given volume (negative root rejected). Fixed in review: more variety.",
     "reviewer": "claude",
     "at": "2026-12-14T05:05:22.876Z"
+  },
+  {
+    "templateId": "fp1-stationary-points-classify",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/stationary.ts. SP1. Checked dy/dx, the turning points (whole, one fractional) with exact y-values, natures from the second derivative, and (ax + b)e^{kx}: x, y with e, nature from the sign of ak.",
+    "reviewer": "claude",
+    "at": "2026-12-14T05:30:56.841Z"
+  },
+  {
+    "templateId": "fp1-stationary-points-optimise",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/stationary.ts. SP2. Checked S in one variable, the minimising x and least S (px^2 + my^2), the greatest product in three forms (the P = 0 root fires feedback), and ax + k/sqrt(x) at x = m^2. Fixed in review: more variety.",
+    "reviewer": "claude",
+    "at": "2026-12-14T05:30:57.841Z"
+  },
+  {
+    "templateId": "fp1-stationary-points-shapes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/stationary.ts. SP3. Checked the pen (one and two pens) area and maximum, open and closed square-based boxes (x^3 = 2V or V) and open and closed cylinders with exact pi answers. Fixed in review: more variety (two-pen version).",
+    "reviewer": "claude",
+    "at": "2026-12-14T05:30:58.841Z"
+  },
+  {
+    "templateId": "fp1-stationary-points-unknown-coefficients",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/stationary.ts. SP4. Checked a from one turning point and the other turning point, a and b from two, and c from the point on the curve. Fixed in review: sign display in explanations.",
+    "reviewer": "claude",
+    "at": "2026-12-14T05:30:59.841Z"
+  },
+  {
+    "templateId": "fp2-stationary-points-classify",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/stationary.ts. SP1. Checked dy/dx, the turning points (whole, one fractional) with exact y-values, natures from the second derivative, and (ax + b)e^{kx}: x, y with e, nature from the sign of ak.",
+    "reviewer": "claude",
+    "at": "2026-12-14T05:31:00.841Z"
+  },
+  {
+    "templateId": "fp2-stationary-points-optimise",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/stationary.ts. SP2. Checked S in one variable, the minimising x and least S (px^2 + my^2), the greatest product in three forms (the P = 0 root fires feedback), and ax + k/sqrt(x) at x = m^2. Fixed in review: more variety.",
+    "reviewer": "claude",
+    "at": "2026-12-14T05:31:01.841Z"
+  },
+  {
+    "templateId": "fp2-stationary-points-shapes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/stationary.ts. SP3. Checked the pen (one and two pens) area and maximum, open and closed square-based boxes (x^3 = 2V or V) and open and closed cylinders with exact pi answers. Fixed in review: more variety (two-pen version).",
+    "reviewer": "claude",
+    "at": "2026-12-14T05:31:02.841Z"
+  },
+  {
+    "templateId": "fp2-stationary-points-unknown-coefficients",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build (both papers) and tests pass; read 3 samples per difficulty (seeds 10, 11, 20) and hand-checked answers. P1 and P2 share content/further-pure/lib/stationary.ts. SP4. Checked a from one turning point and the other turning point, a and b from two, and c from the point on the curve. Fixed in review: sign display in explanations.",
+    "reviewer": "claude",
+    "at": "2026-12-14T05:31:03.841Z"
   }
 ]
