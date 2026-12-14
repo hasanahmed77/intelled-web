@@ -33,7 +33,7 @@ export default async function TopicPage({ params, searchParams }: { params: Para
   return (
     <ViewportSection innerClassName="space-y-8 pt-6 pb-20">
       <div className="space-y-2">
-        <Link href={cataloguePath()} className="text-sm text-muted hover:text-accent">
+        <Link href={cataloguePath(subject)} className="text-sm text-muted hover:text-accent">
           ← All topics
         </Link>
         <p className="text-xs uppercase tracking-widest text-muted">

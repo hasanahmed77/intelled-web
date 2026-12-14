@@ -60,8 +60,14 @@ test.describe("practice", () => {
 
   test("the catalogue lists Maths B Sets on both papers", async ({ page }) => {
     await signIn(page);
+    await page.goto("/practice?subject=maths-b");
     await expect(page.getByTestId("subject-maths-b")).toBeVisible();
     for (const paper of [1, 2]) await expect(page.locator(`a[href="/practice/topics/maths-b/${paper}/sets"]`)).toBeVisible();
+    // one row per topic (not one per paper), and the search narrows the list
+    await expect(page.getByText("Sets and Venn diagrams", { exact: true })).toHaveCount(1);
+    await page.getByTestId("topic-search").fill("vect");
+    await expect(page.locator('a[href="/practice/topics/maths-b/1/sets"]')).toHaveCount(0);
+    await expect(page.locator('a[href="/practice/topics/maths-b/1/vectors"]')).toBeVisible();
   });
 
   test("student-facing pages don't mention AI", async ({ page }) => {
