@@ -204,8 +204,17 @@ test("switching between Guided and Choose myself is instant (no server request)"
   await expect(page.getByTestId("guided")).toBeVisible();
   expect(requests.filter((u) => u.includes("/practice/topics/"))).toEqual([]);
 
-  // a reload keeps the chosen tab
+  // the router knows the tab's URL: its next commit (here a refresh, like the navbar's after
+  // sign-in) keeps ?mode=choose instead of writing the old URL back
   await page.getByRole("link", { name: "Choose myself" }).click();
+  await expect(page).toHaveURL(/\?mode=choose$/);
+  const refreshed = page.waitForResponse((r) => r.url().includes("/practice/topics/maths-b/1/sets?mode=choose") && r.request().headers()["rsc"] === "1");
+  await page.evaluate(() => (window as unknown as { next: { router: { refresh: () => void } } }).next.router.refresh());
+  await refreshed;
+  await expect(page).toHaveURL(/\?mode=choose$/);
+  await expect(page.getByTestId("guided")).toBeHidden();
+
+  // a reload keeps the chosen tab
   await page.reload();
   await expect(page.getByRole("link", { name: "Choose myself" })).toHaveAttribute("aria-current", "page");
 });

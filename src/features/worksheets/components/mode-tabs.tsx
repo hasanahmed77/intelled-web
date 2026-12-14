@@ -29,7 +29,10 @@ export function ModeTabs({
     event.preventDefault();
     if (m === mode) return;
     setMode(m);
-    window.history.replaceState(window.history.state, "", href(m));
+    // Pass null, not window.history.state: Next's patched replaceState skips its router sync for
+    // state that carries its own `__NA` marker, and the router's next commit (a refresh, a server
+    // action) would then write the old URL back. With null it copies its tree and syncs, no fetch.
+    window.history.replaceState(null, "", href(m));
   };
 
   const tab = (active: boolean) =>
