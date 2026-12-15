@@ -107,7 +107,7 @@ export function Catalogue({
             </p>
             <h2 className="text-2xl font-semibold">{subject.name}</h2>
           </div>
-          <p className="text-xs text-muted">{subject.papers.map((p) => `${p.name}: ${p.questionsPerWorksheet} questions per set`).join(" · ")}</p>
+          <p className="text-xs text-muted">{subject.papers.map((p) => `P${p.paper}: ${p.questionsPerWorksheet} questions per set`).join(" · ")}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -174,7 +174,7 @@ export function Catalogue({
                           if (!p) {
                             return (
                               <span key={paper} className="hidden w-36 rounded-xl border border-dashed border-ink-800 px-3 py-1.5 text-xs text-muted/60 sm:block" title={`Not on ${name}`}>
-                                <span className="block">{name}</span>
+                                <span className="block">P{paper}</span>
                                 <span className="block">Not on this paper</span>
                               </span>
                             );
@@ -184,10 +184,11 @@ export function Catalogue({
                             <Link
                               key={paper}
                               href={topicPath(subject.id, paper, row.id)}
+                              aria-label={`${row.label}, ${name}`}
                               className={`min-w-0 flex-1 rounded-xl border px-3 py-1.5 sm:w-36 sm:flex-none text-xs transition hover:border-accent/60 hover:text-accent ${standing?.started ? "border-accent/30" : "border-ink-700"}`}
                             >
                               <span className="flex items-center justify-between gap-2">
-                                <span className="font-medium text-white">{name}</span>
+                                <span className="font-medium text-white" title={name}>P{paper}</span>
                                 {standing?.started && showLevels ? (
                                   <span className="rounded-full border border-accent/40 px-1.5 text-[10px] leading-4 text-accent" data-testid="topic-level">
                                     {standing.mastered ? "Mastered" : DIFFICULTY_LABEL[standing.level]}
