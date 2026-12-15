@@ -65,7 +65,8 @@ export default function TermsPage() {
           body: (
             <p>
               Answers are marked by our marking engine against our mark schemes, and some written answers get a second
-              opinion from AI. We work hard to make marking accurate, but your marks are a guide to your practice, not
+              opinion from AI. AI second opinions are limited each day for fair use; beyond that, written answers are
+              marked by our marking engine alone. We work hard to make marking accurate, but your marks are a guide to your practice, not
               an official exam result, and they are no guarantee of any grade. If you think a mark is wrong, tell us
               and we will look at it.
             </p>
