@@ -2,6 +2,7 @@
 
 import { createElement, useEffect, useRef, useState } from "react";
 import { renderVenn } from "@/features/content/diagrams/venn";
+import { gapPieces } from "@/features/marking/answers/gaps";
 import { SET_SYMBOLS } from "@/features/content/keypads";
 import type { AnswerInput, VennLayout } from "@/features/marking/types";
 import { MAX_INPUT_CHARACTERS, MAX_WRITTEN_CHARACTERS } from "@/features/worksheets/limits";
@@ -384,6 +385,40 @@ function PickPerItem({
   );
 }
 
+/** A sentence with a dropdown in each gap, filled from the gap's word list. */
+function GapsBox({ id, value, onChange, disabled, shape }: InputProps<Record<string, string>> & { shape: Extract<BoxShape, { type: "gaps" }> }) {
+  const values = value ?? {};
+  const order = shape.gaps.map((g) => g.id);
+  return (
+    <div className="leading-loose [&>div]:inline">
+      {gapPieces(shape.text).map((piece, i) => {
+        if ("text" in piece) return <MathText key={i} content={piece.text} className="inline whitespace-pre-wrap" />;
+        const gap = shape.gaps.find((g) => g.id === piece.gap);
+        const n = order.indexOf(piece.gap);
+        return (
+          <select
+            key={i}
+            id={n === 0 ? id : undefined}
+            className="input mx-1 inline-block w-auto py-1"
+            data-gap={piece.gap}
+            aria-label={`Gap ${n + 1}`}
+            value={values[piece.gap] ?? ""}
+            disabled={disabled}
+            onChange={(e) => onChange({ ...values, [piece.gap]: e.target.value })}
+          >
+            <option value="">Choose…</option>
+            {(shape.words[gap?.words ?? ""] ?? []).map((word) => (
+              <option key={word} value={word}>
+                {word}
+              </option>
+            ))}
+          </select>
+        );
+      })}
+    </div>
+  );
+}
+
 /** The right input for a box's shape. */
 export function AnswerBoxInput({
   id,
@@ -424,6 +459,8 @@ export function AnswerBoxInput({
       return <SelectBox {...common} value={value as string[] | undefined} shape={shape} />;
     case "tick-table":
       return <TickTableBox {...common} value={value as Record<string, string> | undefined} shape={shape} />;
+    case "gaps":
+      return <GapsBox {...common} value={value as Record<string, string> | undefined} shape={shape} />;
     case "match":
       return <PickPerItem {...common} value={value as Record<string, string> | undefined} items={shape.left} choices={shape.right} label="Match" />;
     case "order":

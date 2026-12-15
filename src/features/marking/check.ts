@@ -12,6 +12,7 @@ import {
   validateSelect,
   validateTickTable
 } from "@/features/marking/answers/tables";
+import { canonicalGaps, checkGaps, validateGaps } from "@/features/marking/answers/gaps";
 import { checkMatrix, checkSet, checkTuple } from "@/features/marking/answers/collections";
 import { canonicalExact, checkExact } from "@/features/marking/answers/exact";
 import { canonicalInequality, checkInequality, parseInequality, parseLinearInequality } from "@/features/marking/answers/inequality";
@@ -129,6 +130,8 @@ export function checkAnswer(spec: AnswerSpec, input: AnswerInput): CheckResult {
       return isNamed(input) ? checkMatch(spec, input) : wrong("unreadable");
     case "order":
       return isNamed(input) ? checkOrder(spec, input) : wrong("unreadable");
+    case "gaps":
+      return isNamed(input) ? checkGaps(spec, input) : wrong("unreadable");
   }
 }
 
@@ -189,6 +192,8 @@ export function canonicalAnswer(spec: AnswerSpec): AnswerInput {
       return { ...spec.answer };
     case "order":
       return canonicalOrder(spec);
+    case "gaps":
+      return canonicalGaps(spec);
   }
 }
 
@@ -237,6 +242,9 @@ export function validateSpec(spec: AnswerSpec): string[] {
       break;
     case "order":
       problems.push(...validateOrder(spec));
+      break;
+    case "gaps":
+      problems.push(...validateGaps(spec));
       break;
     case "unit":
       if (spec.accept.length === 0) problems.push("unit needs at least one accepted unit");

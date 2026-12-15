@@ -148,7 +148,15 @@ const tableSpecs = [
       answer: z.record(itemId, itemId)
     })
     .strict(),
-  z.object({ type: z.literal("order"), items: z.array(listItem).min(2).max(10), answer: z.array(itemId).min(2) }).strict()
+  z.object({ type: z.literal("order"), items: z.array(listItem).min(2).max(10), answer: z.array(itemId).min(2) }).strict(),
+  z
+    .object({
+      type: z.literal("gaps"),
+      text: z.string().min(1),
+      words: z.record(z.string().min(1), z.array(z.string().min(1)).min(2).max(12)),
+      gaps: z.array(z.object({ id: itemId, words: z.string().min(1), answer: z.array(z.string().min(1)).min(1) }).strict()).min(1).max(12)
+    })
+    .strict()
 ] as const;
 
 export const answerSpecSchema: z.ZodType<AnswerSpec> = z.union([

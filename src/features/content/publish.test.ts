@@ -158,3 +158,16 @@ describe("table, matching and ordering shapes (M-14)", () => {
     expect(select).toEqual({ type: "select", options: [{ id: "a", text: "A" }] });
   });
 });
+
+describe("gap shapes (M-15)", () => {
+  it("shows the text, word lists and which list each gap uses, never the answers", () => {
+    const shape = boxShape({
+      type: "gaps",
+      text: "The [[pole]] pole.",
+      words: { poles: ["north", "south"] },
+      gaps: [{ id: "pole", words: "poles", answer: ["south"] }]
+    });
+    expect(shape).toEqual({ type: "gaps", text: "The [[pole]] pole.", words: { poles: ["north", "south"] }, gaps: [{ id: "pole", words: "poles" }] });
+    expect(JSON.stringify(shape)).not.toMatch(/answer/);
+  });
+});

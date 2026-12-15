@@ -26,7 +26,8 @@ export type BoxShape =
   | { type: "choice" | "select"; options: PublicOption[] }
   | { type: "tick-table"; mode: "one" | "any"; columns: ListItem[]; rows: ListItem[] }
   | { type: "match"; left: ListItem[]; right: ListItem[] }
-  | { type: "order"; items: ListItem[] };
+  | { type: "order"; items: ListItem[] }
+  | { type: "gaps"; text: string; words: Record<string, string[]>; gaps: Array<{ id: string; words: string }> };
 
 /** An option as the student sees it: no feedback, nothing saying which is right. */
 export type PublicOption = Pick<ChoiceOption, "id" | "text" | "svg" | "alt">;
@@ -54,6 +55,7 @@ export function boxShape(spec: AnswerSpec): BoxShape {
   if (spec.type === "tick-table") return { type: "tick-table", mode: spec.mode, columns: spec.columns.map(item), rows: spec.rows.map(item) };
   if (spec.type === "match") return { type: "match", left: spec.left.map(item), right: spec.right.map(item) };
   if (spec.type === "order") return { type: "order", items: spec.items.map(item) };
+  if (spec.type === "gaps") return { type: "gaps", text: spec.text, words: spec.words, gaps: spec.gaps.map(({ id, words }) => ({ id, words })) };
   if (spec.type === "number") return spec.unit?.required ? { type: "number", withUnit: true } : { type: "number" };
   return { type: spec.type };
 }

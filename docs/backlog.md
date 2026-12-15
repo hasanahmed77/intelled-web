@@ -408,7 +408,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Keyboard-only input.
     - e2e for one table.
 
-- **M-15 · Choosing words for a sentence** · P1 · S
+- **M-15 · Choosing words for a sentence** · P1 · S · ✅ 2026-12-15
   As a Physics student, I want to fill gaps in a sentence or passage from a word box or a dropdown, so that I can answer "complete the sentence using words from the box" and "give the direction" questions.
   - Each gap is a box with a fixed word list, which can be shared by several gaps and lets a word be used once or more.
   - Covers:
@@ -418,6 +418,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - electron transfer in static
     - star stages
   - Marked as a mark per gap, or by bands.
+  - Built: `gaps` answer type (`answers/gaps.ts`): the text marks each gap as `[[id]]`, gaps pick from named word lists (shared, words reusable), a dropdown in each gap, marked per gap with the `regions` rule.
   - Test: unit tests; e2e fills a two-gap sentence.
 
 - **M-16 · Formula recall** · P1 · M

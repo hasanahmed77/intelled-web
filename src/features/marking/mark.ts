@@ -34,7 +34,7 @@ export type AnswerBox = {
  *          otherwise correct `method` boxes earn their marks, up to marks − 1.
  *          `final` may list several boxes (minutes and seconds): all must be correct.
  * - regions: a box marked item by item (Venn regions, tick-table rows, select ticks,
- *          matching links, ordered stages); all right earns `marks`, otherwise the
+ *          matching links, ordered stages, gaps in a sentence); all right earns `marks`, otherwise the
  *          first `partial` step whose minimum is met (e.g. B2 for 5–7 of 8). A mark
  *          per item is partial steps n−1 → n−1 marks, … 1 → 1.
  * - count: every box correct earns `marks`, otherwise the first `partial` step
@@ -135,6 +135,8 @@ export function itemCount(spec: AnswerSpec): number | null {
       return spec.left.length;
     case "order":
       return spec.items.length;
+    case "gaps":
+      return spec.gaps.length;
     default:
       return null;
   }

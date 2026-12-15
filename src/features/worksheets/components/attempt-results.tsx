@@ -1,4 +1,5 @@
 import { renderVenn } from "@/features/content/diagrams/venn";
+import { gapPieces } from "@/features/marking/answers/gaps";
 import { OptionContent, optionLetter } from "@/features/worksheets/components/options";
 import { canonicalAnswer } from "@/features/marking/check";
 import type { BoxResult } from "@/features/marking/mark";
@@ -49,6 +50,27 @@ function VennAnswer({ value, shape, regions, title }: { value: Record<string, st
           ))}
         </ul>
       ) : null}
+    </div>
+  );
+}
+
+/** The sentence as the student filled it: each gap's word marked, with the answer when wrong (M-15). */
+function GapsOutcome({ shape, given, expected, regions }: { shape: Extract<BoxShape, { type: "gaps" }>; given: AnswerInput | undefined; expected: AnswerInput; regions?: Record<string, boolean> }) {
+  const named = (input: AnswerInput | undefined): Record<string, string> =>
+    input && typeof input === "object" && !Array.isArray(input) ? input : {};
+  return (
+    <div className="text-sm leading-relaxed [&>div]:inline" data-testid="gaps-result">
+      {gapPieces(shape.text).map((piece, i) => {
+        if ("text" in piece) return <MathText key={i} content={piece.text} className="inline whitespace-pre-wrap" />;
+        const right = regions?.[piece.gap] === true;
+        const word = named(given)[piece.gap]?.trim();
+        return (
+          <span key={i} data-testid="gap-result" data-right={right ? "true" : "false"} className={`mx-0.5 font-semibold ${right ? "text-emerald-400" : "text-red-400"}`}>
+            {right ? "✓" : "✗"} {word || "(blank)"}
+            {!right ? <span className="font-normal text-muted"> (answer: {named(expected)[piece.gap]})</span> : null}
+          </span>
+        );
+      })}
     </div>
   );
 }
@@ -176,11 +198,13 @@ function BoxOutcome({
           {correct ? "✓" : "✗"}
         </span>
         {label ? <MathText content={label} className="inline text-muted" /> : null}
-        {shape.type !== "venn" && spec.type !== "written" && !ITEM_TYPES.has(shape.type) ? <AnswerText value={given} shape={shape} /> : null}
+        {shape.type !== "venn" && shape.type !== "gaps" && spec.type !== "written" && !ITEM_TYPES.has(shape.type) ? <AnswerText value={given} shape={shape} /> : null}
         {result?.followThrough ? <span className="text-xs text-accent">follow-through</span> : null}
       </div>
       {spec.type === "written" ? (
         <WrittenOutcome spec={spec} given={given} result={result} />
+      ) : shape.type === "gaps" ? (
+        <GapsOutcome shape={shape} given={given} expected={expected} regions={result?.regions} />
       ) : ITEM_TYPES.has(shape.type) ? (
         <ItemsOutcome shape={shape} given={given} expected={expected} regions={result?.regions} />
       ) : shape.type === "venn" ? (
