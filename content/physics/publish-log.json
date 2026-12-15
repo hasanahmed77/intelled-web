@@ -1,0 +1,14 @@
+[
+  {
+    "at": "2026-12-15T12:22:01.317Z",
+    "target": "pplpuevpgehsnwfbadof.supabase.co",
+    "worksheets": {
+      "1/thermal-energy-transfer": 30,
+      "1/work-and-power": 30,
+      "1/fission-and-fusion": 30,
+      "2/thermal-energy-transfer": 30,
+      "2/work-and-power": 30,
+      "2/fission-and-fusion": 30
+    }
+  }
+]
