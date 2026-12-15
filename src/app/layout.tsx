@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: "intellED",
   title: "intellED",
-  description: "Generate personalized problem sets with adaptive difficulty.",
+  description: "Master every O and A Level topic with guided practice, marked to the official mark scheme the moment you submit.",
   alternates: {
     canonical: "/"
   },
@@ -20,12 +20,12 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "intellED",
     title: "intellED",
-    description: "Generate personalized problem sets with adaptive difficulty."
+    description: "Master every O and A Level topic with guided practice, marked to the official mark scheme the moment you submit."
   },
   twitter: {
     card: "summary",
     title: "intellED",
-    description: "Generate personalized problem sets with adaptive difficulty."
+    description: "Master every O and A Level topic with guided practice, marked to the official mark scheme the moment you submit."
   },
   icons: {
     icon: [

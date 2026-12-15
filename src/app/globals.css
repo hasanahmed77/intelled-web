@@ -354,3 +354,12 @@ mjx-container[jax="CHTML"] mjx-assistive-mml {
 mjx-container[jax="CHTML"] mjx-math {
   white-space: normal !important;
 }
+
+@keyframes caret-blink {
+  0%, 45% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
+
+.type-caret {
+  animation: caret-blink 1s steps(1, end) infinite;
+}
