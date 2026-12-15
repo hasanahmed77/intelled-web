@@ -131,6 +131,30 @@ describe("worksheet attempts and gamification", () => {
     expect(await name()).toBe("Student");
   });
 
+  it("leaderboard_position ranks by sets, then average, and only the server can call it", async () => {
+    const { client: rival, userId: rivalId } = await signedInClient("g2-rival@intelled.test");
+    try {
+      const rank = async (id: string) => {
+        const { data, error } = await admin.rpc("leaderboard_position", { p_user: id });
+        expect(error).toBeNull();
+        return (data as Array<{ rank: number }>)[0]?.rank ?? null;
+      };
+      expect(await rank(rivalId)).toBeNull();
+      // the student has several sets from the tests above; the rival does one, so ranks second
+      const { error: insertError } = await admin.from("practice_attempts").insert({
+        user_id: rivalId, worksheet_id: sheet("sets"), responses: {}, result: {}, question_hashes: {}, awarded: 1, available: 10
+      });
+      expect(insertError).toBeNull();
+      expect(await rank(studentId)).toBe(1);
+      expect(await rank(rivalId)).toBe(2);
+
+      const { error } = await rival.rpc("leaderboard_position", { p_user: studentId });
+      expect(error).not.toBeNull();
+    } finally {
+      await admin.auth.admin.deleteUser(rivalId);
+    }
+  });
+
   it("students can't read the scored-attempts view", async () => {
     const { data, error } = await student.from("scored_attempts").select("*");
     expect(error ?? (data && data.length === 0 ? "empty" : null)).toBeTruthy();

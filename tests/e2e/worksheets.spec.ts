@@ -133,6 +133,11 @@ for (const paper of [1, 2]) {
     await page.getByRole("link", { name: "Choose myself" }).click();
     await expect(page.getByTestId(`worksheet-${worksheetId}`)).toHaveAttribute("data-tries", "2");
 
+    // GM-1: the student is on the leaderboard as "You", highlighted
+    await page.goto("/leaderboard");
+    await expect(page.getByTestId("leaderboard-me")).toContainText("You");
+    await expect(page.getByTestId("leaderboard-me")).toHaveAttribute("aria-current", "true");
+
     expect(pageErrors.filter((e) => /hydrat|cannot be a descendant|cannot contain a nested/i.test(e))).toEqual([]);
   });
 }

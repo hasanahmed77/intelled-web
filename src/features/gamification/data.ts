@@ -6,9 +6,12 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseAdminClient } from "@/shared/supabase/admin";
 import { createSupabasePublicServerClient } from "@/shared/supabase/public-server";
 import { calculateStreakStats } from "@/features/gamification/streaks";
+import { PASSED_WINDOW, type BoardSnapshot } from "@/features/gamification/leaderboard";
 
 export interface LeaderboardEntry {
   rank: number;
+  /** server-side only: used to mark "You"; never passed to client components */
+  user_id: string;
   display_name: string;
   attempt_count: number;
   avg_score: number;
@@ -20,16 +23,18 @@ const getCachedLeaderboard = unstable_cache(async (): Promise<LeaderboardEntry[]
   const supabase = createSupabasePublicServerClient();
   const { data, error } = await supabase
     .from("leaderboard_stats")
-    .select("display_name, attempt_count, avg_score, current_streak, level")
+    .select("user_id, display_name, attempt_count, avg_score, current_streak, level")
     .order("attempt_count", { ascending: false })
     .order("avg_score", { ascending: false })
     .order("last_attempt_at", { ascending: true })
+    .order("user_id", { ascending: true })
     .limit(10);
 
   if (error) throw new Error(error.message);
 
   return (data ?? []).map((entry, index) => ({
     rank: index + 1,
+    user_id: entry.user_id,
     display_name: entry.display_name,
     attempt_count: entry.attempt_count ?? 0,
     avg_score: Number(entry.avg_score ?? 0),
@@ -40,6 +45,47 @@ const getCachedLeaderboard = unstable_cache(async (): Promise<LeaderboardEntry[]
 
 export async function fetchLeaderboard(): Promise<LeaderboardEntry[]> {
   return getCachedLeaderboard();
+}
+
+/** A student's own leaderboard row and rank, wherever they are (fresh; null if not on the board). */
+export async function fetchLeaderboardPosition(userId: string): Promise<LeaderboardEntry | null> {
+  const admin = createSupabaseAdminClient();
+  const { data, error } = await admin.rpc("leaderboard_position", { p_user: userId });
+  if (error) throw new Error(error.message);
+  const row = (data ?? [])[0];
+  if (!row) return null;
+  return {
+    rank: row.rank,
+    user_id: userId,
+    display_name: row.display_name,
+    attempt_count: row.attempt_count ?? 0,
+    avg_score: Number(row.avg_score ?? 0),
+    current_streak: row.current_streak ?? 0,
+    level: row.level ?? 1
+  };
+}
+
+/** The top of the board and the student's rank, read fresh, for rank-change notifications (GM-2). */
+export async function fetchBoardSnapshot(userId: string): Promise<BoardSnapshot & { names: Map<string, string> }> {
+  const admin = createSupabaseAdminClient();
+  const [top, me] = await Promise.all([
+    admin
+      .from("leaderboard_stats")
+      .select("user_id, display_name")
+      .order("attempt_count", { ascending: false })
+      .order("avg_score", { ascending: false })
+      .order("last_attempt_at", { ascending: true })
+      .order("user_id", { ascending: true })
+      .limit(PASSED_WINDOW),
+    fetchLeaderboardPosition(userId)
+  ]);
+  if (top.error) throw new Error(top.error.message);
+  const rows = top.data ?? [];
+  return {
+    top: rows.map((r) => r.user_id as string),
+    myRank: me?.rank ?? null,
+    names: new Map([...rows.map((r) => [r.user_id as string, r.display_name as string] as const), ...(me ? [[userId, me.display_name] as const] : [])])
+  };
 }
 
 export interface UserBadge {

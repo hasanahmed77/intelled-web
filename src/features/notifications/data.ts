@@ -5,6 +5,7 @@ import { createSupabaseServerClient } from "@/shared/supabase/server";
 import { BADGE_DEFINITIONS, LEVELS } from "@/features/gamification/types";
 import { calculateStreakStats } from "@/features/gamification/streaks";
 import { fetchActivityDates, type GamificationSnapshot } from "@/features/gamification/data";
+import type { RankChanges } from "@/features/gamification/leaderboard";
 
 export type UserNotification = {
   id: string;
@@ -174,6 +175,37 @@ export async function createNotificationsForAttempt(params: {
       title: `Badge earned: ${getBadgeName(badgeId)}`,
       body: getBadgeDescription(badgeId),
       metadata: { badgeId }
+    });
+  }
+}
+
+/** GM-2: tell the student they moved up, and the students they passed that they were overtaken. */
+export async function notifyRankChanges(userId: string, changes: RankChanges, names: Map<string, string>) {
+  if (changes.movedUp) {
+    const { from, to } = changes.movedUp;
+    const passedOne = changes.passed.length === 1 ? names.get(changes.passed[0].userId) : undefined;
+    await createUserNotification({
+      userId,
+      type: "leaderboard_up",
+      title: from === null ? `You're on the leaderboard at #${to}` : `You moved up to #${to}`,
+      body: passedOne
+        ? `You passed ${passedOne}. Keep going to climb higher.`
+        : changes.passed.length > 1
+          ? `You passed ${changes.passed.length} students. Keep going to climb higher.`
+          : from === null
+            ? "Your first set put you on the board. Keep going to climb higher."
+            : `Up from #${from}. Keep going to climb higher.`,
+      metadata: { from, to }
+    });
+  }
+  const me = names.get(userId) ?? "Another student";
+  for (const { userId: passedId, rank } of changes.passed) {
+    await createUserNotification({
+      userId: passedId,
+      type: "leaderboard_passed",
+      title: `${me} passed you on the leaderboard`,
+      body: `You're now #${rank}. Practise a set to win your place back.`,
+      metadata: { rank }
     });
   }
 }

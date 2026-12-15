@@ -4,8 +4,9 @@ import { revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/features/auth/server";
 import { canPractisePaidSets, isFreeDifficulty } from "@/features/billing/access";
-import { awardBadges, fetchGamificationSnapshot, type GamificationSnapshot } from "@/features/gamification/data";
-import { notifyAttemptChanges } from "@/features/notifications/data";
+import { awardBadges, fetchBoardSnapshot, fetchGamificationSnapshot, type GamificationSnapshot } from "@/features/gamification/data";
+import { rankChanges, type BoardSnapshot } from "@/features/gamification/leaderboard";
+import { notifyAttemptChanges, notifyRankChanges } from "@/features/notifications/data";
 import {
   fetchAnswerKeys,
   fetchAttemptHistory,
@@ -93,6 +94,10 @@ export async function submitWorksheetAction(worksheetId: string, rawResponses: u
       const attempt: PathAttempt = { worksheetId, awarded: marked.awarded, available: marked.available, submittedAt: new Date().toISOString() };
       if (paid) await awardBadges(user.id, guidedPathBadges(before.topicWorksheets, before.history, attempt));
       await notifyAttemptChanges(user.id, before.snapshot, await fetchGamificationSnapshot(user.id));
+      if (before.board) {
+        const after = await fetchBoardSnapshot(user.id);
+        await notifyRankChanges(user.id, rankChanges(user.id, before.board, after), after.names);
+      }
     } catch (error) {
       console.error("worksheet gamification follow-up failed", error);
     }
@@ -101,19 +106,24 @@ export async function submitWorksheetAction(worksheetId: string, rawResponses: u
   redirect(attemptPath(attemptId));
 }
 
-type Before = { snapshot: GamificationSnapshot; topicWorksheets: PathWorksheet[]; history: PathAttempt[] };
+type Before = { snapshot: GamificationSnapshot; topicWorksheets: PathWorksheet[]; history: PathAttempt[]; board: BoardSnapshot | null };
 
 async function readBefore(
   userId: string,
   worksheet: { subjectId: string; paper: number; topicId: string }
 ): Promise<Before | null> {
   try {
-    const [snapshot, topicWorksheets] = await Promise.all([
+    const [snapshot, topicWorksheets, board] = await Promise.all([
       fetchGamificationSnapshot(userId),
-      fetchTopicWorksheets(worksheet.subjectId, worksheet.paper, worksheet.topicId)
+      fetchTopicWorksheets(worksheet.subjectId, worksheet.paper, worksheet.topicId),
+      // rank-change notifications are a nicety: without the "before" board we just skip them
+      fetchBoardSnapshot(userId).catch((error) => {
+        console.error("couldn't read the leaderboard before an attempt", error);
+        return null;
+      })
     ]);
     const history = await fetchAttemptHistory(userId, topicWorksheets.map((w) => w.id));
-    return { snapshot, topicWorksheets, history };
+    return { snapshot, topicWorksheets, history, board };
   } catch (error) {
     console.error("couldn't read gamification state before an attempt", error);
     return null;
