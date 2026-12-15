@@ -56,6 +56,7 @@ Each sprint below lists the tests that must pass before it closes.
 | E14 | Billing simplification | P2 |
 | E15 | Further subjects (Physics, Chemistry, Biology, then A Level) | P2 |
 | E16 | Content production automation | P0 |
+| E17 | Engagement and gamification (Duolingo-style) | P1 |
 
 ---
 
@@ -381,8 +382,8 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - work-and-power ✅. Skipped until C-6: completing a Sankey diagram (WP5).
     - thermal-energy-transfer ✅. Skipped: temperature–time sketches and tangents (TH4: C-6, M-9); plotting the bar chart (TH5: M-18).
     - fission-and-fusion ✅. Nothing skipped (nuclide equations use inline LaTeX).
-    - gases ✅. Skipped: absolute zero from a KE–temperature graph (GA2: C-6); GA5 waits for the small-number fix below.
-  - **Engine bug (found 2026-12-15):** `number` answers below about 1e-9 aren't marked: `close()` in `marking/expr.ts` uses an absolute tolerance of 1e-9, and `round()` in `answers/number.ts` adds 1e-12, so a particle's kinetic energy (10⁻²¹ J) matches any tiny answer. Needs a relative tolerance. It blocks gases GA5 and anything with particle energies or masses.
+    - gases ✅. Skipped: absolute zero from a KE–temperature graph (GA2: C-6).
+  - **Engine bug, fixed ✅ 2026-12-15 (4869c11):** `number` answers below about 1e-9 matched any tiny answer. Exact, sf and range checks now compare relative to the size of the number, and the nudge before rounding is relative too. Gases GA5 (particle kinetic energy, about 10⁻²¹ J) went live after the fix.
   - Patterns skipped until M-18, M-19 or C-6 are listed under each topic's "Templates" heading in its catalogue; they are asked once those stories are built, never with a weaker answer type.
   - Engine gaps (from `content:gaps -- physics` and the catalogues). Every topic can start with `written`, `number` and `text`. The stories below are what is needed to ask Pearson's questions in Pearson's way.
 
@@ -590,6 +591,59 @@ As the owner, I want to see where every topic is, so that I can plan content spr
 As the owner, I want to know when a new series is released, so that patterns stay current.
 - Scheduled check (monthly) for new sessions on the source sites; opens a GitHub issue listing what's new for each subject.
 
+
+### E17 Engagement and gamification (P1)
+
+Goal (owner, 2026-12-15): make practice a daily habit, the way Duolingo does, without changing how anything is marked. Every story is server-side and works out what it can from attempts (like G-1). Students are mostly under 18: nothing shows surnames or emails, and anything social or emailed needs an owner decision first.
+
+**GM-1 · "You" on the leaderboard** · P1 · S · Sprint 10
+As a student, I want to find myself on the leaderboard at a glance.
+- My row says "You" and is highlighted in the accent yellow.
+- If I'm outside the top 10, my own row and rank show under the list.
+- Ranking is the same everywhere: sets done, then average score, then who got there first.
+
+**GM-2 · Rank change notifications** · P1 · S · Sprint 10
+As a student, I want to know when I move up or someone passes me, so that I come back to win my place back.
+- After a submission: "You moved up to #k" for the student.
+- Students they passed, within the top 50: "Navid passed you. You're now #k." At most 10 per submission.
+- Only first names, as the leaderboard shows.
+
+**GM-3 · Daily goal** · P1 · S · Sprint 11
+As a student, I want a daily XP goal (Casual, Regular, Serious, Intense), so that I practise a little every day.
+- Progress ring in the navbar and on the profile; a notification and a small celebration when it's met.
+
+**GM-4 · Results celebration** · P1 · S · Sprint 11
+As a student, I want finishing a set to feel rewarding.
+- XP counts up on the results page; full marks get a celebration; the streak and daily goal show their new state.
+- Respects reduced motion.
+
+**GM-5 · Topic crowns** · P1 · S · Sprint 11
+As a student, I want to see which topics I've mastered at a glance.
+- The catalogue shows a crown per topic for the guided-path level reached (Easy, Medium, Hard, Mastered), and the profile counts them.
+
+**GM-6 · Weekly leagues** · P1 · L · Sprint 12
+As a student, I want to compete each week with students at my level, not only with the all-time top 10.
+- Leagues by weekly XP (Bronze → Silver → Gold → Platinum → Diamond), groups of about 30, reset every Monday (Asia/Dhaka).
+- Top 5 move up a league, bottom 5 move down; notifications at the end of each week.
+- Needs: league tables and a weekly job (owner decision on keeping the all-time board alongside).
+
+**GM-7 · Streak freeze** · P1 · S · Sprint 13
+As a student, I want one missed day not to wipe out a long streak.
+- Earn a freeze for every 7 days of streak (hold at most 2); used automatically on a missed day, with a notification.
+
+**GM-8 · Daily quests** · P1 · M · Sprint 13
+As a student, I want small daily targets (e.g. "Finish a Medium set", "Score 80% or more twice", "Practise 2 topics") that give bonus XP.
+- Three quests a day, picked by seed from the student's level; builds on the weekly challenges tables.
+
+**GM-9 · Streak reminder email** · P2 · S · Sprint 13
+As a student, I want a reminder in the evening if I haven't practised, so that I keep my streak.
+- Opt-in only, one email a day at most, unsubscribe link. Owner decision needed (most students are under 18).
+
+**GM-10 · Friends and invites** · P2 · M · later
+Follow friends by invite link, a friends leaderboard, and a reward for inviting a friend who completes a set. Owner decision needed on social features for under-18s.
+
+**GM-11 · Weekly recap** · P2 · S · later
+A short recap each week (sets, XP, accuracy, topics improved), in the app and optionally by email.
 ---
 
 ## Sprint plan
@@ -605,8 +659,12 @@ As the owner, I want to know when a new series is released, so that patterns sta
 | **7** ✅ | Ready to launch | G-1, G-1b, G-2, L-1, R-3 | Migration rehearsal on a copy of production data; gamification unit tests; full regression |
 | **8** ✅ | Content production automation | AU-1, AU-3, AU-4, AU-5, AU-6, AU-7 (AU-2 already done by `sources:fetch`) | `content:status` lists all 40 topics; `sources:extract` and `content:new` tested; `content:pipeline -- maths-b 1 sets` runs check → build → local publish → e2e spot check; skills written; all previous suites |
 | **9+** ✅ | Content sprints | T-3… (3–5 topics each, using the E16 skills), S-4 before the first, L-2 when enough topics are live | Content checks + review sign-off per topic; e2e spot check per published topic |
+| **10** | Find yourself, feel the race | GM-1, GM-2 | Unit tests for ranking and rank-change diffs; integration test for the rank function; leaderboard e2e (signed in and out); all previous suites |
+| **11** | A reason to come back today | GM-3, GM-4, GM-5 | Daily goal and crown unit tests; results-page e2e with reduced motion; all previous suites |
+| **12** | Weekly leagues | GM-6 | League assignment, promotion and reset tests (integration); e2e for the league page; all previous suites |
+| **13** | Keep the streak alive | GM-7, GM-8, GM-9 | Streak freeze and quest unit tests; reminder email opt-in/out tests; all previous suites |
 
-S-4 (sample questions) and the E16 automation stories are in the backlog but not yet assigned to a sprint; they get pulled in at sprint planning.
+Content sprints (9+) carry on alongside the E17 sprints (10–13). S-4 (sample questions) and the E16 automation stories are in the backlog but not yet assigned to a sprint; they get pulled in at sprint planning.
 
 Every sprint ends with: demo on staging → update this file (move done stories, re-order the backlog, adjust next sprint).
 
@@ -813,5 +871,7 @@ Every spec point now has questions on both papers (`content:status`: none uncove
 
 ## Open decisions
 
+- Weekly leagues (GM-6): replace the all-time leaderboard, or keep both?
+- Streak reminder emails (GM-9) and friends (GM-10) for students who are mostly under 18: allowed, and on what terms (opt-in, parental consent)?
 - The three paid tiers (Essential ৳149, Focus ৳249, Scholar ৳449) now give the same access; their set limits were never enforced. Keep one tier, or make them differ (e.g. by length)? (E14)
 - Payments are off (`ENABLE_MANUAL_BILLING`), so no new student can reach Medium, Hard or Guided mode until they're switched on.
