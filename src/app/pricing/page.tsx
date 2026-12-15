@@ -70,7 +70,10 @@ function getPlanDisplayName(
 export default async function PricingPage() {
   const user = await getUser();
   const paymentsEnabled = isManualBillingEnabled();
-  const plans = await listActivePlans().catch(() => []);
+  const plans = await listActivePlans().catch((error) => {
+    console.error("pricing: couldn't load plans", error);
+    return [];
+  });
   const billing = user
     ? await getCurrentSubscription(user.id).catch(() => ({
         subscription: null,
