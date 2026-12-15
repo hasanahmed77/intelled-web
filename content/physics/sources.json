@@ -1,0 +1,384 @@
+{
+  "subject": "physics",
+  "qualification": "Pearson Edexcel International GCSE (9-1) Physics",
+  "code": "4PH1",
+  "note": "Source list only. The files are Pearson's copyrighted material: downloaded into the git-ignored sources/ folder for internal reference, never committed or served. Collected 2026-12-15: Jan 2023 – June 2026 (the archive has no Nov 2026 Physics yet; Nov sittings have no resit papers). Missing: the May/June 2023 P1R mark scheme (the archive serves the P1 one under that name), the May/June 2025 resit (P1R, P2R) mark schemes, every examiner report except May/June 2023, and the sample assessments (not found at a stable URL).",
+  "files": [
+    {
+      "path": "pearson/specification.pdf",
+      "kind": "specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Physics/2017/specification-and-sample-assessments/international-gcse-physics-2017-specification.pdf"
+    },
+    {
+      "path": "2026-06/p1_qp.pdf",
+      "series": "2026-06",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/June%202026/IGCSE_PHYSICS_2026_June_P1_QP_1789834925092.pdf"
+    },
+    {
+      "path": "2026-06/p1_ms.pdf",
+      "series": "2026-06",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/June%202026/IGCSE_PHYSICS_2026_June_P1_MS_1789834923593.pdf"
+    },
+    {
+      "path": "2026-06/p1r_qp.pdf",
+      "series": "2026-06",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/June%202026/IGCSE_PHYSICS_2026_June_P1R_QP_1789834926636.pdf"
+    },
+    {
+      "path": "2026-06/p1r_ms.pdf",
+      "series": "2026-06",
+      "paper": "P1R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/June%202026/IGCSE_PHYSICS_2026_June_P1R_MS_1789834925881.pdf"
+    },
+    {
+      "path": "2026-06/p2_qp.pdf",
+      "series": "2026-06",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/June%202026/IGCSE_PHYSICS_2026_June_P2_QP_1789834928324.pdf"
+    },
+    {
+      "path": "2026-06/p2_ms.pdf",
+      "series": "2026-06",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/June%202026/IGCSE_PHYSICS_2026_June_P2_MS_1789834927427.pdf"
+    },
+    {
+      "path": "2026-06/p2r_qp.pdf",
+      "series": "2026-06",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/June%202026/IGCSE_PHYSICS_2026_June_P2R_QP_1789834930042.pdf"
+    },
+    {
+      "path": "2026-06/p2r_ms.pdf",
+      "series": "2026-06",
+      "paper": "P2R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/June%202026/IGCSE_PHYSICS_2026_June_P2R_MS_1789834929154.pdf"
+    },
+    {
+      "path": "2025-11/p1_qp.pdf",
+      "series": "2025-11",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Nov%202025/IGCSE_PHYSICS_2025_Nov_P1_QP.pdf"
+    },
+    {
+      "path": "2025-11/p1_ms.pdf",
+      "series": "2025-11",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Nov%202025/IGCSE_PHYSICS_2025_Nov_P1_MS.pdf"
+    },
+    {
+      "path": "2025-11/p2_qp.pdf",
+      "series": "2025-11",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Nov%202025/IGCSE_PHYSICS_2025_Nov_P2_QP.pdf"
+    },
+    {
+      "path": "2025-11/p2_ms.pdf",
+      "series": "2025-11",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Nov%202025/IGCSE_PHYSICS_2025_Nov_P2_MS.pdf"
+    },
+    {
+      "path": "2025-05/p1_qp.pdf",
+      "series": "2025-05",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202025/IGCSE_PHYSICS_2025_MayJune_P1_QP.pdf"
+    },
+    {
+      "path": "2025-05/p1_ms.pdf",
+      "series": "2025-05",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202025/IGCSE_PHYSICS_2025_MayJune_P1_MS.pdf"
+    },
+    {
+      "path": "2025-05/p1r_qp.pdf",
+      "series": "2025-05",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202025/IGCSE_PHYSICS_2025_MayJune_P1R_QP.pdf"
+    },
+    {
+      "path": "2025-05/p2_qp.pdf",
+      "series": "2025-05",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202025/IGCSE_PHYSICS_2025_MayJune_P2_QP.pdf"
+    },
+    {
+      "path": "2025-05/p2_ms.pdf",
+      "series": "2025-05",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202025/IGCSE_PHYSICS_2025_MayJune_P2_MS.pdf"
+    },
+    {
+      "path": "2025-05/p2r_qp.pdf",
+      "series": "2025-05",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202025/IGCSE_PHYSICS_2025_MayJune_P2R_QP.pdf"
+    },
+    {
+      "path": "2024-11/p1_qp.pdf",
+      "series": "2024-11",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Nov%202024/IGCSE_PHYSICS_2024_Nov_P1_QP.pdf"
+    },
+    {
+      "path": "2024-11/p1_ms.pdf",
+      "series": "2024-11",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Nov%202024/IGCSE_PHYSICS_2024_Nov_P1_MS.pdf"
+    },
+    {
+      "path": "2024-11/p2_qp.pdf",
+      "series": "2024-11",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Nov%202024/IGCSE_PHYSICS_2024_Nov_P2_QP.pdf"
+    },
+    {
+      "path": "2024-11/p2_ms.pdf",
+      "series": "2024-11",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Nov%202024/IGCSE_PHYSICS_2024_Nov_P2_MS.pdf"
+    },
+    {
+      "path": "2024-05/p1_qp.pdf",
+      "series": "2024-05",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202024/IGCSE_PHYSICS_2024_MayJune_P1_QP.pdf"
+    },
+    {
+      "path": "2024-05/p1_ms.pdf",
+      "series": "2024-05",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202024/IGCSE_PHYSICS_2024_MayJune_P1_MS_1777809409441.pdf"
+    },
+    {
+      "path": "2024-05/p1r_qp.pdf",
+      "series": "2024-05",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202024/IGCSE_PHYSICS_2024_MayJune_P1R_QP.pdf"
+    },
+    {
+      "path": "2024-05/p1r_ms.pdf",
+      "series": "2024-05",
+      "paper": "P1R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202024/IGCSE_PHYSICS_2024_MayJune_P1R_MS_1780060729548.pdf"
+    },
+    {
+      "path": "2024-05/p2_qp.pdf",
+      "series": "2024-05",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202024/IGCSE_PHYSICS_2024_MayJune_P2_QP.pdf"
+    },
+    {
+      "path": "2024-05/p2_ms.pdf",
+      "series": "2024-05",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202024/IGCSE_PHYSICS_2024_MayJune_P2_MS_1777809410920.pdf"
+    },
+    {
+      "path": "2024-05/p2r_qp.pdf",
+      "series": "2024-05",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202024/IGCSE_PHYSICS_2024_MayJune_P2R_QP.pdf"
+    },
+    {
+      "path": "2024-05/p2r_ms.pdf",
+      "series": "2024-05",
+      "paper": "P2R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202024/IGCSE_PHYSICS_2024_MayJune_P2R_MS_1778695431145.pdf"
+    },
+    {
+      "path": "2023-11/p1_qp.pdf",
+      "series": "2023-11",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Nov%202023/IGCSE_PHYSICS_2023_Nov_P1_QP_1780333229675.pdf"
+    },
+    {
+      "path": "2023-11/p1_ms.pdf",
+      "series": "2023-11",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Nov%202023/IGCSE_PHYSICS_2023_Nov_P1_MS_1780333221723.pdf"
+    },
+    {
+      "path": "2023-11/p2_qp.pdf",
+      "series": "2023-11",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Nov%202023/IGCSE_PHYSICS_2023_Nov_P2_QP_1780333231349.pdf"
+    },
+    {
+      "path": "2023-11/p2_ms.pdf",
+      "series": "2023-11",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Nov%202023/IGCSE_PHYSICS_2023_Nov_P2_MS_1780333230557.pdf"
+    },
+    {
+      "path": "2023-05/p1_qp.pdf",
+      "series": "2023-05",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202023/IGCSE_PHYSICS_2023_MayJune_P1_QP.pdf"
+    },
+    {
+      "path": "2023-05/p1_ms.pdf",
+      "series": "2023-05",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202023/IGCSE_PHYSICS_2023_MayJune_P1_MS_1777809988384.pdf"
+    },
+    {
+      "path": "2023-05/p1_er.pdf",
+      "series": "2023-05",
+      "paper": "P1",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202023/IGCSE_PHYSICS_2023_MayJune_P1_ER.pdf"
+    },
+    {
+      "path": "2023-05/p1r_qp.pdf",
+      "series": "2023-05",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202023/IGCSE_PHYSICS_2023_MayJune_P1R_QP.pdf"
+    },
+    {
+      "path": "2023-05/p1r_er.pdf",
+      "series": "2023-05",
+      "paper": "P1R",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202023/IGCSE_PHYSICS_2023_MayJune_P1R_ER.pdf"
+    },
+    {
+      "path": "2023-05/p2_qp.pdf",
+      "series": "2023-05",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202023/IGCSE_PHYSICS_2023_MayJune_P2_QP.pdf"
+    },
+    {
+      "path": "2023-05/p2_ms.pdf",
+      "series": "2023-05",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202023/IGCSE_PHYSICS_2023_MayJune_P2_MS_1777809989989.pdf"
+    },
+    {
+      "path": "2023-05/p2_er.pdf",
+      "series": "2023-05",
+      "paper": "P2",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202023/IGCSE_PHYSICS_2023_MayJune_P2_ER.pdf"
+    },
+    {
+      "path": "2023-05/p2r_qp.pdf",
+      "series": "2023-05",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202023/IGCSE_PHYSICS_2023_MayJune_P2R_QP.pdf"
+    },
+    {
+      "path": "2023-05/p2r_ms.pdf",
+      "series": "2023-05",
+      "paper": "P2R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202023/IGCSE_PHYSICS_2023_MayJune_P2R_MS_1781104296733.pdf"
+    },
+    {
+      "path": "2023-05/p2r_er.pdf",
+      "series": "2023-05",
+      "paper": "P2R",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/MayJune%202023/IGCSE_PHYSICS_2023_MayJune_P2R_ER.pdf"
+    },
+    {
+      "path": "2023-01/p1_qp.pdf",
+      "series": "2023-01",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Jan%202023/IGCSE_PHYSICS_2023_Jan_P1_QP.pdf"
+    },
+    {
+      "path": "2023-01/p1_ms.pdf",
+      "series": "2023-01",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Jan%202023/IGCSE_PHYSICS_2023_Jan_P1_MS.pdf"
+    },
+    {
+      "path": "2023-01/p1r_qp.pdf",
+      "series": "2023-01",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Jan%202023/IGCSE_PHYSICS_2023_Jan_P1R_QP.pdf"
+    },
+    {
+      "path": "2023-01/p1r_ms.pdf",
+      "series": "2023-01",
+      "paper": "P1R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Jan%202023/IGCSE_PHYSICS_2023_Jan_P1R_MS.pdf"
+    },
+    {
+      "path": "2023-01/p2_qp.pdf",
+      "series": "2023-01",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Jan%202023/IGCSE_PHYSICS_2023_Jan_P2_QP.pdf"
+    },
+    {
+      "path": "2023-01/p2_ms.pdf",
+      "series": "2023-01",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Jan%202023/IGCSE_PHYSICS_2023_Jan_P2_MS.pdf"
+    },
+    {
+      "path": "2023-01/p2r_qp.pdf",
+      "series": "2023-01",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Jan%202023/IGCSE_PHYSICS_2023_Jan_P2R_QP.pdf"
+    },
+    {
+      "path": "2023-01/p2r_ms.pdf",
+      "series": "2023-01",
+      "paper": "P2R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Physics/Jan%202023/IGCSE_PHYSICS_2023_Jan_P2R_MS.pdf"
+    }
+  ]
+}

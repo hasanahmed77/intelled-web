@@ -208,6 +208,7 @@ As a student, I want to draw my answer on the diagram and have it marked, so tha
   - Pie charts: "draw a pie chart" (now: the sector angle).
   - Combined probability: "complete the tree diagram" (now: the trials described in words, a working box for one branch).
 - Found by the pattern catalogues (`content/maths-b/analysis/patterns/`): every past-paper loci question is a drawing task.
+- Physics (E15, 2026-12-15): about 200 drawing marks in 3½ years. Things students draw: rays and normals, field lines and poles, force arrows, sketch graphs and tangents, Sankey diagrams, particle arrangements, oscilloscope traces, orbits. Circuits are their own story (M-19), and plotting is M-18.
 
 **M-10 · Calculus and trig notation in expression answers** · P0 · M · ✅ 2026-12-13
 As a Further Pure student, I want answers like 2e^{2x}(x² + x + 1), −3 sin 3t, cos² A, 4 ln 2 or (e⁶ − 1)/3 marked, so that calculus and trig questions work with the maths keyboard.
@@ -343,7 +344,187 @@ Production migration run (baseline marked as applied, new migrations pushed), co
 - **Further Pure 4PM1:** mostly fits the current engine (logs, calculus, series, binomial, trig identities, vectors). "Prove/show that" is asked as a value with method marks, as in Maths B.
   - Analysis ✅ 2026-12-13: all 22 pattern catalogues (`content/further-pure/analysis/patterns/`), from every sitting Nov 2023 – Nov 2026. `content:gaps -- further-pure` lists the needs: **M-10** (calculus and trig notation), **M-11** (integer coefficients), **C-5** (diagrams); M-9 (drawing) covers the sketch and shading marks, asked as values until then.
   - Order: M-10, M-11 and C-5 done ✅ 2026-12-14. Next: author the topics, algebra first (logarithms, surds, quadratics, roots-of-quadratics, factor-theorem, equations-and-inequalities, series, binomial, linear-programming, graphs), then calculus, trig, vectors and 3D.
-- **Physics 4PH1:** calculations with units fit. Likely new: multiple choice, select-all, choosing words for a sentence, reading graphs, completing circuit diagrams.
+- **Physics 4PH1:** two papers. Paper 1 is 110 marks in 2 h and covers everything except the "P" statements. Paper 2 is 70 marks in 1 h 15 and covers everything.
+  - Setup ✅ 2026-12-15:
+    - `content/physics/sources.json` lists the spec and 53 papers, mark schemes and examiner reports from Jan 2023 to Jun 2026. Files are fetched into the git-ignored `sources/physics/`.
+    - `content/physics/topics.json`: 28 topics over 8 sections, 21 on Paper 1 and 28 on Paper 2.
+  - Analysis ✅ 2026-12-15:
+    - All 28 pattern catalogues are in `content/physics/analysis/patterns/`.
+    - `content:status -- physics` shows all 49 paper/topics at `patterns`.
+    - Every part of every question (253 questions, 2,340 marks) was sorted by what the student has to do. The counts are approximate because classification was automatic with hand fixes.
+
+    | What the student does | Marks | Share | Markable now? |
+    |---|---|---|---|
+    | Explain / describe / discuss / evaluate (`written`, M-12) | 889 | 38% | yes |
+    | One word or one point: name, state, give a reason (`text` or a 1-point `written`) | 245 | 10% | yes |
+    | Calculate, incl. reading values off graphs and nuclear-equation numbers (`number`, `tuple`) | 769 | 33% | mostly: units and POT need M-17 |
+    | State the formula linking … | 45 | 2% | no: M-16 |
+    | Choose: multiple choice 67, tick tables 58, words from a box 16, matching lines 3 | 144 | 6% | no: M-13, M-14, M-15 |
+    | Draw on a diagram: rays, field lines, arrows, sketch graphs, Sankey diagrams, circuits | 203 | 9% | no: M-9, M-19 |
+    | Plot points, a best-fit line or a bar chart | 45 | 2% | no: M-18 |
+
+  - By paper:
+    - Paper 1 (1430 marks): 530 written, 417 calculation, 142 drawing.
+    - Paper 2 (910 marks): 359 written, 290 calculation, 61 drawing.
+  - Written-heaviest topics (written marks / topic marks):
+    - thermal energy transfer 57/85
+    - motor effect and induction 42/66
+    - springs 42/78 (the practical)
+    - fission and fusion 49/93
+    - stellar evolution 49/98
+    - magnetism 52/104
+  - Calculation-heaviest topics:
+    - momentum 55/94
+    - work and power 57/98
+    - moments 37/69
+  - Engine gaps (from `content:gaps -- physics` and the catalogues). Every topic can start with `written`, `number` and `text`. The stories below are what is needed to ask Pearson's questions in Pearson's way.
+
+- **M-13 · Multiple choice** · P1 · S
+  As a Physics student, I want to pick one option from A–D, so that I can answer the 1-mark "Which of these…" questions that open most Physics papers.
+  - A `choice` answer type: 2–6 options, each text or inline LaTeX, or a small rendered picture (circuit symbols, pressure diagrams, graph shapes), and one correct option.
+  - Options are shuffled by seed. The answer key stores the option id, never its position.
+  - Feedback for a wrong pick comes from the template (Pearson's mark schemes explain why each wrong option is wrong).
+  - Also used for: choosing the anomalous row in a table, which graph shape, step-up or step-down.
+  - Test:
+    - Unit tests for marking.
+    - The template check requires every distractor to mark wrong.
+    - e2e: pick and submit.
+
+- **M-14 · Tick tables, select-all, matching and ordering** · P1 · M
+  As a Physics student, I want to complete tick tables, match items with lines and put stages in order, so that I can answer about 60 marks a year of Pearson's table questions.
+  - Tick table: rows × columns, either one tick per row or any number. Examples:
+    - independent / dependent / control variable
+    - fission or fusion
+    - increases / decreases / stays the same
+    - which radiation each material stops
+  - Select-all: tick every correct statement. A row with too many ticks scores 0, as Pearson's "reject row if more than one tick".
+  - Matching: link each item on the left to one on the right (HR-diagram regions to objects, graphs to components).
+  - Ordering: number the stages 1–n (a star's life cycle, the EM spectrum).
+  - Mark rule: a mark per correct row or link, or Pearson's banding (e.g. "all 4 rows = 3 marks, 3 rows = 2"), set in the template.
+  - Test:
+    - Unit tests for each mode and for banding.
+    - Keyboard-only input.
+    - e2e for one table.
+
+- **M-15 · Choosing words for a sentence** · P1 · S
+  As a Physics student, I want to fill gaps in a sentence or passage from a word box or a dropdown, so that I can answer "complete the sentence using words from the box" and "give the direction" questions.
+  - Each gap is a box with a fixed word list, which can be shared by several gaps and lets a word be used once or more.
+  - Covers:
+    - directions: up / down / left / right / into / out of the page
+    - pole labels: N / S
+    - step-up / step-down
+    - electron transfer in static
+    - star stages
+  - Marked as a mark per gap, or by bands.
+  - Test: unit tests; e2e fills a two-gap sentence.
+
+- **M-16 · Formula recall** · P1 · M
+  As a Physics student, I want "state the formula linking…" marked when I write it in words or symbols, in any rearrangement, so that I learn the formulas Pearson expects me to know (about 20 of them, worth 1 mark nearly every paper).
+  - A `formula` answer type:
+    - Accepts the relationship in standard symbols (`v = s/t`, `P = IV`, `ρ = m/V`) or in words (`speed = distance ÷ time`), in any rearrangement.
+    - Marked as an equation in named quantities, reusing `equation` equivalence with a word-to-symbol map per formula.
+  - Rejects a formula with units in it, or with "×" between words that are really the units.
+  - The list of formulas students must recall is in spec 1.x–8.x; formulas Pearson gives on the paper are not tested this way.
+  - Test: unit tests for each of the required formulas in words, symbols and rearranged forms, plus common wrong forms.
+
+- **M-17 · Units, prefixes and the power-of-ten penalty** · P0 · M
+  As a Physics student, I want my answer marked with its unit and prefix, as Pearson does, so that 25 kJ and 25 000 J are both right and 25 J loses the mark.
+  - A `number` box can require a unit from an accepted set. Examples: `kg m/s` or `N s`; `Pa` or `N/m²`; `J/kg °C`. Prefixes are converted (mA, kΩ, kJ, MHz, nm, km/s).
+  - The POT rule: a value that is right apart from a power of ten loses one mark (Pearson's "−1 POT"), not all.
+  - Other accepted forms:
+    - Efficiency as a decimal or a percentage.
+    - Several accepted values where Pearson allows g = 9.8, 9.81 or 10.
+    - Standard form input.
+    - kelvin ↔ °C.
+  - "Give the unit" as its own mark: the unit box marks separately from the value.
+  - Test:
+    - Unit tests for conversions, POT, the g alternatives and percentages.
+    - Coverage stays ≥ 95%.
+
+- **M-18 · Plotting on a grid** · P2 · M
+  As a Physics student, I want to plot my results, draw a line or curve of best fit and draw a bar chart, so that I can practise the practical-skills marks (about 45 marks a year, plus the reads that follow).
+  - A grid input:
+    - Choose a scale from offered options, or give it.
+    - Plot points (snapped to half a small square).
+    - Draw a straight line or a smooth curve of best fit.
+    - Draw bars.
+  - Marking:
+    - Points within ½ small square.
+    - A best-fit line judged by its spread about the points.
+    - Bars by height.
+    - Labels and units on the axes chosen from lists.
+  - Test:
+    - Unit tests for the marking geometry.
+    - e2e plots three points and a line.
+
+- **M-19 · Circuit diagrams** · P2 · L
+  As a Physics student, I want to complete a circuit diagram by placing components (ammeter in series, voltmeter in parallel, a thermistor, a fuse, an LDR), so that I can answer the circuit-drawing marks.
+  - Slot-based: the diagram has positions in series and in parallel, and the student drops symbols into them.
+  - Marked on topology (in series / in parallel with X), not on pixels.
+  - Needs C-6 circuit rendering.
+  - Test: unit tests for topology marking; e2e places a voltmeter.
+
+- **C-6 · Physics diagrams** · P1 · L
+  As a Physics student, I want the diagrams Pearson prints, so that questions look like the real paper and graph questions can be answered from the figure.
+  - Graphs on a printed grid:
+    - distance–time and velocity–time
+    - force–extension
+    - I–V
+    - heating and cooling curves
+    - decay curves
+    - Hubble plots
+    - oscilloscope traces with a timebase
+    - waves with a scale
+    - bar charts
+  - `renderGraph` extended with gridlines at Pearson's spacing.
+  - Circuits drawn from a component list and topology (cells, batteries, lamps, resistors, variable resistors, thermistors, LDRs, diodes, LEDs, fuses, switches, meters).
+  - Apparatus line drawings:
+    - beams on pivots
+    - springs with masses
+    - measuring cylinders with readings
+    - manometers
+    - magnets and wires with current symbols ⊙ ⊗
+    - transformers
+    - reactors
+  - Astronomy diagrams:
+    - ray diagrams with normals
+    - orbit diagrams
+    - HR diagrams
+    - spectra with absorption lines
+    - nuclide symbols in nuclear equations
+  - Snapshot tests like C-4 and C-5.
+
+- **M-9 for Physics:** drawing on a diagram is about 200 marks over the 3½ years. Things students draw:
+  - rays and normals
+  - field lines and poles
+  - force arrows
+  - sketch graphs and tangents
+  - Sankey diagrams
+  - particle arrangements
+  - traces on a screen
+  - orbits
+
+  These become part of M-9 (see M-9), with tolerances per kind. Until M-9, catalogues name the workaround: a value, a direction (M-15) or a choice of shapes (M-13).
+
+- **Recommended build order for Physics:**
+  1. **M-17** units and POT. It touches about a third of the marks, and every calculation template depends on it.
+  2. **M-16** formula recall: 1 mark on nearly every paper, and needed by every calculation topic.
+  3. **M-13** multiple choice: small, and it unblocks the 1-mark openers.
+  4. **C-6** diagrams: needed to show graphs and circuits even when the answer is a number or `written`.
+  5. **M-14** tick tables, matching and ordering.
+  6. **M-15** word choice.
+  7. **M-18** plotting.
+  8. **M-19** circuit drawing.
+  9. **M-9** freehand drawing (later).
+
+  Authoring can start after M-17 and M-16 with the written- and calculation-heavy topics:
+  - thermal-energy-transfer, fission-and-fusion, gases, work-and-power, momentum, density-and-pressure, change-of-state, transformers
+
+  Choice-heavy topics wait for M-13 to M-15:
+  - stellar-evolution, atoms-and-radiation, electromagnetic-spectrum
+
+  Graph and drawing topics wait for C-6, M-18 and M-19:
+  - motion, circuits, light, magnetism
 - **Chemistry 4CH1:** needs a chemical formula / balanced equation answer type (state symbols, ionic equations). Organic structures asked as names and formulae.
 - **Owner decision before Physics** ✅ 2026-12-14 (owner): "explain/describe" answers are marked step by step: the marking engine's rules first, then OpenAI only for the mark-scheme points the rules can't decide. Every student (free and paid) gets it, with a daily cap per student; if OpenAI fails, times out or the cap is reached, those points score 0 and are shown as "couldn't be checked" (the student can retry). This reverses E3's "no AI at runtime" for this one purpose only: no AI generation, no AI for any other answer type. Story **M-12**.
 - **M-12 Written answers marked step by step** · P1 · L

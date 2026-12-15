@@ -1,0 +1,154 @@
+{
+  "subject": "physics",
+  "name": "Physics",
+  "qualification": "O Level",
+  "code": "4PH1",
+  "specification": "Pearson Edexcel International GCSE (9-1) Physics (4PH1), Issue 4, September 2024. Spec points here group Pearson's numbered statements (1.1, 1.2P, …) by sub-topic; statements marked P are examined on Paper 2 only.",
+  "worksheetsPerDifficulty": 10,
+  "papers": [
+    {
+      "id": 1,
+      "name": "Paper 1",
+      "durationMinutes": 120,
+      "marks": 110,
+      "questions": "about 11-12",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 2,
+      "name": "Paper 2",
+      "durationMinutes": 75,
+      "marks": 70,
+      "questions": "about 8",
+      "questionsPerWorksheet": 4
+    }
+  ],
+  "sections": [
+    {
+      "id": 1,
+      "title": "Forces and motion",
+      "points": [
+        { "ref": "1A", "title": "Units (1.1, 1.2P)" },
+        { "ref": "1B", "title": "Distance–time graphs and average speed (1.3–1.5)" },
+        { "ref": "1C", "title": "Acceleration, velocity–time graphs and v² = u² + 2as (1.6–1.10)" },
+        { "ref": "1D", "title": "Forces, vectors and scalars, resultant force and friction (1.11–1.16)" },
+        { "ref": "1E", "title": "Force, mass and acceleration; weight (1.17, 1.18)" },
+        { "ref": "1F", "title": "Stopping distance and falling objects (1.19–1.21)" },
+        { "ref": "1G", "title": "Springs, Hooke's law and elastic behaviour (1.22–1.24)" },
+        { "ref": "1H", "title": "Momentum, safety features and Newton's third law (1.25P–1.29P)" },
+        { "ref": "1I", "title": "Moments, centre of gravity and beams (1.30P–1.33P)" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Electricity",
+      "points": [
+        { "ref": "2A", "title": "Units (2.1)" },
+        { "ref": "2B", "title": "Mains electricity: safety, P = IV, E = IVt, a.c. and d.c. (2.2–2.6)" },
+        { "ref": "2C", "title": "Series and parallel circuits; current–voltage graphs, LDRs, thermistors, lamps and LEDs (2.7–2.12)" },
+        { "ref": "2D", "title": "V = IR, charge and current, junctions, E = QV (2.13–2.21)" },
+        { "ref": "2E", "title": "Electric charge: conductors, insulators and electrostatics (2.22P–2.28P)" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Waves",
+      "points": [
+        { "ref": "3A", "title": "Units (3.1)" },
+        { "ref": "3B", "title": "Properties of waves, v = fλ, f = 1/T and the Doppler effect (3.2–3.8)" },
+        { "ref": "3C", "title": "All waves can be reflected and refracted (3.9)" },
+        { "ref": "3D", "title": "The electromagnetic spectrum: order, uses and dangers (3.10–3.13)" },
+        { "ref": "3E", "title": "Light: reflection, refraction, refractive index, critical angle and total internal reflection (3.14–3.22)" },
+        { "ref": "3F", "title": "Sound: longitudinal waves, speed of sound, oscilloscope, pitch and loudness (3.23–3.29P)" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Energy resources and energy transfers",
+      "points": [
+        { "ref": "4A", "title": "Units (4.1)" },
+        { "ref": "4B", "title": "Energy stores, conservation of energy, efficiency and Sankey diagrams (4.2–4.5)" },
+        { "ref": "4C", "title": "Thermal energy transfer: conduction, convection, radiation and insulation (4.6–4.10)" },
+        { "ref": "4D", "title": "Work, kinetic and gravitational potential energy, power (4.11–4.17)" },
+        { "ref": "4E", "title": "Energy resources and electricity generation (4.18P, 4.19P)" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Solids, liquids and gases",
+      "points": [
+        { "ref": "5A", "title": "Units (5.1, 5.2P)" },
+        { "ref": "5B", "title": "Density (5.3, 5.4)" },
+        { "ref": "5C", "title": "Pressure and pressure difference in fluids (5.5–5.7)" },
+        { "ref": "5D", "title": "Change of state and specific heat capacity (5.8P–5.14P)" },
+        { "ref": "5E", "title": "Gas molecules, absolute zero and the Kelvin scale (5.15–5.19)" },
+        { "ref": "5F", "title": "Gas laws: pressure with temperature and with volume (5.20–5.22)" }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Magnetism and electromagnetism",
+      "points": [
+        { "ref": "6A", "title": "Units (6.1)" },
+        { "ref": "6B", "title": "Magnets, magnetic materials and field patterns (6.2–6.7)" },
+        { "ref": "6C", "title": "Magnetic effect of a current: electromagnets and field patterns, force on a moving charge (6.8–6.11P)" },
+        { "ref": "6D", "title": "The motor effect and the left-hand rule (6.12–6.14)" },
+        { "ref": "6E", "title": "Electromagnetic induction and generators (6.15, 6.16)" },
+        { "ref": "6F", "title": "Transformers and the transmission of electricity (6.17P–6.20P)" }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Radioactivity and particles",
+      "points": [
+        { "ref": "7A", "title": "Units (7.1)" },
+        { "ref": "7B", "title": "Atoms, isotopes, alpha, beta and gamma, nuclear equations and detectors (7.2–7.9)" },
+        { "ref": "7C", "title": "Background radiation, activity and half-life (7.10–7.13)" },
+        { "ref": "7D", "title": "Uses and dangers of radioactivity; contamination and irradiation (7.14–7.16)" },
+        { "ref": "7E", "title": "Nuclear fission, chain reactions and reactors (7.17–7.22)" },
+        { "ref": "7F", "title": "Nuclear fusion (7.23–7.26)" }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Astrophysics",
+      "points": [
+        { "ref": "8A", "title": "Units (8.1)" },
+        { "ref": "8B", "title": "Motion in the universe: gravity, orbits and orbital speed (8.2–8.6)" },
+        { "ref": "8C", "title": "Star colour, temperature and the evolution of stars (8.7–8.10)" },
+        { "ref": "8D", "title": "Absolute magnitude and the Hertzsprung–Russell diagram (8.11P, 8.12P)" },
+        { "ref": "8E", "title": "Cosmology: Big Bang, red-shift and the expanding universe (8.13P–8.18P)" }
+      ]
+    }
+  ],
+  "topics": [
+    { "id": "motion", "label": "Speed, acceleration and motion graphs", "section": 1, "specRefs": ["1A", "1B", "1C"], "papers": [1, 2] },
+    { "id": "forces", "label": "Forces, F = ma, weight and stopping distance", "section": 1, "specRefs": ["1D", "1E", "1F"], "papers": [1, 2] },
+    { "id": "springs", "label": "Springs and elastic behaviour", "section": 1, "specRefs": ["1G"], "papers": [1, 2] },
+    { "id": "momentum", "label": "Momentum", "section": 1, "specRefs": ["1H"], "papers": [2] },
+    { "id": "moments", "label": "Moments and centre of gravity", "section": 1, "specRefs": ["1I"], "papers": [2] },
+    { "id": "mains-electricity", "label": "Mains electricity, power and safety", "section": 2, "specRefs": ["2A", "2B"], "papers": [1, 2] },
+    { "id": "circuits", "label": "Circuits, current, voltage and resistance", "section": 2, "specRefs": ["2C", "2D"], "papers": [1, 2] },
+    { "id": "static-electricity", "label": "Electrostatics", "section": 2, "specRefs": ["2E"], "papers": [2] },
+    { "id": "waves", "label": "Properties of waves", "section": 3, "specRefs": ["3A", "3B", "3C"], "papers": [1, 2] },
+    { "id": "electromagnetic-spectrum", "label": "The electromagnetic spectrum", "section": 3, "specRefs": ["3D"], "papers": [1, 2] },
+    { "id": "light", "label": "Reflection, refraction and total internal reflection", "section": 3, "specRefs": ["3E"], "papers": [1, 2] },
+    { "id": "sound", "label": "Sound", "section": 3, "specRefs": ["3F"], "papers": [1, 2] },
+    { "id": "energy-transfers", "label": "Energy stores, transfers and efficiency", "section": 4, "specRefs": ["4A", "4B"], "papers": [1, 2] },
+    { "id": "thermal-energy-transfer", "label": "Conduction, convection and radiation", "section": 4, "specRefs": ["4C"], "papers": [1, 2] },
+    { "id": "work-and-power", "label": "Work, kinetic and potential energy, power", "section": 4, "specRefs": ["4D"], "papers": [1, 2] },
+    { "id": "energy-resources", "label": "Energy resources and electricity generation", "section": 4, "specRefs": ["4E"], "papers": [2] },
+    { "id": "density-and-pressure", "label": "Density and pressure", "section": 5, "specRefs": ["5A", "5B", "5C"], "papers": [1, 2] },
+    { "id": "change-of-state", "label": "Change of state and specific heat capacity", "section": 5, "specRefs": ["5D"], "papers": [2] },
+    { "id": "gases", "label": "Gas molecules, temperature and the gas laws", "section": 5, "specRefs": ["5E", "5F"], "papers": [1, 2] },
+    { "id": "magnetism", "label": "Magnets, fields and electromagnets", "section": 6, "specRefs": ["6A", "6B", "6C"], "papers": [1, 2] },
+    { "id": "motor-effect-and-induction", "label": "The motor effect and electromagnetic induction", "section": 6, "specRefs": ["6D", "6E"], "papers": [1, 2] },
+    { "id": "transformers", "label": "Transformers", "section": 6, "specRefs": ["6F"], "papers": [2] },
+    { "id": "atoms-and-radiation", "label": "Atoms, isotopes and nuclear radiation", "section": 7, "specRefs": ["7A", "7B"], "papers": [1, 2] },
+    { "id": "half-life", "label": "Half-life, background radiation, uses and dangers", "section": 7, "specRefs": ["7C", "7D"], "papers": [1, 2] },
+    { "id": "fission-and-fusion", "label": "Nuclear fission and fusion", "section": 7, "specRefs": ["7E", "7F"], "papers": [1, 2] },
+    { "id": "gravity-and-orbits", "label": "Gravity and orbits", "section": 8, "specRefs": ["8A", "8B"], "papers": [1, 2] },
+    { "id": "stellar-evolution", "label": "Stars and the HR diagram", "section": 8, "specRefs": ["8C", "8D"], "papers": [1, 2] },
+    { "id": "cosmology", "label": "Cosmology and red-shift", "section": 8, "specRefs": ["8E"], "papers": [2] }
+  ]
+}
