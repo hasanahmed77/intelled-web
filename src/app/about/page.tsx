@@ -78,7 +78,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <div>
+        <div className="flex justify-center">
           <StartPracticeLink />
         </div>
       </div>

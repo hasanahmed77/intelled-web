@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ViewportSection } from "@/shared/ui/viewport-section";
-import { SUPPORT_EMAIL, SupportLink } from "@/shared/ui/legal-page";
+import { SUPPORT_EMAIL } from "@/shared/ui/legal-page";
 
 export const metadata: Metadata = { title: "Contact · intellED" };
 
@@ -53,9 +53,6 @@ export default function ContactPage() {
               </div>
             ))}
           </div>
-          <p className="text-sm text-zinc-500">
-            Parents and guardians are welcome to write to <SupportLink /> about a student&rsquo;s account.
-          </p>
         </section>
       </div>
     </ViewportSection>

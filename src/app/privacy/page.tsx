@@ -21,8 +21,7 @@ export default function PrivacyPage() {
           body: (
             <ul>
               <li>
-                <strong>Your account:</strong> email address, the name you give us, your learning goal, and a password
-                (stored only as a secure hash) or your Google sign-in.
+                <strong>Your account:</strong> email address, the name you give us and your learning goal.
               </li>
               <li>
                 <strong>Your practice:</strong> the answers you submit, your marks and feedback, and the progress we
@@ -95,7 +94,6 @@ export default function PrivacyPage() {
                   <strong>OpenAI</strong>, only for written answers, as described above.
                 </li>
               </ul>
-              <p>We may also disclose data where the law requires it.</p>
             </>
           )
         },
@@ -119,15 +117,6 @@ export default function PrivacyPage() {
                 account, email <SupportLink /> from the address you signed up with.
               </li>
             </ul>
-          )
-        },
-        {
-          title: "Students under 18",
-          body: (
-            <p>
-              intellED is made for school students. If you are under 18, please use it with the permission of a parent
-              or guardian. A parent or guardian can contact us at any time to see or delete their child&rsquo;s data.
-            </p>
           )
         },
         {

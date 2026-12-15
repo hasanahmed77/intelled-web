@@ -12,8 +12,7 @@ export default function TermsPage() {
       updated="15 December 2026"
       summary={
         <p>
-          These terms cover your use of intellED. By creating an account or using the site, you agree to them. If you
-          are under 18, a parent or guardian should read them with you.
+          These terms cover your use of intellED. By creating an account or using the site, you agree to them.
         </p>
       }
       sections={[
