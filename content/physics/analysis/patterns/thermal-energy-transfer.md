@@ -71,3 +71,11 @@ Not found: Jan 2023 P2, P2R; May 2023 P1R, P2, P2R; Nov 2023 P2; May 2024 P1, P1
 | Spec point | Patterns |
 |---|---|
 | 4C Thermal energy transfer: conduction, convection, radiation and insulation (4.6–4.10) | TH1, TH2, TH3, TH4, TH5 |
+
+## Templates (2026-12-15)
+
+Both papers: `content/physics/templates/p1/thermal-energy-transfer/` and `p2/` (shared logic in `content/physics/lib/thermal-energy-transfer.ts`). TH1, TH2, TH3 and TH5 are covered.
+
+**Skipped until C-6, M-9 and M-18:**
+- TH4 (all of it): sketching temperature–time curves (M-9), drawing a tangent on a printed graph and finding the rate (C-6, M-9).
+- TH5: plotting the bar chart (M-18). The rest of TH5 (variables, reliability, why a bar chart, method, conclusion) is asked.
