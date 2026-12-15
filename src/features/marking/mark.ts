@@ -115,6 +115,8 @@ export const REASON_FEEDBACK: Record<WrongReason, string | null> = {
   rational: "That number is rational: it can be written as a fraction of two whole numbers. Irrational numbers include square roots of non-square numbers and π.",
   units: "Check the units.",
   "no-unit": "Give the unit with your answer.",
+  "unknown-quantity": "Your formula uses a word or symbol that isn't one of the quantities it links.",
+  "units-not-quantities": "Write the quantities (such as force or mass), not their units.",
   "power-of-ten":
     "The digits are right but the power of ten isn't: check the prefix (k, M, m, µ …) or the power in standard form. This loses one mark.",
   "unknown-variable": "Your answer uses a letter that isn't in the question.",

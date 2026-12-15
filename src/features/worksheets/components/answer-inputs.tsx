@@ -20,7 +20,8 @@ const PLACEHOLDER: Partial<Record<BoxShape["type"], string>> = {
   irrational: "e.g. √7 or 2π",
   set: "e.g. 2, 5, 7",
   text: "Your answer",
-  unit: "Unit"
+  unit: "Unit",
+  formula: "In words or symbols"
 };
 
 function TextBox({ id, value, onChange, disabled, placeholder, mono }: InputProps<string> & { placeholder?: string; mono?: boolean }) {

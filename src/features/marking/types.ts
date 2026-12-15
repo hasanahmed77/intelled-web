@@ -276,6 +276,20 @@ export type GapsSpec = {
   gaps: Array<{ id: string; words: string; answer: string[] }>;
 };
 
+/**
+ * Formula recall (M-16): "state the formula linking …". Accepted in words, symbols or a mix,
+ * in any rearrangement. Units in place of quantities are refused.
+ */
+export type FormulaSpec = {
+  type: "formula";
+  /** Subject = expression, in the quantities' symbols: "v = s/t", "E = 1/2 m v^2", "n = sin(i)/sin(r)". */
+  value: string;
+  /** Each symbol and its names in words: { v: ["speed", "average speed"], s: ["distance", "distance moved"], t: ["time", "time taken"] }. */
+  quantities: Record<string, string[]>;
+  /** Other formulas that are also right, e.g. efficiency with × 100 for a percentage. */
+  alternatives?: string[];
+};
+
 /** What the rules decided about one point; "unsure" points may get a second opinion. */
 export type PointStatus = "met" | "not-met" | "unsure";
 
@@ -288,6 +302,7 @@ export type AnswerSpec =
   | MatchSpec
   | OrderSpec
   | GapsSpec
+  | FormulaSpec
   | NumberSpec
   | ExactSpec
   | ExpressionSpec
@@ -316,6 +331,8 @@ export type WrongReason =
   | "units" // a unit that isn't accepted
   | "no-unit" // a unit is needed and none was given
   | "power-of-ten" // right apart from a power of ten (prefix or standard form slip)
+  | "unknown-quantity" // a formula with a word or symbol that isn't one of its quantities
+  | "units-not-quantities" // a formula written in units ("W = J/s") instead of quantities
   | "unknown-variable" // uses a letter the question doesn't
   | "constant" // an indefinite integral without + c
   | "count"; // wrong number of items in a set, list or matrix

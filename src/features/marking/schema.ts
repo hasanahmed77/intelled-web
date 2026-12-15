@@ -156,6 +156,14 @@ const tableSpecs = [
       words: z.record(z.string().min(1), z.array(z.string().min(1)).min(2).max(12)),
       gaps: z.array(z.object({ id: itemId, words: z.string().min(1), answer: z.array(z.string().min(1)).min(1) }).strict()).min(1).max(12)
     })
+    .strict(),
+  z
+    .object({
+      type: z.literal("formula"),
+      value: z.string().includes("="),
+      quantities: z.record(z.string().min(1), z.array(z.string().min(1))),
+      alternatives: z.array(z.string().includes("=")).optional()
+    })
     .strict()
 ] as const;
 

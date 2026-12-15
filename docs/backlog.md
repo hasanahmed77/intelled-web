@@ -421,7 +421,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
   - Built: `gaps` answer type (`answers/gaps.ts`): the text marks each gap as `[[id]]`, gaps pick from named word lists (shared, words reusable), a dropdown in each gap, marked per gap with the `regions` rule.
   - Test: unit tests; e2e fills a two-gap sentence.
 
-- **M-16 · Formula recall** · P1 · M
+- **M-16 · Formula recall** · P1 · M · ✅ 2026-12-15
   As a Physics student, I want "state the formula linking…" marked when I write it in words or symbols, in any rearrangement, so that I learn the formulas Pearson expects me to know (about 20 of them, worth 1 mark nearly every paper).
   - A `formula` answer type:
     - Accepts the relationship in standard symbols (`v = s/t`, `P = IV`, `ρ = m/V`) or in words (`speed = distance ÷ time`), in any rearrangement.
@@ -429,6 +429,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
   - Rejects a formula with units in it, or with "×" between words that are really the units.
   - The list of formulas students must recall is in spec 1.x–8.x; formulas Pearson gives on the paper are not tested this way.
   - Test: unit tests for each of the required formulas in words, symbols and rearranged forms, plus common wrong forms.
+  - Built: `formula` answer type (`answers/formula.ts`). Words and symbols (Greek letters, subscripts, ½, ², "divided by", "squared") map to the template's quantities; the relation is checked by sampling, not with `equation`'s constant-multiple test, because rearranging `v = s/t` to `s = vt` multiplies by a variable. Units in place of quantities are marked `units-not-quantities`. `alternatives` for "× 100" forms. Unit tests cover the 21 recall formulas.
 
 - **M-17 · Units, prefixes and the power-of-ten penalty** · P0 · M · ✅ 2026-12-15
   As a Physics student, I want my answer marked with its unit and prefix, as Pearson does, so that 25 kJ and 25 000 J are both right and 25 J loses the mark.

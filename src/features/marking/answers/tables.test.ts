@@ -218,3 +218,22 @@ describe("ordering (M-14)", () => {
     expect(validateOrder({ ...life, answer: ["nebula", "nebula", "protostar", "red-giant"] })).toEqual(["the order must list every item exactly once"]);
   });
 });
+
+describe("inputs and rules for every item type", () => {
+  it("refuses the wrong kind of input", () => {
+    expect(checkAnswer(select, { a: "b" })).toEqual({ correct: false, reason: "unreadable" });
+    expect(checkAnswer(hr, "sun")).toEqual({ correct: false, reason: "unreadable" });
+    expect(checkAnswer(life, ["nebula"])).toEqual({ correct: false, reason: "unreadable" });
+  });
+
+  it("marks matching and ordering with the regions rule", () => {
+    const match: MarkablePart = { id: "a", boxes: [{ id: "m", answer: hr }], rule: { kind: "regions", box: "m", marks: 2, partial: [{ minCorrect: 2, marks: 1 }] } };
+    expect(validatePart(match)).toEqual([]);
+    expect(markPart(match, { m: { sun: "main-sequence", "white-dwarf": "bottom-left" } }).awarded).toBe(1);
+    const order: MarkablePart = { id: "a", boxes: [{ id: "o", answer: life }], rule: { kind: "regions", box: "o", marks: 1, partial: [] } };
+    expect(validatePart(order)).toEqual([]);
+    expect(markPart(order, { o: canonicalOrder(life) }).awarded).toBe(1);
+    const notItems: MarkablePart = { id: "a", boxes: [{ id: "n", answer: { type: "number", value: 1 } }], rule: { kind: "regions", box: "n", marks: 1, partial: [] } };
+    expect(validatePart(notItems)).toEqual(["part a: regions box n isn't marked item by item"]);
+  });
+});

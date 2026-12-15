@@ -255,6 +255,10 @@ describe("power of ten and unit boxes (M-17)", () => {
     expect(validatePart(withUnitBox)).toEqual([]);
   });
 
+  it("ignores a unit box answer that isn't text", () => {
+    expect(markPart(withUnitBox, { value: "25000", unit: ["kJ"] }).awarded).toBe(2);
+  });
+
   it("checks the unit box exists and is a unit box", () => {
     const missing = { ...withUnitBox, boxes: [{ ...withUnitBox.boxes[0], answer: { type: "number" as const, value: 1, unit: { accept: ["J"], box: "nope" } } }, withUnitBox.boxes[1]] };
     expect(validatePart(missing).join()).toMatch(/nope, which doesn't exist/);

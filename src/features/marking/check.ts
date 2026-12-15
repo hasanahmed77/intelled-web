@@ -13,6 +13,7 @@ import {
   validateTickTable
 } from "@/features/marking/answers/tables";
 import { canonicalGaps, checkGaps, validateGaps } from "@/features/marking/answers/gaps";
+import { checkFormula, validateFormula } from "@/features/marking/answers/formula";
 import { checkMatrix, checkSet, checkTuple } from "@/features/marking/answers/collections";
 import { canonicalExact, checkExact } from "@/features/marking/answers/exact";
 import { canonicalInequality, checkInequality, parseInequality, parseLinearInequality } from "@/features/marking/answers/inequality";
@@ -132,6 +133,10 @@ export function checkAnswer(spec: AnswerSpec, input: AnswerInput): CheckResult {
       return isNamed(input) ? checkOrder(spec, input) : wrong("unreadable");
     case "gaps":
       return isNamed(input) ? checkGaps(spec, input) : wrong("unreadable");
+    case "formula": {
+      const text = asText(input);
+      return text === null ? wrong("unreadable") : checkFormula(spec, text);
+    }
   }
 }
 
@@ -194,6 +199,8 @@ export function canonicalAnswer(spec: AnswerSpec): AnswerInput {
       return canonicalOrder(spec);
     case "gaps":
       return canonicalGaps(spec);
+    case "formula":
+      return spec.value;
   }
 }
 
@@ -245,6 +252,9 @@ export function validateSpec(spec: AnswerSpec): string[] {
       break;
     case "gaps":
       problems.push(...validateGaps(spec));
+      break;
+    case "formula":
+      problems.push(...validateFormula(spec));
       break;
     case "unit":
       if (spec.accept.length === 0) problems.push("unit needs at least one accepted unit");

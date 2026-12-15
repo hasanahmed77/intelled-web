@@ -171,3 +171,9 @@ describe("gap shapes (M-15)", () => {
     expect(JSON.stringify(shape)).not.toMatch(/answer/);
   });
 });
+
+describe("formula shapes (M-16)", () => {
+  it("is a plain box: no formula or quantity names", () => {
+    expect(boxShape({ type: "formula", value: "v = s/t", quantities: { v: ["speed"], s: ["distance"], t: ["time"] } })).toEqual({ type: "formula" });
+  });
+});
