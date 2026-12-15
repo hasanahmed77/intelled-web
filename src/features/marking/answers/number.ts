@@ -109,9 +109,20 @@ export function parseNumber(raw: string, extraUnits: readonly string[] = []): Pa
   return null;
 }
 
+/**
+ * Number answers are compared relative to their size, so very small quantities (a particle's
+ * energy, ~1e-21 J) are marked as strictly as ordinary ones. The nudge before rounding is also
+ * relative, so 2.5 rounds up despite floating-point error without swamping a tiny value.
+ */
+const RELATIVE = 1e-9;
+
+function sameNumber(a: number, b: number): boolean {
+  return Math.abs(a - b) <= RELATIVE * Math.max(Math.abs(a), Math.abs(b));
+}
+
 function round(value: number, places: number): number {
   const factor = 10 ** places;
-  return Math.round((value + Math.sign(value) * 1e-12) * factor) / factor;
+  return Math.round(value * (1 + 1e-12) * factor) / factor;
 }
 
 function roundSf(value: number, sf: number): number {
@@ -123,13 +134,15 @@ function roundSf(value: number, sf: number): number {
 export function meetsAccuracy(student: number, expected: number, accuracy: Accuracy = { kind: "exact" }): boolean {
   switch (accuracy.kind) {
     case "exact":
-      return close(student, expected);
+      return sameNumber(student, expected);
     case "dp":
       return close(round(student, accuracy.dp), round(expected, accuracy.dp));
     case "sf":
-      return close(roundSf(student, accuracy.sf), roundSf(expected, accuracy.sf));
-    case "range":
-      return student >= accuracy.min - 1e-12 && student <= accuracy.max + 1e-12;
+      return sameNumber(roundSf(student, accuracy.sf), roundSf(expected, accuracy.sf));
+    case "range": {
+      const slack = RELATIVE * Math.max(Math.abs(accuracy.min), Math.abs(accuracy.max));
+      return student >= accuracy.min - slack && student <= accuracy.max + slack;
+    }
   }
 }
 

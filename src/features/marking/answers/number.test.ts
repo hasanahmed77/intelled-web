@@ -81,6 +81,35 @@ describe("meetsAccuracy", () => {
   });
 });
 
+describe("meetsAccuracy: very small and very large numbers", () => {
+  it("marks particle-sized values relative to their size", () => {
+    expect(meetsAccuracy(6.2e-21, 6.2e-21)).toBe(true);
+    expect(meetsAccuracy(3e-21, 6.2e-21)).toBe(false);
+    expect(meetsAccuracy(0, 6.2e-21)).toBe(false);
+    expect(meetsAccuracy(6.21e-21, 6.2134e-21, { kind: "sf", sf: 3 })).toBe(true);
+    expect(meetsAccuracy(6.3e-21, 6.2134e-21, { kind: "sf", sf: 2 })).toBe(false);
+    expect(meetsAccuracy(1.67e-27, 1.6726e-27, { kind: "sf", sf: 3 })).toBe(true);
+    expect(meetsAccuracy(9.11e-31, 9.109e-31, { kind: "sf", sf: 3 })).toBe(true);
+    expect(meetsAccuracy(9.2e-31, 9.109e-31, { kind: "sf", sf: 3 })).toBe(false);
+    expect(meetsAccuracy(6e-21, 0, { kind: "range", min: 5.9e-21, max: 6.1e-21 })).toBe(true);
+    expect(meetsAccuracy(7e-21, 0, { kind: "range", min: 5.9e-21, max: 6.1e-21 })).toBe(false);
+  });
+
+  it("still rounds halves up and handles large numbers", () => {
+    expect(meetsAccuracy(-2.5, -3, { kind: "dp", dp: 0 })).toBe(true);
+    expect(meetsAccuracy(3.0e8, 2.998e8, { kind: "sf", sf: 2 })).toBe(true);
+    expect(meetsAccuracy(3.1e8, 2.998e8, { kind: "sf", sf: 2 })).toBe(false);
+    expect(meetsAccuracy(6.02e23, 6.022e23, { kind: "sf", sf: 3 })).toBe(true);
+  });
+
+  it("checkNumber marks a wrong tiny answer wrong", () => {
+    const spec: NumberSpec = { type: "number", value: 6.2134e-21, accuracy: { kind: "sf", sf: 3 } };
+    expect(checkNumber(spec, "6.21 \\times 10^{-21}").correct).toBe(true);
+    expect(checkNumber(spec, "3 \\times 10^{-21}").correct).toBe(false);
+    expect(checkNumber(spec, "0").correct).toBe(false);
+  });
+});
+
 describe("checkNumber", () => {
   const exact: NumberSpec = { type: "number", value: 12 };
 
