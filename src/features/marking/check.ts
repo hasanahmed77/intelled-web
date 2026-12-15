@@ -1,5 +1,17 @@
 import { canonicalAlgebra, checkEquation, checkExpression } from "@/features/marking/answers/algebra";
 import { checkChoice, validateChoice } from "@/features/marking/answers/choice";
+import {
+  canonicalOrder,
+  canonicalTickTable,
+  checkMatch,
+  checkOrder,
+  checkSelect,
+  checkTickTable,
+  validateMatch,
+  validateOrder,
+  validateSelect,
+  validateTickTable
+} from "@/features/marking/answers/tables";
 import { checkMatrix, checkSet, checkTuple } from "@/features/marking/answers/collections";
 import { canonicalExact, checkExact } from "@/features/marking/answers/exact";
 import { canonicalInequality, checkInequality, parseInequality, parseLinearInequality } from "@/features/marking/answers/inequality";
@@ -107,6 +119,16 @@ export function checkAnswer(spec: AnswerSpec, input: AnswerInput): CheckResult {
       const text = asText(input);
       return text === null ? wrong("unreadable") : checkChoice(spec, text);
     }
+    case "select": {
+      const list = asList(input);
+      return list === null ? wrong("unreadable") : checkSelect(spec, list);
+    }
+    case "tick-table":
+      return isNamed(input) ? checkTickTable(spec, input) : wrong("unreadable");
+    case "match":
+      return isNamed(input) ? checkMatch(spec, input) : wrong("unreadable");
+    case "order":
+      return isNamed(input) ? checkOrder(spec, input) : wrong("unreadable");
   }
 }
 
@@ -159,6 +181,14 @@ export function canonicalAnswer(spec: AnswerSpec): AnswerInput {
       return spec.accept[0];
     case "choice":
       return spec.answer;
+    case "select":
+      return spec.answers;
+    case "tick-table":
+      return canonicalTickTable(spec);
+    case "match":
+      return { ...spec.answer };
+    case "order":
+      return canonicalOrder(spec);
   }
 }
 
@@ -195,6 +225,18 @@ export function validateSpec(spec: AnswerSpec): string[] {
       break;
     case "choice":
       problems.push(...validateChoice(spec));
+      break;
+    case "select":
+      problems.push(...validateSelect(spec));
+      break;
+    case "tick-table":
+      problems.push(...validateTickTable(spec));
+      break;
+    case "match":
+      problems.push(...validateMatch(spec));
+      break;
+    case "order":
+      problems.push(...validateOrder(spec));
       break;
     case "unit":
       if (spec.accept.length === 0) problems.push("unit needs at least one accepted unit");

@@ -19,7 +19,8 @@ const input: z.ZodType<AnswerInput> = z.union([
   text,
   z.array(text).max(12),
   z.array(z.array(text).max(6)).max(6),
-  z.record(z.string().max(8), text)
+  // Venn regions, table rows, links and stages, keyed by id
+  z.record(z.string().max(40), text)
 ]);
 
 /** Shape and size limits for what a client may send. */

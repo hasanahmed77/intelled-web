@@ -391,7 +391,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - The template check requires every distractor to mark wrong.
     - e2e: pick and submit.
 
-- **M-14 · Tick tables, select-all, matching and ordering** · P1 · M
+- **M-14 · Tick tables, select-all, matching and ordering** · P1 · M · ✅ 2026-12-15
   As a Physics student, I want to complete tick tables, match items with lines and put stages in order, so that I can answer about 60 marks a year of Pearson's table questions.
   - Tick table: rows × columns, either one tick per row or any number. Examples:
     - independent / dependent / control variable
@@ -402,6 +402,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
   - Matching: link each item on the left to one on the right (HR-diagram regions to objects, graphs to components).
   - Ordering: number the stages 1–n (a star's life cycle, the EM spectrum).
   - Mark rule: a mark per correct row or link, or Pearson's banding (e.g. "all 4 rows = 3 marks, 3 rows = 2"), set in the template.
+  - Built: `tick-table` (mode `one` or `any`), `select`, `match` and `order` answer types (`answers/tables.ts`), marked item by item with the `regions` rule (select scores right ticks − wrong ticks); match's right column and the stages are shuffled by seed. Inputs are checkboxes and dropdowns, so all work from the keyboard.
   - Test:
     - Unit tests for each mode and for banding.
     - Keyboard-only input.

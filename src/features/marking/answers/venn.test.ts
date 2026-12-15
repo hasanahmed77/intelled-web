@@ -186,7 +186,7 @@ describe("regions mark rule", () => {
       "part c: regions box z doesn't exist",
       "part c: a regions part has exactly one box"
     ]);
-    expect(validatePart({ ...part, boxes: [{ id: "venn", answer: count(1) }] })).toContain("part b: regions box venn isn't a Venn diagram");
+    expect(validatePart({ ...part, boxes: [{ id: "venn", answer: count(1) }] })).toContain("part b: regions box venn isn't marked item by item");
     expect(
       validatePart({ ...part, rule: { kind: "regions", box: "venn", marks: 3, partial: [{ minCorrect: 2, marks: 1 }, { minCorrect: 5, marks: 2 }] } })
     ).toContain("part b: partial steps must go down in both regions and marks");

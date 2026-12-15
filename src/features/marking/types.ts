@@ -222,6 +222,45 @@ export type ChoiceSpec = {
   fixedOrder?: boolean;
 };
 
+/** A row, column, statement or stage in a table, matching or ordering question (M-14). */
+export type ListItem = { id: string; text: string };
+
+/**
+ * A tick table (M-14): rows × columns. "one": one tick per row, and a row with more scores 0
+ * (independent / dependent / control). "any": any number per row, which must match exactly
+ * (which materials stop each radiation). Input: row id → ticked column ids, "a,b".
+ */
+export type TickTableSpec = {
+  type: "tick-table";
+  mode: "one" | "any";
+  columns: ListItem[];
+  rows: Array<ListItem & { ticks: string[] }>;
+};
+
+/** Tick every correct statement (M-14). Each wrong tick cancels a right one. Input: ticked ids. */
+export type SelectSpec = {
+  type: "select";
+  options: ChoiceOption[];
+  answers: string[];
+  fixedOrder?: boolean;
+};
+
+/** Link each left item to one right item (M-14). The right column is shuffled. Input: left id → right id. */
+export type MatchSpec = {
+  type: "match";
+  left: ListItem[];
+  right: ListItem[];
+  answer: Record<string, string>;
+};
+
+/** Number the stages 1 to n (M-14). Items are shown shuffled. Input: item id → its number. */
+export type OrderSpec = {
+  type: "order";
+  items: ListItem[];
+  /** Item ids in the right order. */
+  answer: string[];
+};
+
 /** What the rules decided about one point; "unsure" points may get a second opinion. */
 export type PointStatus = "met" | "not-met" | "unsure";
 
@@ -229,6 +268,10 @@ export type AnswerSpec =
   | WrittenSpec
   | UnitSpec
   | ChoiceSpec
+  | TickTableSpec
+  | SelectSpec
+  | MatchSpec
+  | OrderSpec
   | NumberSpec
   | ExactSpec
   | ExpressionSpec
@@ -261,12 +304,13 @@ export type WrongReason =
   | "constant" // an indefinite integral without + c
   | "count"; // wrong number of items in a set, list or matrix
 
-/** Per-region results, for answers marked region by region (Venn diagrams). */
+/** Per-region results, for answers marked item by item (Venn regions, table rows, links, stages). */
 export type RegionResults = Record<string, boolean>;
 
+/** `score`: the items credited when it isn't the number of right regions (select: right ticks − wrong ticks). */
 export type CheckResult =
-  | { correct: true; regions?: RegionResults; points?: Record<string, PointStatus> }
-  | { correct: false; reason: WrongReason; regions?: RegionResults; points?: Record<string, PointStatus> };
+  | { correct: true; regions?: RegionResults; points?: Record<string, PointStatus>; score?: number }
+  | { correct: false; reason: WrongReason; regions?: RegionResults; points?: Record<string, PointStatus>; score?: number };
 
 export const CORRECT: CheckResult = { correct: true };
 export const wrong = (reason: WrongReason): CheckResult => ({ correct: false, reason });

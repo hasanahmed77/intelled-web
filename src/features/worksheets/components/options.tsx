@@ -3,7 +3,7 @@ import { MathText } from "@/shared/ui/math-text";
 import { Diagram } from "@/shared/ui/question-text";
 
 /** An option as the student sees it (choice and select boxes). */
-export type ShownOption = Extract<BoxShape, { type: "choice" }>["options"][number];
+export type ShownOption = Extract<BoxShape, { options: unknown }>["options"][number];
 
 /** A, B, C … for the option at a position. */
 export const optionLetter = (index: number) => String.fromCharCode(65 + index);

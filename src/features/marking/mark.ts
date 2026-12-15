@@ -33,8 +33,10 @@ export type AnswerBox = {
  * - final: a correct `final` box earns full marks (as in Pearson mark schemes);
  *          otherwise correct `method` boxes earn their marks, up to marks − 1.
  *          `final` may list several boxes (minutes and seconds): all must be correct.
- * - regions: a Venn box; all regions correct earns `marks`, otherwise the
- *          first `partial` step whose minimum is met (e.g. B2 for 5–7 of 8).
+ * - regions: a box marked item by item (Venn regions, tick-table rows, select ticks,
+ *          matching links, ordered stages); all right earns `marks`, otherwise the
+ *          first `partial` step whose minimum is met (e.g. B2 for 5–7 of 8). A mark
+ *          per item is partial steps n−1 → n−1 marks, … 1 → 1.
  * - count: every box correct earns `marks`, otherwise the first `partial` step
  *          whose minimum number of correct boxes is met ("B1 for 2 of 3 parts correct").
  * - points: a written box; 1 mark per mark-scheme point met, up to `marks`
@@ -61,8 +63,10 @@ export type BoxResult = {
   boxId: string;
   correct: boolean;
   reason?: WrongReason;
-  /** Per-region results for Venn boxes. */
+  /** Per-item results for boxes marked item by item (Venn regions, table rows, links …). */
   regions?: Record<string, boolean>;
+  /** Items credited, when not the number of right regions (select: right ticks − wrong ticks). */
+  score?: number;
   /** Per-point results for written boxes. */
   points?: Record<string, PointResult>;
   /** Marked correct by follow-through from an earlier answer. */
@@ -118,6 +122,24 @@ export const REASON_FEEDBACK: Record<WrongReason, string | null> = {
   count: "Check how many values the answer needs."
 };
 
+/** How many items a box is marked on, for the regions rule; null if it isn't marked item by item. */
+export function itemCount(spec: AnswerSpec): number | null {
+  switch (spec.type) {
+    case "venn":
+      return Object.keys(spec.regions).length;
+    case "tick-table":
+      return spec.rows.length;
+    case "select":
+      return spec.answers.length;
+    case "match":
+      return spec.left.length;
+    case "order":
+      return spec.items.length;
+    default:
+      return null;
+  }
+}
+
 /** The box ids a `final` rule needs for full marks. */
 export function finalBoxes(rule: Extract<MarkRule, { kind: "final" }>): string[] {
   return typeof rule.final === "string" ? [rule.final] : rule.final;
@@ -150,11 +172,11 @@ export function validatePart(part: MarkablePart): string[] {
   } else if (rule.kind === "regions") {
     if (!positive(rule.marks)) errors.push(`part ${part.id}: marks must be a positive whole number`);
     const box = part.boxes.find((b) => b.id === rule.box);
+    const total = box ? itemCount(box.answer) : null;
     if (!box) errors.push(`part ${part.id}: regions box ${rule.box} doesn't exist`);
-    else if (box.answer.type !== "venn") errors.push(`part ${part.id}: regions box ${rule.box} isn't a Venn diagram`);
+    else if (total === null) errors.push(`part ${part.id}: regions box ${rule.box} isn't marked item by item`);
     if (part.boxes.length !== 1) errors.push(`part ${part.id}: a regions part has exactly one box`);
-    const total = box?.answer.type === "venn" ? Object.keys(box.answer.regions).length : 0;
-    let previous = { minCorrect: total, marks: rule.marks };
+    let previous = { minCorrect: total ?? 0, marks: rule.marks };
     for (const step of rule.partial) {
       if (!positive(step.marks) || !positive(step.minCorrect)) errors.push(`part ${part.id}: partial steps need positive whole numbers`);
       if (step.minCorrect >= previous.minCorrect || step.marks >= previous.marks) {
@@ -235,7 +257,10 @@ function markBox(
   if (box.answer.type === "written" && result.points) {
     return markWrittenBox(box, result.points, !result.correct && result.reason === "empty", judgement);
   }
-  const regions = result.regions ? { regions: result.regions } : {};
+  const regions = {
+    ...(result.regions ? { regions: result.regions } : {}),
+    ...(result.score !== undefined ? { score: result.score } : {})
+  };
   if (result.correct) return { boxId: box.id, correct: true, ...regions };
 
   if (box.ft && ctx && result.reason !== "empty") {
@@ -291,7 +316,7 @@ export function markPart(
         : 0;
   } else if (rule.kind === "regions") {
     const box = boxes.find((b) => b.boxId === rule.box);
-    const right = Object.values(box?.regions ?? {}).filter(Boolean).length;
+    const right = box?.score ?? Object.values(box?.regions ?? {}).filter(Boolean).length;
     awarded = box?.correct ? rule.marks : (rule.partial.find((step) => right >= step.minCorrect)?.marks ?? 0);
   } else if (rule.kind === "count") {
     const right = boxes.filter((b) => b.correct).length;

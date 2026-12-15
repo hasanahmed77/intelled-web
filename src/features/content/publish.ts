@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { SET_SYMBOLS } from "@/features/content/keypads";
 import { marksAvailable } from "@/features/marking/mark";
-import type { AnswerSpec, ChoiceOption } from "@/features/marking/types";
+import type { AnswerSpec, ChoiceOption, ListItem } from "@/features/marking/types";
 import type { QuestionContent, Template } from "@/features/content/template";
 import type { SubjectTopics } from "@/features/content/topics";
 import { buildTopicWorksheets, type Worksheet } from "@/features/content/worksheets";
@@ -23,7 +23,10 @@ export type BoxShape =
   | { type: "tuple"; length: number }
   | { type: "matrix"; rows: number; columns: number }
   | { type: "venn"; sets: string[]; layout: string; regions: string[]; entry: "elements" | "counts" }
-  | { type: "choice"; options: PublicOption[] };
+  | { type: "choice" | "select"; options: PublicOption[] }
+  | { type: "tick-table"; mode: "one" | "any"; columns: ListItem[]; rows: ListItem[] }
+  | { type: "match"; left: ListItem[]; right: ListItem[] }
+  | { type: "order"; items: ListItem[] };
 
 /** An option as the student sees it: no feedback, nothing saying which is right. */
 export type PublicOption = Pick<ChoiceOption, "id" | "text" | "svg" | "alt">;
@@ -46,7 +49,11 @@ export function boxShape(spec: AnswerSpec): BoxShape {
     // a fixed keypad of set symbols when the answer is one: the same keys whatever the answer
     return spec.accept.some((a) => SET_SYMBOLS.includes(a)) ? { type: "text", palette: "sets" } : { type: "text" };
   }
-  if (spec.type === "choice") return { type: "choice", options: spec.options.map(publicOption) };
+  if (spec.type === "choice" || spec.type === "select") return { type: spec.type, options: spec.options.map(publicOption) };
+  const item = ({ id, text }: ListItem): ListItem => ({ id, text });
+  if (spec.type === "tick-table") return { type: "tick-table", mode: spec.mode, columns: spec.columns.map(item), rows: spec.rows.map(item) };
+  if (spec.type === "match") return { type: "match", left: spec.left.map(item), right: spec.right.map(item) };
+  if (spec.type === "order") return { type: "order", items: spec.items.map(item) };
   if (spec.type === "number") return spec.unit?.required ? { type: "number", withUnit: true } : { type: "number" };
   return { type: spec.type };
 }

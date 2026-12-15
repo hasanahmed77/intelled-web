@@ -11,14 +11,14 @@ export type GapReport = { topics: TopicGaps[]; answerTypeCounts: Record<string, 
 /** Answer types the marking engine has (src/features/marking/types.ts). */
 export const KNOWN_ANSWER_TYPES = [
   "number", "exact", "expression", "equation", "inequality", "set", "tuple", "matrix", "text", "irrational", "venn", "written",
-  "unit", "choice"
+  "unit", "choice", "tick-table", "select", "match", "order"
 ];
 
 /**
  * Backlog stories that are built: a need that names only these (e.g. "unit choice (M-17)")
  * is met and no longer flagged. Add a story here when it is marked done in the backlog.
  */
-export const BUILT_STORIES = new Set(["M-10", "M-11", "M-12", "M-13", "M-17"]);
+export const BUILT_STORIES = new Set(["M-10", "M-11", "M-12", "M-13", "M-14", "M-17"]);
 
 /** The section under a "## <title>" heading, up to the next "## ". */
 function section(markdown: string, title: RegExp): string {
@@ -42,7 +42,7 @@ function items(text: string): string[] {
 export function topicGaps(topic: string, markdown: string): TopicGaps {
   const answerLines = markdown.split("\n").filter((l) => /\*\*Answer type:?\*\*/.test(l));
   const answerTypes = answerLines.flatMap((l) =>
-    [...new Set([...l.matchAll(/`([a-z]+)`/g)].map((m) => m[1]).filter((t) => KNOWN_ANSWER_TYPES.includes(t)))]
+    [...new Set([...l.matchAll(/`([a-z][a-z-]*)`/g)].map((m) => m[1]).filter((t) => KNOWN_ANSWER_TYPES.includes(t)))]
   );
   return { topic, answerTypes, buildNotes: items(section(markdown, /what this means for the build/i)) };
 }

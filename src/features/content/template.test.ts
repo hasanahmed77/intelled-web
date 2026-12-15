@@ -248,3 +248,34 @@ describe("choice boxes (M-13)", () => {
     expect(checkQuestion(broken).join()).toMatch(/omega isn't one of the options/);
   });
 });
+
+describe("shuffling select, match and order boxes (M-14)", () => {
+  const items = ["one", "two", "three", "four"].map((id) => ({ id, text: id }));
+  const content = (answer: QuestionContent["parts"][number]["boxes"][number]["answer"]) => validContent({ boxes: [{ id: "v", answer }] });
+
+  it("never shows the stages in the right order", () => {
+    for (let seed = 1; seed <= 40; seed += 1) {
+      const shuffled = shuffleOptions(content({ type: "order", items, answer: items.map((i) => i.id) }), seed).parts[0].boxes[0].answer;
+      expect(shuffled.type === "order" && shuffled.items.map((i) => i.id).join()).not.toBe("one,two,three,four");
+    }
+  });
+
+  it("shuffles the right column of a matching and select options", () => {
+    const orders = new Set<string>();
+    for (let seed = 1; seed <= 6; seed += 1) {
+      const m = shuffleOptions(content({ type: "match", left: items, right: items, answer: { one: "one", two: "two", three: "three", four: "four" } }), seed).parts[0].boxes[0].answer;
+      if (m.type === "match") {
+        orders.add(m.right.map((i) => i.id).join());
+        expect(m.left).toEqual(items);
+      }
+    }
+    expect(orders.size).toBeGreaterThan(1);
+    const fixed = shuffleOptions(content({ type: "select", options: items, answers: ["one"], fixedOrder: true }), 3).parts[0].boxes[0].answer;
+    expect(fixed.type === "select" && fixed.options).toEqual(items);
+    const moved = [1, 2, 3, 4, 5].map((seed) => {
+      const s = shuffleOptions(content({ type: "select", options: items, answers: ["one"] }), seed).parts[0].boxes[0].answer;
+      return s.type === "select" ? s.options.map((o) => o.id).join() : "";
+    });
+    expect(new Set(moved).size).toBeGreaterThan(1);
+  });
+});

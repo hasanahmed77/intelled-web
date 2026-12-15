@@ -8,6 +8,7 @@ import { MAX_INPUT_CHARACTERS, MAX_WRITTEN_CHARACTERS } from "@/features/workshe
 import type { BoxShape } from "@/features/worksheets/types";
 import { regionLabel } from "@/features/worksheets/venn-regions";
 import { OptionContent, optionLetter } from "@/features/worksheets/components/options";
+import { MathText } from "@/shared/ui/math-text";
 import { Diagram } from "@/shared/ui/question-text";
 
 type InputProps<T extends AnswerInput> = { id: string; value: T | undefined; onChange: (value: T) => void; disabled?: boolean };
@@ -231,7 +232,7 @@ export function VennBox({
 }
 
 /** Multiple choice: one radio per option, lettered A, B, C … in the order shown. */
-function ChoiceBox({ id, value, onChange, disabled, shape }: InputProps<string> & { shape: Extract<BoxShape, { type: "choice" }> }) {
+function ChoiceBox({ id, value, onChange, disabled, shape }: InputProps<string> & { shape: Extract<BoxShape, { options: unknown }> }) {
   return (
     <div role="radiogroup" aria-label="Choose one answer" className="grid gap-2">
       {shape.options.map((option, i) => (
@@ -253,6 +254,130 @@ function ChoiceBox({ id, value, onChange, disabled, shape }: InputProps<string> 
           />
           <span className="font-semibold">{optionLetter(i)}</span>
           <OptionContent option={option} />
+        </label>
+      ))}
+    </div>
+  );
+}
+
+/** Tick every correct statement: one checkbox per option. */
+function SelectBox({ id, value, onChange, disabled, shape }: InputProps<string[]> & { shape: Extract<BoxShape, { options: unknown }> }) {
+  const ticked = value ?? [];
+  return (
+    <div role="group" aria-label="Tick every correct answer" className="grid gap-2">
+      {shape.options.map((option, i) => (
+        <label
+          key={option.id}
+          className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 ${
+            ticked.includes(option.id) ? "border-accent bg-accent/10" : "border-ink-700 hover:border-ink-500"
+          }`}
+        >
+          <input
+            type="checkbox"
+            id={i === 0 ? id : undefined}
+            value={option.id}
+            checked={ticked.includes(option.id)}
+            disabled={disabled}
+            onChange={(e) => onChange(e.target.checked ? [...ticked, option.id] : ticked.filter((t) => t !== option.id))}
+            aria-label={`Option ${optionLetter(i)}`}
+          />
+          <span className="font-semibold">{optionLetter(i)}</span>
+          <OptionContent option={option} />
+        </label>
+      ))}
+    </div>
+  );
+}
+
+/** A tick table: a checkbox per cell (a row may get more than one tick; Pearson then gives that row 0). */
+function TickTableBox({
+  id,
+  value,
+  onChange,
+  disabled,
+  shape
+}: InputProps<Record<string, string>> & { shape: Extract<BoxShape, { type: "tick-table" }> }) {
+  const values = value ?? {};
+  const ticks = (row: string) => (values[row] ?? "").split(",").filter(Boolean);
+  const toggle = (row: string, column: string, on: boolean) => {
+    const next = on ? [...ticks(row), column] : ticks(row).filter((c) => c !== column);
+    onChange({ ...values, [row]: shape.columns.map((c) => c.id).filter((c) => next.includes(c)).join(",") });
+  };
+  return (
+    <div className="overflow-x-auto">
+      <table className="text-sm">
+        <thead>
+          <tr>
+            <th className="p-2" />
+            {shape.columns.map((column) => (
+              <th key={column.id} scope="col" className="p-2 text-center font-medium">
+                <MathText content={column.text} className="inline" />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {shape.rows.map((row, r) => (
+            <tr key={row.id} className="border-t border-ink-800">
+              <th scope="row" className="p-2 text-left font-normal">
+                <MathText content={row.text} className="inline" />
+              </th>
+              {shape.columns.map((column, c) => (
+                <td key={column.id} className="p-2 text-center">
+                  <input
+                    type="checkbox"
+                    id={r === 0 && c === 0 ? id : undefined}
+                    className="h-5 w-5"
+                    data-row={row.id}
+                    data-column={column.id}
+                    checked={ticks(row.id).includes(column.id)}
+                    disabled={disabled}
+                    aria-label={`${row.text}: ${column.text}`}
+                    onChange={(e) => toggle(row.id, column.id, e.target.checked)}
+                  />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {shape.mode === "one" ? <p className="mt-1 text-xs text-muted">One tick in each row.</p> : null}
+    </div>
+  );
+}
+
+/** One dropdown per item: a match from the right-hand list, or a position 1 to n. */
+function PickPerItem({
+  id,
+  value,
+  onChange,
+  disabled,
+  items,
+  choices,
+  label
+}: InputProps<Record<string, string>> & { items: Array<{ id: string; text: string }>; choices: Array<{ id: string; text: string }>; label: string }) {
+  const values = value ?? {};
+  return (
+    <div className="grid gap-2">
+      {items.map((item, i) => (
+        <label key={item.id} className="grid items-center gap-2 text-sm sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <MathText content={item.text} />
+          <select
+            id={i === 0 ? id : undefined}
+            className="input"
+            data-item={item.id}
+            value={values[item.id] ?? ""}
+            disabled={disabled}
+            aria-label={`${label} for ${item.text}`}
+            onChange={(e) => onChange({ ...values, [item.id]: e.target.value })}
+          >
+            <option value="">Choose…</option>
+            {choices.map((choice) => (
+              <option key={choice.id} value={choice.id}>
+                {choice.text}
+              </option>
+            ))}
+          </select>
         </label>
       ))}
     </div>
@@ -295,6 +420,22 @@ export function AnswerBoxInput({
       return <WrittenBox {...common} value={value as string | undefined} />;
     case "choice":
       return <ChoiceBox {...common} value={value as string | undefined} shape={shape} />;
+    case "select":
+      return <SelectBox {...common} value={value as string[] | undefined} shape={shape} />;
+    case "tick-table":
+      return <TickTableBox {...common} value={value as Record<string, string> | undefined} shape={shape} />;
+    case "match":
+      return <PickPerItem {...common} value={value as Record<string, string> | undefined} items={shape.left} choices={shape.right} label="Match" />;
+    case "order":
+      return (
+        <PickPerItem
+          {...common}
+          value={value as Record<string, string> | undefined}
+          items={shape.items}
+          choices={shape.items.map((_, i) => ({ id: String(i + 1), text: String(i + 1) }))}
+          label="Position"
+        />
+      );
     case "number":
       return (
         <TextBox

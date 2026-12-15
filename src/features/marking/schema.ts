@@ -120,10 +120,42 @@ const choiceSpec = z
   })
   .strict();
 
+const itemId = z.string().min(1);
+const listItem = z.object({ id: itemId, text: z.string().min(1) }).strict();
+
+const tableSpecs = [
+  z
+    .object({
+      type: z.literal("tick-table"),
+      mode: z.enum(["one", "any"]),
+      columns: z.array(listItem).min(2).max(6),
+      rows: z.array(listItem.extend({ ticks: z.array(itemId) }).strict()).min(1).max(12)
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("select"),
+      options: z.array(choiceOptionSchema).min(2).max(8),
+      answers: z.array(itemId).min(1),
+      fixedOrder: z.boolean().optional()
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("match"),
+      left: z.array(listItem).min(2).max(8),
+      right: z.array(listItem).min(2).max(8),
+      answer: z.record(itemId, itemId)
+    })
+    .strict(),
+  z.object({ type: z.literal("order"), items: z.array(listItem).min(2).max(10), answer: z.array(itemId).min(2) }).strict()
+] as const;
+
 export const answerSpecSchema: z.ZodType<AnswerSpec> = z.union([
   writtenSpecSchema,
   unitSpec,
   choiceSpec,
+  ...tableSpecs,
   numberSpec,
   exactSpec,
   expressionSpec,

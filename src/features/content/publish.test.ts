@@ -140,3 +140,21 @@ describe("choice shapes (M-13)", () => {
     expect(JSON.stringify(shape)).not.toMatch(/answer|That is a fuse/);
   });
 });
+
+describe("table, matching and ordering shapes (M-14)", () => {
+  it("shows the items, never the ticks, links or order", () => {
+    const table = boxShape({
+      type: "tick-table",
+      mode: "one",
+      columns: [{ id: "fission", text: "fission" }, { id: "fusion", text: "fusion" }],
+      rows: [{ id: "sun", text: "happens in the Sun", ticks: ["fusion"] }]
+    });
+    expect(table).toEqual({ type: "tick-table", mode: "one", columns: [{ id: "fission", text: "fission" }, { id: "fusion", text: "fusion" }], rows: [{ id: "sun", text: "happens in the Sun" }] });
+    const match = boxShape({ type: "match", left: [{ id: "a", text: "A" }], right: [{ id: "b", text: "B" }], answer: { a: "b" } });
+    expect(match).toEqual({ type: "match", left: [{ id: "a", text: "A" }], right: [{ id: "b", text: "B" }] });
+    const order = boxShape({ type: "order", items: [{ id: "a", text: "A" }, { id: "b", text: "B" }], answer: ["a", "b"] });
+    expect(order).toEqual({ type: "order", items: [{ id: "a", text: "A" }, { id: "b", text: "B" }] });
+    const select = boxShape({ type: "select", options: [{ id: "a", text: "A", feedback: "no" }], answers: ["a"] });
+    expect(select).toEqual({ type: "select", options: [{ id: "a", text: "A" }] });
+  });
+});

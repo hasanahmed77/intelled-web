@@ -53,6 +53,72 @@ function VennAnswer({ value, shape, regions, title }: { value: Record<string, st
   );
 }
 
+/** Boxes marked item by item (M-14): each row, link or stage with what was given and, if wrong, the answer. */
+const ITEM_TYPES = new Set(["tick-table", "match", "order", "select"]);
+
+function ItemsOutcome({ shape, given, expected, regions }: { shape: BoxShape; given: AnswerInput | undefined; expected: AnswerInput; regions?: Record<string, boolean> }) {
+  const named = (input: AnswerInput | undefined): Record<string, string> =>
+    input && typeof input === "object" && !Array.isArray(input) ? input : {};
+  let rows: Array<{ id: string; label: string; given: string; expected: string; right: boolean }> = [];
+  if (shape.type === "tick-table") {
+    const columnText = (ids: string) =>
+      ids.split(",").filter(Boolean).map((c) => shape.columns.find((col) => col.id === c)?.text ?? c).join(", ") || "(no tick)";
+    rows = shape.rows.map((row) => ({
+      id: row.id,
+      label: row.text,
+      given: columnText(named(given)[row.id] ?? ""),
+      expected: columnText(named(expected)[row.id] ?? ""),
+      right: regions?.[row.id] === true
+    }));
+  } else if (shape.type === "match") {
+    const rightText = (id: string | undefined) => shape.right.find((r) => r.id === id)?.text ?? "(blank)";
+    rows = shape.left.map((item) => ({
+      id: item.id,
+      label: item.text,
+      given: rightText(named(given)[item.id]),
+      expected: rightText(named(expected)[item.id]),
+      right: regions?.[item.id] === true
+    }));
+  } else if (shape.type === "order") {
+    rows = shape.items.map((item) => ({
+      id: item.id,
+      label: item.text,
+      given: named(given)[item.id]?.trim() || "(blank)",
+      expected: named(expected)[item.id] ?? "",
+      right: regions?.[item.id] === true
+    }));
+  } else if (shape.type === "select") {
+    const ticked = Array.isArray(given) ? (given as string[]) : typeof given === "string" ? given.split(",") : [];
+    const answers = Array.isArray(expected) ? (expected as string[]) : [];
+    rows = shape.options.map((option, i) => {
+      const tick = ticked.includes(option.id);
+      const should = answers.includes(option.id);
+      return {
+        id: option.id,
+        label: `${optionLetter(i)}. ${option.text ?? option.alt ?? ""}`,
+        given: tick ? "ticked" : "not ticked",
+        expected: should ? "tick" : "no tick",
+        right: tick === should
+      };
+    });
+  }
+  return (
+    <ul className="space-y-1 text-sm" data-testid="item-results">
+      {rows.map((row) => (
+        <li key={row.id} className="flex flex-wrap items-baseline gap-2" data-testid="item-result" data-right={row.right ? "true" : "false"}>
+          <span className={row.right ? "text-emerald-400" : "text-red-400"} aria-hidden>
+            {row.right ? "✓" : "✗"}
+          </span>
+          <MathText content={row.label} className="inline" />
+          <span className="text-muted">→</span>
+          <span>{row.given}</span>
+          {!row.right ? <span className="text-muted">(answer: {row.expected})</span> : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** A written answer: what the student wrote, then each mark-scheme point and how it was decided. */
 function WrittenOutcome({ spec, given, result }: { spec: WrittenSpec; given: AnswerInput | undefined; result: BoxResult | undefined }) {
   const text = typeof given === "string" ? given.trim() : "";
@@ -110,11 +176,13 @@ function BoxOutcome({
           {correct ? "✓" : "✗"}
         </span>
         {label ? <MathText content={label} className="inline text-muted" /> : null}
-        {shape.type !== "venn" && spec.type !== "written" ? <AnswerText value={given} shape={shape} /> : null}
+        {shape.type !== "venn" && spec.type !== "written" && !ITEM_TYPES.has(shape.type) ? <AnswerText value={given} shape={shape} /> : null}
         {result?.followThrough ? <span className="text-xs text-accent">follow-through</span> : null}
       </div>
       {spec.type === "written" ? (
         <WrittenOutcome spec={spec} given={given} result={result} />
+      ) : ITEM_TYPES.has(shape.type) ? (
+        <ItemsOutcome shape={shape} given={given} expected={expected} regions={result?.regions} />
       ) : shape.type === "venn" ? (
         <div className="grid gap-4 md:grid-cols-2">
           <VennAnswer title="Your diagram" value={(given as Record<string, string>) ?? {}} shape={shape} regions={result?.regions} />

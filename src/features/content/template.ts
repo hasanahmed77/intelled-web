@@ -235,8 +235,9 @@ export function checkQuestion(content: QuestionContent): string[] {
 }
 
 /**
- * Shuffles the options of choice boxes by seed (M-13), so the right one isn't always first.
- * Answer keys hold option ids, never positions, so the order is free.
+ * Shuffles what students choose from by seed, so the right one isn't always first: choice
+ * and select options (M-13, M-14) unless fixedOrder, the right column of a matching, and
+ * the stages to order (never left in the right order). Answer keys hold ids, never positions.
  */
 export function shuffleOptions(content: QuestionContent, seed: number): QuestionContent {
   const rng = createRng((seed ^ 0x5f3759df) >>> 0);
@@ -246,7 +247,16 @@ export function shuffleOptions(content: QuestionContent, seed: number): Question
       ...part,
       boxes: part.boxes.map((box) => {
         const answer = box.answer;
-        if (answer.type === "choice" && !answer.fixedOrder) return { ...box, answer: { ...answer, options: rng.shuffle(answer.options) } };
+        if ((answer.type === "choice" || answer.type === "select") && !answer.fixedOrder) {
+          return { ...box, answer: { ...answer, options: rng.shuffle(answer.options) } };
+        }
+        if (answer.type === "match") return { ...box, answer: { ...answer, right: rng.shuffle(answer.right) } };
+        if (answer.type === "order") {
+          let items = rng.shuffle(answer.items);
+          // shown in the right order would give the answer away: rotate by one
+          if (items.every((item, i) => item.id === answer.answer[i])) items = [...items.slice(1), items[0]];
+          return { ...box, answer: { ...answer, items } };
+        }
         return box;
       })
     }))
