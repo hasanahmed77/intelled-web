@@ -334,6 +334,7 @@ export function writtenWithIntegers(node: MathNode): boolean {
 /** Same equation if (lhs − rhs) of one is a non-zero constant multiple of the other's. */
 export function checkEquation(spec: EquationSpec, raw: string): CheckResult {
   if (!raw.trim()) return wrong("empty");
+  if (!raw.includes("=")) return wrong("not-equation");
   const student = sides(raw);
   if (!student) return wrong("unreadable");
   for (const node of student) {

@@ -322,6 +322,7 @@ export type AnswerInput = string | string[] | string[][] | Record<string, string
 export type WrongReason =
   | "empty" // nothing entered
   | "unreadable" // couldn't be read as an answer of this type
+  | "not-equation" // an equation box answered without an = sign (often the final value in a working box)
   | "wrong" // readable but not equal to the answer
   | "not-exact" // a decimal approximation where an exact value is needed
   | "form" // equal value but not in the form asked for (e.g. not fully factorised)

@@ -189,7 +189,8 @@ describe("checkEquation", () => {
     expect(checkEquation(spec, "y = 3")).toEqual({ correct: false, reason: "wrong" });
     expect(checkEquation(spec, "0 = 0")).toEqual({ correct: false, reason: "wrong" });
     expect(checkEquation(spec, "y = 2z + 3")).toEqual({ correct: false, reason: "unknown-variable" });
-    expect(checkEquation(spec, "2x + 3")).toEqual({ correct: false, reason: "unreadable" });
+    expect(checkEquation(spec, "2x + 3")).toEqual({ correct: false, reason: "not-equation" });
+    expect(checkEquation(spec, "3/4")).toEqual({ correct: false, reason: "not-equation" });
     expect(checkEquation(spec, "y = = 3")).toEqual({ correct: false, reason: "unreadable" });
     expect(checkEquation(spec, "")).toEqual({ correct: false, reason: "empty" });
   });

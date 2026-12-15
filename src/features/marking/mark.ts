@@ -107,6 +107,7 @@ export const FOLLOW_THROUGH_FEEDBACK = "Marked using your earlier answer (follow
 export const REASON_FEEDBACK: Record<WrongReason, string | null> = {
   empty: "No answer given.",
   unreadable: "This answer couldn't be read. Check brackets and symbols.",
+  "not-equation": "This box needs an equation, with an = sign.",
   wrong: null,
   "not-exact": "Give an exact answer: leave surds or π in it rather than a rounded decimal.",
   form: "The value is right, but it isn't in the form the question asks for.",
