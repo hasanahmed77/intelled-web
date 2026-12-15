@@ -42,3 +42,16 @@ describe("gap report", () => {
     expect(formatGapReport("x", gapReport([]))).toContain("Nothing flagged");
   });
 });
+
+describe("built stories", () => {
+  it("stops flagging needs that name only built stories", () => {
+    const md = [
+      "- **Answer type:** `number` (sf); unit consistency with grams (M-17).",
+      "- **Answer type:** `number` with units (M-17); plotting needed (M-18).",
+      "- **Answer type:** `unit` for the unit of power."
+    ].join("\n");
+    const report = gapReport([{ topic: "t", markdown: md }]);
+    expect(report.unsupported.map((u) => u.line)).toEqual(["**Answer type:** `number` with units (M-17); plotting needed (M-18)."]);
+    expect(report.answerTypeCounts).toEqual({ number: 2, unit: 1 });
+  });
+});

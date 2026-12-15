@@ -1,3 +1,4 @@
+import { withUnitFrom } from "@/features/marking/answers/number";
 import { checkAnswer } from "@/features/marking/check";
 import {
   followThroughSpecs,
@@ -37,6 +38,9 @@ export type AnswerBox = {
  *          whose minimum number of correct boxes is met ("B1 for 2 of 3 parts correct").
  * - points: a written box; 1 mark per mark-scheme point met, up to `marks`
  *          (Pearson's "any 2 from": a part worth 2 with 4 points).
+ *
+ * A number box with `pot` that is right apart from a power of ten loses one mark
+ * (Pearson's "−1 POT") under all, each and final, instead of all of them.
  */
 export type MarkRule =
   | { kind: "all"; marks: number }
@@ -105,6 +109,9 @@ export const REASON_FEEDBACK: Record<WrongReason, string | null> = {
   "prime-factors": "The value is right, but it needs to be written as a product of prime numbers, e.g. 2³ × 3².",
   rational: "That number is rational: it can be written as a fraction of two whole numbers. Irrational numbers include square roots of non-square numbers and π.",
   units: "Check the units.",
+  "no-unit": "Give the unit with your answer.",
+  "power-of-ten":
+    "The digits are right but the power of ten isn't: check the prefix (k, M, m, µ …) or the power in standard form. This loses one mark.",
   "unknown-variable": "Your answer uses a letter that isn't in the question.",
   constant: "The integral is right apart from the constant: add + c.",
   count: "Check how many values the answer needs."
@@ -127,6 +134,14 @@ export function validatePart(part: MarkablePart): string[] {
   if (part.boxes.length === 0) errors.push(`part ${part.id} has no answer boxes`);
   if (new Set(ids).size !== ids.length) errors.push(`part ${part.id} has duplicate box ids`);
   const positive = (n: number) => Number.isInteger(n) && n > 0;
+
+  for (const box of part.boxes) {
+    const unitBox = box.answer.type === "number" ? box.answer.unit?.box : undefined;
+    if (!unitBox) continue;
+    const from = part.boxes.find((b) => b.id === unitBox);
+    if (!from) errors.push(`part ${part.id}: box ${box.id} takes its unit from ${unitBox}, which doesn't exist`);
+    else if (from.answer.type !== "unit") errors.push(`part ${part.id}: box ${box.id} takes its unit from ${from.id}, which isn't a unit box`);
+  }
 
   const rule = part.rule;
   if (rule.kind === "all") {
@@ -249,14 +264,27 @@ export function markPart(
   ctx?: QuestionContext,
   judgements: PointJudgements = {}
 ): PartResult {
-  const boxes = part.boxes.map((box) => markBox(box, responses[box.id], ctx, judgements[`${part.id}/${box.id}`]));
+  const inputFor = (box: AnswerBox): AnswerInput | undefined => {
+    const given = responses[box.id];
+    const unitBox = box.answer.type === "number" ? box.answer.unit : undefined;
+    if (!unitBox?.box || typeof given !== "string") return given;
+    const unit = responses[unitBox.box];
+    return typeof unit === "string" ? withUnitFrom(given, unit, unitBox.accept) : given;
+  };
+  const boxes = part.boxes.map((box) => markBox(box, inputFor(box), ctx, judgements[`${part.id}/${box.id}`]));
   const correct = (id: string) => boxes.find((b) => b.boxId === id)?.correct === true;
+  // right apart from a power of ten: one mark less (Pearson's "−1 POT")
+  const pot = (id: string) => boxes.find((b) => b.boxId === id)?.reason === "power-of-ten";
   const rule = part.rule;
   const available = marksAvailable(rule);
 
   let awarded: number;
   if (rule.kind === "all") {
-    awarded = boxes.every((b) => b.correct) ? rule.marks : 0;
+    awarded = boxes.every((b) => b.correct)
+      ? rule.marks
+      : boxes.every((b) => b.correct || pot(b.boxId))
+        ? rule.marks - 1
+        : 0;
   } else if (rule.kind === "regions") {
     const box = boxes.find((b) => b.boxId === rule.box);
     const right = Object.values(box?.regions ?? {}).filter(Boolean).length;
@@ -275,12 +303,14 @@ export function markPart(
       delete box.feedback;
     }
   } else if (rule.kind === "each") {
-    awarded = Object.entries(rule.marks).reduce((sum, [id, m]) => sum + (correct(id) ? m : 0), 0);
+    awarded = Object.entries(rule.marks).reduce((sum, [id, m]) => sum + (correct(id) ? m : pot(id) ? m - 1 : 0), 0);
   } else if (finalBoxes(rule).every(correct)) {
     awarded = rule.marks;
   } else {
     const method = (rule.method ?? []).reduce((sum, m) => sum + (correct(m.box) ? m.marks : 0), 0);
-    awarded = Math.min(method, rule.marks - 1);
+    const finals = finalBoxes(rule);
+    const potMarks = finals.every((id) => correct(id) || pot(id)) ? rule.marks - 1 : 0;
+    awarded = Math.max(potMarks, Math.min(method, rule.marks - 1));
   }
   return { partId: part.id, awarded, available, boxes };
 }

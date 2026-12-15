@@ -15,7 +15,9 @@ import { buildTopicWorksheets, type Worksheet } from "@/features/content/workshe
 
 /** What the answer UI needs to draw a box, without revealing the answer. */
 export type BoxShape =
-  | { type: "number" | "exact" | "expression" | "equation" | "inequality" | "set" | "irrational" }
+  | { type: "exact" | "expression" | "equation" | "inequality" | "set" | "irrational" | "unit" }
+  /** withUnit: the student must write the unit (which one isn't shown). */
+  | { type: "number"; withUnit?: true }
   | { type: "text"; palette?: "sets" }
   | { type: "written" }
   | { type: "tuple"; length: number }
@@ -34,6 +36,7 @@ export function boxShape(spec: AnswerSpec): BoxShape {
     // a fixed keypad of set symbols when the answer is one: the same keys whatever the answer
     return spec.accept.some((a) => SET_SYMBOLS.includes(a)) ? { type: "text", palette: "sets" } : { type: "text" };
   }
+  if (spec.type === "number") return spec.unit?.required ? { type: "number", withUnit: true } : { type: "number" };
   return { type: spec.type };
 }
 

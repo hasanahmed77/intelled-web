@@ -18,7 +18,24 @@ const numberSpec = z.object({
   accuracy: accuracySchema.optional(),
   units: z.array(z.string().min(1)).optional(),
   standardForm: z.boolean().optional(),
-  form: z.enum(["plain", "prime-factors"]).optional()
+  form: z.enum(["plain", "prime-factors"]).optional(),
+  unit: z
+    .object({
+      accept: z.array(z.string().min(1)).min(1),
+      required: z.boolean().optional(),
+      box: z.string().regex(/^[a-z][a-z0-9-]*$/).optional()
+    })
+    .strict()
+    .optional(),
+  pot: z.boolean().optional(),
+  ratio: z.boolean().optional(),
+  alternatives: z.array(z.number().finite()).optional()
+}).strict();
+
+const unitSpec = z.object({
+  type: z.literal("unit"),
+  accept: z.array(z.string().min(1)).min(1),
+  prefixes: z.boolean().optional()
 }).strict();
 
 const exactSpec = z.object({
@@ -86,6 +103,7 @@ export const writtenSpecSchema = z
 
 export const answerSpecSchema: z.ZodType<AnswerSpec> = z.union([
   writtenSpecSchema,
+  unitSpec,
   numberSpec,
   exactSpec,
   expressionSpec,

@@ -195,3 +195,23 @@ describe("validateSpec", () => {
     expect(validateSpec({ type: "matrix", rows: [[{ type: "exact", value: "(" }]] })).toHaveLength(1);
   });
 });
+
+describe("units (M-17)", () => {
+  it("checks, shows and validates unit answers", () => {
+    expect(checkAnswer({ type: "unit", accept: ["N"] }, "N")).toEqual({ correct: true });
+    expect(checkAnswer({ type: "unit", accept: ["N"] }, ["N"])).toEqual({ correct: false, reason: "unreadable" });
+    expect(canonicalAnswer({ type: "unit", accept: ["N", "kg m/s^2"] })).toBe("N");
+    expect(validateSpec({ type: "unit", accept: ["N"] })).toEqual([]);
+    expect(validateSpec({ type: "unit", accept: ["zz"] })).toEqual(['can\'t read the unit "zz"']);
+    expect(validateSpec({ type: "unit", accept: [] })).toEqual(["unit needs at least one accepted unit"]);
+  });
+
+  it("validates a number's unit", () => {
+    expect(validateSpec({ type: "number", value: 1, unit: { accept: ["J"] } })).toEqual([]);
+    expect(validateSpec({ type: "number", value: 1, unit: { accept: ["J"] }, units: ["J"] })).toEqual(["unit and units can't both be set"]);
+    expect(validateSpec({ type: "number", value: 1, unit: { accept: [] } })).toEqual(["unit needs at least one accepted unit"]);
+    expect(validateSpec({ type: "number", value: 1, unit: { accept: ["qq"] } })).toEqual(['can\'t read the unit "qq"']);
+    expect(validateSpec({ type: "number", value: 1, alternatives: [Infinity] })).toEqual(["alternative values must be finite"]);
+    expect(checkAnswer({ type: "number", value: 2, unit: { accept: ["m"] } }, canonicalAnswer({ type: "number", value: 2, unit: { accept: ["m"] } }))).toEqual({ correct: true });
+  });
+});

@@ -427,7 +427,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
   - The list of formulas students must recall is in spec 1.x–8.x; formulas Pearson gives on the paper are not tested this way.
   - Test: unit tests for each of the required formulas in words, symbols and rearranged forms, plus common wrong forms.
 
-- **M-17 · Units, prefixes and the power-of-ten penalty** · P0 · M
+- **M-17 · Units, prefixes and the power-of-ten penalty** · P0 · M · ✅ 2026-12-15
   As a Physics student, I want my answer marked with its unit and prefix, as Pearson does, so that 25 kJ and 25 000 J are both right and 25 J loses the mark.
   - A `number` box can require a unit from an accepted set. Examples: `kg m/s` or `N s`; `Pa` or `N/m²`; `J/kg °C`. Prefixes are converted (mA, kΩ, kJ, MHz, nm, km/s).
   - The POT rule: a value that is right apart from a power of ten loses one mark (Pearson's "−1 POT"), not all.
@@ -437,6 +437,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Standard form input.
     - kelvin ↔ °C.
   - "Give the unit" as its own mark: the unit box marks separately from the value.
+  - Built: `src/features/marking/units.ts`; `number` gets `unit`, `pot`, `ratio`, `alternatives`; a `unit` answer type; a value box can read its unit from a unit box (`unit.box`).
   - Test:
     - Unit tests for conversions, POT, the g alternatives and percentages.
     - Coverage stays ≥ 95%.

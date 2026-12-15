@@ -16,7 +16,8 @@ const PLACEHOLDER: Partial<Record<BoxShape["type"], string>> = {
   exact: "e.g. 3/4 or 2√3",
   irrational: "e.g. √7 or 2π",
   set: "e.g. 2, 5, 7",
-  text: "Your answer"
+  text: "Your answer",
+  unit: "Unit"
 };
 
 function TextBox({ id, value, onChange, disabled, placeholder, mono }: InputProps<string> & { placeholder?: string; mono?: boolean }) {
@@ -262,6 +263,15 @@ export function AnswerBoxInput({
       return <VennBox {...common} value={value as Record<string, string> | undefined} shape={shape} />;
     case "written":
       return <WrittenBox {...common} value={value as string | undefined} />;
+    case "number":
+      return (
+        <TextBox
+          {...common}
+          value={value as string | undefined}
+          placeholder={shape.withUnit ? "Value and its unit" : PLACEHOLDER.number}
+          mono
+        />
+      );
     default:
       return <TextBox {...common} value={value as string | undefined} placeholder={PLACEHOLDER[shape.type]} mono />;
   }

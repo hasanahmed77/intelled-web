@@ -2,7 +2,8 @@ import { canonicalAlgebra, checkEquation, checkExpression } from "@/features/mar
 import { checkMatrix, checkSet, checkTuple } from "@/features/marking/answers/collections";
 import { canonicalExact, checkExact } from "@/features/marking/answers/exact";
 import { canonicalInequality, checkInequality, parseInequality, parseLinearInequality } from "@/features/marking/answers/inequality";
-import { canonicalNumber, checkNumber } from "@/features/marking/answers/number";
+import { canonicalNumber, checkNumber, checkUnit } from "@/features/marking/answers/number";
+import { unitOf } from "@/features/marking/units";
 import { canonicalIrrational, checkIrrational } from "@/features/marking/answers/irrational";
 import { checkVenn, validateVenn } from "@/features/marking/answers/venn";
 import { checkWritten, validateWritten } from "@/features/marking/answers/written";
@@ -97,6 +98,10 @@ export function checkAnswer(spec: AnswerSpec, input: AnswerInput): CheckResult {
       const text = asText(input);
       return text === null ? wrong("unreadable") : checkWritten(spec, text);
     }
+    case "unit": {
+      const text = asText(input);
+      return text === null ? wrong("unreadable") : checkUnit(spec, text);
+    }
   }
 }
 
@@ -145,6 +150,8 @@ export function canonicalAnswer(spec: AnswerSpec): AnswerInput {
       );
     case "written":
       return spec.modelAnswer;
+    case "unit":
+      return spec.accept[0];
   }
 }
 
@@ -172,6 +179,16 @@ export function validateSpec(spec: AnswerSpec): string[] {
         problems.push("a prime-factors answer must be a whole number of at least 2");
       }
       if (spec.form && spec.standardForm) problems.push("form and standardForm can't both be set");
+      if (spec.unit) {
+        if (spec.units) problems.push("unit and units can't both be set");
+        if (spec.unit.accept.length === 0) problems.push("unit needs at least one accepted unit");
+        for (const u of spec.unit.accept) if (!unitOf(u)) problems.push(`can't read the unit "${u}"`);
+      }
+      for (const v of spec.alternatives ?? []) if (!Number.isFinite(v)) problems.push("alternative values must be finite");
+      break;
+    case "unit":
+      if (spec.accept.length === 0) problems.push("unit needs at least one accepted unit");
+      for (const u of spec.accept) if (!unitOf(u)) problems.push(`can't read the unit "${u}"`);
       break;
     case "exact":
       parses(spec.value, []);

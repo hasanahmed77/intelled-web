@@ -1,0 +1,145 @@
+import { describe, expect, it } from "vitest";
+import { convert, matchUnit, readUnits, superscriptsToPowers, unitOf } from "@/features/marking/units";
+
+const si = (text: string) => unitOf(text)?.factor;
+
+describe("unitOf", () => {
+  it.each([
+    ["J", "J", 1],
+    ["kJ", "J", 1e3],
+    ["MJ", "J", 1e6],
+    ["mA", "A", 1e-3],
+    ["µA", "A", 1e-6],
+    ["μA", "A", 1e-6],
+    ["uA", "A", 1e-6],
+    ["kΩ", "Ω", 1e3],
+    ["kΩ", "Ω", 1e3],
+    ["MHz", "Hz", 1e6],
+    ["nm", "m", 1e-9],
+    ["km/s", "m s^-1", 1e3],
+    ["kg", "g", 1],
+    ["g/cm³", "g m^-3", 1e3],
+    ["kg/m^3", "g m^-3", 1],
+    ["N/m²", "N m^-2", 1],
+    ["m s^-1", "m s^-1", 1],
+    ["m s⁻¹", "m s^-1", 1],
+    ["ms^-1", "s^-1", 1e3],
+    ["m/s²", "m s^-2", 1],
+    ["m/s/s", "m s^-2", 1],
+    ["kg m/s", "g m s^-1", 1],
+    ["N s", "N s", 1],
+    ["Ns", "N s", 1],
+    ["J/kg °C", "J K^-1 g^-1", 1],
+    ["J/(kg °C)", "J K^-1 g^-1", 1],
+    ["J/kg K", "J K^-1 g^-1", 1],
+    ["kWh", "W h", 3.6e6],
+    ["kW h", "W h", 3.6e6],
+    ["°C", "°C", 1],
+    ["K", "K", 1],
+    ["ms", "s", 1e-3],
+    ["min", "min", 60],
+    ["ml", "l", 1e-6],
+    ["cm³", "m^3", 1e-6],
+    ["keV", "eV", 1.602176634e-16]
+  ])("%s", (text, shape, factor) => {
+    const unit = unitOf(text);
+    expect(unit?.shape).toBe(shape);
+    expect(Math.abs((unit?.factor ?? 0) / factor - 1)).toBeLessThan(1e-9);
+  });
+
+  it("reads unit words", () => {
+    expect(unitOf("joules")?.shape).toBe("J");
+    expect(unitOf("kilojoules")?.factor).toBe(1e3);
+    expect(unitOf("metres per second")?.shape).toBe("m s^-1");
+    expect(unitOf("metres per second squared")?.shape).toBe("m s^-2");
+    expect(unitOf("newtons per square metre")?.shape).toBe("N m^-2");
+    expect(unitOf("cubic metres")?.shape).toBe("m^3");
+    expect(unitOf("newton metres")?.shape).toBe("N m");
+    expect(unitOf("degrees Celsius")?.shape).toBe("°C");
+    expect(unitOf("kilowatt hours")?.factor).toBe(3.6e6);
+    expect(unitOf("ohms")?.shape).toBe("Ω");
+    expect(unitOf("light years")?.shape).toBe("ly");
+    expect(unitOf("megaelectronvolts")?.shape).toBe("eV");
+    expect(unitOf("hours")?.factor).toBe(3600);
+  });
+
+  it("refuses what isn't a unit", () => {
+    expect(unitOf("")).toBeNull();
+    expect(unitOf("banana")).toBeNull();
+    expect(unitOf("/s")).toBeNull();
+    expect(unitOf("m/")).toBeNull();
+    expect(unitOf("kmin")).toBeNull(); // no prefix on minutes
+    expect(unitOf("m^0")).toBeNull();
+    expect(readUnits("   ")).toEqual([]);
+  });
+
+  it("knows a temperature on its own", () => {
+    expect(unitOf("°C")?.temperature).toBe("°C");
+    expect(unitOf("oC")?.temperature).toBe("°C");
+    expect(unitOf("℃")?.temperature).toBe("°C");
+    expect(unitOf("K")?.temperature).toBe("K");
+    expect(unitOf("J/K")?.temperature).toBeUndefined();
+  });
+});
+
+describe("matchUnit", () => {
+  it("accepts any prefix on an accepted unit", () => {
+    expect(matchUnit("kJ", ["J"])?.factor).toBe(1e3);
+    expect(matchUnit("N s", ["kg m/s", "N s"])?.factor).toBe(1);
+    expect(matchUnit("N/m^2", ["Pa", "N/m^2"])).not.toBeNull();
+    expect(matchUnit("kPa", ["Pa", "N/m^2"])?.factor).toBe(1e3);
+  });
+
+  it("refuses a different unit, even one with the same dimensions", () => {
+    expect(matchUnit("N m", ["J"])).toBeNull();
+    expect(matchUnit("W", ["J"])).toBeNull();
+    expect(matchUnit("m", ["s"])).toBeNull();
+  });
+
+  it("chooses the reading that fits: ms^-1 is metres per second when that is asked for", () => {
+    expect(matchUnit("ms^-1", ["m/s"])?.factor).toBe(1);
+    expect(matchUnit("ms", ["s"])?.factor).toBe(1e-3);
+    expect(matchUnit("mm", ["m"])?.factor).toBe(1e-3);
+  });
+
+  it("falls back to ignoring case only when that's unambiguous", () => {
+    expect(matchUnit("KJ", ["J"])?.factor).toBe(1e3);
+    expect(matchUnit("kj", ["J"])?.factor).toBe(1e3);
+    expect(matchUnit("mj", ["J"])).toBeNull(); // mJ or MJ?
+    expect(matchUnit("MJ", ["J"])?.factor).toBe(1e6);
+    expect(matchUnit("mJ", ["J"])?.factor).toBe(1e-3);
+  });
+
+  it("can refuse prefixes", () => {
+    expect(matchUnit("kJ", ["J"], false)).toBeNull();
+    expect(matchUnit("J", ["J"], false)).not.toBeNull();
+    expect(matchUnit("kg", ["kg"], false)).not.toBeNull();
+    expect(matchUnit("g", ["kg"], false)).toBeNull();
+  });
+
+  it("treats °C and K as the same inside a compound unit", () => {
+    expect(matchUnit("J/kg K", ["J/kg °C"])).not.toBeNull();
+    expect(matchUnit("J/g°C", ["J/kg °C"])?.factor).toBe(1e3);
+  });
+});
+
+describe("convert", () => {
+  it("scales by prefixes", () => {
+    expect(convert(25, unitOf("kJ")!, unitOf("J")!)).toBe(25000);
+    expect(convert(1, unitOf("g/cm^3")!, unitOf("kg/m^3")!)).toBeCloseTo(1000);
+  });
+
+  it("uses 273 between kelvin and degrees Celsius", () => {
+    expect(convert(20, unitOf("°C")!, unitOf("K")!)).toBe(293);
+    expect(convert(300, unitOf("K")!, unitOf("°C")!)).toBe(27);
+    expect(convert(300, unitOf("K")!, unitOf("K")!)).toBe(300);
+  });
+});
+
+describe("superscriptsToPowers", () => {
+  it("turns superscripts into ^", () => {
+    expect(superscriptsToPowers("m²")).toBe("m^2");
+    expect(superscriptsToPowers("s⁻¹")).toBe("s^-1");
+    expect(si("m³")).toBe(1);
+  });
+});

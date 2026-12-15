@@ -1,6 +1,7 @@
 import { close, evalReal, parseMath, symbolsIn } from "@/features/marking/expr";
 import { normalizeExpression } from "@/features/marking/normalize";
-import { CORRECT, wrong, type Accuracy, type CheckResult, type NumberSpec } from "@/features/marking/types";
+import { CORRECT, wrong, type Accuracy, type CheckResult, type NumberSpec, type UnitSpec } from "@/features/marking/types";
+import { convert, matchUnit, superscriptsToPowers, unitOf, type ParsedUnit } from "@/features/marking/units";
 
 const CURRENCY = /^(?:\$|£|€|৳|tk\.?|bdt)\s*/i;
 const THOUSANDS = /^-?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/;
@@ -41,6 +42,8 @@ export type ParsedNumber = {
   plain: boolean;
   /** A product of primes, powers allowed: "2^3 × 3^2", "2 × 2 × 3", "7". */
   primeFactors: boolean;
+  /** Written with a % sign after it. */
+  percent: boolean;
 };
 
 export function isPrime(n: number): boolean {
@@ -76,6 +79,9 @@ function isUnit(unit: string, extra: readonly string[]): boolean {
 export function parseNumber(raw: string, extraUnits: readonly string[] = []): ParsedNumber | null {
   let s = raw.trim().replace(/[−–—]/g, "-");
   if (!s) return null;
+  // "3.2 × 10⁵": superscript powers of ten
+  s = s.replace(/10\s*([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, power: string) => `10${superscriptsToPowers(power)}`);
+  const percent = /%\s*$/.test(s);
   s = s.replace(CURRENCY, "").replace(/\s*%$/, "");
 
   const withUnit = UNIT.exec(s);
@@ -88,16 +94,16 @@ export function parseNumber(raw: string, extraUnits: readonly string[] = []): Pa
     if (sf) {
       const mantissa = Number(sf[1]);
       const value = mantissa * 10 ** Number(sf[2]);
-      return { value, unit, standardForm: Math.abs(mantissa) >= 1 && Math.abs(mantissa) < 10, plain: false, primeFactors: false };
+      return { value, unit, standardForm: Math.abs(mantissa) >= 1 && Math.abs(mantissa) < 10, plain: false, primeFactors: false, percent };
     }
-    if (E_NOTATION.test(t)) return { value: Number(t), unit, standardForm: false, plain: false, primeFactors: false };
+    if (E_NOTATION.test(t)) return { value: Number(t), unit, standardForm: false, plain: false, primeFactors: false, percent };
     const grouped = t.replace(/[\u2009\u202f\u00a0]/g, " ");
     const plain = THOUSANDS.test(t) ? t.replace(/,/g, "") : / /.test(grouped) && SPACED.test(grouped) ? grouped.replace(/ /g, "") : t;
     const node = parseMath(xAsTimes(plain));
     if (!node || symbolsIn(node).size > 0) continue;
     const value = evalReal(node);
     if (value !== null) {
-      return { value, unit, standardForm: false, plain: /^-?\d+(?:\.\d+)?$/.test(plain), primeFactors: isPrimeProduct(t) };
+      return { value, unit, standardForm: false, plain: /^-?\d+(?:\.\d+)?$/.test(plain), primeFactors: isPrimeProduct(t), percent };
     }
   }
   return null;
@@ -127,35 +133,112 @@ export function meetsAccuracy(student: number, expected: number, accuracy: Accur
   }
 }
 
+/** Where a unit can start: a letter (or °, µ, Ω, %) at the start of a word. */
+const UNIT_START = /[\p{L}°µ%]/u;
+
+type Quantity = { parsed: ParsedNumber; unit: ParsedUnit | null; unitText: string | null };
+
+/**
+ * Splits "3.2 × 10^5 kJ" into a number and a unit. Tries each place a unit could start, so
+ * the x in "3.2 x 10^5 J" isn't taken for one. `unit` is null when the text after the number
+ * isn't an accepted unit (unitText says what was there).
+ */
+function readQuantity(raw: string, accept: readonly string[]): Quantity | null {
+  const s = raw.trim();
+  const whole = parseNumber(s);
+  if (whole && whole.unit === null) return { parsed: whole, unit: null, unitText: null };
+  let fallback: Quantity | null = null;
+  for (let i = 1; i < s.length; i += 1) {
+    if (!UNIT_START.test(s[i]) || /\p{L}/u.test(s[i - 1]) || s[i] === "%") continue;
+    const parsed = parseNumber(s.slice(0, i));
+    if (!parsed || parsed.unit !== null) continue;
+    const unitText = s.slice(i).trim();
+    const unit = matchUnit(unitText, accept);
+    if (unit) return { parsed, unit, unitText };
+    fallback ??= { parsed, unit: null, unitText };
+  }
+  return fallback;
+}
+
+function valueMatches(spec: NumberSpec, value: number): boolean {
+  return [spec.value, ...(spec.alternatives ?? [])].some((v) => meetsAccuracy(value, v, spec.accuracy));
+}
+
+/** Right apart from a power of ten: 25 J for 25 kJ, 3.2 × 10^4 for 3.2 × 10^5. */
+function offByPowerOfTen(spec: NumberSpec, value: number): boolean {
+  if (value === 0) return false;
+  for (let k = -15; k <= 15; k += 1) {
+    if (k !== 0 && valueMatches(spec, value / 10 ** k)) return true;
+  }
+  return false;
+}
+
 export function checkNumber(spec: NumberSpec, raw: string): CheckResult {
   if (!raw.trim()) return wrong("empty");
-  const parsed = parseNumber(raw, spec.units);
-  if (!parsed) return wrong("unreadable");
-
-  if (parsed.unit !== null) {
-    const accepted = (spec.units ?? []).map(normalizeUnit);
-    if (!accepted.includes(normalizeUnit(parsed.unit))) return wrong("units");
+  let value: number;
+  let parsed: ParsedNumber;
+  if (spec.unit) {
+    const quantity = readQuantity(raw, spec.unit.accept);
+    if (!quantity) return wrong("unreadable");
+    if (quantity.unitText !== null && quantity.unit === null) return wrong("units");
+    if (quantity.unit === null && spec.unit.required) return wrong("no-unit");
+    parsed = quantity.parsed;
+    const target = unitOf(spec.unit.accept[0]);
+    if (!target) throw new Error(`unit can't be read: ${spec.unit.accept[0]}`);
+    value = quantity.unit ? convert(parsed.value, quantity.unit, target) : parsed.value;
+  } else {
+    const plain = parseNumber(raw, spec.units);
+    if (!plain) return wrong("unreadable");
+    if (plain.unit !== null) {
+      const accepted = (spec.units ?? []).map(normalizeUnit);
+      if (!accepted.includes(normalizeUnit(plain.unit))) return wrong("units");
+    }
+    parsed = plain;
+    value = plain.value;
   }
-  if (!meetsAccuracy(parsed.value, spec.value, spec.accuracy)) return wrong("wrong");
+  if (spec.ratio && parsed.percent) value /= 100;
+
+  if (!valueMatches(spec, value)) return wrong(spec.pot && offByPowerOfTen(spec, value) ? "power-of-ten" : "wrong");
   if (spec.standardForm && !parsed.standardForm) return wrong("standard-form");
   if (spec.form === "plain" && !parsed.plain) return wrong("form");
   if (spec.form === "prime-factors" && !parsed.primeFactors) return wrong("prime-factors");
   return CORRECT;
 }
 
+/**
+ * A value box whose unit is written in a separate unit box: the value is read in the
+ * student's own unit when that unit is accepted, otherwise as a bare number.
+ */
+export function withUnitFrom(value: string, unit: string, accept: readonly string[]): string {
+  const bare = parseNumber(value);
+  if (!bare || bare.unit !== null || !unit.trim() || !matchUnit(unit, accept)) return value;
+  return `${value.trim()} ${unit.trim()}`;
+}
+
+/** "Give the unit": any accepted unit, with any SI prefix unless prefixes is false. */
+export function checkUnit(spec: UnitSpec, raw: string): CheckResult {
+  if (!raw.trim()) return wrong("empty");
+  return matchUnit(raw, spec.accept, spec.prefixes !== false) ? CORRECT : wrong("wrong");
+}
+
 /** An input that marks as correct, for self-checks and showing the answer. */
 export function canonicalNumber(spec: NumberSpec): string {
   const accuracy = spec.accuracy ?? { kind: "exact" };
   let value = spec.value;
-  if (accuracy.kind === "dp") return round(value, accuracy.dp).toFixed(accuracy.dp);
+  if (accuracy.kind === "dp") {
+    const text = round(value, accuracy.dp).toFixed(accuracy.dp);
+    return spec.unit ? `${text} ${spec.unit.accept[0]}` : text;
+  }
   if (spec.form === "prime-factors") return primeFactorisation(value);
   if (accuracy.kind === "sf") value = roundSf(value, accuracy.sf);
   if (spec.standardForm) {
     const exponent = value === 0 ? 0 : Math.floor(Math.log10(Math.abs(value)));
     const mantissa = Number((value / 10 ** exponent).toPrecision(12));
-    return `${mantissa} × 10^${exponent}`;
+    const text = `${mantissa} × 10^${exponent}`;
+    return spec.unit ? `${text} ${spec.unit.accept[0]}` : text;
   }
-  return String(Number(value.toPrecision(12)));
+  const text = String(Number(value.toPrecision(12)));
+  return spec.unit ? `${text} ${spec.unit.accept[0]}` : text;
 }
 
 /** The prime factors of a whole number ≥ 2 with their powers, smallest prime first: 72 → [[2, 3], [3, 2]]. */

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   canonicalNumber,
+  checkUnit,
+  withUnitFrom,
   checkNumber,
   isPrime,
   meetsAccuracy,
@@ -192,5 +194,120 @@ describe("number form", () => {
     expect(primeFactorisation(72)).toBe("2^3 × 3^2");
     expect(canonicalNumber(primes)).toBe("2^3 × 3^2");
     ok(primes, canonicalNumber(primes));
+  });
+});
+
+describe("checkNumber: units, prefixes and powers of ten (M-17)", () => {
+  const energy: NumberSpec = { type: "number", value: 25, unit: { accept: ["kJ"] }, pot: true };
+
+  it("converts prefixes", () => {
+    ok(energy, "25");
+    ok(energy, "25 kJ");
+    ok(energy, "25kJ");
+    ok(energy, "25 000 J");
+    ok(energy, "25000 J");
+    ok(energy, "2.5 × 10^4 J");
+    ok(energy, "2.5 x 10^4 J");
+    ok(energy, "2.5 × 10⁴ J");
+    ok(energy, "2.5e4 J");
+    ok(energy, "0.025 MJ");
+    ok(energy, "25 kilojoules");
+  });
+
+  it("marks a power-of-ten slip separately", () => {
+    bad(energy, "25 J", "power-of-ten");
+    bad(energy, "2.5", "power-of-ten");
+    bad(energy, "26 kJ", "wrong");
+    bad(energy, "0", "wrong");
+    bad({ ...energy, pot: undefined }, "25 J", "wrong");
+  });
+
+  it("refuses a wrong or missing unit", () => {
+    bad(energy, "25 kN", "units");
+    bad(energy, "25 kW", "units");
+    bad(energy, "25 bananas", "units");
+    bad({ ...energy, unit: { accept: ["kJ"], required: true } }, "25", "no-unit");
+    ok({ ...energy, unit: { accept: ["kJ"], required: true } }, "25 kJ");
+    bad(energy, "", "empty");
+    bad(energy, "kJ", "unreadable");
+  });
+
+  it("accepts any of the listed units", () => {
+    const momentum: NumberSpec = { type: "number", value: 12, unit: { accept: ["kg m/s", "N s"], required: true } };
+    ok(momentum, "12 kg m/s");
+    ok(momentum, "12 N s");
+    ok(momentum, "12 Ns");
+    ok(momentum, "12 kg m s^-1");
+    ok(momentum, "12 kgm/s");
+    bad(momentum, "12 N", "units");
+    const pressure: NumberSpec = { type: "number", value: 2000, unit: { accept: ["Pa", "N/m^2"] } };
+    ok(pressure, "2 kPa");
+    ok(pressure, "2000 N/m²");
+    const shc: NumberSpec = { type: "number", value: 4200, unit: { accept: ["J/kg °C"] } };
+    ok(shc, "4200 J/kg°C");
+    ok(shc, "4.2 J/g °C");
+    ok(shc, "4200 J/kg K");
+  });
+
+  it("converts between kelvin and degrees Celsius", () => {
+    const temperature: NumberSpec = { type: "number", value: 300, unit: { accept: ["K", "°C"], required: true } };
+    ok(temperature, "300 K");
+    ok(temperature, "27 °C");
+    ok(temperature, "27 degrees Celsius");
+    bad(temperature, "27 K", "wrong");
+  });
+
+  it("applies accuracy in the template's unit", () => {
+    const current: NumberSpec = { type: "number", value: 0.0425, accuracy: { kind: "sf", sf: 2 }, unit: { accept: ["A"] }, pot: true };
+    ok(current, "0.043 A");
+    ok(current, "43 mA");
+    ok(current, "42.5 mA");
+    bad(current, "43 A", "power-of-ten");
+    expect(canonicalNumber(current)).toBe("0.043 A");
+    expect(canonicalNumber({ type: "number", value: 3.14159, accuracy: { kind: "dp", dp: 2 }, unit: { accept: ["m"] } })).toBe("3.14 m");
+    expect(canonicalNumber({ type: "number", value: 3e8, standardForm: true, unit: { accept: ["m/s"] } })).toBe("3 × 10^8 m/s");
+  });
+
+  it("takes efficiency as a decimal or a percentage", () => {
+    const efficiency: NumberSpec = { type: "number", value: 0.25, ratio: true };
+    ok(efficiency, "0.25");
+    ok(efficiency, "25%");
+    ok(efficiency, "25 %");
+    bad(efficiency, "25", "wrong");
+    // without ratio a % sign is read as before
+    ok({ type: "number", value: 45 }, "45%");
+  });
+
+  it("accepts the answers from other values of g", () => {
+    const weight: NumberSpec = { type: "number", value: 490, alternatives: [480.2, 480.69], accuracy: { kind: "sf", sf: 2 }, unit: { accept: ["N"] } };
+    ok(weight, "490 N");
+    ok(weight, "480 N");
+    ok(weight, "480.69");
+    bad(weight, "470", "wrong");
+  });
+
+  it("reads standard form with superscripts", () => {
+    expect(parseNumber("3.2 × 10⁵")?.value).toBeCloseTo(320000);
+    expect(parseNumber("3.2 × 10⁻³")?.value).toBeCloseTo(0.0032);
+    expect(parseNumber("25%")?.percent).toBe(true);
+  });
+});
+
+describe("checkUnit", () => {
+  it("marks a unit on its own", () => {
+    expect(checkUnit({ type: "unit", accept: ["W"] }, "W")).toEqual({ correct: true });
+    expect(checkUnit({ type: "unit", accept: ["W"] }, "watts")).toEqual({ correct: true });
+    expect(checkUnit({ type: "unit", accept: ["W", "J/s"] }, "J/s")).toEqual({ correct: true });
+    expect(checkUnit({ type: "unit", accept: ["W"] }, "kW")).toEqual({ correct: true });
+    expect(checkUnit({ type: "unit", accept: ["W"], prefixes: false }, "kW")).toEqual({ correct: false, reason: "wrong" });
+    expect(checkUnit({ type: "unit", accept: ["W"] }, "J")).toEqual({ correct: false, reason: "wrong" });
+    expect(checkUnit({ type: "unit", accept: ["W"] }, " ")).toEqual({ correct: false, reason: "empty" });
+  });
+
+  it("joins a separate unit box onto the value", () => {
+    expect(withUnitFrom("25", "kJ", ["J"])).toBe("25 kJ");
+    expect(withUnitFrom("25 kJ", "kJ", ["J"])).toBe("25 kJ");
+    expect(withUnitFrom("25", "kN", ["J"])).toBe("25");
+    expect(withUnitFrom("25", "", ["J"])).toBe("25");
   });
 });

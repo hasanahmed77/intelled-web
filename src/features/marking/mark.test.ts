@@ -211,3 +211,54 @@ describe("validatePart", () => {
     );
   });
 });
+
+describe("power of ten and unit boxes (M-17)", () => {
+  // Calculate the energy. M1 substitution, A1 answer; −1 POT
+  const energy: MarkablePart = {
+    id: "a",
+    boxes: [
+      { id: "working", answer: { type: "number", value: 2500 } },
+      { id: "e", answer: { type: "number", value: 25, unit: { accept: ["kJ"] }, pot: true } }
+    ],
+    rule: { kind: "final", final: "e", marks: 3, method: [{ box: "working", marks: 1 }] }
+  };
+
+  it("takes one mark off for a power-of-ten slip", () => {
+    expect(markPart(energy, { e: "25 kJ" }).awarded).toBe(3);
+    const pot = markPart(energy, { e: "25 J" });
+    expect(pot.awarded).toBe(2);
+    expect(pot.boxes[1]).toMatchObject({ correct: false, reason: "power-of-ten", feedback: REASON_FEEDBACK["power-of-ten"] });
+    expect(markPart(energy, { e: "26 kJ", working: "2500" }).awarded).toBe(1);
+  });
+
+  it("applies POT under all and each", () => {
+    const box = { id: "v", answer: { type: "number" as const, value: 3, pot: true } };
+    expect(markPart({ id: "a", boxes: [box], rule: { kind: "all", marks: 2 } }, { v: "0.3" }).awarded).toBe(1);
+    expect(markPart({ id: "a", boxes: [box], rule: { kind: "all", marks: 2 } }, { v: "4" }).awarded).toBe(0);
+    expect(markPart({ id: "a", boxes: [box], rule: { kind: "each", marks: { v: 2 } } }, { v: "30" }).awarded).toBe(1);
+  });
+
+  const withUnitBox: MarkablePart = {
+    id: "b",
+    boxes: [
+      { id: "value", answer: { type: "number", value: 25000, unit: { accept: ["J"], box: "unit" } } },
+      { id: "unit", answer: { type: "unit", accept: ["J"] } }
+    ],
+    rule: { kind: "each", marks: { value: 2, unit: 1 } }
+  };
+
+  it("reads the value in the student's own unit from the unit box", () => {
+    expect(markPart(withUnitBox, { value: "25", unit: "kJ" }).awarded).toBe(3);
+    expect(markPart(withUnitBox, { value: "25000", unit: "J" }).awarded).toBe(3);
+    expect(markPart(withUnitBox, { value: "25000", unit: "N" }).awarded).toBe(2);
+    expect(markPart(withUnitBox, { value: "25", unit: "N" }).awarded).toBe(0);
+    expect(validatePart(withUnitBox)).toEqual([]);
+  });
+
+  it("checks the unit box exists and is a unit box", () => {
+    const missing = { ...withUnitBox, boxes: [{ ...withUnitBox.boxes[0], answer: { type: "number" as const, value: 1, unit: { accept: ["J"], box: "nope" } } }, withUnitBox.boxes[1]] };
+    expect(validatePart(missing).join()).toMatch(/nope, which doesn't exist/);
+    const notUnit = { ...withUnitBox, boxes: [withUnitBox.boxes[0], { id: "unit", answer: { type: "text" as const, accept: ["J"] } }] };
+    expect(validatePart(notUnit).join()).toMatch(/isn't a unit box/);
+  });
+});

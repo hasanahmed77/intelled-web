@@ -24,6 +24,34 @@ export type NumberSpec = {
    * ("2^3 × 3^2", "2 × 2 × 2 × 3 × 3"; a prime on its own is fine).
    */
   form?: NumberForm;
+  /**
+   * A physical quantity (M-17): `value` is in `unit.accept[0]`. The student may write any
+   * accepted unit with any SI prefix, converted before comparing (25 kJ = 25 000 J), or
+   * kelvin for °C. Not with `units`.
+   */
+  unit?: UnitRequirement;
+  /** Right apart from a power of ten: marked "power-of-ten", which loses one mark, not all (Pearson's "−1 POT"). */
+  pot?: boolean;
+  /** A ratio such as efficiency: `value` is the decimal, and the same value as a percentage is also right (0.25 or 25%). */
+  ratio?: boolean;
+  /** Other values that are also right, to the same accuracy (Pearson allows g = 9.8, 9.81 or 10). */
+  alternatives?: number[];
+};
+
+export type UnitRequirement = {
+  /** Accepted units, e.g. ["J"], ["kg m/s", "N s"], ["Pa", "N/m^2"], ["J/kg °C"]. */
+  accept: string[];
+  /** The student must write a unit. Otherwise a bare number is read in accept[0] (the answer line prints it). */
+  required?: boolean;
+  /** Take the unit from this box of the same part (a separate "unit" box): the value is read in the student's own unit. */
+  box?: string;
+};
+
+/** "Give the unit" (M-17): marked on its own. Any SI prefix on an accepted unit is right unless prefixes is false. */
+export type UnitSpec = {
+  type: "unit";
+  accept: string[];
+  prefixes?: boolean;
 };
 
 export type NumberForm = "plain" | "prime-factors";
@@ -174,6 +202,7 @@ export type PointStatus = "met" | "not-met" | "unsure";
 
 export type AnswerSpec =
   | WrittenSpec
+  | UnitSpec
   | NumberSpec
   | ExactSpec
   | ExpressionSpec
@@ -200,6 +229,8 @@ export type WrongReason =
   | "prime-factors" // equal value but not written as a product of primes
   | "rational" // a rational number where an irrational one is asked for
   | "units" // a unit that isn't accepted
+  | "no-unit" // a unit is needed and none was given
+  | "power-of-ten" // right apart from a power of ten (prefix or standard form slip)
   | "unknown-variable" // uses a letter the question doesn't
   | "constant" // an indefinite integral without + c
   | "count"; // wrong number of items in a set, list or matrix

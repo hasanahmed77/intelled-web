@@ -10,8 +10,15 @@ export type GapReport = { topics: TopicGaps[]; answerTypeCounts: Record<string, 
 
 /** Answer types the marking engine has (src/features/marking/types.ts). */
 export const KNOWN_ANSWER_TYPES = [
-  "number", "exact", "expression", "equation", "inequality", "set", "tuple", "matrix", "text", "irrational", "venn", "written"
+  "number", "exact", "expression", "equation", "inequality", "set", "tuple", "matrix", "text", "irrational", "venn", "written",
+  "unit"
 ];
+
+/**
+ * Backlog stories that are built: a need that names only these (e.g. "unit choice (M-17)")
+ * is met and no longer flagged. Add a story here when it is marked done in the backlog.
+ */
+export const BUILT_STORIES = new Set(["M-10", "M-11", "M-12", "M-17"]);
 
 /** The section under a "## <title>" heading, up to the next "## ". */
 function section(markdown: string, title: RegExp): string {
@@ -42,6 +49,18 @@ export function topicGaps(topic: string, markdown: string): TopicGaps {
 
 const NEEDS = /\b(needed|needs|missing|not supported|can't|cannot|new (answer )?type|no answer type|until M-\d+|M-\d+)\b/i;
 
+/** The parts of a line (split at ";") that still need something: clauses naming only built stories are dropped. */
+function openNeeds(line: string): string {
+  return line
+    .split(";")
+    .filter((clause) => {
+      const stories = [...clause.matchAll(/\b[MC]-\d+\b/g)].map((m) => m[0]);
+      return !(stories.length > 0 && stories.every((s) => BUILT_STORIES.has(s)));
+    })
+    .join(";");
+}
+const flagged = (line: string) => NEEDS.test(openNeeds(line));
+
 export function gapReport(catalogues: Array<{ topic: string; markdown: string }>): GapReport {
   const topics = catalogues.map((c) => topicGaps(c.topic, c.markdown));
   const answerTypeCounts: Record<string, number> = {};
@@ -49,10 +68,10 @@ export function gapReport(catalogues: Array<{ topic: string; markdown: string }>
   const unsupported = catalogues.flatMap((c) =>
     c.markdown
       .split("\n")
-      .filter((l) => /\*\*Answer type:?\*\*/.test(l) && NEEDS.test(l))
+      .filter((l) => /\*\*Answer type:?\*\*/.test(l) && flagged(l))
       .map((line) => ({ topic: c.topic, line: line.replace(/^\s*-\s*/, "").trim() }))
   );
-  for (const t of topics) for (const note of t.buildNotes) if (NEEDS.test(note)) unsupported.push({ topic: t.topic, line: note });
+  for (const t of topics) for (const note of t.buildNotes) if (flagged(note)) unsupported.push({ topic: t.topic, line: note });
   return { topics, answerTypeCounts, unsupported };
 }
 
