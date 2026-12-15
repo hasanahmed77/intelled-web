@@ -71,3 +71,11 @@ Not found as its own question: Jan 2023 P1R (main), P2, P2R; May 2023 P1R, P2, P
 |---|---|
 | 5E Gas molecules, absolute zero and the Kelvin scale (5.15–5.19) | GA1, GA2, GA5 |
 | 5F Gas laws: pressure with temperature and with volume (5.20–5.22) | GA3, GA4 |
+
+## Templates (2026-12-15)
+
+Both papers: `content/physics/templates/p1/gases/` and `p2/` (shared logic in `content/physics/lib/gases.ts`). GA1–GA4 are covered.
+
+**Skipped:**
+- GA2: finding absolute zero from a KE–temperature graph (needs C-6).
+- GA5 (all of it): a particle's kinetic energy is about 10⁻²¹ J, and the `number` answer type can't mark values that small. `close()` uses an absolute tolerance of 1e-9, and `round()` adds 1e-12 before rounding, so every tiny value counts as equal. The pattern is written in `lib/gases.ts` (`ga5`) and gets templates once the engine is fixed.

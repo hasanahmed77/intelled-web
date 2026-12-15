@@ -381,6 +381,8 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - work-and-power ✅. Skipped until C-6: completing a Sankey diagram (WP5).
     - thermal-energy-transfer ✅. Skipped: temperature–time sketches and tangents (TH4: C-6, M-9); plotting the bar chart (TH5: M-18).
     - fission-and-fusion ✅. Nothing skipped (nuclide equations use inline LaTeX).
+    - gases ✅. Skipped: absolute zero from a KE–temperature graph (GA2: C-6); GA5 waits for the small-number fix below.
+  - **Engine bug (found 2026-12-15):** `number` answers below about 1e-9 aren't marked: `close()` in `marking/expr.ts` uses an absolute tolerance of 1e-9, and `round()` in `answers/number.ts` adds 1e-12, so a particle's kinetic energy (10⁻²¹ J) matches any tiny answer. Needs a relative tolerance. It blocks gases GA5 and anything with particle energies or masses.
   - Patterns skipped until M-18, M-19 or C-6 are listed under each topic's "Templates" heading in its catalogue; they are asked once those stories are built, never with a weaker answer type.
   - Engine gaps (from `content:gaps -- physics` and the catalogues). Every topic can start with `written`, `number` and `text`. The stories below are what is needed to ask Pearson's questions in Pearson's way.
 

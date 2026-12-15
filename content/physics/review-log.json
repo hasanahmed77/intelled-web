@@ -208,5 +208,61 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 3, 7); written points tested against right and wrong answers. FF5 (medium, hard). Why high temperature (4 points; 'nuclei attract' gets no credit) across six fuels and settings; hard adds high pressure (2 points) and why fusion power is hard (1 point). Paper 2 uses the same patterns.",
     "reviewer": "claude",
     "at": "2026-12-15T12:17:41.003Z"
+  },
+  {
+    "templateId": "ph1-gases-pressure-particles",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 11); written points tested against right and wrong answers. GA1. Easy any 2, hard any 4 of: random motion, collisions with the walls, force from the momentum change, force per unit area; medium why pressure rises when heated or falls when the volume grows (3 points; 'particles get bigger' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:32:23.035Z"
+  },
+  {
+    "templateId": "ph1-gases-kelvin",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 11); written points tested against right and wrong answers. GA2 (easy, medium) without the KE–temperature graph (C-6). °C ↔ K conversions (273.15 accepted); medium adds what absolute zero means (any 2 of 3).",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:32:24.035Z"
+  },
+  {
+    "templateId": "ph1-gases-pressure-temperature",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 11); written points tested against right and wrong answers. GA3 (medium, hard). New pressure with a T2-in-kelvin working box; hard final temperature in °C with T1 and T2 working boxes (feedback for leaving it in kelvin or using °C), plus an assumption. Fixed in review: medium's method mark now matches the mark scheme (one kelvin mark).",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:32:25.035Z"
+  },
+  {
+    "templateId": "ph1-gases-pressure-volume",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 11); written points tested against right and wrong answers. GA4. Easy new pressure, medium new volume (pressures kept to 1 dp), hard volume from dimensions then pressure after crushing, and why the pressure rises (any 2 of 3).",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:32:26.035Z"
+  },
+  {
+    "templateId": "ph2-gases-pressure-particles",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 11); written points tested against right and wrong answers. GA1. Easy any 2, hard any 4 of: random motion, collisions with the walls, force from the momentum change, force per unit area; medium why pressure rises when heated or falls when the volume grows (3 points; 'particles get bigger' rejected). Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:32:27.035Z"
+  },
+  {
+    "templateId": "ph2-gases-kelvin",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 11); written points tested against right and wrong answers. GA2 (easy, medium) without the KE–temperature graph (C-6). °C ↔ K conversions (273.15 accepted); medium adds what absolute zero means (any 2 of 3). Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:32:28.035Z"
+  },
+  {
+    "templateId": "ph2-gases-pressure-temperature",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 11); written points tested against right and wrong answers. GA3 (medium, hard). New pressure with a T2-in-kelvin working box; hard final temperature in °C with T1 and T2 working boxes (feedback for leaving it in kelvin or using °C), plus an assumption. Fixed in review: medium's method mark now matches the mark scheme (one kelvin mark). Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:32:29.035Z"
+  },
+  {
+    "templateId": "ph2-gases-pressure-volume",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 11); written points tested against right and wrong answers. GA4. Easy new pressure, medium new volume (pressures kept to 1 dp), hard volume from dimensions then pressure after crushing, and why the pressure rises (any 2 of 3). Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:32:30.035Z"
   }
 ]
