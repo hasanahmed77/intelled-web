@@ -49,6 +49,9 @@ export default defineConfig({
       CONTENT_ROOT: join(tmpdir(), "intelled-e2e-content"),
       ENABLE_CONTENT_REVIEW: "true",
       ADMIN_EMAILS: "e2e-admin@intelled.test",
+      // bKash checkout on, with a dummy number (no emails: RESEND_API_KEY is not set here)
+      ENABLE_MANUAL_BILLING: "true",
+      NEXT_PUBLIC_BKASH_PAYMENT_NUMBER: "01700000000",
       NEXT_TELEMETRY_DISABLED: "1"
     }
   }

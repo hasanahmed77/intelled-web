@@ -39,6 +39,17 @@ export async function submitManualPaymentRequestAction(formData: FormData) {
   if (!isManualBillingEnabled()) {
     redirect("/billing/manual?error=Payments%20are%20temporarily%20unavailable.");
   }
+  // a handful of payment requests an hour is plenty; this stops a script flooding the review queue and emails
+  try {
+    await assertRateLimit({
+      key: `payment-request:${user.id}`,
+      limit: 5,
+      windowMs: 60 * 60_000,
+      message: "Too many payment requests. Please wait an hour, or contact support@intelled.org."
+    });
+  } catch (error) {
+    redirect(`/billing/manual?error=${encodeURIComponent((error as Error).message)}`);
+  }
 
   const parsed = createManualPaymentSchema.safeParse({
     planId: formData.get("planId"),

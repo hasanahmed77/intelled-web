@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADMIN_USER, signIn } from "./helpers";
+import { ADMIN_USER, FREE_USER, adminClient, signIn } from "./helpers";
 
 // One paid plan (2026-12-15) and the admin fence.
 
@@ -27,4 +27,24 @@ test("visitors and students are turned away from admin pages; admins get in", as
   await page.context().clearCookies();
   await signIn(page, "/admin/payments", ADMIN_USER);
   await expect(page).toHaveURL(/\/admin\/payments/);
+});
+
+test("a student pays with bKash and the request reaches the admin queue", async ({ page }) => {
+  const transactionId = `E2E${Date.now()}`;
+  await signIn(page, "/billing/manual", FREE_USER);
+  await expect(page.locator("main")).toContainText("৳299");
+  await expect(page.getByTestId("bkash-number")).toHaveText("01700000000");
+
+  await page.locator('input[name="payerNumber"]').fill("01811111111");
+  await page.locator('input[name="transactionId"]').fill(transactionId);
+  await page.getByRole("button", { name: "Submit payment" }).click();
+  await expect(page.getByTestId("payment-submitted")).toContainText("Payment received");
+
+  await page.context().clearCookies();
+  await signIn(page, "/admin/payments", ADMIN_USER);
+  await expect(page.locator("main")).toContainText(transactionId);
+
+  // leave the queue as it was
+  const { error } = await adminClient().from("manual_payment_requests").delete().eq("transaction_id", transactionId);
+  expect(error).toBeNull();
 });

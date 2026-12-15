@@ -44,7 +44,7 @@ export function LegalPage({
   );
 }
 
-export const SUPPORT_EMAIL = "intelled77@gmail.com";
+export const SUPPORT_EMAIL = "support@intelled.org";
 
 export function SupportLink() {
   return (

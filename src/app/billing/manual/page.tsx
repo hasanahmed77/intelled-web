@@ -1,44 +1,67 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ViewportSection } from "@/shared/ui/viewport-section";
 import { FormPendingBar, FormPendingBarButton } from "@/shared/ui/form-pending-bar";
 import { submitManualPaymentRequestAction } from "@/features/billing/manual-actions";
+import { CopyButton } from "@/features/billing/components/copy-button";
 import { requireUser } from "@/features/auth/server";
 import { isManualBillingEnabled } from "@/features/billing/config";
 import { listActivePlans } from "@/features/billing/data";
 import { PLANS_ON_SALE } from "@/features/billing/plan-access";
-import type { BillingPlanId } from "@/features/billing/types";
 
-const PLAN_IDS: readonly Exclude<BillingPlanId, "free">[] = PLANS_ON_SALE;
+type SearchParams = Promise<{ planId?: string; status?: string; error?: string }>;
 
-type SearchParams = Promise<{
-  planId?: string;
-  status?: string;
-  error?: string;
-}>;
+const field =
+  "w-full rounded-xl border border-ink-700 bg-transparent px-4 py-3 text-[15px] text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-accent";
 
-export default async function ManualBillingPage({
-  searchParams
-}: {
-  searchParams: SearchParams;
-}) {
+function Step({ n, title, children }: { n: number; title: string; children?: React.ReactNode }) {
+  return (
+    <li className="flex gap-4">
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-ink-700 text-xs font-semibold text-zinc-400">
+        {n}
+      </span>
+      <div className="min-w-0 flex-1 space-y-3 pt-0.5">
+        <p className="font-medium text-zinc-100">{title}</p>
+        {children}
+      </div>
+    </li>
+  );
+}
+
+export default async function ManualBillingPage({ searchParams }: { searchParams: SearchParams }) {
   await requireUser("/pricing");
-  const paymentsEnabled = isManualBillingEnabled();
   const params = await searchParams;
-  const plans = await listActivePlans();
-  const selectedPlanId = PLAN_IDS.includes(params.planId as Exclude<BillingPlanId, "free">)
-    ? (params.planId as Exclude<BillingPlanId, "free">)
-    : "hybrid_pro";
-  const selectedPlan = plans.find((plan) => plan.id === selectedPlanId) ?? null;
+  const planId = PLANS_ON_SALE.find((id) => id === params.planId) ?? PLANS_ON_SALE[0];
+  const plan = (await listActivePlans()).find((p) => p.id === planId) ?? null;
+  const bkashNumber = process.env.NEXT_PUBLIC_BKASH_PAYMENT_NUMBER?.trim() ?? "";
 
-  if (!paymentsEnabled) {
+  if (!isManualBillingEnabled() || !plan || !bkashNumber) {
     return (
       <ViewportSection center>
-        <div className="card w-full max-w-3xl space-y-4 p-8 text-center">
-          <p className="text-sm uppercase tracking-[0.22em] text-accent">Payments unavailable</p>
-          <h1 className="text-4xl font-semibold">Checkout is temporarily disabled.</h1>
-          <p className="mx-auto max-w-2xl text-muted">
-            We have turned off plan checkout for now. As soon as payments are enabled again, this page will show the active purchase flow.
+        <div className="w-full max-w-md space-y-3 text-center">
+          <h1 className="text-3xl font-semibold">Payments are paused</h1>
+          <p className="text-zinc-400">Please check back soon. Every Easy set stays free in the meantime.</p>
+          <Link href="/practice" className="button button-dark-accent mt-4 inline-flex">
+            Keep practising
+          </Link>
+        </div>
+      </ViewportSection>
+    );
+  }
+
+  if (params.status === "submitted") {
+    return (
+      <ViewportSection center>
+        <div className="w-full max-w-md space-y-4 text-center" data-testid="payment-submitted">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent text-2xl text-black">✓</div>
+          <h1 className="text-3xl font-semibold">Payment received</h1>
+          <p className="text-zinc-400">
+            We&rsquo;ll check it and switch on {plan.name}, usually within a few hours. We&rsquo;ll email you as soon as it&rsquo;s
+            done.
           </p>
+          <Link href="/practice" className="button button-dark-accent mt-2 inline-flex">
+            Back to practice
+          </Link>
         </div>
       </ViewportSection>
     );
@@ -46,132 +69,61 @@ export default async function ManualBillingPage({
 
   return (
     <ViewportSection center>
-      <div className="w-full max-w-5xl space-y-8">
-        <div className="space-y-3 text-center">
-          <h1 className="text-4xl font-semibold">Pay with bKash</h1>
-          <p className="mx-auto max-w-2xl text-muted">
-            Make the payment manually, submit the transaction ID, and your plan will be activated
-            after verification from the admin dashboard.
-          </p>
-        </div>
-
-        {params.status === "submitted" ? (
-          <div className="card border-accent/40 bg-accent/10 p-4 text-sm text-zinc-100">
-            Payment request submitted. We will review it, activate your plan after verification,
-            and email you the outcome.
-          </div>
-        ) : null}
+      <div className="w-full max-w-lg space-y-8">
+        <header className="space-y-2 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{plan.name}</p>
+          <h1 className="text-5xl font-semibold tracking-tight">৳{plan.price_bdt}</h1>
+          <p className="text-zinc-400">{plan.duration_days} days of every set and the guided path. Nothing renews automatically.</p>
+        </header>
 
         {params.error ? (
-          <div className="card border-red-500/40 bg-red-500/10 p-4 text-sm text-red-200">
+          <p role="alert" className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
             {params.error}
-          </div>
+          </p>
         ) : null}
 
-        <div className="grid items-stretch gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-          <form
-            action={submitManualPaymentRequestAction}
-            className="card relative flex h-full flex-col space-y-6 overflow-hidden p-6"
-          >
-              <FormPendingBar />
-              <div className="space-y-2">
-                <p className="text-sm uppercase tracking-[0.22em] text-accent">bKash checkout</p>
-                <h2 className="text-2xl font-semibold">Submit your bKash payment</h2>
-                <p className="text-sm text-muted">
-                  Use your plan amount exactly. We verify against the transaction ID and the payer
-                  number you submit here.
-                </p>
+        <form action={submitManualPaymentRequestAction} className="card relative space-y-8 overflow-hidden p-6 sm:p-8">
+          <FormPendingBar />
+          <input type="hidden" name="planId" value={plan.id} />
+          <ol className="space-y-8">
+            <Step n={1} title={`Send ৳${plan.price_bdt} with bKash Send Money to`}>
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-ink-700 px-4 py-3">
+                <span className="font-mono text-xl tracking-wide text-white" data-testid="bkash-number">
+                  {bkashNumber}
+                </span>
+                <CopyButton value={bkashNumber} />
               </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-zinc-200" htmlFor="planId">
-                  Plan
-                </label>
-                <select
-                  id="planId"
-                  name="planId"
-                  defaultValue={selectedPlanId}
-                  className="w-full rounded-2xl border border-ink-700 bg-ink-900/80 px-4 py-3 text-sm text-zinc-100 outline-none transition focus:border-accent"
-                >
-                  {plans
-                    .filter((plan) => plan.id !== "free")
-                    .map((plan) => (
-                      <option key={plan.id} value={plan.id}>
-                        {plan.name} — ৳{plan.price_bdt}
-                      </option>
-                    ))}
-                </select>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-zinc-200" htmlFor="payerNumber">
-                  bKash number used for payment
-                </label>
-                <input
-                  id="payerNumber"
-                  name="payerNumber"
-                  type="tel"
-                  placeholder="01XXXXXXXXX"
-                  className="w-full rounded-2xl border border-ink-700 bg-ink-900/80 px-4 py-3 text-sm text-zinc-100 outline-none transition focus:border-accent"
-                  required
+              <div className="flex items-center gap-4">
+                <Image
+                  src="/payments/bkash-qr.jpg"
+                  alt="bKash QR code for the number above"
+                  width={758}
+                  height={874}
+                  className="h-auto w-32 rounded-lg bg-white"
                 />
+                <p className="text-sm text-zinc-400">Or scan this code in the bKash app.</p>
               </div>
+            </Step>
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-zinc-200" htmlFor="transactionId">
-                  Transaction ID
-                </label>
-                <input
-                  id="transactionId"
-                  name="transactionId"
-                  type="text"
-                  placeholder="e.g. 9A1BC2D3EF"
-                  className="w-full rounded-2xl border border-ink-700 bg-ink-900/80 px-4 py-3 text-sm uppercase text-zinc-100 outline-none transition focus:border-accent"
-                  required
-                />
-              </div>
+            <Step n={2} title="Tell us which payment is yours">
+              <label className="block space-y-1.5">
+                <span className="text-sm text-zinc-400">The bKash number you paid from</span>
+                <input name="payerNumber" type="tel" inputMode="numeric" placeholder="01XXXXXXXXX" className={field} required />
+              </label>
+              <label className="block space-y-1.5">
+                <span className="text-sm text-zinc-400">Transaction ID</span>
+                <input name="transactionId" type="text" placeholder="e.g. 9A1BC2D3EF" className={`${field} uppercase placeholder:normal-case`} required />
+              </label>
+              <label className="block space-y-1.5">
+                <span className="text-sm text-zinc-400">Note (optional)</span>
+                <input name="notes" type="text" maxLength={400} className={field} />
+              </label>
+            </Step>
+          </ol>
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-zinc-200" htmlFor="notes">
-                  Notes for review (optional)
-                </label>
-                <textarea
-                  id="notes"
-                  name="notes"
-                  rows={4}
-                  placeholder="Anything the reviewer should know."
-                  className="w-full rounded-2xl border border-ink-700 bg-ink-900/80 px-4 py-3 text-sm text-zinc-100 outline-none transition focus:border-accent"
-                />
-              </div>
-
-              <FormPendingBarButton label="Submit payment request" scrollToTopOnClick />
-            </form>
-
-          <div className="flex h-full flex-col">
-            <div className="card flex h-full flex-col space-y-4 p-6">
-              <div>
-                <p className="text-sm uppercase tracking-[0.22em] text-accent">Instructions</p>
-                <h2 className="mt-2 text-2xl font-semibold">Pay the exact amount</h2>
-              </div>
-              <div className="overflow-hidden rounded-2xl border border-ink-700 bg-ink-900/75">
-                <div className="border-b border-ink-700 px-4 py-3">
-                  <p className="text-xs uppercase tracking-[0.18em] text-muted">
-                    Scan to pay with bKash
-                  </p>
-                </div>
-                <div className="p-4">
-                  <Image
-                    src="/payments/bkash-qr-sent-money-smaller.jpeg"
-                    alt="bKash send money QR code"
-                    width={1200}
-                    height={1200}
-                    className="mx-auto h-auto w-full max-w-[300px] rounded-xl sm:max-w-[340px]"
-                    priority
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+          <FormPendingBarButton label="Submit payment" />
+          <p className="text-center text-xs text-zinc-500">We check every payment by hand and email you once your plan is on.</p>
+        </form>
       </div>
     </ViewportSection>
   );
