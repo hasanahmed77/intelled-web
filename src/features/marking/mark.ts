@@ -1,3 +1,4 @@
+import { choiceFeedback } from "@/features/marking/answers/choice";
 import { withUnitFrom } from "@/features/marking/answers/number";
 import { checkAnswer } from "@/features/marking/check";
 import {
@@ -252,6 +253,9 @@ function markBox(
       }
     }
   }
+  // the template's note on the wrong option picked
+  const note = box.answer.type === "choice" && typeof input === "string" ? choiceFeedback(box.answer, input) : undefined;
+  if (note) return { boxId: box.id, correct: false, reason: result.reason, feedback: note, ...regions };
   const general = REASON_FEEDBACK[result.reason];
   return general
     ? { boxId: box.id, correct: false, reason: result.reason, feedback: general, ...regions }

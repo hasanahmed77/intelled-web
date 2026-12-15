@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { SET_SYMBOLS } from "@/features/content/keypads";
 import { marksAvailable } from "@/features/marking/mark";
-import type { AnswerSpec } from "@/features/marking/types";
+import type { AnswerSpec, ChoiceOption } from "@/features/marking/types";
 import type { QuestionContent, Template } from "@/features/content/template";
 import type { SubjectTopics } from "@/features/content/topics";
 import { buildTopicWorksheets, type Worksheet } from "@/features/content/worksheets";
@@ -22,7 +22,17 @@ export type BoxShape =
   | { type: "written" }
   | { type: "tuple"; length: number }
   | { type: "matrix"; rows: number; columns: number }
-  | { type: "venn"; sets: string[]; layout: string; regions: string[]; entry: "elements" | "counts" };
+  | { type: "venn"; sets: string[]; layout: string; regions: string[]; entry: "elements" | "counts" }
+  | { type: "choice"; options: PublicOption[] };
+
+/** An option as the student sees it: no feedback, nothing saying which is right. */
+export type PublicOption = Pick<ChoiceOption, "id" | "text" | "svg" | "alt">;
+
+const publicOption = (o: ChoiceOption): PublicOption => ({
+  id: o.id,
+  ...(o.text ? { text: o.text } : {}),
+  ...(o.svg ? { svg: o.svg, alt: o.alt } : {})
+});
 
 export function boxShape(spec: AnswerSpec): BoxShape {
   if (spec.type === "tuple") return { type: "tuple", length: spec.items.length };
@@ -36,6 +46,7 @@ export function boxShape(spec: AnswerSpec): BoxShape {
     // a fixed keypad of set symbols when the answer is one: the same keys whatever the answer
     return spec.accept.some((a) => SET_SYMBOLS.includes(a)) ? { type: "text", palette: "sets" } : { type: "text" };
   }
+  if (spec.type === "choice") return { type: "choice", options: spec.options.map(publicOption) };
   if (spec.type === "number") return spec.unit?.required ? { type: "number", withUnit: true } : { type: "number" };
   return { type: spec.type };
 }

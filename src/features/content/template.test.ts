@@ -5,6 +5,7 @@ import {
   defineQuestion,
   defineTemplate,
   generateQuestion,
+  shuffleOptions,
   type QuestionContent
 } from "@/features/content/template";
 import { canonicalAnswer } from "@/features/marking/check";
@@ -213,5 +214,37 @@ describe("defineTemplate and defineQuestion", () => {
     });
     expect(q.difficulties).toEqual(["easy"]);
     expect(generateQuestion(q, { seed: 1, difficulty: "easy" })).toMatchObject({ marks: 1, content: validContent() });
+  });
+});
+
+describe("choice boxes (M-13)", () => {
+  const options = ["alpha", "beta", "gamma", "delta"].map((id) => ({ id, text: `${id} radiation` }));
+  const choice = (fixedOrder?: boolean): QuestionContent =>
+    validContent({ boxes: [{ id: "v", answer: { type: "choice", options, answer: "gamma", ...(fixedOrder ? { fixedOrder } : {}) } }] });
+  const order = (content: QuestionContent) => {
+    const answer = content.parts[0].boxes[0].answer;
+    return answer.type === "choice" ? answer.options.map((o) => o.id) : [];
+  };
+
+  it("shuffles options by seed, the same way every time", () => {
+    const seeds = [1, 2, 3, 4, 5, 6].map((seed) => order(shuffleOptions(choice(), seed)).join());
+    expect(new Set(seeds).size).toBeGreaterThan(1);
+    expect(order(shuffleOptions(choice(), 3))).toEqual(order(shuffleOptions(choice(), 3)));
+    expect(order(shuffleOptions(choice(true), 3))).toEqual(["alpha", "beta", "gamma", "delta"]);
+    expect(shuffleOptions(validContent(), 1)).toEqual(validContent());
+  });
+
+  it("generates a question with shuffled options that still marks", () => {
+    const template = defineQuestion({
+      id: "t-choice", subject: "s", paper: 1, topic: "t", specRefs: ["1A"], status: "draft", difficulty: "easy", content: choice()
+    });
+    const generated = generateQuestion(template, { seed: 9, difficulty: "easy" });
+    expect(order(generated.content).sort()).toEqual(["alpha", "beta", "delta", "gamma"]);
+    expect(checkQuestion(generated.content)).toEqual([]);
+  });
+
+  it("refuses a broken choice", () => {
+    const broken = validContent({ boxes: [{ id: "v", answer: { type: "choice", options, answer: "omega" } }] });
+    expect(checkQuestion(broken).join()).toMatch(/omega isn't one of the options/);
   });
 });

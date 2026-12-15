@@ -1,4 +1,5 @@
 import { renderVenn } from "@/features/content/diagrams/venn";
+import { OptionContent, optionLetter } from "@/features/worksheets/components/options";
 import { canonicalAnswer } from "@/features/marking/check";
 import type { BoxResult } from "@/features/marking/mark";
 import type { AnswerInput, AnswerSpec, VennLayout, WrittenSpec } from "@/features/marking/types";
@@ -13,6 +14,16 @@ const MATH_TYPES = new Set(["expression", "equation", "inequality"]);
 /** A student's (or the correct) answer for a non-Venn box, as text. */
 function AnswerText({ value, shape }: { value: AnswerInput | undefined; shape: BoxShape }) {
   if (value === undefined || (typeof value === "string" && !value.trim())) return <span className="text-muted">(blank)</span>;
+  if (shape.type === "choice" && typeof value === "string") {
+    const index = shape.options.findIndex((o) => o.id === value);
+    if (index < 0) return <span className="text-muted">(no option)</span>;
+    return (
+      <span className="inline-flex items-center gap-2" data-testid="choice-answer">
+        <span className="font-semibold">{optionLetter(index)}</span>
+        <OptionContent option={shape.options[index]} />
+      </span>
+    );
+  }
   if (typeof value === "string") {
     return MATH_TYPES.has(shape.type) ? <MathText content={`\\(${value}\\)`} className="inline" /> : <span className="font-mono">{value}</span>;
   }

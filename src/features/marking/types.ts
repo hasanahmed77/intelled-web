@@ -197,12 +197,38 @@ export type WrittenSpec = {
   modelAnswer: string;
 };
 
+/**
+ * One option to choose (M-13). The id is sent by the browser, so it must not give the answer
+ * away: use the option's own words ("series", "step-up"), never "correct" or "a".
+ */
+export type ChoiceOption = {
+  id: string;
+  /** Plain text with inline LaTeX. */
+  text?: string;
+  /** A small picture from our own renderers (circuit symbols, graph shapes), with alt text. */
+  svg?: string;
+  alt?: string;
+  /** Why this option is wrong, shown to a student who picks it (Pearson's mark scheme notes). */
+  feedback?: string;
+};
+
+/** Multiple choice (M-13): pick one option. Options are shuffled by seed unless fixedOrder. */
+export type ChoiceSpec = {
+  type: "choice";
+  options: ChoiceOption[];
+  /** The id of the right option. */
+  answer: string;
+  /** Keep the options in the order written (a scale such as increases / stays the same / decreases). */
+  fixedOrder?: boolean;
+};
+
 /** What the rules decided about one point; "unsure" points may get a second opinion. */
 export type PointStatus = "met" | "not-met" | "unsure";
 
 export type AnswerSpec =
   | WrittenSpec
   | UnitSpec
+  | ChoiceSpec
   | NumberSpec
   | ExactSpec
   | ExpressionSpec

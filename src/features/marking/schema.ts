@@ -101,9 +101,29 @@ export const writtenSpecSchema = z
   })
   .strict();
 
+export const choiceOptionSchema = z
+  .object({
+    id: z.string().min(1),
+    text: z.string().min(1).optional(),
+    svg: z.string().startsWith("<svg").optional(),
+    alt: z.string().min(1).optional(),
+    feedback: z.string().min(1).optional()
+  })
+  .strict();
+
+const choiceSpec = z
+  .object({
+    type: z.literal("choice"),
+    options: z.array(choiceOptionSchema).min(2).max(6),
+    answer: z.string().min(1),
+    fixedOrder: z.boolean().optional()
+  })
+  .strict();
+
 export const answerSpecSchema: z.ZodType<AnswerSpec> = z.union([
   writtenSpecSchema,
   unitSpec,
+  choiceSpec,
   numberSpec,
   exactSpec,
   expressionSpec,

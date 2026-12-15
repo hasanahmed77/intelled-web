@@ -125,3 +125,18 @@ describe("diffQuestions", () => {
     expect(diff.retire).toEqual(["w-q01"]);
   });
 });
+
+describe("choice shapes (M-13)", () => {
+  it("shows the options, never the answer or the feedback", () => {
+    const shape = boxShape({
+      type: "choice",
+      answer: "lamp",
+      options: [
+        { id: "lamp", text: "lamp" },
+        { id: "fuse", svg: "<svg/>", alt: "fuse symbol", feedback: "That is a fuse." }
+      ]
+    });
+    expect(shape).toEqual({ type: "choice", options: [{ id: "lamp", text: "lamp" }, { id: "fuse", svg: "<svg/>", alt: "fuse symbol" }] });
+    expect(JSON.stringify(shape)).not.toMatch(/answer|That is a fuse/);
+  });
+});

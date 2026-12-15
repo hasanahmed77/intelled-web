@@ -7,6 +7,7 @@ import type { AnswerInput, VennLayout } from "@/features/marking/types";
 import { MAX_INPUT_CHARACTERS, MAX_WRITTEN_CHARACTERS } from "@/features/worksheets/limits";
 import type { BoxShape } from "@/features/worksheets/types";
 import { regionLabel } from "@/features/worksheets/venn-regions";
+import { OptionContent, optionLetter } from "@/features/worksheets/components/options";
 import { Diagram } from "@/shared/ui/question-text";
 
 type InputProps<T extends AnswerInput> = { id: string; value: T | undefined; onChange: (value: T) => void; disabled?: boolean };
@@ -229,6 +230,35 @@ export function VennBox({
   );
 }
 
+/** Multiple choice: one radio per option, lettered A, B, C … in the order shown. */
+function ChoiceBox({ id, value, onChange, disabled, shape }: InputProps<string> & { shape: Extract<BoxShape, { type: "choice" }> }) {
+  return (
+    <div role="radiogroup" aria-label="Choose one answer" className="grid gap-2">
+      {shape.options.map((option, i) => (
+        <label
+          key={option.id}
+          className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 ${
+            value === option.id ? "border-accent bg-accent/10" : "border-ink-700 hover:border-ink-500"
+          }`}
+        >
+          <input
+            type="radio"
+            id={i === 0 ? id : undefined}
+            name={id}
+            value={option.id}
+            checked={value === option.id}
+            disabled={disabled}
+            onChange={() => onChange(option.id)}
+            aria-label={`Option ${optionLetter(i)}`}
+          />
+          <span className="font-semibold">{optionLetter(i)}</span>
+          <OptionContent option={option} />
+        </label>
+      ))}
+    </div>
+  );
+}
+
 /** The right input for a box's shape. */
 export function AnswerBoxInput({
   id,
@@ -263,6 +293,8 @@ export function AnswerBoxInput({
       return <VennBox {...common} value={value as Record<string, string> | undefined} shape={shape} />;
     case "written":
       return <WrittenBox {...common} value={value as string | undefined} />;
+    case "choice":
+      return <ChoiceBox {...common} value={value as string | undefined} shape={shape} />;
     case "number":
       return (
         <TextBox

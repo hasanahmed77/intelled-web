@@ -1,4 +1,5 @@
 import { canonicalAlgebra, checkEquation, checkExpression } from "@/features/marking/answers/algebra";
+import { checkChoice, validateChoice } from "@/features/marking/answers/choice";
 import { checkMatrix, checkSet, checkTuple } from "@/features/marking/answers/collections";
 import { canonicalExact, checkExact } from "@/features/marking/answers/exact";
 import { canonicalInequality, checkInequality, parseInequality, parseLinearInequality } from "@/features/marking/answers/inequality";
@@ -102,6 +103,10 @@ export function checkAnswer(spec: AnswerSpec, input: AnswerInput): CheckResult {
       const text = asText(input);
       return text === null ? wrong("unreadable") : checkUnit(spec, text);
     }
+    case "choice": {
+      const text = asText(input);
+      return text === null ? wrong("unreadable") : checkChoice(spec, text);
+    }
   }
 }
 
@@ -152,6 +157,8 @@ export function canonicalAnswer(spec: AnswerSpec): AnswerInput {
       return spec.modelAnswer;
     case "unit":
       return spec.accept[0];
+    case "choice":
+      return spec.answer;
   }
 }
 
@@ -185,6 +192,9 @@ export function validateSpec(spec: AnswerSpec): string[] {
         for (const u of spec.unit.accept) if (!unitOf(u)) problems.push(`can't read the unit "${u}"`);
       }
       for (const v of spec.alternatives ?? []) if (!Number.isFinite(v)) problems.push("alternative values must be finite");
+      break;
+    case "choice":
+      problems.push(...validateChoice(spec));
       break;
     case "unit":
       if (spec.accept.length === 0) problems.push("unit needs at least one accepted unit");

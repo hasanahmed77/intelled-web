@@ -379,12 +379,13 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - moments 37/69
   - Engine gaps (from `content:gaps -- physics` and the catalogues). Every topic can start with `written`, `number` and `text`. The stories below are what is needed to ask Pearson's questions in Pearson's way.
 
-- **M-13 · Multiple choice** · P1 · S
+- **M-13 · Multiple choice** · P1 · S · ✅ 2026-12-15
   As a Physics student, I want to pick one option from A–D, so that I can answer the 1-mark "Which of these…" questions that open most Physics papers.
   - A `choice` answer type: 2–6 options, each text or inline LaTeX, or a small rendered picture (circuit symbols, pressure diagrams, graph shapes), and one correct option.
   - Options are shuffled by seed. The answer key stores the option id, never its position.
   - Feedback for a wrong pick comes from the template (Pearson's mark schemes explain why each wrong option is wrong).
   - Also used for: choosing the anomalous row in a table, which graph shape, step-up or step-down.
+  - Built: `choice` answer type (`answers/choice.ts`); options are text and/or a small picture; `shuffleOptions` in `generateQuestion`; `checkQuestion` checks every other option marks wrong.
   - Test:
     - Unit tests for marking.
     - The template check requires every distractor to mark wrong.

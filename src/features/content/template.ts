@@ -203,6 +203,13 @@ export function checkQuestion(content: QuestionContent): string[] {
         continue;
       }
       if (!ok) problems.push(`${where}: its own correct answer doesn't mark as correct`);
+      if (box.answer.type === "choice") {
+        for (const option of box.answer.options) {
+          if (option.id !== box.answer.answer && checkAnswer(box.answer, option.id).correct) {
+            problems.push(`${where}: option ${option.id} would be marked correct`);
+          }
+        }
+      }
       if (box.ft) {
         const specs = followThroughSpecs(box.ft, ctx);
         const consistent = specs?.some((spec) => checkAnswer(box.answer, canonicalAnswer(spec)).correct) ?? false;
@@ -227,6 +234,25 @@ export function checkQuestion(content: QuestionContent): string[] {
   return problems;
 }
 
+/**
+ * Shuffles the options of choice boxes by seed (M-13), so the right one isn't always first.
+ * Answer keys hold option ids, never positions, so the order is free.
+ */
+export function shuffleOptions(content: QuestionContent, seed: number): QuestionContent {
+  const rng = createRng((seed ^ 0x5f3759df) >>> 0);
+  return {
+    ...content,
+    parts: content.parts.map((part) => ({
+      ...part,
+      boxes: part.boxes.map((box) => {
+        const answer = box.answer;
+        if (answer.type === "choice" && !answer.fixedOrder) return { ...box, answer: { ...answer, options: rng.shuffle(answer.options) } };
+        return box;
+      })
+    }))
+  };
+}
+
 const MAX_ATTEMPTS = 200;
 
 /**
@@ -246,7 +272,7 @@ export function generateQuestion<P>(
     const params = template.pick(rng, difficulty);
     if (template.accept && !template.accept(params, difficulty)) continue;
 
-    const content = template.build(params, difficulty);
+    const content = shuffleOptions(template.build(params, difficulty), seed);
     const problems = checkQuestion(content);
     if (problems.length) throw new ContentError(template.id, problems);
     const marks = content.parts.reduce((sum, p) => sum + marksAvailable(p.rule), 0);
