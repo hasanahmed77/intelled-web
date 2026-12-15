@@ -119,6 +119,12 @@ describe("worksheet attempts and gamification", () => {
     };
     await setName("  Ada   Lovelace ");
     expect(await name()).toBe("Ada");
+    await setName("Md. Rahim Uddin");
+    expect(await name()).toBe("Rahim");
+    await setName("mr  dr karim");
+    expect(await name()).toBe("karim");
+    await setName("Md.");
+    expect(await name()).toBe("Student");
     await setName("someone@example.com");
     expect(await name()).toBe("Student");
     await setName("");
