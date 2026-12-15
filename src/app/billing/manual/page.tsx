@@ -7,6 +7,7 @@ import { CopyButton } from "@/features/billing/components/copy-button";
 import { requireUser } from "@/features/auth/server";
 import { isManualBillingEnabled } from "@/features/billing/config";
 import { listActivePlans } from "@/features/billing/data";
+import { fetchPendingManualPayment } from "@/features/billing/manual-payments";
 import { PLANS_ON_SALE } from "@/features/billing/plan-access";
 
 type SearchParams = Promise<{ planId?: string; status?: string; error?: string }>;
@@ -29,7 +30,7 @@ function Step({ n, title, children }: { n: number; title: string; children?: Rea
 }
 
 export default async function ManualBillingPage({ searchParams }: { searchParams: SearchParams }) {
-  await requireUser("/pricing");
+  const user = await requireUser("/pricing");
   const params = await searchParams;
   const planId = PLANS_ON_SALE.find((id) => id === params.planId) ?? PLANS_ON_SALE[0];
   const plan = (await listActivePlans()).find((p) => p.id === planId) ?? null;
@@ -49,15 +50,27 @@ export default async function ManualBillingPage({ searchParams }: { searchParams
     );
   }
 
-  if (params.status === "submitted") {
+  // one payment at a time: while one is waiting for review, show it instead of the form
+  const pending = await fetchPendingManualPayment(user.id);
+  if (pending) {
     return (
       <ViewportSection center>
         <div className="w-full max-w-md space-y-4 text-center" data-testid="payment-submitted">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent text-2xl text-black">✓</div>
           <h1 className="text-3xl font-semibold">Payment received</h1>
           <p className="text-zinc-400">
-            We&rsquo;ll check it and switch on {plan.name}, usually within a few hours. We&rsquo;ll email you as soon as it&rsquo;s
-            done.
+            We&rsquo;re checking it and will switch on {plan.name}, usually within a few hours. We&rsquo;ll email you as soon as
+            it&rsquo;s done.
+          </p>
+          <p className="text-sm text-zinc-500">
+            Transaction ID <span className="font-mono text-zinc-300">{pending.transaction_id}</span> · ৳{pending.amount_bdt}
+          </p>
+          <p className="text-sm text-zinc-500">
+            You can make another payment once this one is approved or rejected. Paid by mistake? Email{" "}
+            <a href="mailto:support@intelled.org" className="text-accent hover:underline">
+              support@intelled.org
+            </a>
+            .
           </p>
           <Link href="/practice" className="button button-dark-accent mt-2 inline-flex">
             Back to practice
@@ -93,17 +106,19 @@ export default async function ManualBillingPage({ searchParams }: { searchParams
                 </span>
                 <CopyButton value={bkashNumber} />
               </div>
-              <div className="flex items-center gap-4">
-                <Image
-                  src="/payments/bkash-qr.jpg"
-                  alt="bKash QR code for the number above"
-                  width={758}
-                  height={874}
-                  className="h-auto w-32 rounded-lg bg-white"
-                />
-                <p className="text-sm text-zinc-400">Or scan this code in the bKash app.</p>
-              </div>
             </Step>
+
+            <li className="space-y-3">
+              <p className="text-center text-sm text-zinc-400">Or scan this code in the bKash app</p>
+              <Image
+                src="/payments/bkash-qr.jpg"
+                alt="bKash QR code for the number above"
+                width={758}
+                height={874}
+                className="h-auto w-full rounded-xl bg-white"
+                priority
+              />
+            </li>
 
             <Step n={2} title="Tell us which payment is yours">
               <label className="block space-y-1.5">

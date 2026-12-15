@@ -84,6 +84,27 @@ async function getUserEmailById(userId: string) {
   return data.user.email ?? "";
 }
 
+const PENDING_MESSAGE = "We're still checking your last payment. You can pay again once it's approved or rejected.";
+
+/** The student's payment that is waiting for an admin, if any (newest first). */
+export async function fetchPendingManualPayment(userId: string) {
+  const supabase = createSupabaseAdminClient();
+  const { data, error } = await supabase
+    .from("manual_payment_requests")
+    .select(MANUAL_PAYMENT_SELECT)
+    .eq("user_id", userId)
+    .eq("status", "pending")
+    .order("submitted_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return (data ?? null) as unknown as ManualPaymentRequest | null;
+}
+
 export async function submitManualPaymentRequest(input: {
   userId: string;
   userEmail: string;
@@ -97,20 +118,10 @@ export async function submitManualPaymentRequest(input: {
   const normalizedTransactionId = normalizeTransactionId(input.transactionId);
   const normalizedPayerNumber = normalizePhone(input.payerNumber);
 
-  const { data: existingPending, error: existingPendingError } = await supabase
-    .from("manual_payment_requests")
-    .select("id")
-    .eq("user_id", input.userId)
-    .eq("plan_id", input.planId)
-    .eq("status", "pending")
-    .maybeSingle();
-
-  if (existingPendingError) {
-    throw new Error(existingPendingError.message);
-  }
-
-  if (existingPending) {
-    throw new Error("You already have a pending payment request for this plan.");
+  // one payment at a time: a student can't pay again until we approve or reject the last one
+  // (the partial unique index manual_payment_requests_one_pending_per_user also holds this under a race)
+  if (await fetchPendingManualPayment(input.userId)) {
+    throw new Error(PENDING_MESSAGE);
   }
 
   const { data, error } = await supabase
@@ -130,6 +141,9 @@ export async function submitManualPaymentRequest(input: {
 
   if (error) {
     const normalizedMessage = error.message.toLowerCase();
+    if (normalizedMessage.includes("manual_payment_requests_one_pending_per_user")) {
+      throw new Error(PENDING_MESSAGE);
+    }
     if (
       normalizedMessage.includes("manual_payment_requests_transaction_id_key") ||
       normalizedMessage.includes("duplicate key")

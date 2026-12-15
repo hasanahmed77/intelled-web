@@ -40,6 +40,11 @@ test("a student pays with bKash and the request reaches the admin queue", async 
   await page.getByRole("button", { name: "Submit payment" }).click();
   await expect(page.getByTestId("payment-submitted")).toContainText("Payment received");
 
+  // one payment at a time: coming back shows the payment being checked, not the form
+  await page.goto("/billing/manual");
+  await expect(page.getByTestId("payment-submitted")).toContainText(transactionId);
+  await expect(page.locator('input[name="transactionId"]')).toHaveCount(0);
+
   await page.context().clearCookies();
   await signIn(page, "/admin/payments", ADMIN_USER);
   await expect(page.locator("main")).toContainText(transactionId);
