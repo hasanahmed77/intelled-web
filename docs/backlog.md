@@ -377,6 +377,11 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - momentum 55/94
     - work and power 57/98
     - moments 37/69
+  - Authoring (2026-12-15, both papers, live in production as each is published):
+    - work-and-power ✅. Skipped until C-6: completing a Sankey diagram (WP5).
+    - thermal-energy-transfer ✅. Skipped: temperature–time sketches and tangents (TH4: C-6, M-9); plotting the bar chart (TH5: M-18).
+    - fission-and-fusion ✅. Nothing skipped (nuclide equations use inline LaTeX).
+  - Patterns skipped until M-18, M-19 or C-6 are listed under each topic's "Templates" heading in its catalogue; they are asked once those stories are built, never with a weaker answer type.
   - Engine gaps (from `content:gaps -- physics` and the catalogues). Every topic can start with `written`, `number` and `text`. The stories below are what is needed to ask Pearson's questions in Pearson's way.
 
 - **M-13 · Multiple choice** · P1 · S · ✅ 2026-12-15

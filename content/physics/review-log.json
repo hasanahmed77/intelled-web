@@ -1,0 +1,212 @@
+[
+  {
+    "templateId": "ph1-work-and-power-work-done",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 10, 20, 30). WP1. Easy W = Fd with formula recall; medium F from kJ (C1/M1/A1, POT −1) and the thermal store as a choice with per-option feedback; hard braking car: work = KE (choice), show-that KE to 3 sf, braking force accepting the rounded value. Fixed in review: contexts (no tractor on a floor), mark-scheme line no longer repeats the same value.",
+    "reviewer": "claude",
+    "at": "2026-12-15T11:51:37.769Z"
+  },
+  {
+    "templateId": "ph1-work-and-power-gpe",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 10, 20, 30). WP2. Easy GPE with formula; medium height from kJ (g = 9.8/9.81 alternatives); hard steps × step height working box then show-that GPE and power (rounded value accepted).",
+    "reviewer": "claude",
+    "at": "2026-12-15T11:51:38.769Z"
+  },
+  {
+    "templateId": "ph1-work-and-power-kinetic-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 10, 20, 30). WP3. Easy KE (feedback for missing half and unsquared speed); medium speed with v² working box (2 method marks); hard ball in grams to 3 sf with mass working box, or electron speed in standard form.",
+    "reviewer": "claude",
+    "at": "2026-12-15T11:51:39.769Z"
+  },
+  {
+    "templateId": "ph1-work-and-power-power",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 10, 20, 30). WP4. Easy P = W/t with separate unit box (B1); medium energy in kJ from kW and minutes (time working box, plain number); hard mean of three timings to 3 sf then mean power with unit, ecf from the rounded mean.",
+    "reviewer": "claude",
+    "at": "2026-12-15T11:51:40.769Z"
+  },
+  {
+    "templateId": "ph1-work-and-power-efficiency",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 10, 20, 30). WP5 without the Sankey diagram (needs C-6, noted in the catalogue and backlog). Easy efficiency as decimal or %; medium useful and wasted energy plus a written 2-point answer; hard GPE show-that, efficiency with input-energy working box, written reasons. Fixed in review: realistic efficiencies per device; 'hot' accepted for the thermal point. Written points tested against right and wrong answers.",
+    "reviewer": "claude",
+    "at": "2026-12-15T11:51:41.769Z"
+  },
+  {
+    "templateId": "ph1-work-and-power-energy-conservation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 10, 20, 30). WP6 (medium, hard). Written 3-point energy-transfer chain with direction-sensitive phrasings (kinetic → 'to gravitational'), conservation choice; hard comments on 'used up' (rejects 'used up'/'destroyed' unless negated) and braking distance ∝ v². Fixed in review: model answer rewritten so every point is met by the rules; reject phrasing for 'used up'.",
+    "reviewer": "claude",
+    "at": "2026-12-15T11:51:42.769Z"
+  },
+  {
+    "templateId": "ph2-work-and-power-work-done",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 10, 20, 30). WP1. Easy W = Fd with formula recall; medium F from kJ (C1/M1/A1, POT −1) and the thermal store as a choice with per-option feedback; hard braking car: work = KE (choice), show-that KE to 3 sf, braking force accepting the rounded value. Fixed in review: contexts (no tractor on a floor), mark-scheme line no longer repeats the same value. Paper 2 uses the same patterns (the topic is on both papers).",
+    "reviewer": "claude",
+    "at": "2026-12-15T11:51:43.769Z"
+  },
+  {
+    "templateId": "ph2-work-and-power-gpe",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 10, 20, 30). WP2. Easy GPE with formula; medium height from kJ (g = 9.8/9.81 alternatives); hard steps × step height working box then show-that GPE and power (rounded value accepted). Paper 2 uses the same patterns (the topic is on both papers).",
+    "reviewer": "claude",
+    "at": "2026-12-15T11:51:44.769Z"
+  },
+  {
+    "templateId": "ph2-work-and-power-kinetic-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 10, 20, 30). WP3. Easy KE (feedback for missing half and unsquared speed); medium speed with v² working box (2 method marks); hard ball in grams to 3 sf with mass working box, or electron speed in standard form. Paper 2 uses the same patterns (the topic is on both papers).",
+    "reviewer": "claude",
+    "at": "2026-12-15T11:51:45.769Z"
+  },
+  {
+    "templateId": "ph2-work-and-power-power",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 10, 20, 30). WP4. Easy P = W/t with separate unit box (B1); medium energy in kJ from kW and minutes (time working box, plain number); hard mean of three timings to 3 sf then mean power with unit, ecf from the rounded mean. Paper 2 uses the same patterns (the topic is on both papers).",
+    "reviewer": "claude",
+    "at": "2026-12-15T11:51:46.769Z"
+  },
+  {
+    "templateId": "ph2-work-and-power-efficiency",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 10, 20, 30). WP5 without the Sankey diagram (needs C-6, noted in the catalogue and backlog). Easy efficiency as decimal or %; medium useful and wasted energy plus a written 2-point answer; hard GPE show-that, efficiency with input-energy working box, written reasons. Fixed in review: realistic efficiencies per device; 'hot' accepted for the thermal point. Written points tested against right and wrong answers. Paper 2 uses the same patterns (the topic is on both papers).",
+    "reviewer": "claude",
+    "at": "2026-12-15T11:51:47.769Z"
+  },
+  {
+    "templateId": "ph2-work-and-power-energy-conservation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 10, 20, 30). WP6 (medium, hard). Written 3-point energy-transfer chain with direction-sensitive phrasings (kinetic → 'to gravitational'), conservation choice; hard comments on 'used up' (rejects 'used up'/'destroyed' unless negated) and braking distance ∝ v². Fixed in review: model answer rewritten so every point is met by the rules; reject phrasing for 'used up'. Paper 2 uses the same patterns (the topic is on both papers).",
+    "reviewer": "claude",
+    "at": "2026-12-15T11:51:48.769Z"
+  },
+  {
+    "templateId": "ph1-thermal-energy-transfer-conduction-convection",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 20, 40); written points tested against right and wrong answers. TH1. Easy four-row tick table (one tick per row, banded 3/2/1); medium conduction chain (any 3 of 4 points; rejects 'particles expand') plus a choice on free electrons; hard convection current, any 5 of 6 points across six scenes (rejects 'heat rises', 'particles expand', 'particles become less dense'). Fixed in review: model answer for water scenes, more scenes for variety, 'next' accepted for passing vibrations on.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:04:21.038Z"
+  },
+  {
+    "templateId": "ph1-thermal-energy-transfer-radiation-surfaces",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 20, 40); written points tested against right and wrong answers. TH2 (easy, medium). Surface choice (best/worst absorber, emitter, reflector) plus a reason as a choice (easy) or a 2-point written explanation (medium) in four contexts; 'attracts heat' rejected and given feedback.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:04:22.038Z"
+  },
+  {
+    "templateId": "ph1-thermal-energy-transfer-reducing-transfer",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 20, 40); written points tested against right and wrong answers. TH3. Easy vacuum-flask feature choice; medium explain two chosen features of a flask or house insulation (12 combinations); hard full flask design (any 4 of 4) or the effect of a lid on heating time (4 points). Fixed in review: vacuum model sentence no longer negated; medium varied.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:04:23.038Z"
+  },
+  {
+    "templateId": "ph1-thermal-energy-transfer-investigations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 20, 40); written points tested against right and wrong answers. TH5 without plotting (bar chart needs M-18, noted). Easy variable-type tick table across six investigations; medium reliability (not 'accurate'), best conductor from a results list, why a bar chart (categoric); hard 6-point method (any 5) and the conclusion.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:04:24.038Z"
+  },
+  {
+    "templateId": "ph2-thermal-energy-transfer-conduction-convection",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 20, 40); written points tested against right and wrong answers. TH1. Easy four-row tick table (one tick per row, banded 3/2/1); medium conduction chain (any 3 of 4 points; rejects 'particles expand') plus a choice on free electrons; hard convection current, any 5 of 6 points across six scenes (rejects 'heat rises', 'particles expand', 'particles become less dense'). Fixed in review: model answer for water scenes, more scenes for variety, 'next' accepted for passing vibrations on. Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:04:25.038Z"
+  },
+  {
+    "templateId": "ph2-thermal-energy-transfer-radiation-surfaces",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 20, 40); written points tested against right and wrong answers. TH2 (easy, medium). Surface choice (best/worst absorber, emitter, reflector) plus a reason as a choice (easy) or a 2-point written explanation (medium) in four contexts; 'attracts heat' rejected and given feedback. Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:04:26.038Z"
+  },
+  {
+    "templateId": "ph2-thermal-energy-transfer-reducing-transfer",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 20, 40); written points tested against right and wrong answers. TH3. Easy vacuum-flask feature choice; medium explain two chosen features of a flask or house insulation (12 combinations); hard full flask design (any 4 of 4) or the effect of a lid on heating time (4 points). Fixed in review: vacuum model sentence no longer negated; medium varied. Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:04:27.038Z"
+  },
+  {
+    "templateId": "ph2-thermal-energy-transfer-investigations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 20, 40); written points tested against right and wrong answers. TH5 without plotting (bar chart needs M-18, noted). Easy variable-type tick table across six investigations; medium reliability (not 'accurate'), best conductor from a results list, why a bar chart (categoric); hard 6-point method (any 5) and the conclusion. Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:04:28.038Z"
+  },
+  {
+    "templateId": "ph1-fission-and-fusion-fission",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 3, 7); written points tested against right and wrong answers. FF1. Easy fuel choice (uranium-235 or plutonium-239) and a five-gap fission sentence (banded 3/2/1); medium describe fission (any 4 of 5) plus one of three follow-ups; hard chain reaction (any 3 of 4) plus a disadvantage, an uncontrolled reaction, or where the energy goes. Fixed in review: 'the neutron splits' rejected for the split and neutrons points; more variety in medium and hard.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:17:32.003Z"
+  },
+  {
+    "templateId": "ph1-fission-and-fusion-reactor",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 3, 7); written points tested against right and wrong answers. FF2. Easy match four reactor parts to their jobs; medium control rods (3 points; 'slow down neutrons' rejected) plus a choice on the moderator, shielding or coolant; hard energy transfers to the grid (4 points) and efficiency as a percentage (0.35 also accepted).",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:17:33.003Z"
+  },
+  {
+    "templateId": "ph1-fission-and-fusion-equations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 3, 7); written points tested against right and wrong answers. FF3 (medium, hard). Nuclide symbols in inline LaTeX. Medium X and Y in a fusion or fission equation; hard X and Y in different products plus the neutrons in one daughter nucleus (ft from their X), then why the released neutrons matter. Fixed in review: hard no longer has two unknowns fixed by one balance; fusion explanation shows the subtraction.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:17:34.003Z"
+  },
+  {
+    "templateId": "ph1-fission-and-fusion-fission-vs-fusion",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 3, 7); written points tested against right and wrong answers. FF4 (easy, medium). Four-row tick table (fission, fusion or both); medium adds the difference (2 points) and where fusion happens or the Sun's energy source.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:17:35.003Z"
+  },
+  {
+    "templateId": "ph1-fission-and-fusion-fusion-conditions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 3, 7); written points tested against right and wrong answers. FF5 (medium, hard). Why high temperature (4 points; 'nuclei attract' gets no credit) across six fuels and settings; hard adds high pressure (2 points) and why fusion power is hard (1 point).",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:17:36.003Z"
+  },
+  {
+    "templateId": "ph2-fission-and-fusion-fission",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 3, 7); written points tested against right and wrong answers. FF1. Easy fuel choice (uranium-235 or plutonium-239) and a five-gap fission sentence (banded 3/2/1); medium describe fission (any 4 of 5) plus one of three follow-ups; hard chain reaction (any 3 of 4) plus a disadvantage, an uncontrolled reaction, or where the energy goes. Fixed in review: 'the neutron splits' rejected for the split and neutrons points; more variety in medium and hard. Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:17:37.003Z"
+  },
+  {
+    "templateId": "ph2-fission-and-fusion-reactor",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 3, 7); written points tested against right and wrong answers. FF2. Easy match four reactor parts to their jobs; medium control rods (3 points; 'slow down neutrons' rejected) plus a choice on the moderator, shielding or coolant; hard energy transfers to the grid (4 points) and efficiency as a percentage (0.35 also accepted). Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:17:38.003Z"
+  },
+  {
+    "templateId": "ph2-fission-and-fusion-equations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 3, 7); written points tested against right and wrong answers. FF3 (medium, hard). Nuclide symbols in inline LaTeX. Medium X and Y in a fusion or fission equation; hard X and Y in different products plus the neutrons in one daughter nucleus (ft from their X), then why the released neutrons matter. Fixed in review: hard no longer has two unknowns fixed by one balance; fusion explanation shows the subtraction. Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:17:39.003Z"
+  },
+  {
+    "templateId": "ph2-fission-and-fusion-fission-vs-fusion",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 3, 7); written points tested against right and wrong answers. FF4 (easy, medium). Four-row tick table (fission, fusion or both); medium adds the difference (2 points) and where fusion happens or the Sun's energy source. Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:17:40.003Z"
+  },
+  {
+    "templateId": "ph2-fission-and-fusion-fusion-conditions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 3, 7); written points tested against right and wrong answers. FF5 (medium, hard). Why high temperature (4 points; 'nuclei attract' gets no credit) across six fuels and settings; hard adds high pressure (2 points) and why fusion power is hard (1 point). Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-15T12:17:41.003Z"
+  }
+]

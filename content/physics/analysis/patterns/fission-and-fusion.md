@@ -67,3 +67,7 @@ Not found: Jan 2023 P1, P2R; May 2023 P1, P1R, P2R; May 2024 P1, P1R, P2; Nov 20
 |---|---|
 | 7E Nuclear fission, chain reactions and reactors (7.17–7.22) | FF1, FF2, FF3, FF4 |
 | 7F Nuclear fusion (7.23–7.26) | FF3, FF4, FF5 |
+
+## Templates (2026-12-15)
+
+Both papers: `content/physics/templates/p1/fission-and-fusion/` and `p2/` (shared logic in `content/physics/lib/fission-and-fusion.ts`). All five patterns are covered. Nuclide symbols are written in inline LaTeX, so FF3 does not need C-6. Nothing is skipped; reactor cross-section pictures wait for C-6, and the questions don't depend on them.
