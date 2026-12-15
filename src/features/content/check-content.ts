@@ -85,7 +85,9 @@ export const STANDARD_PHRASES = [
   "diagram not accurately drawn",
   "a number is chosen at random from the universal set",
   "list the members of the set",
-  "find the value of x"
+  "find the value of x",
+  // Physics: the specification's own wording for the formulas students recall (M-16)
+  "state the formula linking"
 ];
 
 function stripStandard(tokens: string[]): string[] {

@@ -81,3 +81,9 @@ Not found: every Paper 2 except May 2023 P2; Jan 2023 P1 (beyond Q3a); May 2024 
 | Spec point | Patterns |
 |---|---|
 | 4D Work, kinetic and gravitational potential energy, power (4.11–4.17) | WP1, WP2, WP3, WP4, WP5, WP6 |
+
+## Templates (2026-12-15)
+
+Both papers: `content/physics/templates/p1/work-and-power/` and `p2/` (shared logic in `content/physics/lib/work-and-power.ts`). WP1–WP4 and WP6 are covered at their difficulties.
+
+**Skipped until C-6:** completing a Sankey diagram (WP5: missing values and labels on the printed diagram). WP5's efficiency calculation and its "why is energy wasted" reasons are asked without the diagram.
