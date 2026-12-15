@@ -264,5 +264,19 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 5+ samples per difficulty (seeds 1, 11); written points tested against right and wrong answers. GA4. Easy new pressure, medium new volume (pressures kept to 1 dp), hard volume from dimensions then pressure after crushing, and why the pressure rises (any 2 of 3). Paper 2 uses the same patterns.",
     "reviewer": "claude",
     "at": "2026-12-15T12:32:30.035Z"
+  },
+  {
+    "templateId": "ph1-gases-particle-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 6 samples (seeds 1–6). GA5 (hard), added after the small-number marking fix (4869c11). E = kT with k given: either the temperature in K from a particle's mean speed (KE working box in standard form, feedback for not squaring the speed) or the mean speed from a °C temperature (KE working box, feedback for not converting to kelvin when the °C value is positive). Confirmed a wrong tiny KE is now marked wrong. Fixed in review: 'an' before vowels; the E × k mistake replaced by the unsquared-speed slip; no negative-KE feedback below 0 °C.",
+    "reviewer": "claude",
+    "at": "2026-12-15T13:09:23.147Z"
+  },
+  {
+    "templateId": "ph2-gases-particle-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 6 samples (seeds 1–6). GA5 (hard), added after the small-number marking fix (4869c11). E = kT with k given: either the temperature in K from a particle's mean speed (KE working box in standard form, feedback for not squaring the speed) or the mean speed from a °C temperature (KE working box, feedback for not converting to kelvin when the °C value is positive). Confirmed a wrong tiny KE is now marked wrong. Fixed in review: 'an' before vowels; the E × k mistake replaced by the unsquared-speed slip; no negative-KE feedback below 0 °C. Paper 2 uses the same pattern.",
+    "reviewer": "claude",
+    "at": "2026-12-15T13:09:24.147Z"
   }
 ]

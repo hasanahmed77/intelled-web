@@ -74,8 +74,6 @@ Not found as its own question: Jan 2023 P1R (main), P2, P2R; May 2023 P1R, P2, P
 
 ## Templates (2026-12-15)
 
-Both papers: `content/physics/templates/p1/gases/` and `p2/` (shared logic in `content/physics/lib/gases.ts`). GA1–GA4 are covered.
+Both papers: `content/physics/templates/p1/gases/` and `p2/` (shared logic in `content/physics/lib/gases.ts`). GA1–GA5 are covered. GA5 was added after the small-number marking fix (4869c11).
 
-**Skipped:**
-- GA2: finding absolute zero from a KE–temperature graph (needs C-6).
-- GA5 (all of it): a particle's kinetic energy is about 10⁻²¹ J, and the `number` answer type can't mark values that small. `close()` uses an absolute tolerance of 1e-9, and `round()` adds 1e-12 before rounding, so every tiny value counts as equal. The pattern is written in `lib/gases.ts` (`ga5`) and gets templates once the engine is fixed.
+**Skipped until C-6:** GA2, finding absolute zero from a KE–temperature graph.

@@ -369,8 +369,7 @@ export const ga4: Pattern<GA4> = {
 };
 
 // ---------------------------------------------------------------------------
-// GA5 · Kinetic energy of gas particles. Not used by a template yet: answers below about
-// 1e-9 (a particle's kinetic energy in joules) aren't marked reliably by the number answer type.
+// GA5 · Kinetic energy of gas particles
 // ---------------------------------------------------------------------------
 
 const GASES = [
@@ -402,7 +401,7 @@ export const ga5: Pattern<GA5> = {
       const E = 0.5 * g.m * p.v * p.v;
       const T = E / K_CONST;
       return {
-        stem: `${relation}\nThe mass of a ${g.name} is \\(${mL}\\) kg.`,
+        stem: `${relation}\nThe mass of ${/^[aeiou]/.test(g.name) ? "an" : "a"} ${g.name} is \\(${mL}\\) kg.`,
         parts: [
           {
             id: "a",
@@ -410,7 +409,7 @@ export const ga5: Pattern<GA5> = {
             stem: `In a sample of gas, the mean speed of the ${g.name}s is ${p.v} m/s. Calculate the temperature of the gas in kelvin.`,
             boxes: [
               { id: "e", label: "Mean kinetic energy (J):", answer: { ...qty(E, ["J"], { sf: 2, pot: false }), standardForm: true } as NumberSpec },
-              { id: "t", label: "Temperature (K):", answer: qty(T, ["K"], { sf: 2 }), commonErrors: [{ match: qty(E * K_CONST, ["K"], { sf: 2, pot: false }), feedback: "Rearrange \\(E = kT\\) to \\(T = \\frac{E}{k}\\)." }] }
+              { id: "t", label: "Temperature (K):", answer: qty(T, ["K"], { sf: 2 }), commonErrors: [{ match: qty((0.5 * g.m * p.v) / K_CONST, ["K"], { sf: 2, pot: false }), feedback: "Square the speed: \\(E = \\frac{1}{2}mv^{2}\\), then \\(T = \\frac{E}{k}\\)." }] }
             ],
             rule: { kind: "final", final: "t", marks: 4, method: [{ box: "e", marks: 2 }] },
             markScheme: [`M1 for \\(E = \\frac{1}{2} \\times ${mL} \\times ${p.v}^{2}\\)`, `A1 for \\(E = ${sfLatex(E, 3)}\\) J`, "M1 for \\(T = \\frac{E}{k}\\)", `A1 for ${fmt(sig(T, 2))} K`],
@@ -422,14 +421,14 @@ export const ga5: Pattern<GA5> = {
     const E = K_CONST * p.T;
     const v = Math.sqrt((2 * E) / g.m);
     return {
-      stem: `${relation}\nThe mass of a ${g.name} is \\(${mL}\\) kg.`,
+      stem: `${relation}\nThe mass of ${/^[aeiou]/.test(g.name) ? "an" : "a"} ${g.name} is \\(${mL}\\) kg.`,
       parts: [
         {
           id: "a",
           label: "",
           stem: `A sample of the gas is at ${p.T - 273} °C. Calculate the mean speed of its ${g.name}s.`,
           boxes: [
-            { id: "e", label: "Mean kinetic energy (J):", answer: { ...qty(E, ["J"], { sf: 3, pot: false }), standardForm: true } as NumberSpec, commonErrors: [{ match: { ...qty(K_CONST * (p.T - 273), ["J"], { sf: 3, pot: false }), standardForm: true } as NumberSpec, feedback: "Use the temperature in kelvin: add 273." }] },
+            { id: "e", label: "Mean kinetic energy (J):", answer: { ...qty(E, ["J"], { sf: 3, pot: false }), standardForm: true } as NumberSpec, commonErrors: p.T > 273 ? [{ match: { ...qty(K_CONST * (p.T - 273), ["J"], { sf: 3, pot: false }), standardForm: true } as NumberSpec, feedback: "Use the temperature in kelvin: add 273." }] : [] },
             { id: "v", label: "Mean speed (m/s):", answer: qty(v, ["m/s"], { sf: 2 }) }
           ],
           rule: { kind: "final", final: "v", marks: 4, method: [{ box: "e", marks: 2 }] },
