@@ -7,6 +7,7 @@ import type { AnswerInput, AnswerSpec, VennLayout, WrittenSpec } from "@/feature
 import type { KeyedQuestion } from "@/features/worksheets/marking";
 import type { Attempt, BoxShape, WorksheetQuestion } from "@/features/worksheets/types";
 import { regionLabel } from "@/features/worksheets/venn-regions";
+import { WorkedSolution } from "@/shared/ui/worked-solution";
 import { MathText } from "@/shared/ui/math-text";
 import { Diagram, QuestionText } from "@/shared/ui/question-text";
 
@@ -274,13 +275,8 @@ export function AttemptResults({ attempt, questions, keys }: { attempt: Attempt;
                   })}
                   <details className="rounded-xl bg-ink-950/60 p-3 text-sm" open={!full}>
                     <summary className="cursor-pointer text-muted">Mark scheme and explanation</summary>
-                    <div className="mt-3 space-y-3">
-                      <div className="space-y-1">
-                        {partKey.markScheme.map((line, i) => (
-                          <MathText key={i} content={line} />
-                        ))}
-                      </div>
-                      <QuestionText text={partKey.explanation} className="border-t border-ink-800 pt-3" />
+                    <div className="mt-4">
+                      <WorkedSolution markScheme={partKey.markScheme} explanation={partKey.explanation} />
                     </div>
                   </details>
                 </div>

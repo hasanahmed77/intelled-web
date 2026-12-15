@@ -1,3 +1,4 @@
+import { WorkedSolution } from "@/shared/ui/worked-solution";
 import { MathText } from "@/shared/ui/math-text";
 import { Diagram, QuestionText } from "@/shared/ui/question-text";
 import type { Sample, SampleAnswer } from "@/features/content/review-snapshot";
@@ -38,15 +39,8 @@ export function QuestionPreview({ sample }: { sample: Sample }) {
                 ))}
               </div>
             ))}
-            <div className="space-y-1 border-t border-ink-800 pt-3">
-              <p className="text-xs uppercase tracking-widest text-muted">Mark scheme</p>
-              {part.markScheme.map((m, i) => (
-                <MathText key={i} content={m} />
-              ))}
-            </div>
-            <div className="space-y-1 border-t border-ink-800 pt-3">
-              <p className="text-xs uppercase tracking-widest text-muted">Explanation</p>
-              <QuestionText text={part.explanation} />
+            <div className="border-t border-ink-800 pt-3">
+              <WorkedSolution markScheme={part.markScheme} explanation={part.explanation} />
             </div>
           </div>
         </div>
