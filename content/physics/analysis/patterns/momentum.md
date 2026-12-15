@@ -87,3 +87,7 @@ Not found: every Paper 1 and 1R (momentum is Paper 2 only); Jan 2023 P2; May 202
 | Spec point | Patterns |
 |---|---|
 | 1H Momentum, safety features and Newton's third law (1.25P–1.29P) | MM1, MM2, MM3, MM4, MM5, MM6, MM7 |
+
+## Templates (2026-12-15)
+
+Paper 2: `content/physics/templates/p2/momentum/` (shared logic in `content/physics/lib/momentum.ts`). MM1–MM7 are all covered, and collision directions are described in words. Nothing is skipped: collision diagrams (C-6) only illustrate what the text already says.

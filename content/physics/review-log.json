@@ -278,5 +278,54 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read 6 samples (seeds 1–6). GA5 (hard), added after the small-number marking fix (4869c11). E = kT with k given: either the temperature in K from a particle's mean speed (KE working box in standard form, feedback for not squaring the speed) or the mean speed from a °C temperature (KE working box, feedback for not converting to kelvin when the °C value is positive). Confirmed a wrong tiny KE is now marked wrong. Fixed in review: 'an' before vowels; the E × k mistake replaced by the unsquared-speed slip; no negative-KE feedback below 0 °C. Paper 2 uses the same pattern.",
     "reviewer": "claude",
     "at": "2026-12-15T13:09:24.147Z"
+  },
+  {
+    "templateId": "ph2-momentum-p-equals-mv",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read samples (seeds 5, 7, 8) for each difficulty; written points tested against right and wrong answers. Paper 2 only (spec 1.25P–1.29P). MM1. Easy formula recall plus p = mv; medium velocity from momentum with a grams → kg box; hard show-that (3 sf) plus the unit (kg m/s or N s).",
+    "reviewer": "claude",
+    "at": "2026-12-15T13:32:03.809Z"
+  },
+  {
+    "templateId": "ph2-momentum-conservation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read samples (seeds 5, 7, 8) for each difficulty; written points tested against right and wrong answers. Paper 2 only (spec 1.25P–1.29P). MM2. Easy objects join after hitting one at rest; medium two moving objects, possibly opposite directions (feedback for adding opposite momenta) plus the direction as a choice; hard recoil from rest (four settings with realistic masses) with the principle (written; 'momentum is conserved' alone scores 0), speed and direction. Fixed in review: realistic masses per setting; option ids can't start with 'right'.",
+    "reviewer": "claude",
+    "at": "2026-12-15T13:32:04.809Z"
+  },
+  {
+    "templateId": "ph2-momentum-force-change",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read samples (seeds 5, 7, 8) for each difficulty; written points tested against right and wrong answers. Paper 2 only (spec 1.25P–1.29P). MM3. Easy F from Δp and t; medium stopping time with kN (power-of-ten feedback) and a Δp box; hard bounce: Δp with the speeds added and a unit box, then force with ms → s.",
+    "reviewer": "claude",
+    "at": "2026-12-15T13:32:05.809Z"
+  },
+  {
+    "templateId": "ph2-momentum-safety-features",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read samples (seeds 5, 7, 8) for each difficulty; written points tested against right and wrong answers. Paper 2 only (spec 1.25P–1.29P). MM4. Easy any 2 of time increases / same Δp / smaller rate of change of momentum, for five features ('absorbs the force' rejected); hard all 3 for crumple zones plus a force with the longer time.",
+    "reviewer": "claude",
+    "at": "2026-12-15T13:32:06.809Z"
+  },
+  {
+    "templateId": "ph2-momentum-third-law",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read samples (seeds 5, 7, 8) for each difficulty; written points tested against right and wrong answers. Paper 2 only (spec 1.25P–1.29P). MM5. Easy compare the forces (choice; 'bigger because heavier' distractor); medium size and direction of the reaction; hard why two balanced forces on one object (seven scenes) aren't a third-law pair. Fixed in review: 'they act on different objects' no longer earns the same-object mark (goes to a second opinion).",
+    "reviewer": "claude",
+    "at": "2026-12-15T13:32:07.809Z"
+  },
+  {
+    "templateId": "ph2-momentum-elastic",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read samples (seeds 5, 7, 8) for each difficulty; written points tested against right and wrong answers. Paper 2 only (spec 1.25P–1.29P). MM6 (hard). KE before and after boxes and an elastic/not choice; three collision types (equal-mass swap, sticking together, 2:1 masses).",
+    "reviewer": "claude",
+    "at": "2026-12-15T13:32:08.809Z"
+  },
+  {
+    "templateId": "ph2-momentum-experiments",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read samples (seeds 5, 7, 8) for each difficulty; written points tested against right and wrong answers. Paper 2 only (spec 1.25P–1.29P). MM7. Easy mean of three light-gate times plus a reason for the spread; medium mean then speed and momentum (rounded-mean alternative accepted); hard explain an improvement: light gates, repeats and a mean, or tilting the runway to balance friction.",
+    "reviewer": "claude",
+    "at": "2026-12-15T13:32:09.809Z"
   }
 ]
