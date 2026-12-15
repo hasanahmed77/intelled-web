@@ -73,7 +73,7 @@ export async function submitWorksheetAction(worksheetId: string, rawResponses: u
     ...box,
     question: questionText(contentById.get(box.questionId), box.boxKey.split("/")[0])
   }));
-  const judgements = await judgeWrittenAnswers(user.id, unsure);
+  const judgements = await judgeWrittenAnswers({ id: user.id, paid }, unsure);
   const marked = markWorksheet(keys, parsed.data, judgements);
 
   // XP, streak, set badges, challenges and stats are applied by database triggers on insert

@@ -2,22 +2,9 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { createSupabaseServerClient } from "@/shared/supabase/server";
 
-function getAdminEmails() {
-  return new Set(
-    (process.env.ADMIN_EMAILS ?? "")
-      .split(",")
-      .map((value) => value.trim().toLowerCase())
-      .filter(Boolean)
-  );
-}
+import { isAdminEmail } from "@/features/auth/admin-emails";
 
-export function isAdminEmail(email: string | null | undefined) {
-  if (!email) {
-    return false;
-  }
-
-  return getAdminEmails().has(email.trim().toLowerCase());
-}
+export { isAdminEmail };
 
 /** The signed-in user: just what pages need. */
 export type SessionUser = { id: string; email: string | null };
@@ -50,10 +37,22 @@ export async function getUser(): Promise<SessionUser | null> {
   return currentUser();
 }
 
+/**
+ * Admin pages and actions. Beyond the local JWT check, asks the Auth server for the user
+ * (once per request), so a revoked session or an unconfirmed email never gets admin access,
+ * even within the hour an access token stays valid.
+ */
+const confirmedAdmin = cache(async (): Promise<boolean> => {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.auth.getUser();
+  const user = data?.user;
+  return !error && !!user && !!user.email_confirmed_at && isAdminEmail(user.email);
+});
+
 export async function requireAdminUser(redirectTo = "/") {
   const user = await requireUser(redirectTo);
 
-  if (!isAdminEmail(user.email)) {
+  if (!isAdminEmail(user.email) || !(await confirmedAdmin())) {
     redirect("/");
   }
 

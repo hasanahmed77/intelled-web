@@ -16,7 +16,11 @@ export function hasPaidPlan(subscription: { plan_id: string; status: string; per
 }
 
 /**
- * The paid plans on sale. AI practice was removed, so the AI-only and hybrid plans are retired
- * (inactive, kept for anyone still on one until their period ends).
+ * The curated paid plans. AI practice was removed, so the AI-only and hybrid plans are retired;
+ * since 2026-12-15 only Essential is sold (Focus and Scholar gave the same access). Retired plans
+ * stay valid for anyone on one until their period ends.
  */
 export const PAID_PLAN_IDS = ["curated_essential", "curated_focus", "curated_scholar"] as const;
+
+/** The one paid plan on sale (owner decision 2026-12-15). */
+export const PLANS_ON_SALE = ["curated_essential"] as const;

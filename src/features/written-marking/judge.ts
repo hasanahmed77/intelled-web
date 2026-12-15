@@ -1,5 +1,6 @@
 import type { PointJudgements } from "@/features/marking/mark";
 import type { WrittenPoint } from "@/features/marking/types";
+import { MAX_BOXES_PER_SUBMISSION } from "@/features/written-marking/limits";
 import { cacheKey, type SecondOpinionRequest, type Verdict } from "@/features/written-marking/second-opinion";
 
 /**
@@ -23,14 +24,13 @@ export type JudgeDeps = {
   model: string;
   readCache: (keys: string[]) => Promise<Map<string, Verdict>>;
   writeCache: (rows: Array<{ key: string; verdict: Verdict }>) => Promise<void>;
-  /** Counts one OpenAI call against the student's daily cap; false when the cap is reached. */
+  /** Counts one OpenAI call against the student's limits; false when any is reached or can't be checked. */
   allowCall: () => Promise<boolean>;
   ask: (request: SecondOpinionRequest) => Promise<Record<string, Verdict>>;
   log?: (message: string, error?: unknown) => void;
 };
 
-/** Most boxes one submission may send for a second opinion. */
-export const MAX_BOXES_PER_SUBMISSION = 12;
+export { MAX_BOXES_PER_SUBMISSION };
 
 /** question id → PointJudgements, ready for markWorksheet. */
 export type WorksheetJudgements = Record<string, PointJudgements>;

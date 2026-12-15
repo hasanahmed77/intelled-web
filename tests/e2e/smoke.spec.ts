@@ -12,7 +12,7 @@ test.describe("public pages", () => {
 
   test("pricing shows no AI plans", async ({ page }) => {
     await page.goto("/pricing");
-    await expect(page.getByText("Curated Only")).toBeVisible();
+    await expect(page.getByTestId("plan-paid")).toBeVisible();
     await expect(page.getByText("AI Only")).toHaveCount(0);
     await expect(page.getByText("AI sets used")).toHaveCount(0);
   });

@@ -2,12 +2,12 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { PAID_PLAN_IDS } from "@/features/billing/plan-access";
+import { PLANS_ON_SALE } from "@/features/billing/plan-access";
 import { activateDummySubscription, cancelCurrentSubscription } from "@/features/billing/data";
 import { requireUser } from "@/features/auth/server";
 
 const planSchema = z.object({
-  planId: z.enum(PAID_PLAN_IDS)
+  planId: z.enum(PLANS_ON_SALE)
 });
 
 export async function subscribeToPlanAction(formData: FormData) {

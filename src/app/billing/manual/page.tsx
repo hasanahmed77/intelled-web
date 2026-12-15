@@ -5,10 +5,10 @@ import { submitManualPaymentRequestAction } from "@/features/billing/manual-acti
 import { requireUser } from "@/features/auth/server";
 import { isManualBillingEnabled } from "@/features/billing/config";
 import { listActivePlans } from "@/features/billing/data";
-import { PAID_PLAN_IDS } from "@/features/billing/plan-access";
+import { PLANS_ON_SALE } from "@/features/billing/plan-access";
 import type { BillingPlanId } from "@/features/billing/types";
 
-const PLAN_IDS: readonly Exclude<BillingPlanId, "free">[] = PAID_PLAN_IDS;
+const PLAN_IDS: readonly Exclude<BillingPlanId, "free">[] = PLANS_ON_SALE;
 
 type SearchParams = Promise<{
   planId?: string;

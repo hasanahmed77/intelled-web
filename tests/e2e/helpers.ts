@@ -75,6 +75,6 @@ export async function givePaidPlan(email: string) {
   const end = new Date(now.getTime() + 30 * 24 * 3600 * 1000);
   const { error: upsertError } = await admin
     .from("user_subscriptions")
-    .upsert({ user_id: user.id, plan_id: "curated_focus", status: "active", period_start: now.toISOString(), period_end: end.toISOString(), provider: "internal" }, { onConflict: "user_id" });
+    .upsert({ user_id: user.id, plan_id: "curated_essential", status: "active", period_start: now.toISOString(), period_end: end.toISOString(), provider: "internal" }, { onConflict: "user_id" });
   if (upsertError) throw upsertError;
 }

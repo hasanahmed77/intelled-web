@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { checkAnswer, canonicalAnswer, validateSpec } from "@/features/marking/check";
 import { markQuestion, UNCHECKED_FEEDBACK, validatePart, type MarkablePart } from "@/features/marking/mark";
-import { normalizeWritten, pointStatus, sentences } from "@/features/marking/answers/written";
+import { looksLikeAnAnswer, normalizeWritten, pointStatus, sentences } from "@/features/marking/answers/written";
 import type { WrittenSpec } from "@/features/marking/types";
 
 const heating: WrittenSpec = {
@@ -55,6 +55,18 @@ describe("written answers: rules", () => {
     expect(pointStatus(heating.points[2], "pressure")).toBe("not-met");
     expect(pointStatus(heating.points[2], "the gas gets hotter and hotter")).toBe("not-met");
     expect(pointStatus(heating.points[2], "")).toBe("not-met");
+  });
+
+  it("spam never gets a second opinion: repeated words, keyboard mashing, too few different words", () => {
+    expect(looksLikeAnAnswer(sentences("The particles move faster so they hit the walls more often"))).toBe(true);
+    expect(looksLikeAnAnswer(sentences("It has 3 more joules of energy"))).toBe(true);
+    expect(looksLikeAnAnswer(sentences("pressure pressure pressure pressure pressure pressure"))).toBe(false);
+    expect(looksLikeAnAnswer(sentences("pressure changes. pressure changes. pressure changes. pressure changes. pressure changes."))).toBe(false);
+    expect(looksLikeAnAnswer(sentences("sdfgh jklqw pressure zxcvbn qwrtp"))).toBe(false);
+    expect(looksLikeAnAnswer(sentences("pressure thing"))).toBe(false);
+    expect(looksLikeAnAnswer(sentences("a b a b"))).toBe(false);
+    expect(pointStatus(heating.points[2], "pressure pressure pressure pressure pressure pressure")).toBe("not-met");
+    expect(pointStatus(heating.points[0], "particles particles particles particles particles particles")).toBe("not-met");
   });
 
   it("a rejected idea cancels the point", () => {

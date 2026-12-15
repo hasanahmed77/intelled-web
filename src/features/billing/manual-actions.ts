@@ -3,8 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { PAID_PLAN_IDS } from "@/features/billing/plan-access";
+import { PLANS_ON_SALE } from "@/features/billing/plan-access";
 import { requireAdminUser, requireUser } from "@/features/auth/server";
+import { assertRateLimit } from "@/shared/lib/rate-limit";
 import { isManualBillingEnabled } from "@/features/billing/config";
 import {
   approveManualPaymentRequest,
@@ -13,7 +14,7 @@ import {
 } from "@/features/billing/manual-payments";
 
 const createManualPaymentSchema = z.object({
-  planId: z.enum(PAID_PLAN_IDS),
+  planId: z.enum(PLANS_ON_SALE),
   payerNumber: z
     .string()
     .trim()
@@ -74,8 +75,23 @@ export async function submitManualPaymentRequestAction(formData: FormData) {
   redirect(`/billing/manual?planId=${parsed.data.planId}&status=submitted`);
 }
 
+/** Payment reviews per admin per minute: plenty by hand, a stop on a runaway script or stolen session. */
+async function adminReviewLimit(adminId: string) {
+  try {
+    await assertRateLimit({
+      key: `admin-payment-review:${adminId}`,
+      limit: 30,
+      windowMs: 60_000,
+      message: "Too many payment reviews in a minute. Wait a moment and try again."
+    });
+  } catch (error) {
+    redirect(`/admin/payments?error=${encodeURIComponent((error as Error).message)}`);
+  }
+}
+
 export async function approveManualPaymentRequestAction(formData: FormData) {
   const admin = await requireAdminUser("/admin/payments");
+  await adminReviewLimit(admin.id);
   const parsed = reviewManualPaymentSchema.safeParse({
     requestId: formData.get("requestId"),
     adminNotes: formData.get("adminNotes")
@@ -107,6 +123,7 @@ export async function approveManualPaymentRequestAction(formData: FormData) {
 
 export async function rejectManualPaymentRequestAction(formData: FormData) {
   const admin = await requireAdminUser("/admin/payments");
+  await adminReviewLimit(admin.id);
   const parsed = reviewManualPaymentSchema.safeParse({
     requestId: formData.get("requestId"),
     adminNotes: formData.get("adminNotes")

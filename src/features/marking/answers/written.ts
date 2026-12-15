@@ -93,6 +93,23 @@ function matchPhrasing(phrasing: string[], sentence: string[]): Match {
   return phrasing.length >= 2 && hits * 2 >= phrasing.length ? "partial" : "none";
 }
 
+/**
+ * Whether an answer reads like a genuine attempt in words, so it's worth a second opinion:
+ * enough words, not one word repeated, and words rather than keyboard mashing. Spam (pasted
+ * keywords over and over, random letters) is simply not met, and never costs an AI call.
+ */
+export function looksLikeAnAnswer(all: string[][]): boolean {
+  const words = all.flat();
+  if (words.length < MIN_WORDS_FOR_SECOND_OPINION) return false;
+  const counts = new Map<string, number>();
+  for (const w of words) counts.set(w, (counts.get(w) ?? 0) + 1);
+  if (counts.size < 3) return false;
+  if (words.length >= 12 && counts.size / words.length < 0.35) return false;
+  if (Math.max(...counts.values()) > Math.max(4, words.length * 0.3)) return false;
+  const wordLike = words.filter((w) => /^[0-9]+$/.test(w) || (w.length <= 20 && /[aeiouy]/.test(w))).length;
+  return wordLike / words.length >= 0.8;
+}
+
 export function pointStatus(point: WrittenPoint, text: string): PointStatus {
   const all = sentences(text);
   if (all.length === 0) return "not-met";
@@ -106,11 +123,9 @@ export function pointStatus(point: WrittenPoint, text: string): PointStatus {
       if (m === "negated" || (m === "partial" && best === "none")) best = m;
     }
   }
-  if (best === "negated") return "unsure";
-  // close, or using the point's words another way: worth a second opinion, unless the answer is too short to say anything
-  const wordCount = all.reduce((n, s) => n + s.length, 0);
-  if (wordCount < MIN_WORDS_FOR_SECOND_OPINION) return "not-met";
-  if (best === "partial") return "unsure";
+  // anything short of a clear match is worth a second opinion only if the answer reads like an attempt
+  if (!looksLikeAnAnswer(all)) return "not-met";
+  if (best === "negated" || best === "partial") return "unsure";
   const anyConcept = point.accept.some((phrasing) => phrasing.some((c) => all.some((s) => conceptIn(c, s))));
   return anyConcept ? "unsure" : "not-met";
 }

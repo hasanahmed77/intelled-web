@@ -19,7 +19,7 @@ export const FALLBACK_PLANS: BillingPlan[] = [
     id: "curated_essential",
     name: "Essential",
     interval: "monthly",
-    price_bdt: 149,
+    price_bdt: 299,
     duration_days: 30,
     free_static_problem_sets_lifetime_limit: null,
     free_ai_problem_sets_lifetime_limit: null,
@@ -39,7 +39,7 @@ export const FALLBACK_PLANS: BillingPlan[] = [
     static_problem_sets_per_period: 200,
     ai_problem_sets_per_period: 0,
     lifetime_worksheet_limit: null,
-    active: true
+    active: false
   },
   {
     id: "curated_scholar",
@@ -52,7 +52,7 @@ export const FALLBACK_PLANS: BillingPlan[] = [
     static_problem_sets_per_period: 360,
     ai_problem_sets_per_period: 0,
     lifetime_worksheet_limit: null,
-    active: true
+    active: false
   },
   {
     id: "ai_spark",

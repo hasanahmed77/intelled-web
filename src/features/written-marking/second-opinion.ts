@@ -63,6 +63,8 @@ export function requestBody(model: string, request: SecondOpinionRequest) {
   return {
     model,
     store: false,
+    // judging whether an answer makes a point needs little reasoning; "low" cuts the cost per call about 3×
+    reasoning_effort: "low",
     // room for a reasoning model's (e.g. gpt-5-mini) hidden reasoning as well as the verdicts
     max_completion_tokens: 4000,
     response_format: RESPONSE_FORMAT,

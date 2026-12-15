@@ -22,7 +22,7 @@ const reply = (verdicts: unknown) => ({ choices: [{ message: { content: JSON.str
 describe("second opinion request", () => {
   it("sends the question, the unsure points and the answer, with no user data and nothing stored", () => {
     const body = requestBody("some-model", request);
-    expect(body).toMatchObject({ model: "some-model", store: false, response_format: { type: "json_schema" } });
+    expect(body).toMatchObject({ model: "some-model", store: false, reasoning_effort: "low", response_format: { type: "json_schema" } });
     expect(body.messages[0]).toEqual({ role: "system", content: SYSTEM_PROMPT });
     expect(JSON.parse(body.messages[1].content)).toEqual({
       question: request.question,
