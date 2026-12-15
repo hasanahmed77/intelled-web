@@ -108,6 +108,23 @@ describe("worksheet attempts and gamification", () => {
     expect((await state()).badges).toContain("explorer");
   });
 
+  it("the leaderboard shows a first name only, or Student when there is no real name", async () => {
+    const name = async () =>
+      (await admin.from("leaderboard_stats").select("display_name").eq("user_id", studentId).single()).data!.display_name;
+    // signed up without a name, so the profile holds the email prefix
+    expect(await name()).toBe("Student");
+    const setName = async (full_name: string) => {
+      const { error } = await admin.from("profiles").update({ full_name }).eq("id", studentId);
+      expect(error).toBeNull();
+    };
+    await setName("  Ada   Lovelace ");
+    expect(await name()).toBe("Ada");
+    await setName("someone@example.com");
+    expect(await name()).toBe("Student");
+    await setName("");
+    expect(await name()).toBe("Student");
+  });
+
   it("students can't read the scored-attempts view", async () => {
     const { data, error } = await student.from("scored_attempts").select("*");
     expect(error ?? (data && data.length === 0 ? "empty" : null)).toBeTruthy();

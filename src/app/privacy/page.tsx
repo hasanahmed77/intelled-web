@@ -55,9 +55,9 @@ export default function PrivacyPage() {
           title: "The leaderboard",
           body: (
             <p>
-              The leaderboard is public. It shows your name (or, if you have not set one, the part of your email
-              address before the @), your level, your streak, how many sets you have done and your average score. It
-              never shows your email address or your answers.
+              The leaderboard is public. It shows only your first name (or &ldquo;Student&rdquo; if you have not
+              given one), your level, your streak, how many sets you have done and your average score. It never
+              shows your surname, your email address or your answers.
             </p>
           )
         },
@@ -115,7 +115,7 @@ export default function PrivacyPage() {
             <ul>
               <li>You can see your history and progress on your profile at any time.</li>
               <li>
-                To change the name shown on the leaderboard, get a copy of your data, correct it or delete your
+                To change your name, get a copy of your data, correct it or delete your
                 account, email <SupportLink /> from the address you signed up with.
               </li>
             </ul>
