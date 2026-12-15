@@ -1,87 +1,154 @@
-import { ViewportSection } from "@/shared/ui/viewport-section";
+import type { Metadata } from "next";
+import { LegalPage, SupportLink } from "@/shared/ui/legal-page";
+
+export const metadata: Metadata = { title: "Privacy Policy · intellED" };
 
 export default function PrivacyPage() {
   return (
-    <ViewportSection>
-      <div className="mx-auto w-full max-w-4xl space-y-8">
-        <div className="space-y-3">
-          <span className="tag">Privacy</span>
-          <h1 className="text-4xl font-semibold">Privacy Policy</h1>
-          <p className="text-sm text-muted">Last updated: 2026</p>
-        </div>
-
-        <div className="card space-y-6 p-6 text-sm leading-7 text-muted">
-          <section>
-            <h2 className="text-lg font-semibold text-white">What we collect</h2>
-            <p className="mt-3">
-              intellED collects the information required to operate the platform,
-              including account details such as email address, full name, primary learning
-              goal, problem set topics entered by the user, generated problem set content,
-              submitted answers, AI-generated feedback, scores, and subscription-related
-              status data.
+    <LegalPage
+      tag="Privacy"
+      title="Privacy Policy"
+      updated="15 December 2026"
+      summary={
+        <p>
+          We collect only what intellED needs to run: your account, your answers and your progress. We never sell
+          your data, and we never show advertising.
+        </p>
+      }
+      sections={[
+        {
+          title: "What we collect",
+          body: (
+            <ul>
+              <li>
+                <strong>Your account:</strong> email address, the name you give us, your learning goal, and a password
+                (stored only as a secure hash) or your Google sign-in.
+              </li>
+              <li>
+                <strong>Your practice:</strong> the answers you submit, your marks and feedback, and the progress we
+                work out from them (level, streak, XP, badges and your place on the guided path).
+              </li>
+              <li>
+                <strong>Payments:</strong> when you pay by bKash, the bKash number you paid from, the transaction ID,
+                the amount and any note you add.
+              </li>
+              <li>
+                <strong>Technical data:</strong> sign-in cookies that keep you logged in, and request counts used to
+                stop abuse.
+              </li>
+            </ul>
+          )
+        },
+        {
+          title: "How we use it",
+          body: (
+            <ul>
+              <li>To sign you in and keep your account secure.</li>
+              <li>To mark your answers, show your results and guide you to the right level.</li>
+              <li>To give paid features to students on a paid plan and to check payments.</li>
+              <li>To send emails you need, such as password resets and payment confirmations.</li>
+              <li>To keep the service fast and safe, and to answer you when you contact us.</li>
+            </ul>
+          )
+        },
+        {
+          title: "The leaderboard",
+          body: (
+            <p>
+              The leaderboard is public. It shows your name (or, if you have not set one, the part of your email
+              address before the @), your level, your streak, how many sets you have done and your average score. It
+              never shows your email address or your answers.
             </p>
-          </section>
-
-          <section>
-            <h2 className="text-lg font-semibold text-white">How we use data</h2>
-            <p className="mt-3">
-              We use account and problem set data to authenticate users, generate
-              problem sets, evaluate answers, display performance history, enforce plan
-              limits, improve personalization, and provide support. Problem Set topics,
-              prompts, answers, and grading context may be sent to third-party AI
-              providers for generation and evaluation.
+          )
+        },
+        {
+          title: "Marking written answers with AI",
+          body: (
+            <p>
+              Most answers are marked by our own marking engine. Where a written (&ldquo;explain&rdquo;) answer needs
+              a second opinion, we send that answer, the question and the mark-scheme points to OpenAI. We send no
+              name, email or account ID with it. OpenAI does not use this data to train its models, and it may keep it
+              for up to 30 days to detect abuse. Please don&rsquo;t put personal information in your answers.
             </p>
-          </section>
-
-          <section>
-            <h2 className="text-lg font-semibold text-white">Authentication and providers</h2>
-            <p className="mt-3">
-              Authentication is handled through Supabase. If users choose Google sign-in,
-              identity information provided by Google is used to create or access their
-              account. Email-based authentication and password reset emails are also
-              processed through our configured authentication provider and email delivery
-              infrastructure.
+          )
+        },
+        {
+          title: "Who we share it with",
+          body: (
+            <>
+              <p>We never sell your data. We share it only with the services that run intellED for us:</p>
+              <ul>
+                <li>
+                  <strong>Supabase</strong> (database and sign-in) and <strong>Vercel</strong> (hosting).
+                </li>
+                <li>
+                  <strong>Google</strong>, if you choose to sign in with Google.
+                </li>
+                <li>
+                  <strong>Cloudflare Turnstile</strong>, which checks that sign-up and sign-in forms are used by
+                  people, not bots.
+                </li>
+                <li>
+                  <strong>Resend</strong>, which delivers our payment emails.
+                </li>
+                <li>
+                  <strong>OpenAI</strong>, only for written answers, as described above.
+                </li>
+              </ul>
+              <p>We may also disclose data where the law requires it.</p>
+            </>
+          )
+        },
+        {
+          title: "How long we keep it",
+          body: (
+            <p>
+              We keep your account and practice history while your account is open, so you can see your progress.
+              When you delete your account, we delete your account, answers and progress within 30 days. We keep
+              payment records for as long as the law requires.
             </p>
-          </section>
-
-          <section>
-            <h2 className="text-lg font-semibold text-white">AI processing</h2>
-            <p className="mt-3">
-              User-entered problem set topics, problem set questions, submitted answers, and
-              evaluation context may be processed by AI services to generate questions and
-              score responses. Users should avoid submitting sensitive personal data in
-              problem set prompts or answers.
+          )
+        },
+        {
+          title: "Your choices",
+          body: (
+            <ul>
+              <li>You can see your history and progress on your profile at any time.</li>
+              <li>
+                To change the name shown on the leaderboard, get a copy of your data, correct it or delete your
+                account, email <SupportLink /> from the address you signed up with.
+              </li>
+            </ul>
+          )
+        },
+        {
+          title: "Students under 18",
+          body: (
+            <p>
+              intellED is made for school students. If you are under 18, please use it with the permission of a parent
+              or guardian. A parent or guardian can contact us at any time to see or delete their child&rsquo;s data.
             </p>
-          </section>
-
-          <section>
-            <h2 className="text-lg font-semibold text-white">Data retention</h2>
-            <p className="mt-3">
-              We retain account, problem set, and attempt data as needed to operate the
-              service, provide performance history, and enforce plan usage. Some generated
-              data may be removed or limited according to product rules, including limits
-              on the number of recent problem sets stored for a user.
+          )
+        },
+        {
+          title: "Security",
+          body: (
+            <p>
+              Your data is protected by encrypted connections, per-user database access rules and server-side checks
+              on every action. No system is perfectly secure, so please use a strong password and keep it to yourself.
             </p>
-          </section>
-
-          <section>
-            <h2 className="text-lg font-semibold text-white">Security</h2>
-            <p className="mt-3">
-              We use authentication controls, database access restrictions, and server-side
-              authorization logic to protect user data. No system can guarantee absolute
-              security, and users are responsible for keeping their login credentials
-              secure.
+          )
+        },
+        {
+          title: "Changes and contact",
+          body: (
+            <p>
+              If we change this policy in a way that matters, we will update the date above and let you know in the
+              app. Questions about privacy: <SupportLink />.
             </p>
-          </section>
-
-          <section>
-            <h2 className="text-lg font-semibold text-white">Contact</h2>
-            <p className="mt-3">
-              Privacy questions can be sent to support@intelled.org.
-            </p>
-          </section>
-        </div>
-      </div>
-    </ViewportSection>
+          )
+        }
+      ]}
+    />
   );
 }

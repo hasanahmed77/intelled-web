@@ -1,51 +1,85 @@
+import type { Metadata } from "next";
 import { ViewportSection } from "@/shared/ui/viewport-section";
+import { StartPracticeLink } from "@/features/practice/components/start-practice-link";
+
+export const metadata: Metadata = { title: "About · intellED" };
+
+const pillars = [
+  {
+    label: "Guided",
+    title: "From your first question to the hardest paper.",
+    body: "Every student starts at Easy. Score well three sets in a row and you move up; struggle, and you step back to steady the basics. The path follows you, topic by topic, until each one is mastered."
+  },
+  {
+    label: "Rigorous",
+    title: "Every topic of the syllabus, at three levels.",
+    body: "Our problem sets follow the Pearson Edexcel specification, paper by paper. Each question is written from the patterns examiners actually use, then checked and reviewed before it reaches you."
+  },
+  {
+    label: "Instant",
+    title: "Marked the second you submit.",
+    body: "Your answers are checked against the mark scheme the same way every time: method marks for the right steps, follow-through when an early slip carries on, and a clear note on every mistake."
+  }
+];
 
 export default function AboutPage() {
   return (
     <ViewportSection>
-      <div className="mx-auto w-full max-w-4xl space-y-8">
-        <div className="space-y-3">
+      <div className="mx-auto w-full max-w-4xl space-y-14">
+        <header className="space-y-4">
           <span className="tag">About</span>
-          <h1 className="text-4xl font-semibold">About intellED</h1>
-          <p className="max-w-3xl text-muted">
-            intellED is a student-focused practice platform that generates targeted
-            problem sets, evaluates submitted answers, and tracks performance over time.
-            The product is built for learners preparing for O Levels, A Levels, SSC,
-            HSC, IELTS, GRE, SAT, and general school subjects.
+          <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">
+            Practice that takes you
+            <br />
+            all the way.
+          </h1>
+          <p className="max-w-2xl text-lg leading-8 text-zinc-300">
+            intellED helps O and A Level students master every topic of their syllabus. Guided practice, rigorous
+            problem sets and instant marking, in one place, whenever you are ready to work.
           </p>
+        </header>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {pillars.map((p) => (
+            <div key={p.label} className="card p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{p.label}</p>
+              <h2 className="mt-3 text-lg font-semibold leading-snug">{p.title}</h2>
+              <p className="mt-3 text-sm leading-7 text-zinc-300">{p.body}</p>
+            </div>
+          ))}
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="card p-6">
-            <h2 className="text-xl font-semibold">What the product does</h2>
-            <ul className="mt-4 space-y-3 text-sm text-muted">
-              <li>Generates subject-specific problem sets from a user-provided topic</li>
-              <li>Supports English and Bangla problem set generation</li>
-              <li>Marks answers instantly and returns per-question feedback</li>
-              <li>Tracks performance so practice can become more personalized over time</li>
-            </ul>
-          </div>
-          <div className="card p-6">
-            <h2 className="text-xl font-semibold">Why intellED</h2>
-            <p className="mt-4 text-sm leading-7 text-muted">
-              intellED was built around a simple idea: students should be able to learn
-              exactly what they need, when they need it, without digging through generic
-              problem sets that do not match their goals. The name combines{" "}
-              <span className="text-white">intellect</span> and{" "}
-              <span className="text-white">education</span> into a compact identity that
-              reflects focused learning, smart practice, and a cleaner way to study.
+        <section className="grid gap-8 border-t border-ink-800 pt-10 md:grid-cols-[1fr_1.4fr]">
+          <h2 className="text-2xl font-semibold">Why we built it</h2>
+          <div className="space-y-4 text-[15px] leading-7 text-zinc-300">
+            <p>
+              Practice is how students get good at exams, and feedback is what makes practice count. We built intellED
+              so that every student can practise as much as they want and know straight away exactly where each mark
+              was won or lost. It works alongside school and classes, not instead of them.
+            </p>
+            <p>
+              The name joins <span className="text-white">intellect</span> and{" "}
+              <span className="text-white">education</span>.
             </p>
           </div>
-        </div>
+        </section>
 
-        <div className="card p-6">
-          <h2 className="text-xl font-semibold">Who intellED is for</h2>
-          <p className="mt-4 text-sm leading-7 text-muted">
-            intellED is built for students who want focused practice instead of generic
-            content. Users can specify the exact topic they want to learn, choose a
-            difficulty level or let the platform adapt automatically, and review feedback
-            from each submitted problem set to improve their understanding.
-          </p>
+        <section className="grid gap-8 border-t border-ink-800 pt-10 md:grid-cols-[1fr_1.4fr]">
+          <h2 className="text-2xl font-semibold">Available today</h2>
+          <div className="space-y-4 text-[15px] leading-7 text-zinc-300">
+            <p>
+              <span className="text-white">Pearson Edexcel International GCSE Mathematics B</span> (4MB1) and{" "}
+              <span className="text-white">Further Pure Mathematics</span> (4PM1): every topic, on both papers.
+            </p>
+            <p>Physics is next, then Chemistry, Biology and A Level.</p>
+            <p className="text-sm text-zinc-500">
+              intellED is independent and is not affiliated with or endorsed by Pearson.
+            </p>
+          </div>
+        </section>
+
+        <div>
+          <StartPracticeLink />
         </div>
       </div>
     </ViewportSection>
