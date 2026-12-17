@@ -5,10 +5,12 @@ import { createSupabaseBrowserClient } from "@/shared/supabase/client";
 
 export function GoogleAuthButton({
   redirectTo,
-  label = "Continue with Google"
+  label = "Continue with Google",
+  disabled = false
 }: {
   redirectTo: string;
   label?: string;
+  disabled?: boolean;
 }) {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -36,7 +38,7 @@ export function GoogleAuthButton({
 
   return (
     <div className="space-y-2">
-      <button className="button w-full" type="button" onClick={handleGoogleAuth} disabled={loading}>
+      <button className="button w-full" type="button" onClick={handleGoogleAuth} disabled={loading || disabled}>
         {loading ? "Redirecting..." : label}
       </button>
       {message ? <p className="text-sm text-red-400">{message}</p> : null}

@@ -16,6 +16,7 @@ export function SignUpForm() {
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [verificationPending, setVerificationPending] = useState(false);
+  const [agreed, setAgreed] = useState(false);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [captchaResetKey, setCaptchaResetKey] = useState(0);
   const router = useRouter();
@@ -30,6 +31,11 @@ export function SignUpForm() {
     setLoading(true);
     setMessage(null);
     setVerificationPending(false);
+    if (!agreed) {
+      setMessage("Please agree to the Terms and Privacy Policy.");
+      setLoading(false);
+      return;
+    }
     if (turnstileEnabled && !captchaToken) {
       setMessage("Please complete the verification check.");
       setLoading(false);
@@ -44,7 +50,8 @@ export function SignUpForm() {
         captchaToken: captchaToken ?? undefined,
         data: {
           full_name: fullName.trim(),
-          primary_learning_goal: primaryLearningGoal.trim()
+          primary_learning_goal: primaryLearningGoal.trim(),
+          terms_accepted_at: new Date().toISOString()
         }
       }
     });
@@ -102,6 +109,26 @@ export function SignUpForm() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
+          <label className="flex items-start gap-3 text-sm text-zinc-400">
+            <input
+              type="checkbox"
+              name="agreeTerms"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-accent"
+              checked={agreed}
+              onChange={(event) => setAgreed(event.target.checked)}
+            />
+            <span>
+              I agree to the{" "}
+              <Link href="/terms" target="_blank" className="text-accent hover:underline">
+                Terms
+              </Link>{" "}
+              and{" "}
+              <Link href="/privacy" target="_blank" className="text-accent hover:underline">
+                Privacy Policy
+              </Link>
+              .
+            </span>
+          </label>
           {message ? (
             <p className={`text-sm ${verificationPending ? "text-accent" : "text-red-400"}`}>
               {message}
@@ -110,10 +137,10 @@ export function SignUpForm() {
           <TurnstileWidget onTokenChange={setCaptchaToken} resetKey={captchaResetKey} />
         </div>
         <div className="flex flex-col gap-3">
-          <button className="button button-primary" onClick={handle} disabled={loading}>
+          <button className="button button-primary" onClick={handle} disabled={loading || !agreed}>
             {loading ? "Creating account..." : "Create account"}
           </button>
-          <GoogleAuthButton redirectTo={redirectTo} />
+          <GoogleAuthButton redirectTo={redirectTo} disabled={!agreed} />
           <Link className="button" href={`/auth/sign-in?redirect=${encodeURIComponent(redirectTo)}`}>
             Already have an account?
           </Link>

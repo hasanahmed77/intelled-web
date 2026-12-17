@@ -128,3 +128,15 @@ test.describe("practice", () => {
     await expect(page.getByRole("link", { name: /Archive Test Unsubmitted/i })).toContainText("Not submitted");
   });
 });
+
+test("sign-up needs the Terms and Privacy Policy ticked", async ({ page }) => {
+  await page.goto("/auth/sign-up");
+  const create = page.getByRole("button", { name: "Create account" });
+  const google = page.getByRole("button", { name: "Continue with Google" });
+  await expect(create).toBeDisabled();
+  await expect(google).toBeDisabled();
+  await expect(page.getByRole("main").getByRole("link", { name: "Terms" })).toHaveAttribute("href", "/terms");
+  await page.locator('input[name="agreeTerms"]').check();
+  await expect(create).toBeEnabled();
+  await expect(google).toBeEnabled();
+});

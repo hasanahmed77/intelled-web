@@ -91,6 +91,17 @@ export function SignInForm() {
             {loading ? "Signing in..." : "Sign in"}
           </button>
           <GoogleAuthButton redirectTo={redirectTo} />
+          <p className="text-center text-xs text-zinc-500">
+            By continuing with Google, you agree to our{" "}
+            <Link href="/terms" target="_blank" className="text-accent hover:underline">
+              Terms
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy" target="_blank" className="text-accent hover:underline">
+              Privacy Policy
+            </Link>
+            .
+          </p>
           <Link className="button" href={`/auth/sign-up?redirect=${encodeURIComponent(redirectTo)}`}>
             Create account
           </Link>
