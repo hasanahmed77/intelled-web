@@ -79,3 +79,12 @@ Not found: every Paper 1 and 1R (this is P content, Paper 2 only); May 2025 P2, 
 | Spec point | Patterns |
 |---|---|
 | 5D Change of state and specific heat capacity (5.8P–5.14P) | CS1, CS2, CS3, CS4, CS5, CS6 |
+
+## Templates (2026-12-21)
+
+Paper 2: `content/physics/templates/p2/change-of-state/` (shared logic in `content/physics/lib/change-of-state.ts`). CS1–CS6 are covered. CS2's heating curve is described in words (temperatures and stages), so students still name the stages and the processes.
+
+**Skipped:**
+- Drawing particles in a liquid or gas (CS1) and sketching a heating curve with values (CS2) need M-9.
+- Reading a plotted heating curve (CS2) needs C-6.
+- "Give the unit" of specific heat capacity: the unit matcher accepts "J/kg" for "J/kg °C" (see the backlog), so the unit is stated in the box label instead.

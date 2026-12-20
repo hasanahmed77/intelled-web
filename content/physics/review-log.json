@@ -397,5 +397,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seed 3); written points tested against right and wrong answers. DP5 without the pressure-arrow diagrams (C-6). Medium why a rising bubble grows (any 2 of 3); hard why a bottle sealed high up is crushed lower down (6 settings). Paper 2 uses the same patterns.",
     "reviewer": "claude",
     "at": "2026-12-20T19:30:42.670Z"
+  },
+  {
+    "templateId": "ph2-change-of-state-particles",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seeds 4–6); written points tested against right and wrong answers. Paper 2 only (spec 5D). CS1 without drawing particles (M-9). Easy pick the statement for a state plus describe its arrangement; medium/hard compare two states (any 3 / all 4). Fixed in review: each comparison point needs its state named in the same sentence, so swapped descriptions don't score (they go to a second opinion); the liquid 'far apart' reject removed (it fired on the gas sentence).",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:51:57.661Z"
+  },
+  {
+    "templateId": "ph2-change-of-state-heating-curves",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seeds 4–6); written points tested against right and wrong answers. Paper 2 only (spec 5D). CS2 with the curve's stages described in words (sketching M-9 and reading a plotted curve C-6 skipped). Easy name the flat stage and its melting/freezing point; medium which stages change state and what stage D is; hard adds why the temperature is constant while melting. Fixed in review: medium/hard use only substances with real boiling points (ice, ethanol, mercury, naphthalene).",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:51:58.661Z"
+  },
+  {
+    "templateId": "ph2-change-of-state-specific-heat-calculations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seeds 4–6); written points tested against right and wrong answers. Paper 2 only (spec 5D). CS3. Easy energy with a ΔT working box (feedback for using the final temperature); medium mass or temperature rise (kJ only when it is a tidy value, with the kJ slip feedback); hard E = IVt (minutes feedback) then c, plus why the measured c is too large. No SHC unit box: the unit matcher accepts 'J/kg' (logged in the backlog).",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:51:59.661Z"
+  },
+  {
+    "templateId": "ph2-change-of-state-measuring-shc",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seeds 4–6); written points tested against right and wrong answers. Paper 2 only (spec 5D). CS4. Medium why insulation improves the result; hard 5-mark method (any five of six points).",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:52:00.661Z"
+  },
+  {
+    "templateId": "ph2-change-of-state-energy-change-of-state",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seeds 4–6); written points tested against right and wrong answers. Paper 2 only (spec 5D). CS5. Medium why the temperature is constant while melting plus evaporation vs boiling; hard why evaporation cools (seven settings).",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:52:01.661Z"
+  },
+  {
+    "templateId": "ph2-change-of-state-shc-meaning",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seeds 4–6); written points tested against right and wrong answers. Paper 2 only (spec 5D). CS6. Easy define SHC (any two of energy / 1 kg / 1 °C) plus energy for m kg per degree; medium which material warms more and why.",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:52:02.661Z"
   }
 ]

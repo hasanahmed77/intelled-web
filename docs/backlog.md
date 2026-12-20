@@ -385,6 +385,8 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - gases ✅. Skipped: absolute zero from a KE–temperature graph (GA2: C-6).
     - momentum ✅ (Paper 2). Nothing skipped: directions are given in words.
     - density-and-pressure ✅. Skipped: choosing the pressure-arrow diagram for a bubble (DP5: C-6).
+    - change-of-state ✅ (Paper 2). Skipped: drawing particles and sketching heating curves (M-9), reading a plotted curve (C-6), and the SHC "give the unit" box (bug below).
+  - **Engine bug (found 2026-12-21):** the unit matcher accepts "J/kg" for "J/kg °C". In `matchUnit`'s case-insensitive pass (`src/features/marking/units.ts`), "kg" reads as K × g, so J/kg matches J/(K g). The case-insensitive reading shouldn't split a token that is already a valid unit in its own case. Until it's fixed, Physics templates give no "give the unit" box for specific heat capacity.
   - **Engine bug, fixed ✅ 2026-12-15 (4869c11):** `number` answers below about 1e-9 matched any tiny answer. Exact, sf and range checks now compare relative to the size of the number, and the nudge before rounding is relative too. Gases GA5 (particle kinetic energy, about 10⁻²¹ J) went live after the fix.
   - Patterns skipped until M-18, M-19 or C-6 are listed under each topic's "Templates" heading in its catalogue; they are asked once those stories are built, never with a weaker answer type.
   - Engine gaps (from `content:gaps -- physics` and the catalogues). Every topic can start with `written`, `number` and `text`. The stories below are what is needed to ask Pearson's questions in Pearson's way.
