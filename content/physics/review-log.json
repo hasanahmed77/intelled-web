@@ -439,5 +439,33 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seeds 4–6); written points tested against right and wrong answers. Paper 2 only (spec 5D). CS6. Easy define SHC (any two of energy / 1 kg / 1 °C) plus energy for m kg per degree; medium which material warms more and why.",
     "reviewer": "claude",
     "at": "2026-12-20T19:52:02.661Z"
+  },
+  {
+    "templateId": "ph2-transformers-turns-ratio",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seeds 2, 3); written points tested against right and wrong answers. Paper 2 only (spec 6F). TR1. Easy formula recall (Vp/Vs = Np/Ns; V_p-style subscripts accepted) plus output voltage (feedback for an inverted ratio); medium secondary turns plus step-up/step-down; hard kV at a power station or substation (generator 5–30 kV, outputs at least 400 V). Fixed in review: unrounded voltages filtered out; unrealistic 550 V generator outputs removed.",
+    "reviewer": "claude",
+    "at": "2026-12-20T20:19:25.418Z"
+  },
+  {
+    "templateId": "ph2-transformers-how-it-works",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seeds 2, 3); written points tested against right and wrong answers. Paper 2 only (spec 6F). TR2. Easy four-gap sentences (iron, primary, secondary, alternating; two wordings, eight settings); medium why d.c. gives no output (six d.c. sources; single sentences with 'no' go to a second opinion because of the negation rule); hard 4-mark structure and operation ('current flows through the core' rejected for the field point).",
+    "reviewer": "claude",
+    "at": "2026-12-20T20:19:26.418Z"
+  },
+  {
+    "templateId": "ph2-transformers-power-efficiency",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seeds 2, 3); written points tested against right and wrong answers. Paper 2 only (spec 6F). TR3. Medium formula recall (VpIp = VsIs) plus primary current (feedback for an inverted ratio); hard efficiency from meter readings with input and output power working boxes (decimal or percentage accepted). Fixed in review: the hard stem was reworded after content:check flagged 12 words shared with a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-20T20:19:27.418Z"
+  },
+  {
+    "templateId": "ph2-transformers-transmission",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seeds 2, 3); written points tested against right and wrong answers. Paper 2 only (spec 6F). TR4 with labelled gaps (M-15) in place of drawing transformers on a transmission diagram: step-up, high, step-down, safe (two wordings, eight settings), then why high voltage reduces losses (any 3 / all 4; 'higher current' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-20T20:19:28.418Z"
   }
 ]

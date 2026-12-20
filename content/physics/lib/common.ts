@@ -97,6 +97,27 @@ export const FORMULA = {
     type: "formula",
     value: "p = h ρ g",
     quantities: { p: ["pressure difference", "pressure"], h: ["height", "depth"], ρ: ["density"], g: ["gravitational field strength"] }
+  },
+  // subscripts typed with an underscore (V_p) are listed as names
+  turns: {
+    type: "formula",
+    value: "Vs = Vp*Ns/Np",
+    quantities: {
+      Vp: ["input voltage", "primary voltage", "voltage across the primary coil", "V_p"],
+      Vs: ["output voltage", "secondary voltage", "voltage across the secondary coil", "V_s"],
+      Np: ["number of turns on the primary coil", "number of turns on the primary", "primary turns", "N_p"],
+      Ns: ["number of turns on the secondary coil", "number of turns on the secondary", "secondary turns", "N_s"]
+    }
+  },
+  transformerPower: {
+    type: "formula",
+    value: "Is = Vp*Ip/Vs",
+    quantities: {
+      Vp: ["input voltage", "primary voltage", "V_p"],
+      Ip: ["input current", "primary current", "I_p"],
+      Vs: ["output voltage", "secondary voltage", "V_s"],
+      Is: ["output current", "secondary current", "I_s"]
+    }
   }
 } satisfies Record<string, FormulaSpec>;
 
@@ -124,7 +145,9 @@ export const FORMULA_WORDS: Record<FormulaName, string> = {
   powerWork: "power, work done and time taken",
   density: "density, mass and volume",
   pressure: "pressure, force and area",
-  pressureDepth: "pressure difference, height, density and gravitational field strength"
+  pressureDepth: "pressure difference, height, density and gravitational field strength",
+  turns: "the input and output voltages of a transformer and the numbers of turns on its primary and secondary coils",
+  transformerPower: "the input and output voltages and currents of a transformer that is 100% efficient"
 };
 
 /** Pearson's form of each formula, for mark schemes and explanations (inline LaTeX). */
@@ -149,7 +172,9 @@ export const FORMULA_LATEX: Record<FormulaName, string> = {
   powerWork: "\\(P = \\frac{W}{t}\\)",
   density: "\\(\\rho = \\frac{m}{V}\\)",
   pressure: "\\(p = \\frac{F}{A}\\)",
-  pressureDepth: "\\(p = h \\times \\rho \\times g\\)"
+  pressureDepth: "\\(p = h \\times \\rho \\times g\\)",
+  turns: "\\(\\frac{V_p}{V_s} = \\frac{N_p}{N_s}\\)",
+  transformerPower: "\\(V_p I_p = V_s I_s\\)"
 };
 
 /** A 1-mark "State the formula linking …" part. */

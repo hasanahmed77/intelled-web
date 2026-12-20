@@ -56,3 +56,9 @@ Not found: every Paper 1 and 1R (P content, Paper 2 only); Jan 2023 P2; May 2023
 | Spec point | Patterns |
 |---|---|
 | 6F Transformers and the transmission of electricity (6.17P–6.20P) | TR1, TR2, TR3, TR4 |
+
+## Templates (2026-12-21)
+
+Paper 2: `content/physics/templates/p2/transformers/` (shared logic in `content/physics/lib/transformers.ts`). TR1–TR4 are covered. Both formulas were added to `lib/common.ts` for recall, with `V_p`-style subscripts accepted. TR4 places the step-up and step-down transformers with labelled gaps (M-15), so no diagram is needed.
+
+**Skipped until C-6:** labelling a diagram of the transformer's core and coils. Its structure is asked in words instead.
