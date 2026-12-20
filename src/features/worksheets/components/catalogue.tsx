@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { type MouseEvent, useMemo, useState } from "react";
 import type { TopicStanding } from "@/features/worksheets/data";
-import { cataloguePath, DIFFICULTY_LABEL, topicPath } from "@/features/worksheets/paths";
+import { cataloguePath, topicPath } from "@/features/worksheets/paths";
+import { crownFor } from "@/features/gamification/crowns";
+import { TopicCrown } from "@/features/gamification/components/topic-crown";
 import type { CatalogueSubject } from "@/features/worksheets/types";
 
 type Filter = "all" | "started" | "new";
@@ -189,11 +191,7 @@ export function Catalogue({
                             >
                               <span className="flex items-center justify-between gap-2">
                                 <span className="font-medium text-white" title={name}>P{paper}</span>
-                                {standing?.started && showLevels ? (
-                                  <span className="rounded-full border border-accent/40 px-1.5 text-[10px] leading-4 text-accent" data-testid="topic-level">
-                                    {standing.mastered ? "Mastered" : DIFFICULTY_LABEL[standing.level]}
-                                  </span>
-                                ) : null}
+                                {showLevels && crownFor(standing) ? <TopicCrown crown={crownFor(standing)!} /> : null}
                               </span>
                               <span className="block text-muted">{standing?.started ? `${standing.done} of ${p.worksheets} tried` : "Not started"}</span>
                             </Link>

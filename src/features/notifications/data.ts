@@ -1,4 +1,5 @@
 import "server-only";
+import { goalJustMet } from "@/features/gamification/daily-goal";
 
 import { createSupabaseAdminClient } from "@/shared/supabase/admin";
 import { createSupabaseServerClient } from "@/shared/supabase/server";
@@ -117,6 +118,15 @@ function getMostRecentStreakLength(attempts: AttemptLike[]) {
 
 /** Notifications for what an attempt changed, from fresh snapshots taken before and after it. */
 export async function notifyAttemptChanges(userId: string, before: GamificationSnapshot, after: GamificationSnapshot) {
+  if (goalJustMet(before.todayXp, after.todayXp, after.goal)) {
+    await createUserNotification({
+      userId,
+      type: "daily_goal",
+      title: "Daily goal met",
+      body: `${after.todayXp} XP today. See you tomorrow to keep it going.`,
+      metadata: { xp: after.todayXp, goal: after.goal }
+    });
+  }
   await createNotificationsForAttempt({
     userId,
     beforeAttempts: before.activity,

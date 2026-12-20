@@ -7,6 +7,7 @@ import { MouseEvent, useEffect, useState, useTransition } from "react";
 import { AuthButton } from "@/features/auth/components/auth-button";
 import { useNavbarSession } from "@/shared/layout/navbar-parts/use-navbar-session";
 import {
+  DailyGoalRing,
   NotificationBell,
   NotificationsPanel,
   ProfileAvatar,
@@ -28,6 +29,7 @@ export function NavbarClient({ isAdmin = false, renderedFor = null }: { isAdmin?
     isAuthed,
     userEmail,
     currentStreak,
+    daily,
     notifications,
     notificationsLoading,
     unreadCount,
@@ -160,6 +162,7 @@ export function NavbarClient({ isAdmin = false, renderedFor = null }: { isAdmin?
             <span className="h-9 w-24 animate-pulse rounded-full border border-ink-700 bg-ink-900/70" />
           ) : (
             <div className="flex items-center gap-3">
+              {isAuthed ? <DailyGoalRing xp={daily.xp} goal={daily.goal} onClick={handleNavClick("/profile")} /> : null}
               {isAuthed ? (
                 <div className="relative">
                   <NotificationBell
@@ -236,6 +239,7 @@ export function NavbarClient({ isAdmin = false, renderedFor = null }: { isAdmin?
               <div className="mt-2 flex items-center gap-3" onClick={() => setMenuOpen(false)}>
                 {isAuthed ? (
                   <>
+                    <DailyGoalRing xp={daily.xp} goal={daily.goal} onClick={handleNavClick("/profile", () => setMenuOpen(false))} />
                     <div className="relative">
                       <NotificationBell
                         unreadCount={unreadCount}

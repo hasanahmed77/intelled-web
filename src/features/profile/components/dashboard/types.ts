@@ -41,6 +41,11 @@ export type ProfileDashboardProps = {
   topicsStarted: number;
   currentStreak: number;
   longestStreak: number;
+  /** GM-3: XP earned today and the daily goal. */
+  dailyXp: number;
+  dailyGoal: number;
+  /** GM-5: topic papers at each crown (paid plans only show them). */
+  crowns: Record<"easy" | "medium" | "hard" | "mastered", number>;
   // Progress
   totalXp: number;
   levelNumber: number;

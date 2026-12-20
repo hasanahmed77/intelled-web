@@ -59,4 +59,6 @@ export type Attempt = {
   awarded: number;
   available: number;
   submittedAt: string;
+  /** XP this attempt earned (GM-4); null for attempts from before it was recorded. */
+  xpAwarded: number | null;
 };

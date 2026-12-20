@@ -5,6 +5,8 @@ import { canPractisePaidSets } from "@/features/billing/access";
 import { DIFFICULTIES, type Difficulty } from "@/features/content/template";
 import { AttemptResults } from "@/features/worksheets/components/attempt-results";
 import { StreakRefresh } from "@/features/gamification/components/streak-refresh";
+import { ResultsCelebration } from "@/features/gamification/components/results-celebration";
+import { fetchCurrentStreak, fetchDailyProgress } from "@/features/gamification/data";
 import { WorksheetHeader } from "@/features/worksheets/components/worksheet-header";
 import { fetchAnswerKeys, fetchAttempt, fetchAttemptHistory, fetchAttemptQuestions, fetchProgress, fetchTopicWorksheets, fetchWorksheet } from "@/features/worksheets/data";
 import { attemptPath, DIFFICULTY_LABEL, topicPath, worksheetPath } from "@/features/worksheets/paths";
@@ -27,14 +29,16 @@ export default async function AttemptPage({ params }: { params: Params }) {
   const markedIds = attempt.result.questions.map((r) => r.questionId);
   const questionIds = markedIds.length ? markedIds : worksheet.questions.map((q) => q.id);
   // the student has submitted this worksheet, so the mark scheme can be shown
-  const [questions, keys, progress, [topicWorksheets, history], paid] = await Promise.all([
+  const [questions, keys, progress, [topicWorksheets, history], paid, streak, daily] = await Promise.all([
     fetchAttemptQuestions(questionIds),
     fetchAnswerKeys(questionIds),
     fetchProgress(user.id, [worksheetId]),
     fetchTopicWorksheets(worksheet.subjectId, worksheet.paper, worksheet.topicId).then(
       async (ws) => [ws, await fetchAttemptHistory(user.id, ws.map((w) => w.id))] as const
     ),
-    canPractisePaidSets(user)
+    canPractisePaidSets(user),
+    fetchCurrentStreak(user.id),
+    fetchDailyProgress(user.id)
   ]);
   // the guided path just before and just after this attempt, and as it stands now
   const upTo = history.filter((a) => a.submittedAt <= attempt.submittedAt);
@@ -47,6 +51,9 @@ export default async function AttemptPage({ params }: { params: Params }) {
   const p = progress[worksheetId];
   const percent = Math.round((100 * attempt.awarded) / attempt.available);
   const isLatest = p?.latest.id === attempt.id;
+  // celebrate (animate) only straight after submitting, not when coming back to old results
+  // eslint-disable-next-line react-hooks/purity -- a server component reads the clock once per request
+  const fresh = isLatest && Date.now() - new Date(attempt.submittedAt).getTime() < 2 * 60_000;
 
   return (
     <ViewportSection innerClassName="space-y-8 pt-6 pb-20">
@@ -96,6 +103,16 @@ export default async function AttemptPage({ params }: { params: Params }) {
           ) : null}
         </div>
       </div>
+      {isLatest ? (
+        <ResultsCelebration
+          xp={attempt.xpAwarded}
+          fullMarks={attempt.awarded === attempt.available}
+          streak={streak}
+          dailyXp={daily.xp}
+          dailyGoal={daily.goal}
+          fresh={fresh}
+        />
+      ) : null}
       <AttemptResults attempt={attempt} questions={questions} keys={keys} />
     </ViewportSection>
   );

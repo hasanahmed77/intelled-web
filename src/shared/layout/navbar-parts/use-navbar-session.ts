@@ -6,10 +6,10 @@ import {
   markNotificationsReadAction
 } from "@/features/notifications/actions";
 import type { UserNotification } from "@/features/notifications/data";
-import { currentStreakAction } from "@/features/gamification/actions";
+import { navbarStatsAction, type NavbarStats } from "@/features/gamification/actions";
 import { createSupabaseBrowserClient } from "@/shared/supabase/client";
 
-const STREAK_CACHE_KEY = "intelled-navbar-streak";
+const STREAK_CACHE_KEY = "intelled-navbar-stats";
 const STREAK_CACHE_TTL_MS = 5 * 60 * 1000;
 
 /**
@@ -22,6 +22,7 @@ export function useNavbarSession() {
   const [isAuthed, setIsAuthed] = useState(false);
   const [userEmail, setUserEmail] = useState("");
   const [currentStreak, setCurrentStreak] = useState(0);
+  const [daily, setDaily] = useState<{ xp: number; goal: number }>({ xp: 0, goal: 0 });
   const [notifications, setNotifications] = useState<UserNotification[]>([]);
   const [notificationsLoading, setNotificationsLoading] = useState(false);
 
@@ -61,17 +62,22 @@ export function useNavbarSession() {
     }
   };
 
+  const applyStats = (stats: NavbarStats) => {
+    setCurrentStreak(stats.streak);
+    setDaily({ xp: stats.todayXp, goal: stats.goal });
+  };
+
   const fetchStreak = async (userId: string) => {
-    let nextStreak: number;
+    let stats: NavbarStats;
     try {
-      nextStreak = await currentStreakAction();
+      stats = await navbarStatsAction();
     } catch {
-      return; // keep the last known streak on transient failures
+      return; // keep the last known stats on transient failures
     }
-    setCurrentStreak(nextStreak);
+    applyStats(stats);
     window.localStorage.setItem(
       STREAK_CACHE_KEY,
-      JSON.stringify({ userId, value: nextStreak, updatedAt: Date.now() })
+      JSON.stringify({ userId, value: stats, updatedAt: Date.now(), day: new Date().toISOString().slice(0, 10) })
     );
   };
 
@@ -93,16 +99,18 @@ export function useNavbarSession() {
           try {
             const cached = JSON.parse(cachedRaw) as {
               userId?: string;
-              value?: number;
+              value?: NavbarStats;
               updatedAt?: number;
+              day?: string;
             };
             if (
               cached.userId === user.id &&
-              typeof cached.value === "number" &&
+              typeof cached.value?.streak === "number" &&
               typeof cached.updatedAt === "number" &&
+              cached.day === new Date().toISOString().slice(0, 10) &&
               Date.now() - cached.updatedAt < STREAK_CACHE_TTL_MS
             ) {
-              setCurrentStreak(cached.value);
+              applyStats(cached.value);
               return;
             }
           } catch {
@@ -123,6 +131,7 @@ export function useNavbarSession() {
         loadNotifications();
       } else {
         setCurrentStreak(0);
+        setDaily({ xp: 0, goal: 0 });
         setNotifications([]);
         window.localStorage.removeItem(STREAK_CACHE_KEY);
       }
@@ -160,6 +169,7 @@ export function useNavbarSession() {
     isAuthed,
     userEmail,
     currentStreak,
+    daily,
     notifications,
     notificationsLoading,
     unreadCount,

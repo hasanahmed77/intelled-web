@@ -1,8 +1,8 @@
 import Link from "next/link";
+import { TopicCrown } from "@/features/gamification/components/topic-crown";
 import type { ProfileDashboardProps } from "@/features/profile/components/dashboard/types";
 import { CircleProgress, SectionHeading } from "@/features/profile/components/dashboard/parts";
 
-const LEVEL_LABEL = { easy: "Easy", medium: "Medium", hard: "Hard" } as const;
 
 export function ProgressTab({ props }: { props: ProfileDashboardProps }) {
   return (
@@ -85,15 +85,7 @@ export function ProgressTab({ props }: { props: ProfileDashboardProps }) {
                     {topic.done} of {topic.total} sets tried
                   </p>
                 </div>
-                {props.showLevels ? (
-                  <span
-                    className={`shrink-0 rounded-full border px-3 py-1 text-xs uppercase tracking-widest ${
-                      topic.mastered ? "border-accent/60 text-accent" : "border-ink-700 text-zinc-300"
-                    }`}
-                  >
-                    {topic.mastered ? "Mastered" : LEVEL_LABEL[topic.level]}
-                  </span>
-                ) : null}
+                {props.showLevels ? <TopicCrown crown={topic.mastered ? "mastered" : topic.level} size="md" /> : null}
               </Link>
             ))}
           </div>

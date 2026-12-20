@@ -7,6 +7,7 @@ import { createSupabaseAdminClient } from "@/shared/supabase/admin";
 import { createSupabasePublicServerClient } from "@/shared/supabase/public-server";
 import { calculateStreakStats } from "@/features/gamification/streaks";
 import { PASSED_WINDOW, type BoardSnapshot } from "@/features/gamification/leaderboard";
+import { DAILY_GOAL_XP, DEFAULT_DAILY_GOAL_XP, dailyProgress, todayUtc, type DailyProgress } from "@/features/gamification/daily-goal";
 
 export interface LeaderboardEntry {
   rank: number;
@@ -158,7 +159,14 @@ export async function fetchCurrentStreak(userId: string): Promise<number> {
   return calculateStreakStats(await fetchActivityDates(supabase, userId)).currentStreak;
 }
 
-export type GamificationSnapshot = { level: number; badgeIds: string[]; activity: Array<{ created_at: string }> };
+export type GamificationSnapshot = {
+  level: number;
+  badgeIds: string[];
+  activity: Array<{ created_at: string }>;
+  /** XP earned today and the daily goal (GM-3). */
+  todayXp: number;
+  goal: number;
+};
 
 /**
  * Level, badges and practice dates, read fresh (not request-cached), so a snapshot
@@ -166,14 +174,22 @@ export type GamificationSnapshot = { level: number; badgeIds: string[]; activity
  */
 export async function fetchGamificationSnapshot(userId: string): Promise<GamificationSnapshot> {
   const admin = createSupabaseAdminClient();
-  const [profile, badges, activity] = await Promise.all([
-    admin.from("profiles").select("level").eq("id", userId).maybeSingle(),
+  const [profile, badges, activity, today] = await Promise.all([
+    admin.from("profiles").select("level, daily_goal_xp").eq("id", userId).maybeSingle(),
     admin.from("user_badges").select("badge_id").eq("user_id", userId),
-    fetchActivityDates(admin, userId)
+    fetchActivityDates(admin, userId),
+    admin.from("daily_xp").select("xp").eq("user_id", userId).eq("day", todayUtc()).maybeSingle()
   ]);
   if (profile.error) throw new Error(profile.error.message);
   if (badges.error) throw new Error(badges.error.message);
-  return { level: profile.data?.level ?? 1, badgeIds: (badges.data ?? []).map((b) => b.badge_id as string), activity };
+  if (today.error) throw new Error(today.error.message);
+  return {
+    level: profile.data?.level ?? 1,
+    badgeIds: (badges.data ?? []).map((b) => b.badge_id as string),
+    activity,
+    todayXp: today.data?.xp ?? 0,
+    goal: profile.data?.daily_goal_xp ?? DEFAULT_DAILY_GOAL_XP
+  };
 }
 
 /** Awards badges decided in code (e.g. guided-path milestones); already-held badges are ignored. */
@@ -183,5 +199,24 @@ export async function awardBadges(userId: string, badgeIds: string[]): Promise<v
   const { error } = await admin
     .from("user_badges")
     .upsert(badgeIds.map((badge_id) => ({ user_id: userId, badge_id })), { onConflict: "user_id,badge_id", ignoreDuplicates: true });
+  if (error) throw new Error(error.message);
+}
+
+/** Today's XP against the daily goal (GM-3), for the signed-in student. */
+export const fetchDailyProgress = cache(async (userId: string): Promise<DailyProgress> => {
+  const supabase = await createSupabaseServerClient();
+  const [profile, today] = await Promise.all([
+    supabase.from("profiles").select("daily_goal_xp").eq("id", userId).maybeSingle(),
+    supabase.from("daily_xp").select("xp").eq("user_id", userId).eq("day", todayUtc()).maybeSingle()
+  ]);
+  if (profile.error) throw new Error(profile.error.message);
+  if (today.error) throw new Error(today.error.message);
+  return dailyProgress(today.data?.xp ?? 0, profile.data?.daily_goal_xp ?? DEFAULT_DAILY_GOAL_XP);
+});
+
+/** Sets the student's daily goal; only the listed goals are accepted. */
+export async function setDailyGoal(userId: string, xp: number): Promise<void> {
+  if (!DAILY_GOAL_XP.includes(xp)) throw new Error("Pick one of the daily goals.");
+  const { error } = await createSupabaseAdminClient().from("profiles").update({ daily_goal_xp: xp }).eq("id", userId);
   if (error) throw new Error(error.message);
 }

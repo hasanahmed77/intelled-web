@@ -117,7 +117,14 @@ for (const paper of [1, 2]) {
     expect(await page.locator('[data-testid="box-result"][data-correct="true"]').count()).toBeGreaterThanOrEqual(filled);
     await expect(page.getByText("Mark scheme and explanation").first()).toBeVisible();
     // a first try earns 10 XP + 1 per 10% (G-2)
-    expect(await totalXp()).toBe(xpBefore + 10 + Math.floor((100 * awarded) / available / 10));
+    const earned = 10 + Math.floor((100 * awarded) / available / 10);
+    expect(await totalXp()).toBe(xpBefore + earned);
+    // GM-4: the results page shows the XP earned, the streak and the daily goal
+    await expect(page.getByTestId("xp-earned")).toHaveText(`+${earned} XP`);
+    await expect(page.getByTestId("results-streak")).toContainText("1");
+    await expect(page.getByTestId("results-daily-goal")).toBeVisible();
+    // GM-3: the navbar ring shows today's XP against the goal
+    await expect(page.getByTestId("daily-goal-ring").first()).toHaveAttribute("aria-label", /XP today/);
 
     // try again with everything blank: best stays, latest drops
     await page.getByRole("link", { name: "Try again" }).click();
@@ -125,6 +132,7 @@ for (const paper of [1, 2]) {
     await submit(page);
     await expect(page.getByTestId("attempt-score")).toHaveText(`0/${available}`);
     await expect(page.getByTestId("best-latest")).toHaveText(`Best ${awarded}/${available} · latest 0/${available} · 2 tries`);
+    await expect(page.getByTestId("xp-earned")).toHaveText("+0 XP");
     // a worse retry earns nothing
     expect(await totalXp()).toBe(xpBefore + 10 + Math.floor((100 * awarded) / available / 10));
 
@@ -180,6 +188,8 @@ test("guided practice starts on Easy, moves up after 3 strong sets and serves Me
 
   await page.goto("/practice");
   await expect(page.locator('a[href="/practice/topics/maths-b/2/sets"]').getByTestId("topic-level")).toHaveText("Medium");
+  // GM-5: shown as a Medium crown
+  await expect(page.locator('a[href="/practice/topics/maths-b/2/sets"]').getByTestId("topic-level")).toHaveAttribute("data-crown", "medium");
 
   // the profile's Progress tab shows the topic and its level (L-1)
   await page.goto("/profile?tab=progress");
@@ -244,4 +254,16 @@ test("the Free plan has every Easy set; Guided mode, Medium and Hard are locked"
   await expect(page.getByTestId("question-1")).toHaveCount(0);
   await page.goto("/practice/worksheets/maths-b-p2-sets-easy-01");
   await expect(page.getByTestId("question-1")).toBeVisible();
+});
+
+test("a student picks a daily goal on their profile (GM-3)", async ({ page }) => {
+  await signIn(page, "/profile");
+  const card = page.getByTestId("daily-goal-card");
+  await expect(card).toContainText("XP today");
+  await expect(card.getByRole("button", { name: /^Regular/ })).toHaveAttribute("aria-pressed", "true");
+  await card.getByRole("button", { name: /^Serious/ }).click();
+  await expect(card.getByRole("button", { name: /^Serious/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(card).toContainText("/ 50 XP today");
+  await card.getByRole("button", { name: /^Regular/ }).click();
+  await expect(card.getByRole("button", { name: /^Regular/ })).toHaveAttribute("aria-pressed", "true");
 });

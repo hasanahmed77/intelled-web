@@ -363,3 +363,11 @@ mjx-container[jax="CHTML"] mjx-math {
 .type-caret {
   animation: caret-blink 1s steps(1, end) infinite;
 }
+
+/* GM-4: full-marks confetti on the results page (off with reduced motion; the component skips it too). */
+@keyframes confetti-fall {
+  0% { transform: translate(0, -10px) rotate(var(--rot)); opacity: 1; }
+  100% { transform: translate(var(--drift), 180px) rotate(calc(var(--rot) + 540deg)); opacity: 0; }
+}
+.confetti-piece { animation: confetti-fall 1.6s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .confetti-piece { display: none; } }

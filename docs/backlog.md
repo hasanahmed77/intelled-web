@@ -613,16 +613,16 @@ As a student, I want to know when I move up or someone passes me, so that I come
 - Students they passed, within the top 50: "Navid passed you. You're now #k." At most 10 per submission.
 - Only first names, as the leaderboard shows.
 
-**GM-3 · Daily goal** · P1 · S · Sprint 11
+**GM-3 · Daily goal** · P1 · S · Sprint 11 · done (2026-12-21)
 As a student, I want a daily XP goal (Casual, Regular, Serious, Intense), so that I practise a little every day.
 - Progress ring in the navbar and on the profile; a notification and a small celebration when it's met.
 
-**GM-4 · Results celebration** · P1 · S · Sprint 11
+**GM-4 · Results celebration** · P1 · S · Sprint 11 · done (2026-12-21)
 As a student, I want finishing a set to feel rewarding.
 - XP counts up on the results page; full marks get a celebration; the streak and daily goal show their new state.
 - Respects reduced motion.
 
-**GM-5 · Topic crowns** · P1 · S · Sprint 11
+**GM-5 · Topic crowns** · P1 · S · Sprint 11 · done (2026-12-21)
 As a student, I want to see which topics I've mastered at a glance.
 - The catalogue shows a crown per topic for the guided-path level reached (Easy, Medium, Hard, Mastered), and the profile counts them.
 
@@ -665,7 +665,7 @@ A short recap each week (sets, XP, accuracy, topics improved), in the app and op
 | **8** ✅ | Content production automation | AU-1, AU-3, AU-4, AU-5, AU-6, AU-7 (AU-2 already done by `sources:fetch`) | `content:status` lists all 40 topics; `sources:extract` and `content:new` tested; `content:pipeline -- maths-b 1 sets` runs check → build → local publish → e2e spot check; skills written; all previous suites |
 | **9+** ✅ | Content sprints | T-3… (3–5 topics each, using the E16 skills), S-4 before the first, L-2 when enough topics are live | Content checks + review sign-off per topic; e2e spot check per published topic |
 | **10** | Find yourself, feel the race | GM-1, GM-2 | Unit tests for ranking and rank-change diffs; integration test for the rank function; leaderboard e2e (signed in and out); all previous suites |
-| **11** | A reason to come back today | GM-3, GM-4, GM-5 | Daily goal and crown unit tests; results-page e2e with reduced motion; all previous suites |
+| **11** ✅ | A reason to come back today | GM-3, GM-4, GM-5 | Daily goal and crown unit tests; results-page e2e with reduced motion; all previous suites |
 | **12** | Weekly leagues | GM-6 | League assignment, promotion and reset tests (integration); e2e for the league page; all previous suites |
 | **13** | Keep the streak alive | GM-7, GM-8, GM-9 | Streak freeze and quest unit tests; reminder email opt-in/out tests; all previous suites |
 
@@ -869,6 +869,12 @@ Every spec point now has questions on both papers (`content:status`: none uncove
 - Published questions are now immutable (migration `immutable_practice_questions`): a changed question is a new row at the same position and the old row is retired, so past attempts still show the questions they were marked on. This let the release go out without changing anyone's results.
 - Fixed the same day: fraction answers from `solutionSpec` (18 templates, 935 questions) now accept an equal terminating decimal (`decimalOk`), as Pearson's "oe" does. Questions that tell the student to give a fraction (index values, mixed numbers) stay strict.
 
+### Sprint 11 — a reason to come back today (2026-12-21) · done
+- **GM-3 daily goal:** Casual 15, Regular 30 (default), Serious 50, Intense 80 XP (`daily-goal.ts`, `profiles.daily_goal_xp`, set only by the server). The attempt trigger adds each attempt's XP to `daily_xp` (one row per student per UTC day, like the streak). A ring next to the bell in the navbar; a card with the goal picker at the top of the profile; a "Daily goal met" notification from the before/after snapshots.
+- **GM-4 results celebration:** each attempt stores `xp_awarded`; the results page counts it up, shows the streak and the daily goal ring, and shows confetti for full marks. It animates only within two minutes of submitting, never with reduced motion. Attempts from before GM-4 show their XP as unknown.
+- **GM-5 topic crowns:** a crown per topic paper for the guided level (Easy, Medium bronze, Hard silver, Mastered gold) in the catalogue and the profile's Progress tab, and crown counts on the Overview (paid plans, like Guided mode).
+- **Security fix on the way (2026-12-20, `lock_down_student_writes`):** students could write billing, profile and badge rows through the public API (a free paid plan via `user_subscriptions` or `activate_dummy_subscription`, their own XP, any badge); badges and challenge progress had RLS off. Students and visitors now have no direct writes anywhere, badges are private, and the billing helpers are server-only. Covered by `tests/integration/student-writes.test.ts`.
+
 ## Decisions
 
 - 2026-12-07 · Template approval delegated to Claude (owner: "you approve them"). Claude reviews each template against `docs/content-review.md`, fixes problems, approves only templates that pass, and logs reasons in the review log. The owner can still reject at `/admin/review`.
@@ -879,4 +885,3 @@ Every spec point now has questions on both papers (`content:status`: none uncove
 - Weekly leagues (GM-6): replace the all-time leaderboard, or keep both?
 - Streak reminder emails (GM-9) and friends (GM-10) for students who are mostly under 18: allowed, and on what terms (opt-in, parental consent)?
 - The three paid tiers (Essential ৳149, Focus ৳249, Scholar ৳449) now give the same access; their set limits were never enforced. Keep one tier, or make them differ (e.g. by length)? (E14)
-- Payments are off (`ENABLE_MANUAL_BILLING`), so no new student can reach Medium, Hard or Guided mode until they're switched on.

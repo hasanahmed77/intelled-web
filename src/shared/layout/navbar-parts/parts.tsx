@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { MouseEvent } from "react";
 import type { UserNotification } from "@/features/notifications/data";
+import { ProgressRing } from "@/shared/ui/progress-ring";
 
 export const practiceTooltip = "Sign in to practice, legend.";
 
@@ -170,5 +171,24 @@ export function NotificationsPanel({
         </div>
       )}
     </>
+  );
+}
+
+/** GM-3: today's XP against the daily goal, as a ring; links to the goal picker on the profile. */
+export function DailyGoalRing({ xp, goal, onClick }: { xp: number; goal: number; onClick: (event: MouseEvent<HTMLAnchorElement>) => void }) {
+  if (goal <= 0) return null;
+  const met = xp >= goal;
+  const label = met ? `Daily goal met: ${xp} XP today` : `Daily goal: ${xp} of ${goal} XP today`;
+  return (
+    <div className="group relative">
+      <Link href="/profile#daily-goal" prefetch onClick={onClick} aria-label={label} data-testid="daily-goal-ring" className="block rounded-full">
+        <ProgressRing ratio={xp / goal} size={36} stroke={3}>
+          <span className={`text-[10px] font-bold ${met ? "text-accent" : "text-zinc-300"}`}>{met ? "✓" : xp}</span>
+        </ProgressRing>
+      </Link>
+      <div className="pointer-events-none absolute right-0 top-full z-20 mt-2 w-48 rounded-xl border border-ink-700 bg-ink-950/95 px-3 py-2 text-center text-xs text-zinc-300 opacity-0 shadow-glow transition duration-200 group-hover:opacity-100">
+        {met ? `Goal met: ${xp} XP today. Nice.` : `${xp} / ${goal} XP today`}
+      </div>
+    </div>
   );
 }

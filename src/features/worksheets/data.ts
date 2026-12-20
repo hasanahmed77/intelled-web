@@ -257,7 +257,7 @@ export async function fetchAttempt(userId: string, attemptId: string): Promise<A
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from("practice_attempts")
-    .select("id, worksheet_id, responses, result, awarded, available, submitted_at")
+    .select("id, worksheet_id, responses, result, awarded, available, submitted_at, xp_awarded")
     .eq("id", attemptId)
     .eq("user_id", userId)
     .maybeSingle();
@@ -270,7 +270,8 @@ export async function fetchAttempt(userId: string, attemptId: string): Promise<A
     result: data.result as AttemptResult,
     awarded: data.awarded,
     available: data.available,
-    submittedAt: data.submitted_at
+    submittedAt: data.submitted_at,
+    xpAwarded: (data.xp_awarded as number | null) ?? null
   };
 }
 

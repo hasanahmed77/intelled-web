@@ -5,7 +5,8 @@ import { fetchProfile, fetchUserLearningStats } from "@/features/profile/data";
 import { fetchWorksheets } from "@/features/practice/data";
 import { fetchCatalogue, fetchTopicStandings } from "@/features/worksheets/data";
 import { topicPath } from "@/features/worksheets/paths";
-import { fetchUserBadges, fetchCurrentChallengeProgress } from "@/features/gamification/data";
+import { fetchUserBadges, fetchCurrentChallengeProgress, fetchDailyProgress } from "@/features/gamification/data";
+import { crownCounts } from "@/features/gamification/crowns";
 import { getLevelInfo, getCurrentWeekChallenge, BADGE_DEFINITIONS } from "@/features/gamification/types";
 import { ProfileDashboard } from "@/features/profile/components/profile-dashboard";
 import type { BadgeItem, TopicProgressItem, WorksheetItem } from "@/features/profile/components/profile-dashboard";
@@ -44,7 +45,7 @@ export default async function ProfilePage({
   const user = await requireUser("/profile");
   const fallbackName = (user.email ?? "user").split("@")[0];
 
-  const [{ data: worksheetData, total: totalWorksheets }, billing, plans, profile, learningStats, catalogue, standings, userBadges, challengeProgress] =
+  const [{ data: worksheetData, total: totalWorksheets }, billing, plans, profile, learningStats, catalogue, standings, userBadges, challengeProgress, daily] =
     await Promise.all([
       fetchWorksheets(user.id, PAGE_SIZE, 0),
       getCurrentSubscription(user.id),
@@ -55,6 +56,7 @@ export default async function ProfilePage({
       fetchTopicStandings(user.id),
       fetchUserBadges(user.id),
       fetchCurrentChallengeProgress(user.id),
+      fetchDailyProgress(user.id),
     ]);
 
   // the same rule as canPractisePaidSets, from the subscription already read above
@@ -129,6 +131,9 @@ export default async function ProfilePage({
       topicsStarted={topics.length}
       currentStreak={profile?.current_streak ?? 0}
       longestStreak={profile?.longest_streak ?? 0}
+      dailyXp={daily.xp}
+      dailyGoal={daily.goal}
+      crowns={crownCounts(standings)}
       totalXp={totalXp}
       levelNumber={lvl.level}
       levelName={lvl.name}
