@@ -327,5 +327,75 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build and tests pass; read samples (seeds 5, 7, 8) for each difficulty; written points tested against right and wrong answers. Paper 2 only (spec 1.25P–1.29P). MM7. Easy mean of three light-gate times plus a reason for the spread; medium mean then speed and momentum (rounded-mean alternative accepted); hard explain an improvement: light gates, repeats and a mean, or tilting the runway to balance friction.",
     "reviewer": "claude",
     "at": "2026-12-15T13:32:09.809Z"
+  },
+  {
+    "templateId": "ph1-density-and-pressure-measuring-density",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seed 3); written points tested against right and wrong answers. DP1. Easy apparatus choice and volume by displacement (feedback for the final reading); medium anomalous run (choice), mean without it, displacement method (any 3); hard 5-mark method for an irregular object ('scales' accepted, 'a scale' not). Fixed in review: mean working no longer crashes (map(fmt) passed the index); 'put it' accepted for lowering the object.",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:30:33.670Z"
+  },
+  {
+    "templateId": "ph1-density-and-pressure-density-calculations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seed 3); written points tested against right and wrong answers. DP2. Easy formula recall plus ρ = m/V in g/cm³; medium mass of a block from dimensions (volume working box); hard displacement readings, density with a unit box (g/cm³ or kg/m³, converted), then whether a second object could be the same material.",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:30:34.670Z"
+  },
+  {
+    "templateId": "ph1-density-and-pressure-pressure-force-area",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seed 3); written points tested against right and wrong answers. DP3. Easy formula recall plus p = F/A; medium pressure from mass (weight box, g = 9.8/9.81 allowed) and the unit; hard the same with the area left in cm² (feedback for not converting) plus why a larger area reduces sinking (4 settings). Fixed in review: integer mass and area ranges.",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:30:35.670Z"
+  },
+  {
+    "templateId": "ph1-density-and-pressure-fluid-pressure",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seed 3); written points tested against right and wrong answers. DP4. Easy formula recall plus p = hρg; medium total pressure in kPa (adds 100 kPa; feedback for leaving it out); hard depth from a sensor reading (subtract atmospheric, kPa → Pa) plus an assumption. Fixed in review: no diver in an oil tank.",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:30:36.670Z"
+  },
+  {
+    "templateId": "ph1-density-and-pressure-pressure-all-directions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seed 3); written points tested against right and wrong answers. DP5 without the pressure-arrow diagrams (C-6). Medium why a rising bubble grows (any 2 of 3); hard why a bottle sealed high up is crushed lower down (6 settings).",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:30:37.670Z"
+  },
+  {
+    "templateId": "ph2-density-and-pressure-measuring-density",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seed 3); written points tested against right and wrong answers. DP1. Easy apparatus choice and volume by displacement (feedback for the final reading); medium anomalous run (choice), mean without it, displacement method (any 3); hard 5-mark method for an irregular object ('scales' accepted, 'a scale' not). Fixed in review: mean working no longer crashes (map(fmt) passed the index); 'put it' accepted for lowering the object. Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:30:38.670Z"
+  },
+  {
+    "templateId": "ph2-density-and-pressure-density-calculations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seed 3); written points tested against right and wrong answers. DP2. Easy formula recall plus ρ = m/V in g/cm³; medium mass of a block from dimensions (volume working box); hard displacement readings, density with a unit box (g/cm³ or kg/m³, converted), then whether a second object could be the same material. Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:30:39.670Z"
+  },
+  {
+    "templateId": "ph2-density-and-pressure-pressure-force-area",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seed 3); written points tested against right and wrong answers. DP3. Easy formula recall plus p = F/A; medium pressure from mass (weight box, g = 9.8/9.81 allowed) and the unit; hard the same with the area left in cm² (feedback for not converting) plus why a larger area reduces sinking (4 settings). Fixed in review: integer mass and area ranges. Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:30:40.670Z"
+  },
+  {
+    "templateId": "ph2-density-and-pressure-fluid-pressure",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seed 3); written points tested against right and wrong answers. DP4. Easy formula recall plus p = hρg; medium total pressure in kPa (adds 100 kPa; feedback for leaving it out); hard depth from a sensor reading (subtract atmospheric, kPa → Pa) plus an assumption. Fixed in review: no diver in an oil tank. Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:30:41.670Z"
+  },
+  {
+    "templateId": "ph2-density-and-pressure-pressure-all-directions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seed 3); written points tested against right and wrong answers. DP5 without the pressure-arrow diagrams (C-6). Medium why a rising bubble grows (any 2 of 3); hard why a bottle sealed high up is crushed lower down (6 settings). Paper 2 uses the same patterns.",
+    "reviewer": "claude",
+    "at": "2026-12-20T19:30:42.670Z"
   }
 ]

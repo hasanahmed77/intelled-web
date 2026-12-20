@@ -384,6 +384,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - fission-and-fusion ✅. Nothing skipped (nuclide equations use inline LaTeX).
     - gases ✅. Skipped: absolute zero from a KE–temperature graph (GA2: C-6).
     - momentum ✅ (Paper 2). Nothing skipped: directions are given in words.
+    - density-and-pressure ✅. Skipped: choosing the pressure-arrow diagram for a bubble (DP5: C-6).
   - **Engine bug, fixed ✅ 2026-12-15 (4869c11):** `number` answers below about 1e-9 matched any tiny answer. Exact, sf and range checks now compare relative to the size of the number, and the nudge before rounding is relative too. Gases GA5 (particle kinetic energy, about 10⁻²¹ J) went live after the fix.
   - Patterns skipped until M-18, M-19 or C-6 are listed under each topic's "Templates" heading in its catalogue; they are asked once those stories are built, never with a weaker answer type.
   - Engine gaps (from `content:gaps -- physics` and the catalogues). Every topic can start with `written`, `number` and `text`. The stories below are what is needed to ask Pearson's questions in Pearson's way.

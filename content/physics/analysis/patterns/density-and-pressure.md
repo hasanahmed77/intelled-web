@@ -81,3 +81,9 @@ Not found: Jan 2023 P1, P2, P2R; May 2023 P2, P2R; Nov 2023 P2; May 2024 P2, P2R
 | 5A Units (5.1, 5.2P) | DP2, DP3 |
 | 5B Density (5.3, 5.4) | DP1, DP2 |
 | 5C Pressure and pressure difference in fluids (5.5–5.7) | DP3, DP4, DP5 |
+
+## Templates (2026-12-21)
+
+Both papers: `content/physics/templates/p1/density-and-pressure/` and `p2/` (shared logic in `content/physics/lib/density-and-pressure.ts`). DP1–DP5 are covered; measuring-cylinder readings are given as numbers and the anomalous result is picked by run number.
+
+**Skipped until C-6:** DP5, choosing the diagram that shows the pressure arrows on a bubble.
