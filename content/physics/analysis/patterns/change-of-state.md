@@ -82,9 +82,8 @@ Not found: every Paper 1 and 1R (this is P content, Paper 2 only); May 2025 P2, 
 
 ## Templates (2026-12-21)
 
-Paper 2: `content/physics/templates/p2/change-of-state/` (shared logic in `content/physics/lib/change-of-state.ts`). CS1–CS6 are covered. CS2's heating curve is described in words (temperatures and stages), so students still name the stages and the processes.
+Paper 2: `content/physics/templates/p2/change-of-state/` (shared logic in `content/physics/lib/change-of-state.ts`). CS1–CS6 are covered. CS3 hard asks for the unit of specific heat capacity (added once the unit fix, 4d4c516, went in). CS2's heating curve is described in words (temperatures and stages), so students still name the stages and the processes.
 
 **Skipped:**
 - Drawing particles in a liquid or gas (CS1) and sketching a heating curve with values (CS2) need M-9.
 - Reading a plotted heating curve (CS2) needs C-6.
-- "Give the unit" of specific heat capacity: the unit matcher accepts "J/kg" for "J/kg °C" (see the backlog), so the unit is stated in the box label instead.

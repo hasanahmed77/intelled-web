@@ -2,10 +2,8 @@
 // content/physics/analysis/patterns/change-of-state.md). Paper 2 only (spec 5D).
 // Not asked: drawing particles or sketching heating curves (M-9) and reading a
 // plotted heating curve (C-6). CS2 describes the curve's stages in words instead.
-// No "give the unit" box for specific heat capacity: the unit matcher accepts
-// "J/kg" for "J/kg °C" (see backlog), so the unit is stated in the box label.
 import type { QuestionContent, QuestionPart } from "@/features/content/template";
-import { choice, fmt, plain, qty, sig, written, type Pattern, type Point } from "./common";
+import { choice, fmt, plain, qty, sig, unitBox, written, type Pattern, type Point } from "./common";
 
 const SHC_UNITS = ["J/kg °C", "J/kg K"];
 const DQ = "\\(\\Delta Q = m \\times c \\times \\Delta T\\)";
@@ -328,13 +326,18 @@ export const cs3: Pattern<CS3> = {
         {
           id: "a",
           label: "(a)",
-          stem: "Calculate the specific heat capacity of the material. Give your answer to 3 significant figures.",
+          stem: "Calculate the specific heat capacity of the material to 3 significant figures. Give the unit.",
           boxes: [
             { id: "e", label: "Energy from the heater (J):", answer: qty(E, ["J"]), commonErrors: [{ match: qty(p.V * p.I * p.mins, ["J"], { pot: false }), feedback: "Convert the time to seconds: multiply the minutes by 60." }] },
-            { id: "c", label: "Specific heat capacity (J/kg °C):", answer: qty(c, SHC_UNITS, { sf: 3 }) }
+            { id: "c", label: "Specific heat capacity:", answer: { ...qty(c, SHC_UNITS, { sf: 3 }), unit: { accept: SHC_UNITS, box: "u" } } },
+            { id: "u", label: "Unit:", answer: unitBox(SHC_UNITS) }
           ],
-          rule: { kind: "final", final: "c", marks: 4, method: [{ box: "e", marks: 2 }] },
-          markScheme: [`M1 for \\(t = ${p.mins} \\times 60 = ${p.mins * 60}\\) s`, `M1 for \\(E = ${p.I} \\times ${p.V} \\times ${p.mins * 60} = ${fmt(E)}\\) J`, `M1 for \\(c = \\frac{${fmt(E)}}{${fmt(m)} \\times ${fmt(rise)}}\\)`, `A1 for ${fmt(sig(c, 3))} J/kg °C`],
+          rule: { kind: "each", marks: { e: 2, c: 2, u: 1 } },
+          markScheme: [
+            `M1 M1 for \\(E = ${p.I} \\times ${p.V} \\times ${p.mins * 60} = ${fmt(E)}\\) J (time in seconds), the energy box`,
+            `M1 A1 for \\(c = \\frac{${fmt(E)}}{${fmt(m)} \\times ${fmt(rise)}} = ${fmt(sig(c, 3))}\\), the specific heat capacity box`,
+            "B1 for J/kg °C (or J/kg K, or J/g °C with a matching number)"
+          ],
           explanation: `\\(E = IVt = ${p.I} \\times ${p.V} \\times ${p.mins * 60} = ${fmt(E)}\\) J. \\(c = \\frac{\\Delta Q}{m \\Delta T} = \\frac{${fmt(E)}}{${fmt(m)} \\times ${fmt(rise)}} = ${fmt(sig(c, 3))}\\) J/kg °C.`
         },
         {

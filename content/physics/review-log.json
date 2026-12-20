@@ -467,5 +467,12 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes; read samples for every difficulty (seeds 2, 3); written points tested against right and wrong answers. Paper 2 only (spec 6F). TR4 with labelled gaps (M-15) in place of drawing transformers on a transmission diagram: step-up, high, step-down, safe (two wordings, eight settings), then why high voltage reduces losses (any 3 / all 4; 'higher current' rejected).",
     "reviewer": "claude",
     "at": "2026-12-20T20:19:28.418Z"
+  },
+  {
+    "templateId": "ph2-change-of-state-specific-heat-calculations",
+    "decision": "approved",
+    "note": "Re-reviewed after the unit fix (4d4c516): content:check 0/0, stress 300 seeds; 'J/kg' is now marked wrong. CS3. Easy energy with a ΔT working box; medium mass or temperature rise (kJ only when tidy); hard E = IVt then c with a 'give the unit' box (J/kg °C or J/kg K; J/g °C with a matching number), plus why the measured c is too large. The unit box was added back once the matcher stopped accepting J/kg.",
+    "reviewer": "claude",
+    "at": "2026-12-20T20:33:00.337Z"
   }
 ]
