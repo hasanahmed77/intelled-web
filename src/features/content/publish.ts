@@ -91,7 +91,7 @@ export function answerKey(content: QuestionContent) {
 const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 16);
 
 export type PublishPlan = {
-  subject: { id: string; name: string; qualification: string; code: string };
+  subject: { id: string; name: string; qualification: string; code: string; sort_order?: number };
   papers: Array<{ subject_id: string; paper: number; name: string; questions_per_worksheet: number }>;
   topics: Array<{
     subject_id: string;
@@ -142,7 +142,13 @@ export function planPublish(topics: SubjectTopics, templates: Template<unknown>[
   }
 
   return {
-    subject: { id: topics.subject, name: topics.name, qualification: topics.qualification, code: topics.code },
+    subject: {
+      id: topics.subject,
+      name: topics.name,
+      qualification: topics.qualification,
+      code: topics.code,
+      ...(topics.sortOrder === undefined ? {} : { sort_order: topics.sortOrder })
+    },
     papers: topics.papers.map((p) => ({
       subject_id: topics.subject,
       paper: p.id,

@@ -66,6 +66,7 @@ describe("planPublish", () => {
     expect(plan.subject).toEqual({ id: "maths-b", name: "Mathematics B", qualification: "O Level", code: "4MB1" });
     expect(plan.papers).toHaveLength(2);
     expect(plan.topics).toHaveLength(40);
+    expect(planPublish({ ...topics, sortOrder: 100 }, [approved]).subject.sort_order).toBe(100);
     expect(plan.worksheets).toHaveLength(30);
     expect(plan.questions).toHaveLength(300);
     expect(plan.answerKeys).toHaveLength(300);

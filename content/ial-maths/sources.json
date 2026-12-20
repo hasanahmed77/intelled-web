@@ -1,0 +1,391 @@
+{
+  "subject": "ial-maths",
+  "qualification": "Pearson Edexcel International Advanced Level Mathematics",
+  "code": "YMA01",
+  "note": "Source list only. The files are Pearson's copyrighted material: downloaded into the git-ignored sources/ folder for internal reference, never committed or served. Collected 2026-12-21 from the Paperlords archive: the four latest sittings for units P1-P4 (WMA11-14), S1 (WST01) and M1 (WME01): May/June 2025, Oct 2025, Jan 2026, June 2026 (no Oct 2026 Maths yet). The archive has no recent examiner reports; the May/June 2020 ones (same 2018 specification) are the latest it has.",
+  "files": [
+    {
+      "path": "pearson/specification.pdf",
+      "kind": "specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf"
+    },
+    {
+      "path": "2026-06/p1_qp.pdf",
+      "series": "2026-06",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/June%202026/IAL_MATHS_2026_JUNE_P1_QP_1786858025275.pdf"
+    },
+    {
+      "path": "2026-06/p1_ms.pdf",
+      "series": "2026-06",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/June%202026/IAL_MATHS_2026_JUNE_P1_MS_1786858024638.pdf"
+    },
+    {
+      "path": "2026-06/p2_qp.pdf",
+      "series": "2026-06",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/June%202026/IAL_MATHS_2026_JUNE_P2_QP_1786858027821.pdf"
+    },
+    {
+      "path": "2026-06/p2_ms.pdf",
+      "series": "2026-06",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/June%202026/IAL_MATHS_2026_JUNE_P2_MS_1786858027179.pdf"
+    },
+    {
+      "path": "2026-06/p3_qp.pdf",
+      "series": "2026-06",
+      "paper": "P3",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/June%202026/IAL_MATHS_2026_JUNE_P3_QP_1786858030713.pdf"
+    },
+    {
+      "path": "2026-06/p3_ms.pdf",
+      "series": "2026-06",
+      "paper": "P3",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/June%202026/IAL_MATHS_2026_JUNE_P3_MS_1786858030072.pdf"
+    },
+    {
+      "path": "2026-06/p4_qp.pdf",
+      "series": "2026-06",
+      "paper": "P4",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/June%202026/IAL_MATHS_2026_JUNE_P4_QP_1786858033298.pdf"
+    },
+    {
+      "path": "2026-06/p4_ms.pdf",
+      "series": "2026-06",
+      "paper": "P4",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/June%202026/IAL_MATHS_2026_JUNE_P4_MS_1786858032670.pdf"
+    },
+    {
+      "path": "2026-06/s1_qp.pdf",
+      "series": "2026-06",
+      "paper": "S1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/June%202026/IAL_MATHS_2026_JUNE_S1_QP_1786858035380.pdf"
+    },
+    {
+      "path": "2026-06/s1_ms.pdf",
+      "series": "2026-06",
+      "paper": "S1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/June%202026/IAL_MATHS_2026_JUNE_S1_MS_1786858582573.pdf"
+    },
+    {
+      "path": "2026-06/m1_qp.pdf",
+      "series": "2026-06",
+      "paper": "M1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/June%202026/IAL_MATHS_2026_JUNE_M1_QP_1786858018636.pdf"
+    },
+    {
+      "path": "2026-06/m1_ms.pdf",
+      "series": "2026-06",
+      "paper": "M1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/June%202026/IAL_MATHS_2026_JUNE_M1_MS_1786858017995.pdf"
+    },
+    {
+      "path": "2026-01/p1_qp.pdf",
+      "series": "2026-01",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Jan%202026/IAL_MATHS_2026_Jan_P1_QP.pdf"
+    },
+    {
+      "path": "2026-01/p1_ms.pdf",
+      "series": "2026-01",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Jan%202026/IAL_MATHS_2026_Jan_P1_MS.pdf"
+    },
+    {
+      "path": "2026-01/p2_qp.pdf",
+      "series": "2026-01",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Jan%202026/IAL_MATHS_2026_Jan_P2_QP.pdf"
+    },
+    {
+      "path": "2026-01/p2_ms.pdf",
+      "series": "2026-01",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Jan%202026/IAL_MATHS_2026_Jan_P2_MS.pdf"
+    },
+    {
+      "path": "2026-01/p3_qp.pdf",
+      "series": "2026-01",
+      "paper": "P3",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Jan%202026/IAL_MATHS_2026_Jan_P3_QP.pdf"
+    },
+    {
+      "path": "2026-01/p3_ms.pdf",
+      "series": "2026-01",
+      "paper": "P3",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Jan%202026/IAL_MATHS_2026_Jan_P3_MS.pdf"
+    },
+    {
+      "path": "2026-01/p4_qp.pdf",
+      "series": "2026-01",
+      "paper": "P4",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Jan%202026/IAL_MATHS_2026_Jan_P4_QP.pdf"
+    },
+    {
+      "path": "2026-01/p4_ms.pdf",
+      "series": "2026-01",
+      "paper": "P4",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Jan%202026/IAL_MATHS_2026_Jan_P4_MS.pdf"
+    },
+    {
+      "path": "2026-01/s1_qp.pdf",
+      "series": "2026-01",
+      "paper": "S1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Jan%202026/IAL_MATHS_2026_Jan_S1_QP.pdf"
+    },
+    {
+      "path": "2026-01/s1_ms.pdf",
+      "series": "2026-01",
+      "paper": "S1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Jan%202026/IAL_MATHS_2026_Jan_S1_MS.pdf"
+    },
+    {
+      "path": "2026-01/m1_qp.pdf",
+      "series": "2026-01",
+      "paper": "M1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Jan%202026/IAL_MATHS_2026_Jan_M1_QP.pdf"
+    },
+    {
+      "path": "2026-01/m1_ms.pdf",
+      "series": "2026-01",
+      "paper": "M1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Jan%202026/IAL_MATHS_2026_Jan_M1_MS.pdf"
+    },
+    {
+      "path": "2025-10/p1_qp.pdf",
+      "series": "2025-10",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Oct%202025/IAL_MATHS_2025_Oct_P1_QP.pdf"
+    },
+    {
+      "path": "2025-10/p1_ms.pdf",
+      "series": "2025-10",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Oct%202025/IAL_MATHS_2025_Oct_P1_MS.pdf"
+    },
+    {
+      "path": "2025-10/p2_qp.pdf",
+      "series": "2025-10",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Oct%202025/IAL_MATHS_2025_Oct_P2_QP.pdf"
+    },
+    {
+      "path": "2025-10/p2_ms.pdf",
+      "series": "2025-10",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Oct%202025/IAL_MATHS_2025_Oct_P2_MS.pdf"
+    },
+    {
+      "path": "2025-10/p3_qp.pdf",
+      "series": "2025-10",
+      "paper": "P3",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Oct%202025/IAL_MATHS_2025_Oct_P3_QP.pdf"
+    },
+    {
+      "path": "2025-10/p3_ms.pdf",
+      "series": "2025-10",
+      "paper": "P3",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Oct%202025/IAL_MATHS_2025_Oct_P3_MS.pdf"
+    },
+    {
+      "path": "2025-10/p4_qp.pdf",
+      "series": "2025-10",
+      "paper": "P4",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Oct%202025/IAL_MATHS_2025_Oct_P4_QP.pdf"
+    },
+    {
+      "path": "2025-10/p4_ms.pdf",
+      "series": "2025-10",
+      "paper": "P4",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Oct%202025/IAL_MATHS_2025_Oct_P4_MS.pdf"
+    },
+    {
+      "path": "2025-10/s1_qp.pdf",
+      "series": "2025-10",
+      "paper": "S1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Oct%202025/IAL_MATHS_2025_Oct_S1_QP.pdf"
+    },
+    {
+      "path": "2025-10/s1_ms.pdf",
+      "series": "2025-10",
+      "paper": "S1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Oct%202025/IAL_MATHS_2025_Oct_S1_MS.pdf"
+    },
+    {
+      "path": "2025-10/m1_qp.pdf",
+      "series": "2025-10",
+      "paper": "M1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Oct%202025/IAL_MATHS_2025_Oct_M1_QP.pdf"
+    },
+    {
+      "path": "2025-10/m1_ms.pdf",
+      "series": "2025-10",
+      "paper": "M1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/Oct%202025/IAL_MATHS_2025_Oct_M1_MS.pdf"
+    },
+    {
+      "path": "2025-06/p1_qp.pdf",
+      "series": "2025-06",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/MayJune%202025/IAL_MATHS_2025_MayJune_P1_QP.pdf"
+    },
+    {
+      "path": "2025-06/p1_ms.pdf",
+      "series": "2025-06",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/MayJune%202025/IAL_MATHS_2025_MayJune_P1_MS.pdf"
+    },
+    {
+      "path": "2025-06/p2_qp.pdf",
+      "series": "2025-06",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/MayJune%202025/IAL_MATHS_2025_MayJune_P2_QP.pdf"
+    },
+    {
+      "path": "2025-06/p2_ms.pdf",
+      "series": "2025-06",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/MayJune%202025/IAL_MATHS_2025_MayJune_P2_MS.pdf"
+    },
+    {
+      "path": "2025-06/p3_qp.pdf",
+      "series": "2025-06",
+      "paper": "P3",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/MayJune%202025/IAL_MATHS_2025_MayJune_P3_QP.pdf"
+    },
+    {
+      "path": "2025-06/p3_ms.pdf",
+      "series": "2025-06",
+      "paper": "P3",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/MayJune%202025/IAL_MATHS_2025_MayJune_P3_MS.pdf"
+    },
+    {
+      "path": "2025-06/p4_qp.pdf",
+      "series": "2025-06",
+      "paper": "P4",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/MayJune%202025/IAL_MATHS_2025_MayJune_P4_QP.pdf"
+    },
+    {
+      "path": "2025-06/p4_ms.pdf",
+      "series": "2025-06",
+      "paper": "P4",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/MayJune%202025/IAL_MATHS_2025_MayJune_P4_MS.pdf"
+    },
+    {
+      "path": "2025-06/s1_qp.pdf",
+      "series": "2025-06",
+      "paper": "S1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/MayJune%202025/IAL_MATHS_2025_MayJune_S1_QP.pdf"
+    },
+    {
+      "path": "2025-06/s1_ms.pdf",
+      "series": "2025-06",
+      "paper": "S1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/MayJune%202025/IAL_MATHS_2025_MayJune_S1_MS.pdf"
+    },
+    {
+      "path": "2025-06/m1_qp.pdf",
+      "series": "2025-06",
+      "paper": "M1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/MayJune%202025/IAL_MATHS_2025_MayJune_M1_QP.pdf"
+    },
+    {
+      "path": "2025-06/m1_ms.pdf",
+      "series": "2025-06",
+      "paper": "M1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/MayJune%202025/IAL_MATHS_2025_MayJune_M1_MS.pdf"
+    },
+    {
+      "path": "2020-06/p1_er.pdf",
+      "series": "2020-06",
+      "paper": "P1",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/May%202020/IAL_Maths_2020_May_P1_ER_1784112926149.pdf"
+    },
+    {
+      "path": "2020-06/p2_er.pdf",
+      "series": "2020-06",
+      "paper": "P2",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/May%202020/IAL_Maths_2020_May_P2_ER_1784112928323.pdf"
+    },
+    {
+      "path": "2020-06/p3_er.pdf",
+      "series": "2020-06",
+      "paper": "P3",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/May%202020/IAL_Maths_2020_May_P3_ER_1784112930335.pdf"
+    },
+    {
+      "path": "2020-06/p4_er.pdf",
+      "series": "2020-06",
+      "paper": "P4",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/May%202020/IAL_Maths_2020_May_P4_ER_1784112932438.pdf"
+    },
+    {
+      "path": "2020-06/s1_er.pdf",
+      "series": "2020-06",
+      "paper": "S1",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/May%202020/IAL_Maths_2020_May_S1_ER_1784112934581.pdf"
+    },
+    {
+      "path": "2020-06/m1_er.pdf",
+      "series": "2020-06",
+      "paper": "M1",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IAL/Maths/May%202020/IAL_Maths_2020_May_M1_ER_1784112922520.pdf"
+    }
+  ]
+}

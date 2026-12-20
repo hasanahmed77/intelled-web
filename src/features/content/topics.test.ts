@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import furtherPure from "../../../content/further-pure/topics.json";
+import ialMaths from "../../../content/ial-maths/topics.json";
 import mathsB from "../../../content/maths-b/topics.json";
 import { subjectTopicsSchema, topicsForPaper, type SubjectTopics } from "@/features/content/topics";
 
@@ -95,5 +96,26 @@ describe("topic rules", () => {
     const parsed = subjectTopicsSchema.parse(data);
     expect(topicsForPaper(parsed, 1).map((t) => t.id)).not.toContain("number-and-factors");
     expect(topicsForPaper(parsed, 2).map((t) => t.id)).toContain("number-and-factors");
+  });
+});
+
+describe("ial-maths topics.json (one unit per paper)", () => {
+  const data = subjectTopicsSchema.parse(ialMaths);
+
+  it("is valid, with every topic on exactly one unit, the unit of its section", () => {
+    expect(errorsFor(ialMaths)).toEqual([]);
+    expect(data.topics.every((t) => t.papers.length === 1 && t.papers[0] === t.section)).toBe(true);
+  });
+
+  it("names the six units P1-P4, S1 and M1", () => {
+    expect(data.papers.map((p) => p.short)).toEqual(["P1", "P2", "P3", "P4", "S1", "M1"]);
+    expect(data.papers.map((p) => p.code)).toEqual(["WMA11", "WMA12", "WMA13", "WMA14", "WST01", "WME01"]);
+    for (const paper of data.papers) expect(topicsForPaper(data, paper.id).length).toBeGreaterThan(0);
+  });
+
+  it("rejects a badly formed short label", () => {
+    const bad = JSON.parse(JSON.stringify(ialMaths));
+    bad.papers[0].short = "Pure 1";
+    expect(errorsFor(bad).length).toBeGreaterThan(0);
   });
 });

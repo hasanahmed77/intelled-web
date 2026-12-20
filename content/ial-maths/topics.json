@@ -1,0 +1,1056 @@
+{
+  "subject": "ial-maths",
+  "name": "Mathematics",
+  "qualification": "International A Level",
+  "code": "YMA01",
+  "specification": "Pearson Edexcel International Advanced Level in Mathematics (YMA01), Issue 3, first teaching September 2018. Each unit is one paper here: P1–P4 (WMA11–14), S1 (WST01) and M1 (WME01); each unit is one section, and spec points group the unit's numbered statements (1.1, 1.2, …).",
+  "sortOrder": 100,
+  "worksheetsPerDifficulty": 10,
+  "papers": [
+    {
+      "id": 1,
+      "short": "P1",
+      "name": "Pure Mathematics 1 (P1)",
+      "code": "WMA11",
+      "durationMinutes": 90,
+      "marks": 75,
+      "questions": "about 9-11",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 2,
+      "short": "P2",
+      "name": "Pure Mathematics 2 (P2)",
+      "code": "WMA12",
+      "durationMinutes": 90,
+      "marks": 75,
+      "questions": "about 9-11",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 3,
+      "short": "P3",
+      "name": "Pure Mathematics 3 (P3)",
+      "code": "WMA13",
+      "durationMinutes": 90,
+      "marks": 75,
+      "questions": "about 9-11",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 4,
+      "short": "P4",
+      "name": "Pure Mathematics 4 (P4)",
+      "code": "WMA14",
+      "durationMinutes": 90,
+      "marks": 75,
+      "questions": "about 9-11",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 5,
+      "short": "S1",
+      "name": "Statistics 1 (S1)",
+      "code": "WST01",
+      "durationMinutes": 90,
+      "marks": 75,
+      "questions": "about 9-11",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 6,
+      "short": "M1",
+      "name": "Mechanics 1 (M1)",
+      "code": "WME01",
+      "durationMinutes": 90,
+      "marks": 75,
+      "questions": "about 9-11",
+      "questionsPerWorksheet": 5
+    }
+  ],
+  "sections": [
+    {
+      "id": 1,
+      "title": "Pure Mathematics 1 (P1)",
+      "points": [
+        {
+          "ref": "1A",
+          "title": "Laws of indices for rational exponents (1.1)"
+        },
+        {
+          "ref": "1B",
+          "title": "Surds and rationalising denominators (1.2)"
+        },
+        {
+          "ref": "1C",
+          "title": "Quadratic functions, the discriminant, completing the square and solving quadratics (1.3–1.5)"
+        },
+        {
+          "ref": "1D",
+          "title": "Simultaneous equations by substitution (1.6)"
+        },
+        {
+          "ref": "1E",
+          "title": "Linear and quadratic inequalities: solving and representing graphically (1.7–1.9)"
+        },
+        {
+          "ref": "1F",
+          "title": "Algebraic manipulation and factorisation of polynomials (1.10)"
+        },
+        {
+          "ref": "1G",
+          "title": "Graphs of cubics and reciprocals, asymptotes and intersections (1.11)"
+        },
+        {
+          "ref": "1H",
+          "title": "Transformations y = af(x), f(x) + a, f(x + a), f(ax) (1.12)"
+        },
+        {
+          "ref": "1I",
+          "title": "Straight lines, parallel and perpendicular lines (2.1, 2.2)"
+        },
+        {
+          "ref": "1J",
+          "title": "Sine and cosine rules and the area of a triangle (3.1)"
+        },
+        {
+          "ref": "1K",
+          "title": "Radian measure, arc length and sector area (3.2)"
+        },
+        {
+          "ref": "1L",
+          "title": "Graphs of sine, cosine and tangent (3.3)"
+        },
+        {
+          "ref": "1M",
+          "title": "Differentiation of xⁿ, gradients and second derivatives (4.1, 4.2)"
+        },
+        {
+          "ref": "1N",
+          "title": "Tangents and normals (4.3)"
+        },
+        {
+          "ref": "1O",
+          "title": "Indefinite integration of xⁿ and finding a curve from f′(x) (5.1, 5.2)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Pure Mathematics 2 (P2)",
+      "points": [
+        {
+          "ref": "2A",
+          "title": "Proof by exhaustion and disproof by counter-example (1.1–1.3)"
+        },
+        {
+          "ref": "2B",
+          "title": "Algebraic division, the factor and remainder theorems (2.1)"
+        },
+        {
+          "ref": "2C",
+          "title": "Circles and circle properties (3.1)"
+        },
+        {
+          "ref": "2D",
+          "title": "Sequences: nth term, recurrence relations, increasing, decreasing and periodic (4.1, 4.3)"
+        },
+        {
+          "ref": "2E",
+          "title": "Arithmetic sequences and series, Σ notation (4.2)"
+        },
+        {
+          "ref": "2F",
+          "title": "Geometric sequences and series, sum to infinity (4.4)"
+        },
+        {
+          "ref": "2G",
+          "title": "Binomial expansion of (a + bx)ⁿ for positive integer n (4.5)"
+        },
+        {
+          "ref": "2H",
+          "title": "Exponentials, laws of logarithms and solving aˣ = b (5.1–5.3)"
+        },
+        {
+          "ref": "2I",
+          "title": "Trigonometric identities and equations in an interval (6.1, 6.2)"
+        },
+        {
+          "ref": "2J",
+          "title": "Stationary points, maxima and minima, increasing and decreasing functions (7.1)"
+        },
+        {
+          "ref": "2K",
+          "title": "Definite integrals and areas between curves and lines (8.1, 8.2)"
+        },
+        {
+          "ref": "2L",
+          "title": "The trapezium rule (8.3)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Pure Mathematics 3 (P3)",
+      "points": [
+        {
+          "ref": "3A",
+          "title": "Simplifying rational expressions and algebraic division (1.1)"
+        },
+        {
+          "ref": "3B",
+          "title": "Functions: domain, range, composition and inverses (1.2)"
+        },
+        {
+          "ref": "3C",
+          "title": "The modulus function (1.3)"
+        },
+        {
+          "ref": "3D",
+          "title": "Combinations of transformations (1.4)"
+        },
+        {
+          "ref": "3E",
+          "title": "Secant, cosecant, cotangent and inverse trigonometric functions (2.1, 2.2)"
+        },
+        {
+          "ref": "3F",
+          "title": "Addition and double angle formulae, R cos(θ ± α) and R sin(θ ± α) (2.3)"
+        },
+        {
+          "ref": "3G",
+          "title": "eˣ and ln x, their graphs and equations (3.1, 3.2)"
+        },
+        {
+          "ref": "3H",
+          "title": "Logarithmic graphs for y = axⁿ and y = kbˣ (3.3)"
+        },
+        {
+          "ref": "3I",
+          "title": "Differentiating eˣ, ln x and trigonometric functions; product, quotient and chain rules; dy/dx = 1/(dx/dy) (4.1–4.3)"
+        },
+        {
+          "ref": "3J",
+          "title": "Exponential growth and decay (4.4)"
+        },
+        {
+          "ref": "3K",
+          "title": "Integrating standard functions and by recognition (5.1, 5.2)"
+        },
+        {
+          "ref": "3L",
+          "title": "Locating roots and iteration (6.1, 6.2)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Pure Mathematics 4 (P4)",
+      "points": [
+        {
+          "ref": "4A",
+          "title": "Proof by contradiction (1.1)"
+        },
+        {
+          "ref": "4B",
+          "title": "Partial fractions and integrating them (2.1, 6.3)"
+        },
+        {
+          "ref": "4C",
+          "title": "Parametric equations and areas under parametric curves (3.1, 6.5)"
+        },
+        {
+          "ref": "4D",
+          "title": "Binomial series for any rational n (4.1)"
+        },
+        {
+          "ref": "4E",
+          "title": "Implicit and parametric differentiation (5.1)"
+        },
+        {
+          "ref": "4F",
+          "title": "Forming differential equations and connected rates of change (5.2)"
+        },
+        {
+          "ref": "4G",
+          "title": "Volumes of revolution (6.1)"
+        },
+        {
+          "ref": "4H",
+          "title": "Integration by substitution and by parts (6.2)"
+        },
+        {
+          "ref": "4I",
+          "title": "Separable first order differential equations (6.4)"
+        },
+        {
+          "ref": "4J",
+          "title": "Vectors in two and three dimensions: magnitude, position vectors, distance (7.1–7.5)"
+        },
+        {
+          "ref": "4K",
+          "title": "Vector equations of lines and the scalar product (7.6, 7.7)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Statistics 1 (S1)",
+      "points": [
+        {
+          "ref": "5A",
+          "title": "Mathematical models in probability and statistics (1.1)"
+        },
+        {
+          "ref": "5B",
+          "title": "Histograms, stem and leaf diagrams and box plots (2.1)"
+        },
+        {
+          "ref": "5C",
+          "title": "Measures of location and coding (2.2)"
+        },
+        {
+          "ref": "5D",
+          "title": "Measures of dispersion and interpolation (2.3)"
+        },
+        {
+          "ref": "5E",
+          "title": "Skewness and outliers (2.4)"
+        },
+        {
+          "ref": "5F",
+          "title": "Elementary probability, sample spaces and Venn diagrams (3.1, 3.2)"
+        },
+        {
+          "ref": "5G",
+          "title": "Independence, tree diagrams and conditional probability (3.3, 3.4)"
+        },
+        {
+          "ref": "5H",
+          "title": "Scatter diagrams and least squares regression (4.1, 4.2)"
+        },
+        {
+          "ref": "5I",
+          "title": "The product moment correlation coefficient (4.3)"
+        },
+        {
+          "ref": "5J",
+          "title": "Discrete random variables: probability and cumulative distribution functions (5.1, 5.2)"
+        },
+        {
+          "ref": "5K",
+          "title": "Expectation and variance, E(aX + b) and Var(aX + b) (5.3)"
+        },
+        {
+          "ref": "5L",
+          "title": "The discrete uniform distribution (5.4)"
+        },
+        {
+          "ref": "5M",
+          "title": "The Normal distribution (6.1)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Mechanics 1 (M1)",
+      "points": [
+        {
+          "ref": "6A",
+          "title": "Modelling assumptions in mechanics (1.1)"
+        },
+        {
+          "ref": "6B",
+          "title": "Vectors: magnitude, direction, resultants, velocity and acceleration as vectors (2.1, 2.2)"
+        },
+        {
+          "ref": "6C",
+          "title": "Constant acceleration formulae (3.1)"
+        },
+        {
+          "ref": "6D",
+          "title": "Displacement–time, velocity–time and speed–time graphs (3.1)"
+        },
+        {
+          "ref": "6E",
+          "title": "Forces and Newton's laws of motion (4.1)"
+        },
+        {
+          "ref": "6F",
+          "title": "Connected particles, pulleys and inclined planes (4.2)"
+        },
+        {
+          "ref": "6G",
+          "title": "Momentum, impulse and conservation of momentum (4.3)"
+        },
+        {
+          "ref": "6H",
+          "title": "Friction F = μR for a moving particle (4.4)"
+        },
+        {
+          "ref": "6I",
+          "title": "Statics: resolving forces, equilibrium and limiting friction (5.1–5.3)"
+        },
+        {
+          "ref": "6J",
+          "title": "Moments and equilibrium of rods (6.1)"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "indices-and-surds",
+      "label": "Indices and surds",
+      "section": 1,
+      "specRefs": [
+        "1A",
+        "1B"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "quadratics",
+      "label": "Quadratics",
+      "section": 1,
+      "specRefs": [
+        "1C"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "simultaneous-equations",
+      "label": "Simultaneous equations",
+      "section": 1,
+      "specRefs": [
+        "1D"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "inequalities",
+      "label": "Inequalities",
+      "section": 1,
+      "specRefs": [
+        "1E"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "polynomials-and-curve-sketching",
+      "label": "Polynomials and curve sketching",
+      "section": 1,
+      "specRefs": [
+        "1F",
+        "1G"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "transformations-of-graphs",
+      "label": "Transformations of graphs",
+      "section": 1,
+      "specRefs": [
+        "1H"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "straight-lines",
+      "label": "Straight lines",
+      "section": 1,
+      "specRefs": [
+        "1I"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "sine-and-cosine-rules",
+      "label": "Sine and cosine rules",
+      "section": 1,
+      "specRefs": [
+        "1J"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "radians-arcs-and-sectors",
+      "label": "Radians, arcs and sectors",
+      "section": 1,
+      "specRefs": [
+        "1K"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "trigonometric-graphs",
+      "label": "Trigonometric graphs",
+      "section": 1,
+      "specRefs": [
+        "1L"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "differentiation",
+      "label": "Differentiation, tangents and normals",
+      "section": 1,
+      "specRefs": [
+        "1M",
+        "1N"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "integration",
+      "label": "Integration",
+      "section": 1,
+      "specRefs": [
+        "1O"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "proof",
+      "label": "Proof",
+      "section": 2,
+      "specRefs": [
+        "2A"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "factor-and-remainder-theorems",
+      "label": "Factor and remainder theorems",
+      "section": 2,
+      "specRefs": [
+        "2B"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "circles",
+      "label": "Circles",
+      "section": 2,
+      "specRefs": [
+        "2C"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "sequences-and-arithmetic-series",
+      "label": "Sequences and arithmetic series",
+      "section": 2,
+      "specRefs": [
+        "2D",
+        "2E"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "geometric-series",
+      "label": "Geometric sequences and series",
+      "section": 2,
+      "specRefs": [
+        "2F"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "binomial-expansion",
+      "label": "Binomial expansion",
+      "section": 2,
+      "specRefs": [
+        "2G"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "exponentials-and-logarithms",
+      "label": "Exponentials and logarithms",
+      "section": 2,
+      "specRefs": [
+        "2H"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "trigonometric-equations",
+      "label": "Trigonometric identities and equations",
+      "section": 2,
+      "specRefs": [
+        "2I"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "stationary-points",
+      "label": "Stationary points",
+      "section": 2,
+      "specRefs": [
+        "2J"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "definite-integration",
+      "label": "Definite integration and areas",
+      "section": 2,
+      "specRefs": [
+        "2K"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "trapezium-rule",
+      "label": "The trapezium rule",
+      "section": 2,
+      "specRefs": [
+        "2L"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "algebraic-fractions",
+      "label": "Algebraic fractions",
+      "section": 3,
+      "specRefs": [
+        "3A"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "functions",
+      "label": "Functions",
+      "section": 3,
+      "specRefs": [
+        "3B"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "modulus-and-transformations",
+      "label": "Modulus and transformations",
+      "section": 3,
+      "specRefs": [
+        "3C",
+        "3D"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "reciprocal-and-inverse-trigonometry",
+      "label": "Reciprocal and inverse trigonometric functions",
+      "section": 3,
+      "specRefs": [
+        "3E"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "trigonometric-addition-formulae",
+      "label": "Addition formulae and R cos(θ ± α)",
+      "section": 3,
+      "specRefs": [
+        "3F"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "exponentials-and-natural-logarithms",
+      "label": "eˣ and ln x",
+      "section": 3,
+      "specRefs": [
+        "3G"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "logarithmic-graphs",
+      "label": "Logarithmic graphs",
+      "section": 3,
+      "specRefs": [
+        "3H"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "differentiation-rules",
+      "label": "Differentiation: chain, product and quotient rules",
+      "section": 3,
+      "specRefs": [
+        "3I"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "exponential-models",
+      "label": "Exponential growth and decay",
+      "section": 3,
+      "specRefs": [
+        "3J"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "integration-of-standard-functions",
+      "label": "Integrating standard functions",
+      "section": 3,
+      "specRefs": [
+        "3K"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "numerical-methods",
+      "label": "Numerical methods",
+      "section": 3,
+      "specRefs": [
+        "3L"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "proof-by-contradiction",
+      "label": "Proof by contradiction",
+      "section": 4,
+      "specRefs": [
+        "4A"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "partial-fractions",
+      "label": "Partial fractions",
+      "section": 4,
+      "specRefs": [
+        "4B"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "parametric-equations",
+      "label": "Parametric equations",
+      "section": 4,
+      "specRefs": [
+        "4C"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "binomial-series",
+      "label": "Binomial series",
+      "section": 4,
+      "specRefs": [
+        "4D"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "implicit-and-parametric-differentiation",
+      "label": "Implicit and parametric differentiation",
+      "section": 4,
+      "specRefs": [
+        "4E"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "connected-rates-of-change",
+      "label": "Connected rates of change",
+      "section": 4,
+      "specRefs": [
+        "4F"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "volumes-of-revolution",
+      "label": "Volumes of revolution",
+      "section": 4,
+      "specRefs": [
+        "4G"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "integration-by-substitution-and-parts",
+      "label": "Integration by substitution and by parts",
+      "section": 4,
+      "specRefs": [
+        "4H"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "differential-equations",
+      "label": "Differential equations",
+      "section": 4,
+      "specRefs": [
+        "4I"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "vectors",
+      "label": "Vectors",
+      "section": 4,
+      "specRefs": [
+        "4J"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "vector-lines",
+      "label": "Vector lines and the scalar product",
+      "section": 4,
+      "specRefs": [
+        "4K"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "data-representation",
+      "label": "Representing data",
+      "section": 5,
+      "specRefs": [
+        "5A",
+        "5B",
+        "5E"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "location-and-dispersion",
+      "label": "Location, dispersion and coding",
+      "section": 5,
+      "specRefs": [
+        "5C",
+        "5D"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "probability",
+      "label": "Probability",
+      "section": 5,
+      "specRefs": [
+        "5F",
+        "5G"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "correlation-and-regression",
+      "label": "Correlation and regression",
+      "section": 5,
+      "specRefs": [
+        "5H",
+        "5I"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "discrete-random-variables",
+      "label": "Discrete random variables",
+      "section": 5,
+      "specRefs": [
+        "5J",
+        "5K",
+        "5L"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "normal-distribution",
+      "label": "The Normal distribution",
+      "section": 5,
+      "specRefs": [
+        "5M"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "vectors-in-mechanics",
+      "label": "Vectors in mechanics",
+      "section": 6,
+      "specRefs": [
+        "6B"
+      ],
+      "papers": [
+        6
+      ]
+    },
+    {
+      "id": "kinematics",
+      "label": "Constant acceleration and motion graphs",
+      "section": 6,
+      "specRefs": [
+        "6C",
+        "6D"
+      ],
+      "papers": [
+        6
+      ]
+    },
+    {
+      "id": "forces-and-newtons-laws",
+      "label": "Forces, Newton's laws and friction",
+      "section": 6,
+      "specRefs": [
+        "6A",
+        "6E",
+        "6H"
+      ],
+      "papers": [
+        6
+      ]
+    },
+    {
+      "id": "connected-particles",
+      "label": "Connected particles",
+      "section": 6,
+      "specRefs": [
+        "6F"
+      ],
+      "papers": [
+        6
+      ]
+    },
+    {
+      "id": "momentum-and-impulse",
+      "label": "Momentum and impulse",
+      "section": 6,
+      "specRefs": [
+        "6G"
+      ],
+      "papers": [
+        6
+      ]
+    },
+    {
+      "id": "statics",
+      "label": "Statics of a particle",
+      "section": 6,
+      "specRefs": [
+        "6I"
+      ],
+      "papers": [
+        6
+      ]
+    },
+    {
+      "id": "moments",
+      "label": "Moments",
+      "section": 6,
+      "specRefs": [
+        "6J"
+      ],
+      "papers": [
+        6
+      ]
+    }
+  ]
+}

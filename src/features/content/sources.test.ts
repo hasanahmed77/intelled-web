@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import furtherPure from "../../../content/further-pure/sources.json";
+import ialMaths from "../../../content/ial-maths/sources.json";
 import mathsB from "../../../content/maths-b/sources.json";
 import { extractionPlan, sourcesSchema } from "@/features/content/sources";
 
@@ -10,6 +11,10 @@ describe("sources.json", () => {
 
   it("Further Pure's list is valid", () => {
     expect(sourcesSchema.safeParse(furtherPure).error?.issues ?? []).toEqual([]);
+  });
+
+  it("IAL Mathematics' list is valid (units P1-P4, S1, M1)", () => {
+    expect(sourcesSchema.safeParse(ialMaths).error?.issues ?? []).toEqual([]);
   });
 
   it("rejects duplicate paths and badly named files", () => {

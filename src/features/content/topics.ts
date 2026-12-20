@@ -16,6 +16,8 @@ export const subjectTopicsSchema = z
     /** Pearson specification code, e.g. "4MB1". */
     code: z.string().min(1),
     specification: z.string().min(1),
+    /** Order among subjects in the catalogue (lower first; default 0). */
+    sortOrder: z.number().int().optional(),
     /** Worksheets built per topic, paper and difficulty. */
     worksheetsPerDifficulty: z.number().int().positive(),
     papers: z
@@ -23,6 +25,10 @@ export const subjectTopicsSchema = z
         z.object({
           id: z.number().int().positive(),
           name: z.string().min(1),
+          /** Short label for the catalogue, e.g. "P1", "S1", "U3" (default "P<id>"). */
+          short: z.string().regex(/^[A-Z]{1,2}\d{1,2}$/).optional(),
+          /** Pearson's unit code, e.g. "WMA11" (unitised qualifications). */
+          code: z.string().min(1).optional(),
           durationMinutes: z.number().int().positive(),
           marks: z.number().int().positive(),
           questions: z.string().min(1),

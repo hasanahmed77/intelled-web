@@ -17,7 +17,8 @@ export const sourcesSchema = z.object({
         kind: z.enum(["specification", "sample-assessments", "qp", "ms", "er"]),
         url: z.string().url(),
         series: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
-        paper: z.string().regex(/^P\d+R?$/).optional()
+        /** The paper or unit as Pearson names it: P1, P2R (resit), S1, M1, U3 … */
+        paper: z.string().regex(/^[A-Z]{1,2}\d+R?$/).optional()
       })
     )
     .min(1)
