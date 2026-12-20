@@ -2,7 +2,7 @@ import { requireUser } from "@/features/auth/server";
 import { canPractisePaidSets } from "@/features/billing/access";
 import { Catalogue } from "@/features/worksheets/components/catalogue";
 import { fetchCatalogue, fetchTopicStandings } from "@/features/worksheets/data";
-import { sectionTitles } from "@/features/worksheets/sections";
+import { paperLabels, sectionTitles } from "@/features/worksheets/sections";
 import { ViewportSection } from "@/shared/ui/viewport-section";
 
 export const metadata = { title: "Practice · intellED" };
@@ -26,7 +26,7 @@ export default async function PracticePage({ searchParams }: { searchParams: Sea
             : "Pick a subject, then a topic and paper. Easy sets are free in every topic; Medium and Hard sets and Guided mode come with a paid plan."}
         </p>
       </div>
-      <Catalogue subjects={subjects} standings={standings} showLevels={paid} initialSubject={initialSubject} sections={sectionTitles()} />
+      <Catalogue subjects={subjects} standings={standings} showLevels={paid} initialSubject={initialSubject} sections={sectionTitles()} paperLabels={paperLabels()} />
     </ViewportSection>
   );
 }

@@ -1,13 +1,38 @@
 import furtherPure from "../../../content/further-pure/topics.json";
+import ialMaths from "../../../content/ial-maths/topics.json";
 import mathsB from "../../../content/maths-b/topics.json";
 
 /**
- * Syllabus section titles per subject, from each subject's topic list, so the catalogue can group
- * topics the way the specification does. A new subject adds its topics.json here; until then its
- * topics are grouped under "Section n".
+ * Catalogue layout per subject, from each subject's topic list: syllabus section titles (so the
+ * catalogue groups topics the way the specification does) and short paper labels ("P1", or a
+ * unit's "S1", "M1"). A new subject adds its topics.json here; until then its topics are grouped
+ * under "Section n" and its papers are labelled "P<n>".
  */
-const SOURCES: Array<{ subject: string; sections: Array<{ id: number; title: string }> }> = [mathsB, furtherPure];
+type Layout = {
+  subject: string;
+  sections: Array<{ id: number; title: string }>;
+  papers: Array<{ id: number; short?: string }>;
+};
+const SOURCES: Layout[] = [mathsB, furtherPure, ialMaths];
 
 export function sectionTitles(): Record<string, Record<number, string>> {
-  return Object.fromEntries(SOURCES.map((s) => [s.subject, Object.fromEntries(s.sections.map((x) => [x.id, x.title]))]));
+  return Object.fromEntries(
+    SOURCES.map((s) => [
+      s.subject,
+      Object.fromEntries(s.sections.map((x) => [x.id, x.title])),
+    ]),
+  );
 }
+
+/** Short paper labels per subject, only where the topic list gives one. */
+export function paperLabels(): Record<string, Record<number, string>> {
+  return Object.fromEntries(
+    SOURCES.map((s) => [
+      s.subject,
+      Object.fromEntries(
+        s.papers.filter((p) => p.short).map((p) => [p.id, p.short as string]),
+      ),
+    ]),
+  );
+}
+

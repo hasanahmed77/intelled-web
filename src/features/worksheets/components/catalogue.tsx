@@ -11,14 +11,28 @@ import type { CatalogueSubject } from "@/features/worksheets/types";
 type Filter = "all" | "started" | "new";
 
 /** A topic once, with the papers it's practised on. */
-type TopicRow = { id: string; label: string; section: number; papers: Array<{ paper: number; name: string; worksheets: number }> };
+type TopicRow = {
+  id: string;
+  label: string;
+  section: number;
+  papers: Array<{ paper: number; name: string; worksheets: number }>;
+};
 
 function topicRows(subject: CatalogueSubject): TopicRow[] {
   const rows = new Map<string, TopicRow>();
   for (const paper of subject.papers) {
     for (const t of paper.topics) {
-      const row = rows.get(t.id) ?? { id: t.id, label: t.label, section: t.section, papers: [] };
-      row.papers.push({ paper: paper.paper, name: paper.name, worksheets: t.worksheets });
+      const row = rows.get(t.id) ?? {
+        id: t.id,
+        label: t.label,
+        section: t.section,
+        papers: [],
+      };
+      row.papers.push({
+        paper: paper.paper,
+        name: paper.name,
+        worksheets: t.worksheets,
+      });
       rows.set(t.id, row);
     }
   }
@@ -26,7 +40,8 @@ function topicRows(subject: CatalogueSubject): TopicRow[] {
   return [...rows.values()].sort((a, b) => a.section - b.section);
 }
 
-const key = (subjectId: string, paper: number, topicId: string) => `${subjectId}/${paper}/${topicId}`;
+const key = (subjectId: string, paper: number, topicId: string) =>
+  `${subjectId}/${paper}/${topicId}`;
 
 /**
  * Subject tabs, then one list of topics grouped by syllabus section, each with a button per paper
@@ -39,13 +54,16 @@ export function Catalogue({
   standings,
   showLevels,
   initialSubject,
-  sections
+  sections,
+  paperLabels = {},
 }: {
   subjects: CatalogueSubject[];
   standings: Record<string, TopicStanding>;
   showLevels: boolean;
   initialSubject: string;
   sections: Record<string, Record<number, string>>;
+  /** Short paper labels per subject ("P1", or a unit's "S1"); "P<n>" where none is given. */
+  paperLabels?: Record<string, Record<number, string>>;
 }) {
   const [subjectId, setSubjectId] = useState(initialSubject);
   const [query, setQuery] = useState("");
@@ -53,51 +71,110 @@ export function Catalogue({
   const subject = subjects.find((s) => s.id === subjectId) ?? subjects[0];
 
   const rows = useMemo(() => (subject ? topicRows(subject) : []), [subject]);
-  const started = (row: TopicRow) => row.papers.some((p) => standings[key(subject!.id, p.paper, row.id)]?.started);
+  const started = (row: TopicRow) =>
+    row.papers.some(
+      (p) => standings[key(subject!.id, p.paper, row.id)]?.started,
+    );
   const q = query.trim().toLowerCase();
-  const shown = rows.filter((r) => (!q || r.label.toLowerCase().includes(q)) && (filter === "all" || (filter === "started") === started(r)));
-  const groups = [...new Set(shown.map((r) => r.section))].map((section) => ({ section, rows: shown.filter((r) => r.section === section) }));
-  const sectionTitle = (n: number) => sections[subject?.id ?? ""]?.[n] ?? `Section ${n}`;
+  const shown = rows.filter(
+    (r) =>
+      (!q || r.label.toLowerCase().includes(q)) &&
+      (filter === "all" || (filter === "started") === started(r)),
+  );
+  const groups = [...new Set(shown.map((r) => r.section))].map((section) => ({
+    section,
+    rows: shown.filter((r) => r.section === section),
+  }));
+  const sectionTitle = (n: number) =>
+    sections[subject?.id ?? ""]?.[n] ?? `Section ${n}`;
 
   if (!subject) {
-    return <p className="text-muted">No worksheets are published yet. Check back soon.</p>;
+    return (
+      <p className="text-muted">
+        No worksheets are published yet. Check back soon.
+      </p>
+    );
   }
 
-  const startedCount = (s: CatalogueSubject) => topicRows(s).filter((r) => r.papers.some((p) => standings[key(s.id, p.paper, r.id)]?.started)).length;
-  const selectSubject = (id: string) => (event: MouseEvent<HTMLAnchorElement>) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    setSubjectId(id);
-    setQuery("");
-    setFilter("all");
-    window.history.replaceState(window.history.state, "", cataloguePath(id));
-  };
-  const pill = (active: boolean) => `rounded-full px-3 py-1 text-sm transition ${active ? "bg-white/10 text-white" : "text-muted hover:text-white"}`;
-  const allPapers = subject.papers.map((p) => ({ paper: p.paper, name: p.name }));
+  const startedCount = (s: CatalogueSubject) =>
+    topicRows(s).filter((r) =>
+      r.papers.some((p) => standings[key(s.id, p.paper, r.id)]?.started),
+    ).length;
+  const selectSubject =
+    (id: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      event.preventDefault();
+      setSubjectId(id);
+      setQuery("");
+      setFilter("all");
+      window.history.replaceState(window.history.state, "", cataloguePath(id));
+    };
+  const pill = (active: boolean) =>
+    `rounded-full px-3 py-1 text-sm transition ${active ? "bg-white/10 text-white" : "text-muted hover:text-white"}`;
+  const allPapers = subject.papers.map((p) => ({
+    paper: p.paper,
+    name: p.name,
+  }));
+  const label = (paper: number) => paperLabels[subject.id]?.[paper] ?? `P${paper}`;
+  // A subject whose topics are each on one paper (an A Level's units) shows only that paper's button;
+  // one whose topics share papers keeps a placeholder per missing paper so the columns line up.
+  const sharedTopics = rows.some((r) => r.papers.length > 1);
+  const perSet = [
+    ...new Set(subject.papers.map((p) => p.questionsPerWorksheet)),
+  ];
+  // subject tabs grouped by qualification (O Level, International A Level …), in catalogue order
+  const qualifications = [...new Set(subjects.map((s) => s.qualification))];
 
   return (
     <div className="space-y-6">
       {subjects.length > 1 ? (
-        <nav className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" aria-label="Subjects">
-          {subjects.map((s) => {
-            const active = s.id === subject.id;
-            const n = startedCount(s);
-            return (
-              <a
-                key={s.id}
-                href={cataloguePath(s.id)}
-                onClick={selectSubject(s.id)}
-                aria-current={active ? "page" : undefined}
-                data-testid={`subject-tab-${s.id}`}
-                className={`min-w-0 rounded-2xl border px-4 py-2.5 text-left transition ${active ? "border-accent/60 bg-accent/10" : "border-ink-700 hover:border-ink-600"}`}
-              >
-                <span className={`block truncate font-medium ${active ? "text-white" : "text-muted"}`}>{s.name}</span>
-                <span className="block text-xs text-muted">
-                  {s.code} · {n > 0 ? `${n} topic${n === 1 ? "" : "s"} started` : `${topicRows(s).length} topics`}
-                </span>
-              </a>
-            );
-          })}
+        <nav className="space-y-3" aria-label="Subjects">
+          {qualifications.map((qualification) => (
+            <div key={qualification} className="space-y-2">
+              {qualifications.length > 1 ? (
+                <p className="text-xs uppercase tracking-widest text-muted">
+                  {qualification}
+                </p>
+              ) : null}
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+                {subjects
+                  .filter((s) => s.qualification === qualification)
+                  .map((s) => {
+                    const active = s.id === subject.id;
+                    const n = startedCount(s);
+                    return (
+                      <a
+                        key={s.id}
+                        href={cataloguePath(s.id)}
+                        onClick={selectSubject(s.id)}
+                        aria-current={active ? "page" : undefined}
+                        data-testid={`subject-tab-${s.id}`}
+                        className={`min-w-0 rounded-2xl border px-4 py-2.5 text-left transition ${active ? "border-accent/60 bg-accent/10" : "border-ink-700 hover:border-ink-600"}`}
+                      >
+                        <span
+                          className={`block truncate font-medium ${active ? "text-white" : "text-muted"}`}
+                        >
+                          {s.name}
+                        </span>
+                        <span className="block text-xs text-muted">
+                          {s.code} ·{" "}
+                          {n > 0
+                            ? `${n} topic${n === 1 ? "" : "s"} started`
+                            : `${topicRows(s).length} topics`}
+                        </span>
+                      </a>
+                    );
+                  })}
+              </div>
+            </div>
+          ))}
         </nav>
       ) : null}
 
@@ -109,7 +186,16 @@ export function Catalogue({
             </p>
             <h2 className="text-2xl font-semibold">{subject.name}</h2>
           </div>
-          <p className="text-xs text-muted">{subject.papers.map((p) => `P${p.paper}: ${p.questionsPerWorksheet} questions per set`).join(" · ")}</p>
+          <p className="text-xs text-muted">
+            {perSet.length === 1
+              ? `${perSet[0]} questions per set`
+              : subject.papers
+                  .map(
+                    (p) =>
+                      `${label(p.paper)}: ${p.questionsPerWorksheet} questions per set`,
+                  )
+                  .join(" · ")}
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -124,15 +210,25 @@ export function Catalogue({
               data-testid="topic-search"
             />
           </label>
-          <div className="inline-flex rounded-full border border-ink-700 p-1" role="group" aria-label="Show topics">
+          <div
+            className="inline-flex rounded-full border border-ink-700 p-1"
+            role="group"
+            aria-label="Show topics"
+          >
             {(
               [
                 ["all", "All"],
                 ["started", "Started"],
-                ["new", "Not started"]
+                ["new", "Not started"],
               ] as const
             ).map(([f, label]) => (
-              <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={pill(filter === f)}>
+              <button
+                key={f}
+                type="button"
+                aria-pressed={filter === f}
+                onClick={() => setFilter(f)}
+                className={pill(filter === f)}
+              >
                 {label}
               </button>
             ))}
@@ -160,28 +256,48 @@ export function Catalogue({
             {groups.length === 0 ? (
               <p className="text-muted">
                 No topics match{q ? ` “${query.trim()}”` : ""}
-                {filter === "started" ? " that you've started" : filter === "new" ? " that you haven't started" : ""}.
+                {filter === "started"
+                  ? " that you've started"
+                  : filter === "new"
+                    ? " that you haven't started"
+                    : ""}
+                .
               </p>
             ) : null}
             {groups.map((g) => (
-              <div key={g.section} id={`section-${g.section}`} className="scroll-mt-[calc(var(--navbar-h)+1rem)] space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-widest text-muted">{sectionTitle(g.section)}</h3>
+              <div
+                key={g.section}
+                id={`section-${g.section}`}
+                className="scroll-mt-[calc(var(--navbar-h)+1rem)] space-y-2"
+              >
+                <h3 className="text-xs font-semibold uppercase tracking-widest text-muted">
+                  {sectionTitle(g.section)}
+                </h3>
                 <ul className="card divide-y divide-ink-800 px-4">
                   {g.rows.map((row) => (
-                    <li key={row.id} className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+                    <li
+                      key={row.id}
+                      className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between"
+                    >
                       <span className="font-medium">{row.label}</span>
                       <span className="flex gap-2 sm:shrink-0">
                         {allPapers.map(({ paper, name }) => {
                           const p = row.papers.find((x) => x.paper === paper);
                           if (!p) {
+                            if (!sharedTopics) return null;
                             return (
-                              <span key={paper} className="hidden w-36 rounded-xl border border-dashed border-ink-800 px-3 py-1.5 text-xs text-muted/60 sm:block" title={`Not on ${name}`}>
-                                <span className="block">P{paper}</span>
+                              <span
+                                key={paper}
+                                className="hidden w-36 rounded-xl border border-dashed border-ink-800 px-3 py-1.5 text-xs text-muted/60 sm:block"
+                                title={`Not on ${name}`}
+                              >
+                                <span className="block">{label(paper)}</span>
                                 <span className="block">Not on this paper</span>
                               </span>
                             );
                           }
-                          const standing = standings[key(subject.id, paper, row.id)];
+                          const standing =
+                            standings[key(subject.id, paper, row.id)];
                           return (
                             <Link
                               key={paper}
@@ -190,10 +306,21 @@ export function Catalogue({
                               className={`min-w-0 flex-1 rounded-xl border px-3 py-1.5 sm:w-36 sm:flex-none text-xs transition hover:border-accent/60 hover:text-accent ${standing?.started ? "border-accent/30" : "border-ink-700"}`}
                             >
                               <span className="flex items-center justify-between gap-2">
-                                <span className="font-medium text-white" title={name}>P{paper}</span>
-                                {showLevels && crownFor(standing) ? <TopicCrown crown={crownFor(standing)!} /> : null}
+                                <span
+                                  className="font-medium text-white"
+                                  title={name}
+                                >
+                                  {label(paper)}
+                                </span>
+                                {showLevels && crownFor(standing) ? (
+                                  <TopicCrown crown={crownFor(standing)!} />
+                                ) : null}
                               </span>
-                              <span className="block text-muted">{standing?.started ? `${standing.done} of ${p.worksheets} tried` : "Not started"}</span>
+                              <span className="block text-muted">
+                                {standing?.started
+                                  ? `${standing.done} of ${p.worksheets} tried`
+                                  : "Not started"}
+                              </span>
                             </Link>
                           );
                         })}
