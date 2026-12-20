@@ -121,6 +121,15 @@ describe("matchUnit", () => {
     expect(matchUnit("J/kg K", ["J/kg °C"])).not.toBeNull();
     expect(matchUnit("J/g°C", ["J/kg °C"])?.factor).toBe(1e3);
   });
+
+  it("never reads a unit typed in its own case as other units with case ignored", () => {
+    // "kg" is kilograms, not kelvin × grams, so J/kg is not a specific heat capacity unit
+    expect(matchUnit("J/kg", ["J/kg °C", "J/kg K"])).toBeNull();
+    expect(matchUnit("J kg^-1", ["J/kg K"])).toBeNull();
+    expect(matchUnit("J/kg °C", ["J/kg °C"])).not.toBeNull();
+    expect(matchUnit("J/KG°C", ["J/kg °C"])).not.toBeNull();
+    expect(matchUnit("j/kg k", ["J/kg K"])).not.toBeNull();
+  });
 });
 
 describe("convert", () => {

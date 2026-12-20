@@ -187,7 +187,11 @@ export function readUnits(raw: string, ignoreCase = false): ParsedUnit[] {
   if (tokens.length === 0) return [];
   let readings: Piece[][] = [[]];
   for (const { token, sign } of tokens) {
-    const options = readToken(token, ignoreCase);
+    // Ignoring case never splits a token into more units than it reads as typed:
+    // "kg" stays kilograms (not K × g), while "KJ" (K × J as typed) may still be kJ.
+    const exact = readToken(token, false);
+    const fewest = Math.min(...exact.map((r) => r.length));
+    const options = ignoreCase ? readToken(token, true).filter((r) => r.length <= fewest) : exact;
     if (options.length === 0) return [];
     readings = readings
       .flatMap((sofar) => options.map((o) => [...sofar, ...o.map((p) => ({ ...p, exponent: p.exponent * sign }))]))

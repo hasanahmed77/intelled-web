@@ -276,6 +276,7 @@ describe("checkNumber: units, prefixes and powers of ten (M-17)", () => {
     ok(shc, "4200 J/kg°C");
     ok(shc, "4.2 J/g °C");
     ok(shc, "4200 J/kg K");
+    bad(shc, "4200 J/kg", "units");
   });
 
   it("converts between kelvin and degrees Celsius", () => {
