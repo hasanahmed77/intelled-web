@@ -180,5 +180,68 @@
     "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. RA2 + RA3: sector plus right triangle, major sector plus triangle (whole circle minus segment), and sector plus triangle with angle pi - theta on a straight line. Working boxes for sector, triangle, arc and the missing side under final rules; radii-included and wrong-angle feedback.",
     "reviewer": "claude",
     "at": "2026-12-21T12:05:45.890Z"
+  },
+  {
+    "templateId": "im1-trig-graphs-key-points",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. TR1: max/min of a sin x / a cos x in degrees (interval 0 < x <= 360 for cos so each point is unique; reflection feedback), y-intercept and minimum of a fn(x +- k) in radians (shift-direction feedback), and max/min with a vertical translation. Exact pi tuples.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:22:15.891Z"
+  },
+  {
+    "templateId": "im1-trig-graphs-equation",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. TR2: a from a point on y = a sin x then the minimum; b from the first root of sin bx / cos bx then the period 2pi/b; p and q of y = p cos x + q from the max and min points, then y as an expression. 1 mark per value as the scheme's B marks.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:22:16.891Z"
+  },
+  {
+    "templateId": "im1-trig-graphs-solutions",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. TR3: count solutions of a + b fn(nx) = d over an interval, computed by enumerating solutions; hard includes touching at maxima/minima with endpoints and out-of-range values (0). Explanation lists the solutions.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:22:17.891Z"
+  },
+  {
+    "templateId": "im1-differentiation-derivative",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. DF1: dy/dx of sums of powers with a negative power, roots, and a product over sqrt x or a cubic over x^2 to rewrite first; simplified form required; explanation shows the powers.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:22:18.891Z"
+  },
+  {
+    "templateId": "im1-differentiation-gradient-point",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. DF2: P where a quadratic has gradient m (dy/dx working box), both x on a cubic where the gradient is m (set), and k from a gradient then the other x with that gradient (factor theorem on 3x^2 + ...).",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:22:19.891Z"
+  },
+  {
+    "templateId": "im1-differentiation-tangent-normal",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. DF3: tangent in any form (gradient working box), normal with integer coefficients at a square x for a curve with roots and 1/x (tangent-instead-of-normal feedback), and the normal to a parabola meeting it again at Q (sum of roots).",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:22:20.891Z"
+  },
+  {
+    "templateId": "im1-differentiation-second-derivative",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. DF4: f' then f'' and f''(p); k from a tangent gradient then f''(p) ft; p and q of a x^(3/2) + px + q from a tangent line at a square x (3 + 2 marks).",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:22:21.891Z"
+  },
+  {
+    "templateId": "im1-integration-indefinite",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. IG1: integral of sums of powers (no x^-1), roots, and (x + a)^2/sqrt x or (px - q/x)^2 expanded first; plusConstant required, simplified form.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:22:22.891Z"
+  },
+  {
+    "templateId": "im1-integration-find-f",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. IG2: f from f' and a point (polynomial, roots at a square x); hard finds k from a tangent gradient first. Missing-constant feedback only when c is non-zero.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:22:23.891Z"
   }
 ]
