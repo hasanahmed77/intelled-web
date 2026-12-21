@@ -65,3 +65,10 @@ Not found: every Paper 1 and 1R (Paper 2 only); Jan 2023 P2, P2R; May 2023 P2; N
 | Spec point | Patterns |
 |---|---|
 | 4E Energy resources and electricity generation (4.18P, 4.19P) | ER1, ER2, ER3, ER4, ER5 |
+
+## Templates (2026-12-21)
+
+Paper 2: `content/physics/templates/p2/energy-resources/` (shared logic in `content/physics/lib/energy-resources.ts`). ER1–ER5 are covered. ER1 adds a station-efficiency calculation on hard; ER2 ties each point to its resource so a point about one isn't credited to the other; ER4 hard adds a solar-cell efficiency.
+
+**Skipped until M-14 grows a results-table input:** drawing a results table with headings, units and ordered data (ER4). The control and dependent variables are asked instead.
+**Skipped until C-6:** reading bar charts of fuel data and power-station schematics (ER5). The data are given as numbers.

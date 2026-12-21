@@ -474,5 +474,40 @@
     "note": "Re-reviewed after the unit fix (4d4c516): content:check 0/0, stress 300 seeds; 'J/kg' is now marked wrong. CS3. Easy energy with a ΔT working box; medium mass or temperature rise (kJ only when tidy); hard E = IVt then c with a 'give the unit' box (J/kg °C or J/kg K; J/g °C with a matching number), plus why the measured c is too large. The unit box was added back once the matcher stopped accepting J/kg.",
     "reviewer": "claude",
     "at": "2026-12-20T20:33:00.337Z"
+  },
+  {
+    "templateId": "ph2-energy-resources-generating-transfers",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes (10 worksheets per difficulty); read samples for every difficulty; written points tested against right, wrong and cost answers. Paper 2 only (spec 4E). ER1. Easy: the store that decreases (choice, nine stations incl. geothermal's thermal store) and where wasted energy goes; medium: put five stages in order (regions 3/2/1); hard: describe the transfers (any 4 of 5 points; the waste point needs 'wasted/lost/surroundings', so 'heat boils the water' doesn't earn it) plus station efficiency from MJ each second (% or decimal).",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:30:00.430Z"
+  },
+  {
+    "templateId": "ph2-energy-resources-advantages-disadvantages",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes (10 worksheets per difficulty); read samples for every difficulty; written points tested against right, wrong and cost answers. Paper 2 only (spec 4E). ER2. Easy: one advantage of one resource and one disadvantage of another (ten resources); medium/hard: discuss two resources, any 3 / any 4. Each point is tied to its resource's name so a point about one isn't credited to the other ('both' counts for points they share); 'gas' is matched only in phrases naming the gas station, never 'greenhouse gas'; cost answers rejected as Pearson does.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:30:01.430Z"
+  },
+  {
+    "templateId": "ph2-energy-resources-renewable",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes (10 worksheets per difficulty); read samples for every difficulty; written points tested against right, wrong and cost answers. Paper 2 only (spec 4E). ER3. Define renewable ('it is natural' rejected) and tick the renewable or the non-renewable resources from six (select, a wrong tick cancels a right one).",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:30:02.430Z"
+  },
+  {
+    "templateId": "ph2-energy-resources-solar-investigation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes (10 worksheets per difficulty); read samples for every difficulty; written points tested against right, wrong and cost answers. Paper 2 only (spec 4E). ER4 without the results table (needs a table input; noted in the catalogue). Medium: a control variable and the dependent variable (choice ids are the options' words); hard: control variable, why a lamp can't power itself (conservation + waste) and the solar cell's efficiency.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:30:03.430Z"
+  },
+  {
+    "templateId": "ph2-energy-resources-power-calculations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes (10 worksheets per difficulty); read samples for every difficulty; written points tested against right, wrong and cost answers. Paper 2 only (spec 4E). ER5 with the data given as numbers (no bar chart, C-6). Medium: ratio of two fuels' energy per kg as n : 1 and the equivalent mass; hard: GPE lost per kg of water at a hydro or tidal station (g alternatives) and mass per second for a power in MW, with an energy-per-second working box for the method mark and an MW-not-converted mistake.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:30:04.430Z"
   }
 ]
