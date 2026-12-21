@@ -124,5 +124,26 @@
     "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. TG3: roots of f(x + a) = 0 or f(ax) = 0 from a factorised cubic (2 marks), and on hard the y-intercept of y = f(x + a), which needs f(a). Feedback for moving the roots the wrong way.",
     "reviewer": "claude",
     "at": "2026-12-21T09:10:00.250Z"
+  },
+  {
+    "templateId": "im1-straight-lines-equations",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. SL1 + SL2: gradient (M1), a correct line in any form (M1), then integer ax + by + c = 0 (A1, integerCoefficients); then the perpendicular through the origin, a point, or the midpoint of AB (B1 ft gradient, M1 A1 line). Gradients of +-1 excluded so -m and 1/m feedback only fires on real mistakes.",
+    "reviewer": "claude",
+    "at": "2026-12-21T09:15:22.930Z"
+  },
+  {
+    "templateId": "im1-straight-lines-intersection-distance",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. SL3: intersection P (2 marks), then PQ as a simplified surd (rationalised); hard finds the foot of the perpendicular from O to a line (working box for OP's equation) and the shortest distance. Integer P easy, fraction P medium.",
+    "reviewer": "claude",
+    "at": "2026-12-21T09:15:23.930Z"
+  },
+  {
+    "templateId": "im1-straight-lines-triangle-area",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. SL4: triangle with the axes (right angle at O, intercept boxes, ft area), base on the y-axis with P from two lines, and perpendicular lines meeting the x-axis (height = y of P). Working boxes for P and the base ends under a final rule.",
+    "reviewer": "claude",
+    "at": "2026-12-21T09:15:24.930Z"
   }
 ]
