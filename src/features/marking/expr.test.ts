@@ -71,6 +71,12 @@ describe("equivalentAt", () => {
     expect(equivalentAt(p("sqrt(-4)"), p("2"), [])).toBe(false);
   });
 
+  it("looks further from 0 when the usual points are all undefined", () => {
+    expect(equivalentAt(p("log(x-7)"), p("log(x-7)"), ["x"])).toBe(true);
+    expect(equivalentAt(p("sqrt(x-20)"), p("sqrt(x-20)"), ["x"])).toBe(true);
+    expect(equivalentAt(p("sqrt(x-7)"), p("sqrt(x-6)"), ["x"])).toBe(false);
+  });
+
   it("needs enough points where both sides are defined", () => {
     expect(equivalentAt(p("sqrt(-x^2-1)"), p("sqrt(-x^2-1)"), ["x"])).toBe(false);
   });

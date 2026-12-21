@@ -62,11 +62,13 @@ export function close(a: number, b: number, relative = 1e-9): boolean {
 
 const SAMPLE_POINTS = 12;
 const MIN_VALID_POINTS = 6;
+/** Width of the interval points come from. The wider ones are only tried when the first gives too few valid points, e.g. ln(x - 5). */
+const SPREADS = [6, 30, 120];
 
 /**
  * Compares two expressions by evaluating them at seeded random points.
  * Points where either side is undefined (e.g. sqrt of a negative) are
- * skipped; at least MIN_VALID_POINTS must agree.
+ * skipped; at least MIN_VALID_POINTS must agree, further from 0 if need be.
  */
 export function equivalentAt(
   a: MathNode,
@@ -81,17 +83,20 @@ export function equivalentAt(
   }
   const rng = createRng(20261202);
   let valid = 0;
-  for (let attempt = 0; attempt < SAMPLE_POINTS * 4 && valid < SAMPLE_POINTS; attempt += 1) {
-    const scope: Record<string, number> = {};
-    for (const v of variables) {
-      // avoid 0 and small integers where special cases hide differences
-      scope[v] = (rng.next() * 6 - 3) + (rng.bool() ? 0.137 : -0.291);
+  for (const spread of SPREADS) {
+    for (let attempt = 0; attempt < SAMPLE_POINTS * 4 && valid < SAMPLE_POINTS; attempt += 1) {
+      const scope: Record<string, number> = {};
+      for (const v of variables) {
+        // avoid 0 and small integers where special cases hide differences
+        scope[v] = (rng.next() - 0.5) * spread + (rng.bool() ? 0.137 : -0.291);
+      }
+      const x = evalReal(a, scope);
+      const y = evalReal(b, scope);
+      if (x === null || y === null) continue;
+      if (!compare(x, y)) return false;
+      valid += 1;
     }
-    const x = evalReal(a, scope);
-    const y = evalReal(b, scope);
-    if (x === null || y === null) continue;
-    if (!compare(x, y)) return false;
-    valid += 1;
+    if (valid >= MIN_VALID_POINTS) break;
   }
   return valid >= MIN_VALID_POINTS;
 }

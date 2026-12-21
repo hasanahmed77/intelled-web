@@ -159,6 +159,12 @@ describe("calculus and trig answers (M-10)", () => {
     expect(checkExpression(spec("2e + 1", ["e"]), "2e+2").correct).toBe(false);
   });
 
+  it("marks a logarithm that is only defined for larger x", () => {
+    expect(checkExpression(spec("ln(x - 7)"), "\\ln(x-7)").correct).toBe(true);
+    expect(checkExpression(spec("ln(x - 7)"), "\\ln(x-6)").correct).toBe(false);
+    expect(checkExpression(spec("ln(x - 7)"), "\\ln x-7").correct).toBe(false);
+  });
+
   it("needs + c on an indefinite integral", () => {
     const integral = spec("x^3/3 - 2x", ["x"], { plusConstant: true });
     expect(checkExpression(integral, "\\frac{x^3}{3}-2x+c").correct).toBe(true);
