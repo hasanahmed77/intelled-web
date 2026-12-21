@@ -287,5 +287,45 @@
       "2/stellar-evolution": 30,
       "2/cosmology": 30
     }
+  },
+  {
+    "at": "2026-12-21T18:28:49.919Z",
+    "target": "pplpuevpgehsnwfbadof.supabase.co",
+    "worksheets": {
+      "1/motion": 30,
+      "1/forces": 30,
+      "1/springs": 30,
+      "1/electromagnetic-spectrum": 30,
+      "1/energy-transfers": 30,
+      "1/thermal-energy-transfer": 30,
+      "1/work-and-power": 30,
+      "1/density-and-pressure": 30,
+      "1/gases": 30,
+      "1/atoms-and-radiation": 30,
+      "1/half-life": 30,
+      "1/fission-and-fusion": 30,
+      "1/gravity-and-orbits": 30,
+      "1/stellar-evolution": 30,
+      "2/motion": 30,
+      "2/forces": 30,
+      "2/springs": 30,
+      "2/momentum": 30,
+      "2/moments": 30,
+      "2/electromagnetic-spectrum": 30,
+      "2/energy-transfers": 30,
+      "2/thermal-energy-transfer": 30,
+      "2/work-and-power": 30,
+      "2/energy-resources": 30,
+      "2/density-and-pressure": 30,
+      "2/change-of-state": 30,
+      "2/gases": 30,
+      "2/transformers": 30,
+      "2/atoms-and-radiation": 30,
+      "2/half-life": 30,
+      "2/fission-and-fusion": 30,
+      "2/gravity-and-orbits": 30,
+      "2/stellar-evolution": 30,
+      "2/cosmology": 30
+    }
   }
 ]
