@@ -62,6 +62,7 @@ export function termsL(terms: Term[], opts: { negatives?: "fraction" | "power" }
 
 /** xⁿ exactly for a rational x whose numerator and denominator are perfect q-th powers; null otherwise. */
 export function rpow(x: Rat, n: Rat): Rat | null {
+  if (n[0] === 0) return Q(1);
   const root = (v: number) => {
     if (v < 0 && n[1] % 2 === 0) return null;
     const r = Math.round(Math.sign(v) * Math.abs(v) ** (1 / n[1]));

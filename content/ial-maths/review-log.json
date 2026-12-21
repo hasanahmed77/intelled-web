@@ -243,5 +243,124 @@
     "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. IG2: f from f' and a point (polynomial, roots at a square x); hard finds k from a tangent gradient first. Missing-constant feedback only when c is non-zero.",
     "reviewer": "claude",
     "at": "2026-12-21T12:22:23.891Z"
+  },
+  {
+    "templateId": "im2-proof-exhaustion",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. PF1: proof by exhaustion asked as structured steps (each case written as d x bracket in k, then a choice of conclusion), since free-form proofs can't be marked yet (backlog M-18). Easy n^2 + bn + 2c even, medium mod 3, hard cubic mod 3.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:17.894Z"
+  },
+  {
+    "templateId": "im2-proof-counter-example",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. PF2: smallest failing n and the value for 'n^2 + bn + c is always prime' (easy fails by n <= 6, medium first fails at n >= 4 from a precomputed list) and 'n^3 + c is never a square'. Explanation lists the values below n.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:18.894Z"
+  },
+  {
+    "templateId": "im2-proof-algebraic",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. PF4/PF3 as structured steps: sums and differences of squares written as d x bracket with a choice conclusion; hard completes the square (lhs, a, b) and picks the conclusion that the square is >= 0 so the expression is positive.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:19.894Z"
+  },
+  {
+    "templateId": "im2-factor-remainder-remainder",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. FR1: remainder by the remainder theorem, divisors (x - a) and (bx + c) giving fraction remainders; M1 for f(root) noted on the paper.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:20.894Z"
+  },
+  {
+    "templateId": "im2-factor-remainder-coefficients",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. FR2: unknown coefficients from a factor and a remainder (two linear equations); hard keeps q integer via accept.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:21.894Z"
+  },
+  {
+    "templateId": "im2-factor-remainder-factorise",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. FR3+FR4: fully factorise a cubic from a given factor; hard finds the quadratic factor, its discriminant and the count of real roots (1).",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:22.894Z"
+  },
+  {
+    "templateId": "im2-circles-centre-radius",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. CI1: centre and exact radius by completing the square; simplest surd radius.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:23.894Z"
+  },
+  {
+    "templateId": "im2-circles-diameter",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. CI2: circle from a diameter's ends, and (hard) from two points with the centre on a line via the perpendicular bisector. Equation marked as equation.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:24.894Z"
+  },
+  {
+    "templateId": "im2-circles-touching",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. CI3: circles touching externally or internally; exact values of t as a set.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:25.894Z"
+  },
+  {
+    "templateId": "im2-circles-tangent",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. CI4: tangent at a point (gradient perpendicular to the radius) and line meeting a circle with exact surd points (one box per point).",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:26.894Z"
+  },
+  {
+    "templateId": "im2-sequences-arithmetic",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. AS1: nth term, sums, and n from S_n with the negative root rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:27.894Z"
+  },
+  {
+    "templateId": "im2-sequences-models",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. AS2: money, runner and bakery contexts; least n for a total, checked by the sums either side.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:28.894Z"
+  },
+  {
+    "templateId": "im2-sequences-sigma-recurrence",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. Sigma sums of linear terms, k from u3 of a recurrence (set), and sums of periodic sequences with the period as a method box.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:29.894Z"
+  },
+  {
+    "templateId": "im2-geometric-infinity",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. GS1: S-infinity, r and a from S-infinity and S2 (hard), with |r| < 1 checks. GS4 (proving the sum formula) is not asked: free-form proof (backlog M-18).",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:30.894Z"
+  },
+  {
+    "templateId": "im2-geometric-context",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. GS2+GS3: growth and decay contexts: u_n, total to n years and the least year crossing a threshold, with values either side in the explanation.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:31.894Z"
+  },
+  {
+    "templateId": "im2-binomial-expansion",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. BE1+BE4: first 3 or 4 terms of (a + bx)^n as an expanded expression (common error: b not raised to the power), hard estimates a decimal power to 4 dp with the x value as a B1 box.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:32.894Z"
+  },
+  {
+    "templateId": "im2-binomial-coefficients",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. BE2+BE3: p from the x coefficient then the x^2 coefficient (p not squared error), coefficient of x^2 in (c + kx)(1 + bx)^n with the two coefficients as a method box, and p from a ratio of coefficients then the x^3 coefficient as a fraction.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:38:33.894Z"
   }
 ]
