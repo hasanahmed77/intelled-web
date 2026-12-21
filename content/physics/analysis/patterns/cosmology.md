@@ -58,3 +58,9 @@ Not found: every Paper 1 and 1R (P content, Paper 2 only); May 2023 P2; May 2024
 | Spec point | Patterns |
 |---|---|
 | 8E Cosmology: Big Bang, red-shift and the expanding universe (8.13P–8.18P) | CO1, CO2, CO3, CO4 |
+
+## Templates (2026-12-21)
+
+`content/physics/templates/p2/cosmology/` (shared logic in `content/physics/lib/cosmology.ts`): CO1–CO3. Physics-only content (8E), so Paper 2 only. Galaxies have invented names, because claims about real galaxies' distances would be false.
+
+**Skipped until M-18 and C-6:** CO4 (Hubble-style graphs, line of best fit) and reading spectra diagrams (part of CO2).

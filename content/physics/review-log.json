@@ -803,5 +803,82 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (a stage given to the wrong star doesn't score by the rules). SE4 (8D, Physics only, Paper 2). Define absolute magnitude (brightness at 10 parsecs), why a less luminous star looks brighter (closer), and which has the lower absolute magnitude.",
     "reviewer": "claude",
     "at": "2026-12-21T12:17:37.759Z"
+  },
+  {
+    "templateId": "ph1-gravity-and-orbits-solar-system",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. GO1. Easy: match objects to what they orbit, force, unit of g. Medium: weight on another rocky body (realistic masses) and two reasons why g differs; 'smaller mass' earns only the mass point.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:50:20.253Z"
+  },
+  {
+    "templateId": "ph1-gravity-and-orbits-orbits-and-forces",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. GO2. Direction of the force, where a comet is fastest and why. Drawing orbits and arrows needs M-9.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:50:21.253Z"
+  },
+  {
+    "templateId": "ph1-gravity-and-orbits-orbital-speed",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. GO3. Formula given. Easy: real orbits in km/s or m/s; medium: period in minutes; hard: period from speed and comparison with a higher orbit. Working boxes for the time conversion; opposite answers rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:50:22.253Z"
+  },
+  {
+    "templateId": "ph1-gravity-and-orbits-gravity-relationship",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. GO4. Test g × r² = constant from two rows, conclude, and predict g at a new distance.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:50:23.253Z"
+  },
+  {
+    "templateId": "ph2-gravity-and-orbits-solar-system",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. GO1. Easy: match objects to what they orbit, force, unit of g. Medium: weight on another rocky body (realistic masses) and two reasons why g differs; 'smaller mass' earns only the mass point.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:50:24.253Z"
+  },
+  {
+    "templateId": "ph2-gravity-and-orbits-orbits-and-forces",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. GO2. Direction of the force, where a comet is fastest and why. Drawing orbits and arrows needs M-9.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:50:25.253Z"
+  },
+  {
+    "templateId": "ph2-gravity-and-orbits-orbital-speed",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. GO3. Formula given. Easy: real orbits in km/s or m/s; medium: period in minutes; hard: period from speed and comparison with a higher orbit. Working boxes for the time conversion; opposite answers rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:50:26.253Z"
+  },
+  {
+    "templateId": "ph2-gravity-and-orbits-gravity-relationship",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. GO4. Test g × r² = constant from two rows, conclude, and predict g at a new distance.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:50:27.253Z"
+  },
+  {
+    "templateId": "ph2-cosmology-red-shift",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. CO1. Meaning of red-shift ('turns red' not credited), nearer against farther galaxies (invented names, since real distances would be wrong), speed.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:50:28.253Z"
+  },
+  {
+    "templateId": "ph2-cosmology-red-shift-calculations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. CO2. Recession speed from Δλ, observed wavelength to 5 sf. Working box for Δλ; λ₀ against observed wavelength feedback.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:50:29.253Z"
+  },
+  {
+    "templateId": "ph2-cosmology-big-bang-evidence",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. CO3. Evidence from red-shift and CMBR (2 or 4 marks) and a tick table of changes since the Big Bang.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:50:30.253Z"
   }
 ]

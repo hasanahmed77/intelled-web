@@ -66,3 +66,9 @@ Not found: Jan 2023 P1, P2R; May 2023 P1, P2, P2R; Nov 2023 P2; May 2024 P1R, P2
 |---|---|
 | 8A Units (8.1) | GO1, GO3 |
 | 8B Motion in the universe: gravity, orbits and orbital speed (8.2–8.6) | GO1, GO2, GO3, GO4 |
+
+## Templates (2026-12-21)
+
+`content/physics/templates/p<n>/gravity-and-orbits/` (shared logic in `content/physics/lib/gravity-and-orbits.ts`): GO1–GO4 on both papers. GO4 gives its data as numbers.
+
+**Skipped until M-9:** drawing orbits and force arrows (GO2). The force's direction and where a comet is fastest are asked as choices.
