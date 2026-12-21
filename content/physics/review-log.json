@@ -705,5 +705,61 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (incl. swapped isotope definition and reversed beta change). Both papers (spec 7B). Choice and match ids are neutral (no answer in the id). AR5. Tick the detectors (select), two classroom precautions; medium adds why film badges are wrapped and what scientists do when data disagree with a theory.",
     "reviewer": "claude",
     "at": "2026-12-21T11:54:26.675Z"
+  },
+  {
+    "templateId": "ph1-electromagnetic-spectrum-order",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 3D). Choice, match and order ids are the items' own words. EM1. Easy: two missing regions in the spectrum (word gaps) and a lower-frequency choice; medium: order five regions by frequency or wavelength; hard: colours of visible light (shortest wavelength or lowest frequency, order by frequency) and the region beyond violet.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:05:14.726Z"
+  },
+  {
+    "templateId": "ph1-electromagnetic-spectrum-properties",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 3D). Choice, match and order ids are the items' own words. EM2. Properties shared by two regions (any 1 or 2; 'same frequency' rejected on the speed point), which has the longer wavelength (easy), two differences (medium) or tick the true statements (hard, a wrong tick cancels a right one).",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:05:15.726Z"
+  },
+  {
+    "templateId": "ph1-electromagnetic-spectrum-uses-and-dangers",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 3D). Choice, match and order ids are the items' own words. EM3. Easy match regions to uses; medium the harm of a region (wrong-region feedback) and a use; hard explain a fluorescent coating, microwave oven, sunbed or X-ray screen (any 2 or 3) plus a harm choice.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:05:16.726Z"
+  },
+  {
+    "templateId": "ph1-electromagnetic-spectrum-calculations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 3D). Choice, match and order ids are the items' own words. EM4 with c given. Easy formula then wavelength from MHz/GHz/kHz (prefix converted); medium frequency in GHz from a wavelength in cm (cm not converted is a named mistake); hard travel time over km and the number of waves in the path.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:05:17.726Z"
+  },
+  {
+    "templateId": "ph2-electromagnetic-spectrum-order",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 3D). Choice, match and order ids are the items' own words. EM1. Easy: two missing regions in the spectrum (word gaps) and a lower-frequency choice; medium: order five regions by frequency or wavelength; hard: colours of visible light (shortest wavelength or lowest frequency, order by frequency) and the region beyond violet.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:05:18.726Z"
+  },
+  {
+    "templateId": "ph2-electromagnetic-spectrum-properties",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 3D). Choice, match and order ids are the items' own words. EM2. Properties shared by two regions (any 1 or 2; 'same frequency' rejected on the speed point), which has the longer wavelength (easy), two differences (medium) or tick the true statements (hard, a wrong tick cancels a right one).",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:05:19.726Z"
+  },
+  {
+    "templateId": "ph2-electromagnetic-spectrum-uses-and-dangers",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 3D). Choice, match and order ids are the items' own words. EM3. Easy match regions to uses; medium the harm of a region (wrong-region feedback) and a use; hard explain a fluorescent coating, microwave oven, sunbed or X-ray screen (any 2 or 3) plus a harm choice.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:05:20.726Z"
+  },
+  {
+    "templateId": "ph2-electromagnetic-spectrum-calculations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 3D). Choice, match and order ids are the items' own words. EM4 with c given. Easy formula then wavelength from MHz/GHz/kHz (prefix converted); medium frequency in GHz from a wavelength in cm (cm not converted is a named mistake); hard travel time over km and the number of waves in the path.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:05:21.726Z"
   }
 ]

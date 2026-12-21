@@ -65,3 +65,9 @@ Not found: every Paper 2 except Jan 2023 P2R; Jan 2023 P1, P1R; Nov 2024 P1; May
 | Spec point | Patterns |
 |---|---|
 | 3D The electromagnetic spectrum: order, uses and dangers (3.10–3.13) | EM1, EM2, EM3, EM4 |
+
+## Templates (2026-12-21)
+
+Both papers: `content/physics/templates/p<n>/electromagnetic-spectrum/` (shared logic in `content/physics/lib/electromagnetic-spectrum.ts`). EM1–EM4 are covered. The spectrum strip is written as text with word gaps (M-15); ordering uses the order input, uses the match input, and true statements the select input (M-14).
+
+**Skipped until C-6 and M-9:** a drawn spectrum strip, and labelling the wavelength or amplitude on a wave diagram (EM4).
