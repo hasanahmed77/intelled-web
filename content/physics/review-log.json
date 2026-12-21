@@ -635,5 +635,75 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers. HL6. Medium: choose a medical tracer (four sources, shuffled half-lives), complete the reason with word gaps, and a carbon-14 age; hard: explain sterilising, smoke detectors or worker precautions (any 2–3), irradiation vs contamination, and activity after two half-lives.",
     "reviewer": "claude",
     "at": "2026-12-21T08:56:15.519Z"
+  },
+  {
+    "templateId": "ph1-atoms-and-radiation-atomic-structure",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (incl. swapped isotope definition and reversed beta change). Both papers (spec 7B). Choice and match ids are neutral (no answer in the id). AR1. Easy protons, neutrons, electrons from a nuclide symbol (neutrons = mass number is a named mistake); medium isotope definition (whole-phrase points so the swapped definition earns nothing), which nucleus is an isotope, electrons in an ion.",
+    "reviewer": "claude",
+    "at": "2026-12-21T11:54:17.675Z"
+  },
+  {
+    "templateId": "ph1-atoms-and-radiation-radiation-types",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (incl. swapped isotope definition and reversed beta change). Both papers (spec 7B). Choice and match ids are neutral (no answer in the id). AR2. Match each radiation to what it is (match, 3/2/1); easy a charge question; medium describe an alpha particle or what changes in beta decay (the neutron → proton direction is required).",
+    "reviewer": "claude",
+    "at": "2026-12-21T11:54:18.675Z"
+  },
+  {
+    "templateId": "ph1-atoms-and-radiation-nuclear-equations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (incl. swapped isotope definition and reversed beta change). Both papers (spec 7B). Choice and match ids are neutral (no answer in the id). AR3 with real decays. Easy alpha (daughter or parent, X shown for an unknown parent), medium beta (the beta particle's 0 and −1, then daughter or parent), hard a chain of alpha and beta decays and the neutrons left.",
+    "reviewer": "claude",
+    "at": "2026-12-21T11:54:19.675Z"
+  },
+  {
+    "templateId": "ph1-atoms-and-radiation-properties",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (incl. swapped isotope definition and reversed beta change). Both papers (spec 7B). Choice and match ids are neutral (no answer in the id). AR4. Tick which radiation each property describes (four of ten rows); hard adds why alpha has a short range and the KE of an alpha particle in standard form (½ forgotten is a named mistake). Cloud-chamber and deflection pictures need C-6.",
+    "reviewer": "claude",
+    "at": "2026-12-21T11:54:20.675Z"
+  },
+  {
+    "templateId": "ph1-atoms-and-radiation-detecting-safely",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (incl. swapped isotope definition and reversed beta change). Both papers (spec 7B). Choice and match ids are neutral (no answer in the id). AR5. Tick the detectors (select), two classroom precautions; medium adds why film badges are wrapped and what scientists do when data disagree with a theory.",
+    "reviewer": "claude",
+    "at": "2026-12-21T11:54:21.675Z"
+  },
+  {
+    "templateId": "ph2-atoms-and-radiation-atomic-structure",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (incl. swapped isotope definition and reversed beta change). Both papers (spec 7B). Choice and match ids are neutral (no answer in the id). AR1. Easy protons, neutrons, electrons from a nuclide symbol (neutrons = mass number is a named mistake); medium isotope definition (whole-phrase points so the swapped definition earns nothing), which nucleus is an isotope, electrons in an ion.",
+    "reviewer": "claude",
+    "at": "2026-12-21T11:54:22.675Z"
+  },
+  {
+    "templateId": "ph2-atoms-and-radiation-radiation-types",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (incl. swapped isotope definition and reversed beta change). Both papers (spec 7B). Choice and match ids are neutral (no answer in the id). AR2. Match each radiation to what it is (match, 3/2/1); easy a charge question; medium describe an alpha particle or what changes in beta decay (the neutron → proton direction is required).",
+    "reviewer": "claude",
+    "at": "2026-12-21T11:54:23.675Z"
+  },
+  {
+    "templateId": "ph2-atoms-and-radiation-nuclear-equations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (incl. swapped isotope definition and reversed beta change). Both papers (spec 7B). Choice and match ids are neutral (no answer in the id). AR3 with real decays. Easy alpha (daughter or parent, X shown for an unknown parent), medium beta (the beta particle's 0 and −1, then daughter or parent), hard a chain of alpha and beta decays and the neutrons left.",
+    "reviewer": "claude",
+    "at": "2026-12-21T11:54:24.675Z"
+  },
+  {
+    "templateId": "ph2-atoms-and-radiation-properties",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (incl. swapped isotope definition and reversed beta change). Both papers (spec 7B). Choice and match ids are neutral (no answer in the id). AR4. Tick which radiation each property describes (four of ten rows); hard adds why alpha has a short range and the KE of an alpha particle in standard form (½ forgotten is a named mistake). Cloud-chamber and deflection pictures need C-6.",
+    "reviewer": "claude",
+    "at": "2026-12-21T11:54:25.675Z"
+  },
+  {
+    "templateId": "ph2-atoms-and-radiation-detecting-safely",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (incl. swapped isotope definition and reversed beta change). Both papers (spec 7B). Choice and match ids are neutral (no answer in the id). AR5. Tick the detectors (select), two classroom precautions; medium adds why film badges are wrapped and what scientists do when data disagree with a theory.",
+    "reviewer": "claude",
+    "at": "2026-12-21T11:54:26.675Z"
   }
 ]

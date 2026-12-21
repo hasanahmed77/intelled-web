@@ -68,3 +68,9 @@ Not found: Jan 2023 P1, P2, P2R; May 2023 P1R, P2, P2R; Nov 2023 P1, P2; May 202
 |---|---|
 | 7A Units (7.1) | AR4 |
 | 7B Atoms, isotopes, alpha, beta and gamma, nuclear equations and detectors (7.2–7.9) | AR1, AR2, AR3, AR4, AR5 |
+
+## Templates (2026-12-21)
+
+Both papers: `content/physics/templates/p<n>/atoms-and-radiation/` (shared logic in `content/physics/lib/atoms-and-radiation.ts`). AR1–AR5 are covered. Nuclide symbols are inline LaTeX with number boxes for the mass and atomic numbers; radiation identities use matching, and properties use a tick table (M-14).
+
+**Skipped until C-6:** cloud-chamber track pictures and deflection in a field. Their properties are asked in words instead.
