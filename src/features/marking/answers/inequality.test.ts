@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  applyAliases,
   canonicalInequality,
   checkInequality,
   parseInequality,
@@ -108,5 +109,24 @@ describe("linear inequalities in two letters (regions)", () => {
 
   it("throws on a broken spec", () => {
     expect(() => checkInequality({ ...spec, value: "y = x" }, "y <= x")).toThrow();
+  });
+});
+
+describe("inequality aliases (a range written with f(x))", () => {
+  const spec: InequalitySpec = { type: "inequality", variable: "y", value: "-2 < y <= 7", aliases: ["f(x)", "f^{-1}(x)"] };
+  it("reads the alias as the variable", () => {
+    expect(checkInequality(spec, "-2 < f(x) <= 7").correct).toBe(true);
+    expect(checkInequality(spec, "-2<f\\left(x\\right)\\le7").correct).toBe(true);
+    expect(checkInequality(spec, "-2 < f ( x ) <= 7").correct).toBe(true);
+    expect(checkInequality(spec, "-2 < f^{-1}(x) <= 7").correct).toBe(true);
+    expect(checkInequality(spec, "-2 < y <= 7").correct).toBe(true);
+  });
+  it("still marks the interval", () => {
+    expect(checkInequality(spec, "-2 <= f(x) <= 7")).toEqual({ correct: false, reason: "wrong" });
+    expect(checkInequality(spec, "-2 < g(x) <= 7").correct).toBe(false);
+  });
+  it("rewrites only the aliases", () => {
+    expect(applyAliases("f(x) >= 3", ["f(x)"], "y")).toBe(" y  >= 3");
+    expect(applyAliases("x < 1", ["f(x)"], "y")).toBe("x < 1");
   });
 });

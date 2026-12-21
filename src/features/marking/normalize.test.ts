@@ -72,6 +72,9 @@ describe("normalizeExpression", () => {
 describe("latexToText", () => {
   it("maps inequality commands", () => {
     expect(latexToText("x \\le 3")).toBe("x <= 3");
+    // MathLive writes no space before a number: \le7, \geq2 (\b missed these)
+    expect(latexToText("-2<x\\le7")).toBe("-2<x<=7");
+    expect(latexToText("x\\geq2")).toBe("x>=2");
     // spacing MathLive can emit, and brace-less \frac
     expect(latexToText("44\\:+\\:x").replace(/\s/g, "")).toBe("44+x");
     expect(latexToText("a~\\>b").replace(/\s/g, "")).toBe("ab");

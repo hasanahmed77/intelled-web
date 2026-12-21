@@ -54,10 +54,10 @@ export function latexToText(input: string): string {
     .replace(/~/g, " ")
     // \frac12 and \frac1x: single-character arguments without braces
     .replace(/\\frac\s*([0-9a-zA-Z])\s*([0-9a-zA-Z])/g, "\\frac{$1}{$2}")
-    .replace(/\\(?:le|leq|leqslant)\b/g, "<=")
-    .replace(/\\(?:ge|geq|geqslant)\b/g, ">=")
-    .replace(/\\(?:lt)\b/g, "<")
-    .replace(/\\(?:gt)\b/g, ">");
+    .replace(/\\(?:le|leq|leqslant)(?![a-zA-Z])/g, "<=")
+    .replace(/\\(?:ge|geq|geqslant)(?![a-zA-Z])/g, ">=")
+    .replace(/\\(?:lt)(?![a-zA-Z])/g, "<")
+    .replace(/\\(?:gt)(?![a-zA-Z])/g, ">");
 
   for (let guard = 0; guard < 200; guard += 1) {
     const frac = s.indexOf("\\frac{");

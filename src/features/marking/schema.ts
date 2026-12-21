@@ -72,7 +72,8 @@ const inequalitySpec = z.object({
   variable: z.string().regex(/^[a-zA-Z]$/),
   value: z.string().min(1),
   variables: z.array(z.string().regex(/^[a-zA-Z]$/)).min(2).optional(),
-  condoneStrict: z.boolean().optional()
+  condoneStrict: z.boolean().optional(),
+  aliases: z.array(z.string().min(1)).optional()
 }).strict();
 
 const textSpec = z.object({

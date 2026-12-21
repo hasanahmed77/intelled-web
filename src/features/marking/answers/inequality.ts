@@ -149,9 +149,23 @@ function checkLinearInequality(spec: InequalitySpec & { variables: string[] }, r
   return equivalentAt(student.f, expected.f, spec.variables, samePositiveMultiple) && ratio !== null ? CORRECT : wrong("wrong");
 }
 
+/** Writes each alias of the variable (e.g. "f(x)") as the variable itself. */
+export function applyAliases(raw: string, aliases: readonly string[], variable: string): string {
+  let out = raw;
+  for (const alias of [...aliases].sort((a, b) => b.length - a.length)) {
+    const pattern = [...alias]
+      .filter((ch) => ch.trim())
+      .map((ch) => (ch === "(" ? "(?:\\\\left)?\\(" : ch === ")" ? "(?:\\\\right)?\\)" : ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
+      .join("\\s*");
+    out = out.replace(new RegExp(pattern, "g"), ` ${variable} `);
+  }
+  return out;
+}
+
 export function checkInequality(spec: InequalitySpec, raw: string): CheckResult {
   if (!raw.trim()) return wrong("empty");
   if (spec.variables) return checkLinearInequality({ ...spec, variables: spec.variables }, raw);
+  if (spec.aliases) raw = applyAliases(raw, spec.aliases, spec.variable);
   const student = parseInequality(raw, spec.variable);
   if (!student) return wrong("unreadable");
   const expected = parseInequality(spec.value, spec.variable);

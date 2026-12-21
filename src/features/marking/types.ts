@@ -128,6 +128,11 @@ export type InequalitySpec = {
   variables?: string[];
   /** With `variables`: accept < for <= and > for >= (Pearson condones strict inequalities for regions). */
   condoneStrict?: boolean;
+  /**
+   * Other ways to write `variable` in the answer, e.g. ["f(x)"] for a range "f(x) ≥ 3" with
+   * variable "y". Spaces and \left / \right around brackets are allowed. Not with `variables`.
+   */
+  aliases?: string[];
 };
 
 export type TextSpec = {
