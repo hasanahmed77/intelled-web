@@ -4,6 +4,7 @@ import { paperLabels, sectionTitles } from "@/features/worksheets/sections";
 describe("catalogue layout", () => {
   it("titles each subject's sections", () => {
     expect(sectionTitles()["ial-maths"][5]).toBe("Statistics 1 (S1)");
+    expect(sectionTitles()["physics"][4]).toBe("Energy resources and energy transfers");
   });
 
   it("labels an A Level's units and leaves numbered papers to the default", () => {

@@ -1,6 +1,7 @@
 import furtherPure from "../../../content/further-pure/topics.json";
 import ialMaths from "../../../content/ial-maths/topics.json";
 import mathsB from "../../../content/maths-b/topics.json";
+import physics from "../../../content/physics/topics.json";
 
 /**
  * Catalogue layout per subject, from each subject's topic list: syllabus section titles (so the
@@ -13,7 +14,7 @@ type Layout = {
   sections: Array<{ id: number; title: string }>;
   papers: Array<{ id: number; short?: string }>;
 };
-const SOURCES: Layout[] = [mathsB, furtherPure, ialMaths];
+const SOURCES: Layout[] = [mathsB, furtherPure, ialMaths, physics];
 
 export function sectionTitles(): Record<string, Record<number, string>> {
   return Object.fromEntries(
