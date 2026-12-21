@@ -71,3 +71,9 @@ Not found: every Paper 2 and Paper 2R; Jan 2023 P1R; May 2023 P1; Nov 2023 P1; N
 | Spec point | Patterns |
 |---|---|
 | 1G Springs, Hooke's law and elastic behaviour (1.22–1.24) | SP1, SP2, SP3, SP4, SP5 |
+
+## Templates (2026-12-22)
+
+`content/physics/templates/p<n>/springs/` (shared logic in `content/physics/lib/springs.ts`): SP1–SP5 on both papers.
+
+**Skipped:** sketching the Hooke's law graph (SP2: M-9; its features are sorted in a tick table), drawn graphs and scale diagrams (C-6), plotting (SP4: M-18), and the shock absorber with a magnet and coil (SP5: covered in motor-effect-and-induction).

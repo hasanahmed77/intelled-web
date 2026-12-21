@@ -70,3 +70,9 @@ Not found: every Paper 1 and 1R; Jan 2023 P2R; May 2023 P2R; May 2024 P2R; Nov 2
 | Spec point | Patterns |
 |---|---|
 | 1I Moments, centre of gravity and beams (1.30P–1.33P) | MT1, MT2, MT3, MT4, MT5 |
+
+## Templates (2026-12-22)
+
+`content/physics/templates/p2/moments/` (shared logic in `content/physics/lib/moments.ts`): MT1–MT5. Physics-only content (1.30P–1.33P), so Paper 2 only. Distances are given in words.
+
+**Skipped:** diagrams with several marked distances (C-6) and drawing the weight arrow (MT5: M-9).

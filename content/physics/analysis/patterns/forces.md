@@ -88,3 +88,9 @@ Not found: Jan 2023 P2, P2R; May 2023 P1; Nov 2023 P1, P2; May 2024 P2, P2R; Nov
 | 1D Forces, vectors and scalars, resultant force and friction (1.11–1.16) | FO1, FO2, FO6 |
 | 1E Force, mass and acceleration; weight (1.17, 1.18) | FO3, FO4 |
 | 1F Stopping distance and falling objects (1.19–1.21) | FO5, FO6 |
+
+## Templates (2026-12-22)
+
+`content/physics/templates/p<n>/forces/` (shared logic in `content/physics/lib/forces.ts`): FO1–FO6 on both papers. Directions are chosen, and stopping distances are given as numbers.
+
+**Skipped:** drawing force arrows (FO2: M-9) and reading stopping-distance graphs (FO5: C-6).

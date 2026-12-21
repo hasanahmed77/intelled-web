@@ -99,3 +99,9 @@ Not found: Jan 2023 P1, P2, P2R; May 2023 P2, P2R; Nov 2023 P2; May 2024 P2, P2R
 | 1A Units (1.1, 1.2P) | MO1, MO2, MO3 (units in every answer) |
 | 1B Distance–time graphs and average speed (1.3–1.5) | MO1, MO4, MO5, MO6 |
 | 1C Acceleration, velocity–time graphs and v² = u² + 2as (1.6–1.10) | MO2, MO3, MO4, MO6 |
+
+## Templates (2026-12-22)
+
+`content/physics/templates/p<n>/motion/` (shared logic in `content/physics/lib/motion.ts`): MO1–MO6 on both papers. MO4 describes a graph's straight sections by their coordinates.
+
+**Skipped:** reading drawn graphs, tangents and counting squares (C-6), sketching a graph (M-9) and plotting results (MO6: M-18).

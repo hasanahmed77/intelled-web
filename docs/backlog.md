@@ -395,6 +395,10 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - stellar-evolution ✅ (SE1–SE2 both papers; SE3–SE4 Physics-only, Paper 2). Skipped: marking points or regions on a drawn HR diagram (M-9, C-6); regions are named and matched.
     - gravity-and-orbits ✅ (GO1–GO4 both papers). Skipped: drawing orbits and force arrows (M-9); asked as choices.
     - cosmology ✅ (CO1–CO3, Physics-only, Paper 2). Skipped: CO4 Hubble-style graphs and line of best fit (M-18, C-6); reading spectra diagrams (C-6).
+    - motion ✅ (MO1–MO6 both papers). Skipped: drawn graphs, tangents and counting squares (C-6), sketches (M-9), plotting (M-18).
+    - forces ✅ (FO1–FO6 both papers). Skipped: drawing force arrows (M-9), reading stopping-distance graphs (C-6).
+    - springs ✅ (SP1–SP5 both papers). Skipped: sketching the graph (M-9), drawn graphs and scales (C-6), plotting (M-18).
+    - moments ✅ (MT1–MT5, Physics-only, Paper 2). Skipped: diagrams with marked distances (C-6), drawing the weight arrow (M-9).
   - **Engine bug, fixed ✅ 2026-12-21 (4d4c516):** the unit matcher accepted "J/kg" for "J/kg °C", because its case-insensitive pass read "kg" as K × g. Ignoring case now never splits a token into more units than its as-typed reading. Change of state CS3 asks for the SHC unit again.
   - **Engine bug, fixed ✅ 2026-12-15 (4869c11):** `number` answers below about 1e-9 matched any tiny answer. Exact, sf and range checks now compare relative to the size of the number, and the nudge before rounding is relative too. Gases GA5 (particle kinetic energy, about 10⁻²¹ J) went live after the fix.
   - Patterns skipped until M-18, M-19 or C-6 are listed under each topic's "Templates" heading in its catalogue; they are asked once those stories are built, never with a weaker answer type.

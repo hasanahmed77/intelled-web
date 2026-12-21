@@ -880,5 +880,257 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. CO3. Evidence from red-shift and CMBR (2 or 4 marks) and a tick table of changes since the Big Bang.",
     "reviewer": "claude",
     "at": "2026-12-21T17:50:30.253Z"
+  },
+  {
+    "templateId": "ph1-motion-acceleration",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MO2. From rest, then final velocity or time, then deceleration with distance from the average velocity. Minus sign ignored for deceleration.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:30.090Z"
+  },
+  {
+    "templateId": "ph1-motion-average-speed",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MO1. Formula, then speed, distance or time; minutes to seconds with a working box; km/h to m/s at hard.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:31.090Z"
+  },
+  {
+    "templateId": "ph1-motion-investigating-motion",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MO6. Variables tick table and timing improvement; hard tests d ÷ t² for two results, where the claim is sometimes wrong.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:32.090Z"
+  },
+  {
+    "templateId": "ph1-motion-measuring-speed",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MO5. Light gate speed (mm and ms) and a four-point method with instruments; 'time over distance' rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:33.090Z"
+  },
+  {
+    "templateId": "ph1-motion-motion-graphs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MO4. Sections given by coordinates: gradient, area in two or three parts, what each feature shows. Speeds up to 20 m/s, braking up to 4 m/s².",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:34.090Z"
+  },
+  {
+    "templateId": "ph1-motion-velocity-squared",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MO3. Formula given; working box for v², u² or their difference; feedback for (v − u)², a missing ½ or a missing square root.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:35.090Z"
+  },
+  {
+    "templateId": "ph2-motion-acceleration",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MO2. From rest, then final velocity or time, then deceleration with distance from the average velocity. Minus sign ignored for deceleration.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:36.090Z"
+  },
+  {
+    "templateId": "ph2-motion-average-speed",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MO1. Formula, then speed, distance or time; minutes to seconds with a working box; km/h to m/s at hard.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:37.090Z"
+  },
+  {
+    "templateId": "ph2-motion-investigating-motion",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MO6. Variables tick table and timing improvement; hard tests d ÷ t² for two results, where the claim is sometimes wrong.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:38.090Z"
+  },
+  {
+    "templateId": "ph2-motion-measuring-speed",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MO5. Light gate speed (mm and ms) and a four-point method with instruments; 'time over distance' rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:39.090Z"
+  },
+  {
+    "templateId": "ph2-motion-motion-graphs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MO4. Sections given by coordinates: gradient, area in two or three parts, what each feature shows. Speeds up to 20 m/s, braking up to 4 m/s².",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:40.090Z"
+  },
+  {
+    "templateId": "ph2-motion-velocity-squared",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MO3. Formula given; working box for v², u² or their difference; feedback for (v − u)², a missing ½ or a missing square root.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:41.090Z"
+  },
+  {
+    "templateId": "ph1-forces-force-and-acceleration",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. FO3. F = ma in kg, then grams with a working box, then a rocket: weight, resultant, acceleration, and why it rises as fuel burns. g = 9.8 or 9.81 accepted.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:42.090Z"
+  },
+  {
+    "templateId": "ph1-forces-resultant-force",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. FO2. Two forces and what happens; hard has three forces, direction and an explanation of the change in motion. The opposite reasoning is rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:43.090Z"
+  },
+  {
+    "templateId": "ph1-forces-stopping-distance",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. FO5. Which factor affects which distance, stopping distance from a reaction time, then reaction time and deceleration.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:44.090Z"
+  },
+  {
+    "templateId": "ph1-forces-terminal-velocity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. FO6. Why terminal velocity is reached; hard: acceleration part-way and what the parachute does. 'Moves up' is rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:45.090Z"
+  },
+  {
+    "templateId": "ph1-forces-vectors-and-units",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. FO1. Match quantities to units, choose the scalar, define vector and scalar, sort four quantities.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:46.090Z"
+  },
+  {
+    "templateId": "ph1-forces-weight",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. FO4. W = mg both ways, grams to kg, and what weight is.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:47.090Z"
+  },
+  {
+    "templateId": "ph2-forces-force-and-acceleration",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. FO3. F = ma in kg, then grams with a working box, then a rocket: weight, resultant, acceleration, and why it rises as fuel burns. g = 9.8 or 9.81 accepted.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:48.090Z"
+  },
+  {
+    "templateId": "ph2-forces-resultant-force",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. FO2. Two forces and what happens; hard has three forces, direction and an explanation of the change in motion. The opposite reasoning is rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:49.090Z"
+  },
+  {
+    "templateId": "ph2-forces-stopping-distance",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. FO5. Which factor affects which distance, stopping distance from a reaction time, then reaction time and deceleration.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:50.090Z"
+  },
+  {
+    "templateId": "ph2-forces-terminal-velocity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. FO6. Why terminal velocity is reached; hard: acceleration part-way and what the parachute does. 'Moves up' is rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:51.090Z"
+  },
+  {
+    "templateId": "ph2-forces-vectors-and-units",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. FO1. Match quantities to units, choose the scalar, define vector and scalar, sort four quantities.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:52.090Z"
+  },
+  {
+    "templateId": "ph2-forces-weight",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. FO4. W = mg both ways, grams to kg, and what weight is.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:53.090Z"
+  },
+  {
+    "templateId": "ph1-springs-elastic-behaviour",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. SP1, SP2. Energy store, what elastic means, below or above the elastic limit (the opposite claim is rejected), and statements that do or don't fit Hooke's law.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:54.090Z"
+  },
+  {
+    "templateId": "ph1-springs-extension-and-length",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. SP3. Extension or original length, length at a new load, load for a length; feedback for using length instead of extension.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:55.090Z"
+  },
+  {
+    "templateId": "ph1-springs-forces-and-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. SP5. Resultant and direction at release; hard: acceleration and how it changes, or the energy transfers of a launched object.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:56.090Z"
+  },
+  {
+    "templateId": "ph1-springs-investigating-stretching",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. SP4. Variables, order of the method and an anomaly, and a five-point method with a safety point.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:57.090Z"
+  },
+  {
+    "templateId": "ph2-springs-elastic-behaviour",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. SP1, SP2. Energy store, what elastic means, below or above the elastic limit (the opposite claim is rejected), and statements that do or don't fit Hooke's law.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:58.090Z"
+  },
+  {
+    "templateId": "ph2-springs-extension-and-length",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. SP3. Extension or original length, length at a new load, load for a length; feedback for using length instead of extension.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:23:59.090Z"
+  },
+  {
+    "templateId": "ph2-springs-forces-and-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. SP5. Resultant and direction at release; hard: acceleration and how it changes, or the energy transfers of a launched object.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:24:00.090Z"
+  },
+  {
+    "templateId": "ph2-springs-investigating-stretching",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. SP4. Variables, order of the method and an anomaly, and a five-point method with a safety point.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:24:01.090Z"
+  },
+  {
+    "templateId": "ph2-moments-hanging-objects",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MT5. A hinged bar with its own weight: total moment, then the tension in a wire.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:24:02.090Z"
+  },
+  {
+    "templateId": "ph2-moments-moment-of-a-force",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MT1, MT3. Formula, moment and unit; cm to m with a working box and two ways to increase it; two moments combined and the direction.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:24:03.090Z"
+  },
+  {
+    "templateId": "ph2-moments-principle-of-moments",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MT2. See-saw with realistic weights (200–600 N), the principle in words, and a beam on two supports.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:24:04.090Z"
+  },
+  {
+    "templateId": "ph2-moments-support-forces",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MT4. Equal supports, then how each force changes as the load moves; the swapped answer is rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:24:05.090Z"
   }
 ]
