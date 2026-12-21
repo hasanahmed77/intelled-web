@@ -145,5 +145,40 @@
     "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. SL4: triangle with the axes (right angle at O, intercept boxes, ft area), base on the y-axis with P from two lines, and perpendicular lines meeting the x-axis (height = y of P). Working boxes for P and the base ends under a final rule.",
     "reviewer": "claude",
     "at": "2026-12-21T09:15:24.930Z"
+  },
+  {
+    "templateId": "im1-sine-cosine-cosine-rule",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. SC1: side from two sides and included angle (BC^2 working box M1, BC A1, 'forgot the root' feedback); angle from three sides via exact cos (M1 A1) then degrees 1 dp; hard: largest angle from a side ratio in radians, degrees answer flagged.",
+    "reviewer": "claude",
+    "at": "2026-12-21T11:58:36.223Z"
+  },
+  {
+    "templateId": "im1-sine-cosine-sine-rule",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. SC2: side from two angles and a side (wrong-pairing feedback, only when distinguishable); angle in radians when a < b so one answer (sin working box); hard ambiguous case with acute 2 marks + obtuse B1, matching the scheme.",
+    "reviewer": "claude",
+    "at": "2026-12-21T11:58:37.223Z"
+  },
+  {
+    "templateId": "im1-sine-cosine-area",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. SC3: area 1/2 ab sin C (missing-half feedback); from the area, exact sin theta (M1 A1) then the obtuse angle in radians; hard: third side by the cosine rule with negative cos (positive-cos feedback).",
+    "reviewer": "claude",
+    "at": "2026-12-21T11:58:38.223Z"
+  },
+  {
+    "templateId": "im1-radians-sector",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. RA1: arc and area from r and theta (degree-conversion and missing-half feedback); radius from area then perimeter (r^2 and arc-only feedback); hard: exact theta from perimeter (perimeter without radii flagged), exact area ft. RA4 lives in simultaneous-equations/sector.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:05:44.890Z"
+  },
+  {
+    "templateId": "im1-radians-compound",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. RA2 + RA3: sector plus right triangle, major sector plus triangle (whole circle minus segment), and sector plus triangle with angle pi - theta on a straight line. Working boxes for sector, triangle, arc and the missing side under final rules; radii-included and wrong-angle feedback.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:05:45.890Z"
   }
 ]
