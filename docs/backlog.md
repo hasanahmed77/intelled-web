@@ -567,6 +567,8 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Regions with a curved boundary (P1 inequalities, y ≤ quadratic): already marked by `inequality` with `variables` (test added 2026-12-21).
     - Sketches, shaded regions, box plots and speed–time sketches: M-9 (asked as values until then, as Maths B and Further Pure do).
     - Free-form proofs (P2 proof, P4 proof by contradiction, identities): **M-20**. Until then proofs are asked as Pearson's marked steps (the key expression, the cases, the conclusion as a choice), never as a weaker "type the answer".
+    - Topics live in production: **P1** all 12 ✅ 2026-12-21 (sketches, IN3 and PC2, asked as values until M-9). **P2** all 11 ✅ 2026-12-22. Skipped: sketches (EL5: M-9), proving the geometric sum formula (GS4: M-20).
+    - Engine fixes found on the way: `\le7` with no space (as MathLive writes it) was unreadable; `inequality` takes `aliases` so a range can be written with f(x) (2026-12-21); answers only defined further from 0, such as ln(x − 7), were always marked wrong (2026-12-22).
 - **M-20 · Proof answers** · P2 · L · later
   As an A Level student, I want to write a short proof (exhaustion, contradiction, an identity) and have each step Pearson credits checked, so that proof questions are practised in full.
   - Today: structured steps (`expression`, `gaps`, `choice`, `order`). A real proof type needs step-by-step parsing of algebra and logic; scope it before building.

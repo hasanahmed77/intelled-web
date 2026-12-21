@@ -247,7 +247,7 @@
   {
     "templateId": "im2-proof-exhaustion",
     "decision": "approved",
-    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. PF1: proof by exhaustion asked as structured steps (each case written as d x bracket in k, then a choice of conclusion), since free-form proofs can't be marked yet (backlog M-18). Easy n^2 + bn + 2c even, medium mod 3, hard cubic mod 3.",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. PF1: proof by exhaustion asked as structured steps (each case written as d x bracket in k, then a choice of conclusion), since free-form proofs can't be marked yet (backlog M-20). Easy n^2 + bn + 2c even, medium mod 3, hard cubic mod 3.",
     "reviewer": "claude",
     "at": "2026-12-21T12:38:17.894Z"
   },
@@ -338,7 +338,7 @@
   {
     "templateId": "im2-geometric-infinity",
     "decision": "approved",
-    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. GS1: S-infinity, r and a from S-infinity and S2 (hard), with |r| < 1 checks. GS4 (proving the sum formula) is not asked: free-form proof (backlog M-18).",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. GS1: S-infinity, r and a from S-infinity and S2 (hard), with |r| < 1 checks. GS4 (proving the sum formula) is not asked: free-form proof (backlog M-20).",
     "reviewer": "claude",
     "at": "2026-12-21T12:38:30.894Z"
   },
@@ -362,5 +362,75 @@
     "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. BE2+BE3: p from the x coefficient then the x^2 coefficient (p not squared error), coefficient of x^2 in (c + kx)(1 + bx)^n with the two coefficients as a method box, and p from a ratio of coefficients then the x^3 coefficient as a fraction.",
     "reviewer": "claude",
     "at": "2026-12-21T12:38:33.894Z"
+  },
+  {
+    "templateId": "im2-exp-log-exp-equations",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. EL1 + EL3: k a^x = d and a^(bx+c) = d to 3 s.f. (feedback for k a^x read as (ka)^x), and a hidden quadratic in a^x with one whole-number root and one exact log, marked by value.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:51:34.417Z"
+  },
+  {
+    "templateId": "im2-exp-log-log-equations",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. EL2 + EL4: logs in terms of a, log sums, and 2log - log with one root rejected (the rejected root has feedback). Valid parameters are listed once; the quadratic is a method box. EL5 sketches wait for M-9.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:51:35.417Z"
+  },
+  {
+    "templateId": "im2-trig-equations-compound",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. TE1: sin/cos(x + a) = c, tan(2x - a) = c with four solutions, and squared functions with both signs (feedback for losing the negative root). Answers kept away from rounding edges.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:51:36.417Z"
+  },
+  {
+    "templateId": "im2-trig-equations-identities",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. TE2 + TE3: tan from sin and cos, factorising out sin (feedback for dividing by sin and losing roots), and a quadratic in sin from cos^2 = 1 - sin^2 with the impossible root rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:51:37.417Z"
+  },
+  {
+    "templateId": "im2-stationary-points-classify",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. SP1: both stationary points of a cubic (one box each, by smaller and larger x) and nature by the second derivative; fractional powers; k from a given stationary x, then the other point.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:51:38.417Z"
+  },
+  {
+    "templateId": "im2-stationary-points-increasing",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. SP2: where a cubic decreases or increases as an inequality (swapped-region feedback), fractional end points, and f' as a completed square to show f is always increasing, with a choice conclusion.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:51:39.417Z"
+  },
+  {
+    "templateId": "im2-stationary-points-optimisation",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. SP3: fencing against a wall, open and closed boxes with bases x by mx, and a closed cylinder to 3 s.f. The formula, the calculus and the nature are separate parts. Least values checked against S = 3m x^2 (open) and 6m x^2 (closed).",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:51:40.417Z"
+  },
+  {
+    "templateId": "im2-definite-integration-evaluate",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. DI1: exact definite integrals with whole and fractional powers (integral as a method box) and an unknown upper limit from a quadratic with the root below 1 rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:51:41.417Z"
+  },
+  {
+    "templateId": "im2-definite-integration-areas",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. DI2 + DI3: area above the axis, total area with one part below (feedback for cancelling the two parts), and the area between a curve and a line with their meeting points.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:51:42.417Z"
+  },
+  {
+    "templateId": "im2-trapezium-rule",
+    "decision": "approved",
+    "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. TZ1-TZ3: estimate from a drawn table, a related integral (factor, added constant), and over or under from the curve's shape, which is computed from the second difference. Estimates kept away from rounding edges.",
+    "reviewer": "claude",
+    "at": "2026-12-21T17:51:43.417Z"
   }
 ]
