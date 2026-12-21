@@ -183,7 +183,13 @@ export const answerSpecSchema: z.ZodType<AnswerSpec> = z.union([
     .strict()
     .refine((s) => s.min < s.max, "irrational range min must be below max"),
   z.object({ type: z.literal("set"), items: z.array(itemSpecSchema) }).strict(),
-  z.object({ type: z.literal("tuple"), items: z.array(itemSpecSchema).min(1) }).strict(),
+  z
+    .object({
+      type: z.literal("tuple"),
+      items: z.array(itemSpecSchema).min(1),
+      vector: z.union([z.literal("parallel"), z.object({ along: z.array(z.string().min(1)).min(1) }).strict()]).optional()
+    })
+    .strict(),
   z.object({ type: z.literal("matrix"), rows: z.array(z.array(itemSpecSchema).min(1)).min(1) }).strict(),
   z
     .object({

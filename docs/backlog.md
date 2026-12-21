@@ -554,6 +554,16 @@ Production migration run (baseline marked as applied, new migrations pushed), co
   - Test: unit tests for the matcher and the AI step with a fake client; e2e runs without a key (rules only).
 - **SW-1 Subject workflow** ✅ 2026-12-13: `content:stress` (300 seeds per difficulty), `content:approve` (stress-gated approve and log from a notes file), `content:gaps` (answer types and flagged needs across all catalogues); `new-subject` now runs every `analyze-topic` first, then `content:gaps`, then builds the missing engine pieces before any templates.
 
+- **A Level (owner, 2026-12-21):** Pearson Edexcel International A Level, built in parallel with the O Level subjects. Order: **IAL Mathematics** (units P1–P4, S1, M1), then **IAL Chemistry** (units 1–6), then **IAL Physics** (units 1–6). Each unit is a paper in our model (`content/<subject>/topics.json`: `short` labels like S1, unit codes like WST01); the catalogue groups subjects by qualification and labels units (2026-12-21).
+  - **IAL Mathematics (`ial-maths`, YMA01):** 58 topics over 6 units. Sources: the four latest sittings per unit (May/June 2025 – June 2026) and the June 2020 examiner reports (the latest the archive has). All 58 pattern catalogues written ✅ 2026-12-21. `content:gaps` needs:
+    - Vector lines (P4): any point on the line and any multiple of its direction are right. Built ✅ 2026-12-21 as `tuple` with `vector: "parallel" | { along }`.
+    - Regions with a curved boundary (P1 inequalities, y ≤ quadratic): already marked by `inequality` with `variables` (test added 2026-12-21).
+    - Sketches, shaded regions, box plots and speed–time sketches: M-9 (asked as values until then, as Maths B and Further Pure do).
+    - Free-form proofs (P2 proof, P4 proof by contradiction, identities): **M-20**. Until then proofs are asked as Pearson's marked steps (the key expression, the cases, the conclusion as a choice), never as a weaker "type the answer".
+- **M-20 · Proof answers** · P2 · L · later
+  As an A Level student, I want to write a short proof (exhaustion, contradiction, an identity) and have each step Pearson credits checked, so that proof questions are practised in full.
+  - Today: structured steps (`expression`, `gaps`, `choice`, `order`). A real proof type needs step-by-step parsing of algebra and logic; scope it before building.
+
 ### E16 Content production automation
 
 Goal: after the pilot, producing a topic is a short, repeatable sequence of commands and skills, with people only reviewing, not doing manual steps. Everything we do by hand during the pilot gets turned into a script or skill before Sprint 8.

@@ -284,8 +284,14 @@ export function validateSpec(spec: AnswerSpec): string[] {
       if (!(spec.min < spec.max)) problems.push("irrational range min must be below max");
       break;
     case "set":
+      spec.items.forEach((item) => problems.push(...validateSpec(item)));
+      break;
     case "tuple":
       spec.items.forEach((item) => problems.push(...validateSpec(item)));
+      if (spec.vector) {
+        if (!spec.items.every((i) => i.type === "number" || i.type === "exact")) problems.push("vector tuples need number or exact items");
+        if (typeof spec.vector === "object" && spec.vector.along.length !== spec.items.length) problems.push("vector direction must have one value per item");
+      }
       break;
     case "matrix":
       spec.rows.flat().forEach((item) => problems.push(...validateSpec(item)));

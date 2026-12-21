@@ -113,7 +113,7 @@ export function sameIntervals(a: Interval[], b: Interval[]): boolean {
   );
 }
 
-/** A linear inequality in several letters, as "f <= 0" or "f < 0": f and whether it's strict. */
+/** An inequality in several letters (linear or a curved boundary), as "f <= 0" or "f < 0": f and whether it's strict. */
 export function parseLinearInequality(raw: string, variables: readonly string[]): { f: MathNode; strict: boolean } | null {
   const parts = normalizeOps(raw).split(OPS).map((p) => p.trim());
   if (parts.length !== 3) return null;

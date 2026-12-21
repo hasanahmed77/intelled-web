@@ -1,3 +1,5 @@
+import { evalReal, parseMath } from "@/features/marking/expr";
+import { normalizeExpression } from "@/features/marking/normalize";
 import { wrong, CORRECT, type CheckResult, type ItemSpec, type MatrixSpec, type SetSpec, type TupleSpec } from "@/features/marking/types";
 
 type ItemChecker = (spec: ItemSpec, raw: string) => CheckResult;
@@ -85,7 +87,42 @@ export function checkTuple(spec: TupleSpec, input: string | string[], checkItem:
   const items = listFrom(input, ["()", "[]", "{}"]);
   if (!items || items.some((i) => !i)) return wrong("unreadable");
   if (items.length !== spec.items.length) return wrong("count");
+  if (spec.vector) return checkVector(spec, items);
   return items.every((item, i) => checkItem(spec.items[i], item).correct) ? CORRECT : wrong("wrong");
+}
+
+/** The value of a numeric item ("3", "-1/2", "\\sqrt{2}"), or null. */
+export function itemValue(raw: string): number | null {
+  const node = parseMath(normalizeExpression(raw));
+  return node ? evalReal(node) : null;
+}
+
+const parallel = (a: number[], b: number[]) => {
+  // a = k b with k ≠ 0: every 2×2 cross term vanishes and a isn't the zero vector
+  if (a.every((x) => Math.abs(x) < 1e-12) || b.every((x) => Math.abs(x) < 1e-12)) return false;
+  const scale = Math.max(...a.map(Math.abs), ...b.map(Math.abs));
+  return a.every((_, i) => a.every((__, j) => Math.abs(a[i] * b[j] - a[j] * b[i]) <= 1e-9 * scale * scale));
+};
+
+/** A direction (any non-zero multiple) or a point on a line (any point along it). */
+function checkVector(spec: TupleSpec, items: string[]): CheckResult {
+  const student = items.map(itemValue);
+  if (student.some((v) => v === null)) return wrong("unreadable");
+  const expected = spec.items.map((item) => {
+    const value = item.type === "number" ? item.value : item.type === "exact" ? itemValue(item.value) : null;
+    if (value === null) throw new Error("vector tuples need number or exact items");
+    return value;
+  });
+  const s = student as number[];
+  if (spec.vector === "parallel") return parallel(s, expected) ? CORRECT : wrong("wrong");
+  const along = spec.vector!.along.map((d) => {
+    const v = itemValue(d);
+    if (v === null) throw new Error(`vector direction can't be read: ${d}`);
+    return v;
+  });
+  const offset = s.map((x, i) => x - expected[i]);
+  const onLine = offset.every((x) => Math.abs(x) <= 1e-9 * Math.max(1, ...expected.map(Math.abs))) || parallel(offset, along);
+  return onLine ? CORRECT : wrong("wrong");
 }
 
 /** Accepts a grid of boxes, "[[1,2],[3,4]]", or rows separated by ";" or "\\". */
