@@ -509,5 +509,61 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes (10 worksheets per difficulty); read samples for every difficulty; written points tested against right, wrong and cost answers. Paper 2 only (spec 4E). ER5 with the data given as numbers (no bar chart, C-6). Medium: ratio of two fuels' energy per kg as n : 1 and the equivalent mass; hard: GPE lost per kg of water at a hydro or tidal station (g alternatives) and mass per second for a power in MW, with an energy-per-second working box for the method mark and an MW-not-converted mistake.",
     "reviewer": "claude",
     "at": "2026-12-21T08:30:04.430Z"
+  },
+  {
+    "templateId": "ph1-energy-transfers-stores-and-pathways",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 4B). ET1. Easy: the store that decreases and the pathway (choices, ten situations); medium: tick table of stores increasing/decreasing/staying the same (15 scenes, a mark per row); hard: describe the transfers in braking, a swing, a bungee jump or a pole vault (any 4, 'heat energy' rejected only on the thermal-store point) plus a matching calculation (½mv², v = √(2gh), mgh, h = v²/2g).",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:45:55.218Z"
+  },
+  {
+    "templateId": "ph1-energy-transfers-efficiency",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 4B). ET2, different from WP5: easy efficiency from input and useful powers plus the wasted power; medium formula recall then useful output from the efficiency (wasted-power mistake); hard KE formula, then efficiency of a wind turbine, toy-car launcher or crossbow with a KE working box. Efficiency accepted as % or decimal; useful ÷ total flipped is a named mistake.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:45:56.218Z"
+  },
+  {
+    "templateId": "ph1-energy-transfers-sankey",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 4B). ET3 without drawing (M-9): medium missing wasted energy, arrow widths in squares and efficiency; hard total wasted from arrow widths, then total input from the efficiency.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:45:57.218Z"
+  },
+  {
+    "templateId": "ph1-energy-transfers-planning",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 4B). ET4. Independent variable (choice ids are the options' words) and a method: any 3 on medium, any 6 on hard, from apparatus, measurement, technique, repeats, controls and range (three investigations).",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:45:58.218Z"
+  },
+  {
+    "templateId": "ph2-energy-transfers-stores-and-pathways",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 4B). ET1. Easy: the store that decreases and the pathway (choices, ten situations); medium: tick table of stores increasing/decreasing/staying the same (15 scenes, a mark per row); hard: describe the transfers in braking, a swing, a bungee jump or a pole vault (any 4, 'heat energy' rejected only on the thermal-store point) plus a matching calculation (½mv², v = √(2gh), mgh, h = v²/2g).",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:45:59.218Z"
+  },
+  {
+    "templateId": "ph2-energy-transfers-efficiency",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 4B). ET2, different from WP5: easy efficiency from input and useful powers plus the wasted power; medium formula recall then useful output from the efficiency (wasted-power mistake); hard KE formula, then efficiency of a wind turbine, toy-car launcher or crossbow with a KE working box. Efficiency accepted as % or decimal; useful ÷ total flipped is a named mistake.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:46:00.218Z"
+  },
+  {
+    "templateId": "ph2-energy-transfers-sankey",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 4B). ET3 without drawing (M-9): medium missing wasted energy, arrow widths in squares and efficiency; hard total wasted from arrow widths, then total input from the efficiency.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:46:01.218Z"
+  },
+  {
+    "templateId": "ph2-energy-transfers-planning",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 4B). ET4. Independent variable (choice ids are the options' words) and a method: any 3 on medium, any 6 on hard, from apparatus, measurement, technique, repeats, controls and range (three investigations).",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:46:02.218Z"
   }
 ]

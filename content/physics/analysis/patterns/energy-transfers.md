@@ -58,3 +58,9 @@ Not found: all other sittings as a main question. **Energy-store language and ef
 |---|---|
 | 4A Units (4.1) | ET2 |
 | 4B Energy stores, conservation of energy, efficiency and Sankey diagrams (4.2–4.5) | ET1, ET2, ET3, ET4 |
+
+## Templates (2026-12-21)
+
+Both papers: `content/physics/templates/p<n>/energy-transfers/` (shared logic in `content/physics/lib/energy-transfers.ts`). ET1–ET4 are covered. ET1 uses a tick table (M-14) for stores increasing, decreasing or staying the same, and adds a calculation to each energy sequence on hard. ET2 asks efficiency from powers and from kinetic energy (WP5 in work and power already asks the efficiency of machines from energies).
+
+**Skipped until M-9:** drawing a Sankey diagram to scale (ET3). Its missing energies and arrow widths in squares are asked instead.
