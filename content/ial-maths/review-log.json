@@ -26,5 +26,26 @@
     "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. IS4: quadratics in √x (easy), x³ or x^(2/3) with x > 0 (medium), and a√x + c/√x = b needing a multiply-through and a negative root rejected (hard). Working box for the values of u (M1 A1), final set of x (M1 A1). Feedback for keeping the impossible root and for stopping at u.",
     "reviewer": "claude",
     "at": "2026-12-21T08:38:32.150Z"
+  },
+  {
+    "templateId": "im1-quadratics-complete-square",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. QD1+QD2: a, b, c boxes for a(x + b)^2 + c (B1 M1 A1 as each), then turning point or least/greatest value with ft from (a). Easy a = 1 even b, medium a = 2 or 3, hard a negative with fractions. Feedback for the sign of b and of c.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:46:25.967Z"
+  },
+  {
+    "templateId": "im1-quadratics-discriminant",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. QD3: equal roots (k in b, or k alone in a: one value), no real / two distinct roots with k in two coefficients, and a line y = kx + d against a quadratic curve. Working boxes for b^2 - 4ac in k and the critical values under a final rule; feedback for the inside/outside region swap.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:46:26.967Z"
+  },
+  {
+    "templateId": "im1-quadratics-solve",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. Solving quadratics exactly (1C): factorising with rational roots (easy), completing the square with a simplifying surd (medium), the formula with a != 1 (hard). Explanations show the factorisation or the formula with values.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:46:27.967Z"
   }
 ]
