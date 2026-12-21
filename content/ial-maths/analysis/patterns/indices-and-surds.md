@@ -22,7 +22,7 @@ Surds also appear as the required form of answers in straight lines (exact dista
 - **Setup:** two expressions in x given with roots and fractions (e.g. p = a fourth root of x over a number, q = a constant over a power of x).
 - **Asked:** p, (pq)⁻¹, pq², a quotient, each as kxⁿ with k and n simplified.
 - **Marks:** B1 for a one-step form; M1 A1 for each combined form (M1 one correct index law applied to a correct power or coefficient).
-- **Answer type:** `expression` with `variables: ["x"]` and `form: "simplified"`; separate boxes for k and n are avoided (the form is the answer).
+- **Answer type:** `exact` boxes for k and n (the form kxⁿ is the answer, so asking for k and n marks exactly that form).
 - **Common mistakes:** (pq)⁻¹ taken as −pq; the coefficient left inside the root (∜(16x) → 16x^{1/4}).
 - **Difficulty:**
   - Easy: one product or quotient, integer coefficients

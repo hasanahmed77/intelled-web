@@ -1,0 +1,30 @@
+[
+  {
+    "templateId": "im1-indices-and-surds-powers",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. IS1: p and q as roots/fractions of x; k and n boxes (each 1 mark) for pq, quotients, (pq)^-1, powers. Easy √x and x^s, medium 4th/cube roots over a number, hard coefficient inside the root and x√x. Feedback for (pq)^-1 taken as -pq.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:38:29.150Z"
+  },
+  {
+    "templateId": "im1-indices-and-surds-exponential-equations",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. IS2: bases all powers of 2, 3 or 5; working box for the equation in the powers (M1 M1) under a final rule, A1 exact x. Hard adds a constant written as 1/p^k or with √p, so fractional powers appear.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:38:30.150Z"
+  },
+  {
+    "templateId": "im1-indices-and-surds-rationalise",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. IS3: rationalise into a + b√n (exact, form a+b√c, integers). Easy k/(√n ± m), medium surd over surd, hard solves x√n − rx = p with a working box for x as a fraction (method mark). Conjugate and denominator in the explanation checked for sign.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:38:31.150Z"
+  },
+  {
+    "templateId": "im1-indices-and-surds-hidden-quadratics",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. IS4: quadratics in √x (easy), x³ or x^(2/3) with x > 0 (medium), and a√x + c/√x = b needing a multiply-through and a negative root rejected (hard). Working box for the values of u (M1 A1), final set of x (M1 A1). Feedback for keeping the impossible root and for stopping at u.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:38:32.150Z"
+  }
+]
