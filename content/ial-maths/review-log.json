@@ -82,5 +82,26 @@
     "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. IN4, standing in for IN3 until shaded-region answers exist: one two-variable inequality box per boundary (line and axes; curve and x-axis; curve, line and y-axis), 1 mark each via count, strict inequalities condoned as Pearson does. Regions described unambiguously in words.",
     "reviewer": "claude",
     "at": "2026-12-21T08:59:07.588Z"
+  },
+  {
+    "templateId": "im1-polynomials-and-curve-sketching-cubic-from-graph",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. PC1: a cubic described by where it touches and crosses the x-axis plus the x^3 coefficient, a point, or the y-intercept. k box (M1 M1) then f(x) (A1) in any equivalent form; feedback when the touching root is not squared. Negative k on hard.",
+    "reviewer": "claude",
+    "at": "2026-12-21T09:05:32.621Z"
+  },
+  {
+    "templateId": "im1-polynomials-and-curve-sketching-cubic-intersections",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. PC3: a line through the origin (common factor x; feedback for dividing by x) or through a given point of the cubic (factor x - r), then the quadratic factor; surd roots on hard. Working boxes for the collected cubic and the quadratic factor, then all three x values.",
+    "reviewer": "claude",
+    "at": "2026-12-21T09:05:33.621Z"
+  },
+  {
+    "templateId": "im1-polynomials-and-curve-sketching-reciprocal",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. PC2/PC4 as values until sketches can be drawn (M-9): asymptotes as equations and axis crossings as points, B1 each. Numeric k, then k a positive constant (answers in k), then negative k with both shifts and fraction intercepts.",
+    "reviewer": "claude",
+    "at": "2026-12-21T09:05:34.621Z"
   }
 ]
