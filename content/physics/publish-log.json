@@ -146,5 +146,29 @@
       "2/transformers": 30,
       "2/fission-and-fusion": 30
     }
+  },
+  {
+    "at": "2026-12-21T09:03:20.861Z",
+    "target": "pplpuevpgehsnwfbadof.supabase.co",
+    "worksheets": {
+      "1/energy-transfers": 30,
+      "1/thermal-energy-transfer": 30,
+      "1/work-and-power": 30,
+      "1/density-and-pressure": 30,
+      "1/gases": 30,
+      "1/half-life": 30,
+      "1/fission-and-fusion": 30,
+      "2/momentum": 30,
+      "2/energy-transfers": 30,
+      "2/thermal-energy-transfer": 30,
+      "2/work-and-power": 30,
+      "2/energy-resources": 30,
+      "2/density-and-pressure": 30,
+      "2/change-of-state": 30,
+      "2/gases": 30,
+      "2/transformers": 30,
+      "2/half-life": 30,
+      "2/fission-and-fusion": 30
+    }
   }
 ]
