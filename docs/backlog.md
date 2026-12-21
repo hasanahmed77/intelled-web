@@ -389,6 +389,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - transformers ✅ (Paper 2). Skipped: labelling a core-and-coils diagram (C-6); the transmission system uses labelled gaps (M-15).
     - energy-resources ✅ (Paper 2). Skipped: drawing a results table (needs an M-14 table input) and reading fuel bar charts (C-6); the data are given as numbers.
     - energy-transfers ✅ (both papers). Skipped: drawing a Sankey diagram to scale (M-9); its numbers and arrow widths are asked.
+    - half-life ✅ (both papers). Skipped: decay graphs to read, mark or sketch (HL4: C-6, M-18, M-9) and plotting absorption data (M-18); readings are given as numbers.
   - **Engine bug, fixed ✅ 2026-12-21 (4d4c516):** the unit matcher accepted "J/kg" for "J/kg °C", because its case-insensitive pass read "kg" as K × g. Ignoring case now never splits a token into more units than its as-typed reading. Change of state CS3 asks for the SHC unit again.
   - **Engine bug, fixed ✅ 2026-12-15 (4869c11):** `number` answers below about 1e-9 matched any tiny answer. Exact, sf and range checks now compare relative to the size of the number, and the nudge before rounding is relative too. Gases GA5 (particle kinetic energy, about 10⁻²¹ J) went live after the fix.
   - Patterns skipped until M-18, M-19 or C-6 are listed under each topic's "Templates" heading in its catalogue; they are asked once those stories are built, never with a weaker answer type.

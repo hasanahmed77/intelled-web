@@ -75,3 +75,9 @@ Not found: Jan 2023 P1R main, P2, P2R; May 2023 P2, P2R; Nov 2023 P2; May 2024 P
 |---|---|
 | 7C Background radiation, activity and half-life (7.10–7.13) | HL1, HL2, HL3, HL4, HL5 |
 | 7D Uses and dangers of radioactivity; contamination and irradiation (7.14–7.16) | HL6 |
+
+## Templates (2026-12-21)
+
+Both papers: `content/physics/templates/p<n>/half-life/` (shared logic in `content/physics/lib/half-life.ts`). HL1, HL2, HL3, HL5 and HL6 are covered. HL5 gives the absorber counts as numbers and asks which radiation types are emitted (select, M-14); HL6 uses word gaps (M-15) for choosing a tracer.
+
+**Skipped until C-6, M-18 and M-9:** reading the half-life from a decay graph, marking points or sketching a decay curve (HL4), and plotting absorption data (HL5). The readings are given as numbers instead.

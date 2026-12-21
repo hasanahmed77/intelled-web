@@ -565,5 +565,75 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 4B). ET4. Independent variable (choice ids are the options' words) and a method: any 3 on medium, any 6 on hard, from apparatus, measurement, technique, repeats, controls and range (three investigations).",
     "reviewer": "claude",
     "at": "2026-12-21T08:46:02.218Z"
+  },
+  {
+    "templateId": "ph1-half-life-background",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers. HL1. Easy: tick the sources of background (select, ionising sources only) and how to correct for background; medium/hard: mean of three readings with an anomaly left out (named mistake for including it), count rate per minute minus background, and on hard why readings vary (random).",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:56:06.519Z"
+  },
+  {
+    "templateId": "ph1-half-life-definitions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers. HL2. Unit of activity (Bq, unit box), half-life definition (time + half the undecayed nuclei / activity halves; 'half the time' and 'mass halves' rejected) and a true/false tick table from ten statements.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:56:07.519Z"
+  },
+  {
+    "templateId": "ph1-half-life-calculations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers. HL3. Easy one or two half-lives; medium several, then the time to reach a later value (unit required); hard time to fall to a percentage (half-lives working box) and a half-life from start and end count rates. Mistakes that would equal the right answer are left out.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:56:08.519Z"
+  },
+  {
+    "templateId": "ph1-half-life-which-radiation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers. HL5 with the absorber counts given as numbers (plotting needs M-18): which radiation types are emitted (select; marks = number of types) and, on hard, how the data show it.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:56:09.519Z"
+  },
+  {
+    "templateId": "ph1-half-life-uses-and-dangers",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers. HL6. Medium: choose a medical tracer (four sources, shuffled half-lives), complete the reason with word gaps, and a carbon-14 age; hard: explain sterilising, smoke detectors or worker precautions (any 2–3), irradiation vs contamination, and activity after two half-lives.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:56:10.519Z"
+  },
+  {
+    "templateId": "ph2-half-life-background",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers. HL1. Easy: tick the sources of background (select, ionising sources only) and how to correct for background; medium/hard: mean of three readings with an anomaly left out (named mistake for including it), count rate per minute minus background, and on hard why readings vary (random).",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:56:11.519Z"
+  },
+  {
+    "templateId": "ph2-half-life-definitions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers. HL2. Unit of activity (Bq, unit box), half-life definition (time + half the undecayed nuclei / activity halves; 'half the time' and 'mass halves' rejected) and a true/false tick table from ten statements.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:56:12.519Z"
+  },
+  {
+    "templateId": "ph2-half-life-calculations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers. HL3. Easy one or two half-lives; medium several, then the time to reach a later value (unit required); hard time to fall to a percentage (half-lives working box) and a half-life from start and end count rates. Mistakes that would equal the right answer are left out.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:56:13.519Z"
+  },
+  {
+    "templateId": "ph2-half-life-which-radiation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers. HL5 with the absorber counts given as numbers (plotting needs M-18): which radiation types are emitted (select; marks = number of types) and, on hard, how the data show it.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:56:14.519Z"
+  },
+  {
+    "templateId": "ph2-half-life-uses-and-dangers",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers. HL6. Medium: choose a medical tracer (four sources, shuffled half-lives), complete the reason with word gaps, and a carbon-14 age; hard: explain sterilising, smoke detectors or worker precautions (any 2–3), irradiation vs contamination, and activity after two half-lives.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:56:15.519Z"
   }
 ]
