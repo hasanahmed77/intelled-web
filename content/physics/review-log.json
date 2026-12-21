@@ -761,5 +761,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers. Both papers (spec 3D). Choice, match and order ids are the items' own words. EM4 with c given. Easy formula then wavelength from MHz/GHz/kHz (prefix converted); medium frequency in GHz from a wavelength in cm (cm not converted is a named mistake); hard travel time over km and the number of waves in the path.",
     "reviewer": "claude",
     "at": "2026-12-21T12:05:21.726Z"
+  },
+  {
+    "templateId": "ph1-stellar-evolution-colour-and-temperature",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (a stage given to the wrong star doesn't score by the rules). SE1 (8C, both papers). Easy/medium: hottest or coolest of three coloured stars with a reason, medium orders them; hard matches colours to temperatures and explains why a blue star of the same size is more luminous.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:17:32.759Z"
+  },
+  {
+    "templateId": "ph1-stellar-evolution-evolution",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (a stage given to the wrong star doesn't score by the rules). SE2 (8C, both papers). Easy: order the stages for a Sun-like or massive star and tick which stages the Sun goes through; medium: word-box sentences (four sets) and what decides the path (mass); hard: 6-mark discussion of two named stars, with end-of-life points tied to the right star, plus why a main sequence star is stable.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:17:33.759Z"
+  },
+  {
+    "templateId": "ph2-stellar-evolution-colour-and-temperature",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (a stage given to the wrong star doesn't score by the rules). SE1 (8C, both papers). Easy/medium: hottest or coolest of three coloured stars with a reason, medium orders them; hard matches colours to temperatures and explains why a blue star of the same size is more luminous.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:17:34.759Z"
+  },
+  {
+    "templateId": "ph2-stellar-evolution-evolution",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (a stage given to the wrong star doesn't score by the rules). SE2 (8C, both papers). Easy: order the stages for a Sun-like or massive star and tick which stages the Sun goes through; medium: word-box sentences (four sets) and what decides the path (mass); hard: 6-mark discussion of two named stars, with end-of-life points tied to the right star, plus why a main sequence star is stable.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:17:35.759Z"
+  },
+  {
+    "templateId": "ph2-stellar-evolution-hr-diagram",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (a stage given to the wrong star doesn't score by the rules). SE3 (8D, Physics only, Paper 2). Axes in word gaps, where the Sun moves next or where hot bright stars are (choice of corner), medium a star-type question, hard match groups to regions. Marking a point on a drawn diagram needs M-9.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:17:36.759Z"
+  },
+  {
+    "templateId": "ph2-stellar-evolution-absolute-magnitude",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds, build passes on both papers; read samples for every difficulty; written points tested against right and wrong answers (a stage given to the wrong star doesn't score by the rules). SE4 (8D, Physics only, Paper 2). Define absolute magnitude (brightness at 10 parsecs), why a less luminous star looks brighter (closer), and which has the lower absolute magnitude.",
+    "reviewer": "claude",
+    "at": "2026-12-21T12:17:37.759Z"
   }
 ]

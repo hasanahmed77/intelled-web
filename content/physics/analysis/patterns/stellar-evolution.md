@@ -64,3 +64,9 @@ Not found: Jan 2023 P2; May 2023 P1, P1R, P2; Nov 2023 P1, P2; May 2025 P1R, P2,
 |---|---|
 | 8C Star colour, temperature and the evolution of stars (8.7–8.10) | SE1, SE2 |
 | 8D Absolute magnitude and the Hertzsprung–Russell diagram (8.11P, 8.12P) | SE3, SE4 |
+
+## Templates (2026-12-21)
+
+`content/physics/templates/p<n>/stellar-evolution/` (shared logic in `content/physics/lib/stellar-evolution.ts`). SE1 and SE2 are on both papers; SE3 and SE4 are Physics-only content (8D), so they are on Paper 2 only. Ordering, tick tables, matching and word boxes use M-14 and M-15. In the two-star discussion, each end-of-life point is tied to its star, so a stage given to the wrong star does not score.
+
+**Skipped until M-9 and C-6:** marking the Sun or circling a region on a drawn HR diagram. Regions are named in words and matched instead.
