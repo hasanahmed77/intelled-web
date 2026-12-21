@@ -47,5 +47,19 @@
     "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. Solving quadratics exactly (1C): factorising with rational roots (easy), completing the square with a simplifying surd (medium), the formula with a != 1 (hard). Explanations show the factorisation or the formula with values.",
     "reviewer": "claude",
     "at": "2026-12-21T08:46:27.967Z"
+  },
+  {
+    "templateId": "im1-simultaneous-equations-linear-quadratic",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. SQ1: a line (y = mx + c, or rearranged) with a quadratic in x and y (xy terms from medium). Working boxes for the quadratic in x (M1 A1) and the x values (M1 A1), then both (x, y) pairs (final, 6 marks). Integer roots easy, a fraction root medium, simplified surds hard. Feedback for pairing x with the wrong y.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:51:56.440Z"
+  },
+  {
+    "templateId": "im1-simultaneous-equations-sector",
+    "decision": "approved",
+    "note": "Read 5+ samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. SQ2: perimeter and area of a sector give 2r + r theta = P and r^2 theta / 2 = A; working box for the quadratic in r (B1 B1 M1), then r and theta (A1 A1). A condition (theta < 2 or r > t) picks one root; feedback when the other root is given. Integer, fraction, then a + b root c answers.",
+    "reviewer": "claude",
+    "at": "2026-12-21T08:51:57.440Z"
   }
 ]

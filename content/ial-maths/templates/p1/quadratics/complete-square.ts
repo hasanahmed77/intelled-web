@@ -1,6 +1,6 @@
 // QD1 + QD2: complete the square, then read off the turning point (pattern catalogue: quadratics.md).
 // Spec: 1C Quadratic functions, completing the square (1.3).
-import { defineTemplate } from "@/features/content/template";
+import { defineTemplate, type QuestionPart } from "@/features/content/template";
 import { Q, add, exactQ, fracLatex, mul, neg, polyLatex, sub, type Pattern } from "../../../lib/common";
 
 type Rat = [number, number];
@@ -49,7 +49,7 @@ const pattern: Pattern<Params> = {
       v.a === 1
         ? `Halve the coefficient of \\(x\\): \\(${fL} = (x ${p[0] < 0 ? "-" : "+"} ${rl([Math.abs(p[0]), p[1]])})^{2} - ${rl(mul(p, p))} ${v.c < 0 ? "-" : "+"} ${Math.abs(v.c)}\\)`
         : `Take out \\(${v.a}\\) from the \\(x^{2}\\) and \\(x\\) terms: \\(${v.a}\\left(x^{2} ${v.b / v.a < 0 ? "-" : "+"} ${rl([Math.abs(v.b), Math.abs(v.a)])}x\\right) ${v.c < 0 ? "-" : "+"} ${Math.abs(v.c)}\\), then complete the square inside the bracket: \\(${v.a}\\left((x ${p[0] < 0 ? "-" : "+"} ${rl([Math.abs(p[0]), p[1]])})^{2} - ${rl(mul(p, p))}\\right) ${v.c < 0 ? "-" : "+"} ${Math.abs(v.c)}\\)`;
-    const partB =
+    const partB: QuestionPart =
       v.ask === "point"
         ? {
             id: "b",
