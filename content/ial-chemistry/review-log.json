@@ -89,5 +89,33 @@
     "note": "Read at least 5 samples per difficulty and checked the chemistry (charges, electron counts, isoelectronic radius order from proton numbers, charge densities from Shannon radii). Written points were tested against the model answers and the usual wrong ideas (electrons moving in a melt, molecules of NaCl, the anion polarising the cation). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Dot-and-cross diagrams wait for M-9 and are asked as electron counts.IB3. Which cation property and which anion give most polarisation (easy), the most polarising of four cations with the reason (medium), and the most covalent of four compounds built so the answer has the most polarising cation and the largest anion (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T04:28:31.522Z"
+  },
+  {
+    "templateId": "ich1-covalent-sigma-pi",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and checked every bond count, bond type, electronegativity comparison and explanation. Written points were tested against the model answers and the usual wrong ideas (weak covalent bonds between graphite layers, ions moving in a metal or graphite). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Dot-and-cross diagrams wait for M-9.CM1. σ bonds in small molecules and how a π bond forms (easy), σ and π in alkenes and carbonyls with why π is weaker (medium), bond types present in a compound (select: ionic, covalent, dative, metallic; Al2Cl6, ammonium salts, NaOH, MgCl2) and σ/π in a ring (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:36:20.258Z"
+  },
+  {
+    "templateId": "ich1-covalent-giant-covalent",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and checked every bond count, bond type, electronegativity comparison and explanation. Written points were tested against the model answers and the usual wrong ideas (weak covalent bonds between graphite layers, ions moving in a metal or graphite). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Dot-and-cross diagrams wait for M-9.CM2. Tick table matching statements to diamond, graphite or graphene (easy), why diamond or silicon dioxide melts so high in three points (medium), and why graphite conducts and is soft, rejecting 'weak covalent bonds between layers', plus graphene's conductivity (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:36:21.258Z"
+  },
+  {
+    "templateId": "ich1-covalent-polarity",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and checked every bond count, bond type, electronegativity comparison and explanation. Written points were tested against the model answers and the usual wrong ideas (weak covalent bonds between graphite layers, ions moving in a metal or graphite). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Dot-and-cross diagrams wait for M-9.CM3. Most polar bond from given Pauling values (the answer at least 0.2 clear) and the definition of electronegativity (easy), which molecule is polar and why a symmetrical one isn't (medium), and polar bonds in a non-polar molecule in three points (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:36:22.258Z"
+  },
+  {
+    "templateId": "ich1-covalent-metallic",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and checked every bond count, bond type, electronegativity comparison and explanation. Written points were tested against the model answers and the usual wrong ideas (weak covalent bonds between graphite layers, ions moving in a metal or graphite). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Dot-and-cross diagrams wait for M-9.CM4. Describe metallic bonding with malleability or the lattice particles (easy), why a metal conducts plus bonding, malleability or melting (medium), and compare the melting temperatures of two metals by ionic charge or size (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:36:23.258Z"
   }
 ]
