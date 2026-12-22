@@ -8,7 +8,7 @@ import { explain, f, pickOne, plain, slug, tex, type Pattern, type Point } from 
 
 /** One species: coefficient, formula, state. */
 export type Sp = [number, string, "s" | "l" | "g" | "aq"];
-export type Rx = { words: string; left: Sp[]; right: Sp[]; alt?: { left: Sp[]; right: Sp[] } };
+export type Rx = { words: string; left: Sp[]; right: Sp[]; alt?: { left: Sp[]; right: Sp[] }; reversible?: boolean };
 
 const term = ([c, fo, st]: Sp, states: boolean): ChemTerm => ({ formula: fo, ...(c !== 1 ? { coefficient: c } : {}), ...(states ? { state: fo === "H2O" && st === "l" ? ["l", "g"] : st } : {}) });
 const coefText = (c: number) => (c === 1 ? "" : Number.isInteger(c) ? String(c) : `${Math.round(c * 2)}/2`);
@@ -19,14 +19,15 @@ export function equationSpec(r: Rx, states: boolean): ChemEquationSpec {
     reactants: r.left.map((s) => term(s, states)),
     products: r.right.map((s) => term(s, states)),
     items: states ? ["equation", "states"] : ["equation"],
+    ...(r.reversible ? { reversible: "allowed" as const } : {}),
     ...(r.alt ? { alternatives: [{ reactants: r.alt.left.map((s) => term(s, states)), products: r.alt.right.map((s) => term(s, states)) }] } : {})
   };
 }
 
 /** As a student would type it, for mark schemes: "2H2(g) + O2(g) → 2H2O(l)". */
-export function equationText(r: { left: Sp[]; right: Sp[] }, states: boolean): string {
+export function equationText(r: { left: Sp[]; right: Sp[]; reversible?: boolean }, states: boolean): string {
   const side = (list: Sp[]) => list.map(([c, fo, st]) => `${coefText(c)}${prettyFormula(fo)}${states ? `(${st})` : ""}`).join(" + ");
-  return `${side(r.left)} → ${side(r.right)}`;
+  return `${side(r.left)} ${r.reversible ? "⇌" : "→"} ${side(r.right)}`;
 }
 
 /** As inline maths. */
