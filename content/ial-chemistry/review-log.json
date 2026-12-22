@@ -936,5 +936,19 @@
     "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MD8. E°cell from two half-cells (easy); salt bridge (medium); everything needed for an accurate E°cell (select) and the negative electrode losing mass (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T14:47:29.640Z"
+  },
+  {
+    "templateId": "ich6-prep-preparations",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.PT4. Reagents for methyl benzoate, nitration, nylon-6,10, an azo dye and aspirin (easy); temperature control and excess methanol (medium); % yield of methyl 3-nitrobenzoate from volume and density, nitronium or diazonium-decomposition equation (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:30.640Z"
+  },
+  {
+    "templateId": "ich6-prep-purification",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.PT5. Cold-solvent wash, slow cooling, solvent choice, steam distillation (easy); impure melting behaviour (select) (medium); full recrystallisation order with insoluble and soluble impurities (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:31.640Z"
   }
 ]
