@@ -23,7 +23,7 @@ export function nameVariants(name: string, extra: string[] = []): string[] {
 const nameSpec = (name: string, extra: string[] = []): TextSpec => ({ type: "text", accept: nameVariants(name, extra) });
 const formulaSpec = (value: string): ChemFormulaSpec => ({ type: "chem-formula", value, match: "composition" });
 
-function namePart(id: string, label: string, stem: string, name: string, explanation: string, extra: string[] = []): QuestionPart {
+export function namePart(id: string, label: string, stem: string, name: string, explanation: string, extra: string[] = []): QuestionPart {
   return { id, label, stem, boxes: [{ id: "v", label: "Name:", answer: nameSpec(name, extra) }], rule: { kind: "all", marks: 1 }, markScheme: [`B1 ${name}${extra.length ? ` (also ${extra.join(", ")})` : ""}`], explanation };
 }
 

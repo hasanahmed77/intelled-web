@@ -229,5 +229,40 @@
     "note": "Read samples at every difficulty: checked every IUPAC name against its condensed formula (longest chain, lowest locants, alphabetical order), every isomer count by listing the isomers, and the Mr arithmetic. Names are typed text with accepted spellings from nameVariants (hyphen, comma and space variants, and a space before the parent chain; locants and their order must match). Molecular formulae are chem-formula (composition). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Written points audited for loose phrasings: 'same formula' removed from the general-formula point.IO4. Hazard and risk definitions (easy); one control for a flammable, corrosive or toxic substance (written, 1 mark) and risk (medium); two controls for a toxic gas (fume cupboard, small amounts) and hazard (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T07:26:51.738Z"
+  },
+  {
+    "templateId": "ich1-alkanes-fuels",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and balanced every equation by hand (cracking, reforming, catalytic converter, radical steps). Equations are typed chem-equation (species and balance, multiples allowed); radical steps need the radical dots (Cl•, Cl. or Cl* accepted). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.AK1. A pollutant's effect (acid-rain and smog distractors never clash with the answer) and a catalytic converter equation (easy); the missing cracking product, then a cracking equation into ethene or why cracking is useful (medium); a reforming equation with why reformed fuels are used, or why bioethanol isn't fully carbon neutral (2 written points) with its advantage (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:34:08.470Z"
+  },
+  {
+    "templateId": "ich1-alkanes-free-radicals",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and balanced every equation by hand (cracking, reforming, catalytic converter, radical steps). Equations are typed chem-equation (species and balance, multiples allowed); radical steps need the radical dots (Cl•, Cl. or Cl* accepted). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.AK2. Conditions, what the dot means, homolytic fission (easy); initiation and both propagation steps plus chain reaction, attacking species or why UV (medium); a propagation step, a termination step forming a longer molecule, and why the method gives a mixture or which step is termination (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:34:09.470Z"
+  },
+  {
+    "templateId": "ich1-alkenes-ez-isomerism",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked each E/Z assignment from CIP priorities, each 'E–Z only' compound (no group shared by the two carbons), each major/minor product from carbocation stability, and each repeat unit. Product names are typed text (nameVariants); mechanisms are asked through their features because curly arrows need drawing (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.AL1. Which alkene has E–Z isomers (easy); why one has none (2 written points: restricted rotation, identical groups on one carbon) and E or Z from priorities (medium); which compound needs E–Z rather than cis–trans, and E or Z (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:41:32.396Z"
+  },
+  {
+    "templateId": "ich1-alkenes-addition",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked each E/Z assignment from CIP priorities, each 'E–Z only' compound (no group shared by the two carbons), each major/minor product from carbocation stability, and each repeat unit. Product names are typed text (nameVariants); mechanisms are asked through their features because curly arrows need drawing (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.AL2. Hydrogenation conditions and product name, plus hydration conditions, bromine water or KMnO4 (easy); the major product with HBr/HCl, why (carbocation stability), and the dibromo product (medium); the minor product and selecting four true mechanism features (score right − wrong, 3 marks) (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:41:33.396Z"
+  },
+  {
+    "templateId": "ich1-alkenes-polymers",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked each E/Z assignment from CIP priorities, each 'E–Z only' compound (no group shared by the two carbons), each major/minor product from carbocation stability, and each repeat unit. Product names are typed text (nameVariants); mechanisms are asked through their features because curly arrows need drawing (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.AL3. Monomer from a repeat unit and the type of polymerisation (easy); repeat unit of a polymer (double bond left in, wrong side groups as distractors) and another monomer (medium); repeat unit and two disposal problems (2 written points) (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:41:34.396Z"
   }
 ]
