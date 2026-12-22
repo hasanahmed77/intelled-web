@@ -68,5 +68,26 @@
     "note": "Read at least 5 samples per difficulty and checked every shape, angle and pair count against electron-pair repulsion theory (angles as Pearson accepts them: 107 ± 1, 104.5 ± 0.5, 109.5 ± 0.5). Wording is our own. content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.SM2. Two related species: angles and a choice of explanation (easy); a shape or pair count, the smaller angle and a three-point explanation (medium); an ion and the molecule it forms from by gaining or losing H+, both angles, the explanation and a shape, pair count or dative-bond question (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T04:21:59.004Z"
+  },
+  {
+    "templateId": "ich1-ionic-lattice",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and checked the chemistry (charges, electron counts, isoelectronic radius order from proton numbers, charge densities from Shannon radii). Written points were tested against the model answers and the usual wrong ideas (electrons moving in a melt, molecules of NaCl, the anion polarising the cation). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Dot-and-cross diagrams wait for M-9 and are asked as electron counts.IB1. Describe ionic bonding (easy), conductivity solid vs molten (medium, rejects 'electrons move'), brittleness vs a malleable metal in three points plus why the melting temperature is high (hard); a second part varies between electrons lost and the anion charge, the structure type, and electrons in the anion.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:28:29.522Z"
+  },
+  {
+    "templateId": "ich1-ionic-ionic-radii",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and checked the chemistry (charges, electron counts, isoelectronic radius order from proton numbers, charge densities from Shannon radii). Written points were tested against the model answers and the usual wrong ideas (electrons moving in a melt, molecules of NaCl, the anion polarising the cation). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Dot-and-cross diagrams wait for M-9 and are asked as electron counts.IB2. Largest or smallest of four isoelectronic ions (easy), order by radius and explain a size difference (medium), and explain a higher melting temperature from ionic radius or charge (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:28:30.522Z"
+  },
+  {
+    "templateId": "ich1-ionic-polarisation",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and checked the chemistry (charges, electron counts, isoelectronic radius order from proton numbers, charge densities from Shannon radii). Written points were tested against the model answers and the usual wrong ideas (electrons moving in a melt, molecules of NaCl, the anion polarising the cation). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Dot-and-cross diagrams wait for M-9 and are asked as electron counts.IB3. Which cation property and which anion give most polarisation (easy), the most polarising of four cations with the reason (medium), and the most covalent of four compounds built so the answer has the most polarising cation and the largest anion (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:28:31.522Z"
   }
 ]
