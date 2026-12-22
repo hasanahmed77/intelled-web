@@ -6,10 +6,10 @@ import { UNREACTIVE } from "../../content/chemistry/lib/periodic-table";
 import { COLLISION } from "../../content/chemistry/lib/rates-of-reaction";
 import { LID } from "../../content/chemistry/lib/empirical-formulae";
 import { BASELINE, DISTIL, PURE } from "../../content/chemistry/lib/mixtures-and-separation";
-import { MELT, RING, SPREAD } from "../../content/chemistry/lib/states-of-matter";
+import { GAS_PARTICLES, MELT, RING, SPREAD } from "../../content/chemistry/lib/states-of-matter";
 import { CONDUCT as IONIC_CONDUCT, FORM_ION, HIGH_MP } from "../../content/chemistry/lib/ionic-bonding";
 import { DIAMOND, GRAPHITE, LOW_BP, TREND } from "../../content/chemistry/lib/covalent-bonding";
-import { BONDING as METAL_BONDING, MALLEABLE } from "../../content/chemistry/lib/metallic-bonding";
+import { BONDING as METAL_BONDING, MALLEABLE, METAL_CONDUCT } from "../../content/chemistry/lib/metallic-bonding";
 import { DOWN as G1_DOWN } from "../../content/chemistry/lib/group-1";
 import { HALOGEN_DOWN } from "../../content/chemistry/lib/group-7";
 import { GREENHOUSE } from "../../content/chemistry/lib/gases-in-the-atmosphere";
@@ -229,6 +229,41 @@ CASES.push(
   { question: C4.landfill, points: pts(LANDFILL), met: [], answer: "Plastics are poisonous and kill animals that touch them." },
   { question: C4.condense, points: pts(CONDENSE), met: ["two", "join", "water"], answer: "A molecule with an acid group at each end and one with an OH at each end react again and again, linking into a long chain through ester groups, and H2O is given off at every link." },
   { question: C4.condense, points: pts(CONDENSE), met: [], answer: "Lots of alkene molecules open their double bonds and add on to each other, and nothing else is made." }
+);
+
+// Full-mark answers that mention a wrong idea only to contrast it (or use a word a reject once caught):
+// each must not be ruled not-met. Add one whenever a written point gets a reject.
+const C5 = {
+  gas: "Describe the arrangement and movement of the particles in a gas. [2 marks]",
+  metalConduct: "Explain why metals conduct electricity. [2 marks]"
+};
+
+CASES.push(
+  { question: C2.melt, points: pts(MELT), met: ["energy", "forces", "move"], answer: "The particles gain energy so the solid expands slightly, then the forces are overcome and the particles move past each other." },
+  { question: C2.melt, points: pts(MELT), met: ["energy", "forces"], answer: "As the particles gain more energy they vibrate with larger vibrations until the forces between them are broken." },
+  { question: C2.spread, points: pts(SPREAD), met: ["random", "mix"], answer: "The particles move randomly from a larger concentration to a lower concentration, mixing with the water particles." },
+  { question: C5.gas, points: pts(GAS_PARTICLES), met: ["far", "move"], answer: "The particles have larger gaps between them and move quickly in all directions." },
+  { question: C5.gas, points: pts(GAS_PARTICLES), met: ["far", "move"], answer: "The particles are far apart and move fast in random directions, so the gas expands to fill the container." },
+  { question: C3.highMp, points: pts(HIGH_MP), met: ["lattice", "attraction", "energy"], answer: "It has a giant lattice with strong electrostatic attraction between oppositely charged ions, so a lot of energy is needed, unlike simple molecules with weak intermolecular forces." },
+  { question: C3.conduct, points: pts(IONIC_CONDUCT), met: ["solid", "free"], answer: "In the solid the ions are held in fixed positions, and when molten the ions are free to move and carry charge; there are no free electrons." },
+  { question: C3.lowBp, points: pts(LOW_BP), met: ["weak", "energy"], answer: "Methane has weak intermolecular forces, so little energy is needed to overcome them; the covalent bonds are not broken." },
+  { question: C3.trend, points: pts(TREND), met: ["bigger", "energy"], answer: "Longer molecules have stronger intermolecular forces, so more energy is needed to overcome them, but no covalent bonds are broken." },
+  { question: C3.diamond, points: pts(DIAMOND), met: ["four", "giant", "energy"], answer: "Each carbon atom is joined to four others by strong covalent bonds in a giant structure, so a lot of energy is needed to break them, unlike a simple molecule with weak intermolecular forces." },
+  { question: C3.graphite, points: pts(GRAPHITE), met: ["three", "conduct", "layers"], answer: "Each carbon is bonded to three others, unlike diamond where it is bonded to four, so there are delocalised electrons that can move and carry charge. The layers are held by weak forces so they slide." },
+  { question: C4.metal, points: pts(METAL_BONDING), met: ["ions", "electrons", "attraction"], answer: "Metals are a lattice of positive ions in a sea of delocalised electrons with strong electrostatic attraction between the ions and electrons, not between oppositely charged ions as in ionic compounds." },
+  { question: C5.metalConduct, points: pts(METAL_CONDUCT), met: ["delocalised", "move"], answer: "Metals have delocalised electrons which can move through the structure and carry charge; unlike in molten ionic compounds, it is not ions that move." },
+  { question: C5.metalConduct, points: pts(METAL_CONDUCT), met: ["delocalised", "move"], answer: "The outer electrons have left their atoms and are free to drift through the whole piece of metal, carrying the current with them." },
+  { question: C5.metalConduct, points: pts(METAL_CONDUCT), met: [], answer: "The metal ions are free to move and carry the charge through the metal." },
+  { question: C4.malleable, points: pts(MALLEABLE), met: ["layers", "slide", "bonding"], answer: "The positive ions are in layers which can slide over each other, and the attraction to the delocalised electrons still holds them together so the bonds don't break." },
+  { question: C4.g1, points: pts(G1_DOWN), met: ["shells", "attraction", "lose"], answer: "Lower down the atoms have more shells, so the outer electron is further from the nucleus; although the nucleus has more protons, the attraction is weaker, so the electron is lost more easily." },
+  { question: C4.g7, points: pts(HALOGEN_DOWN), met: ["shells", "attraction", "gain"], answer: "Down the group the atoms have more shells, so there is weaker attraction for an incoming electron and it is gained less easily; the halogens do not lose electrons." },
+  { question: C4.alloy, points: pts(ALLOY), met: ["sizes", "distort", "slide"], answer: "The atoms of the other metal are a different size, which distorts the layers so they cannot slide over each other as easily, unlike in a pure metal where all the atoms are the same size." },
+  { question: C4.recombine, points: pts(RECOMBINE), met: ["split", "cool", "react"], answer: "It does not melt: it decomposes into ammonia and hydrogen chloride. The gases cool at the top of the tube and react to form ammonium chloride again." },
+  { question: C4.series, points: pts(SERIES), met: ["general", "group", "ch2"], answer: "They have the same general formula and the same functional group, so similar chemical properties though not the same physical properties, and each differs by CH2." },
+  { question: C4.distil, points: pts(CRUDE_DISTIL), met: ["vapour", "gradient", "condense", "top"], answer: "The crude oil is heated to vaporise it; no cracking happens in the column. The column is hot at the bottom and cooler at the top. The vapours condense at different heights, and small molecules with low boiling points are collected at the top." },
+  { question: C4.co, points: pts(CO_TOXIC), met: ["haemoglobin", "oxygen"], answer: "It doesn't harm the lungs directly: it combines with haemoglobin in the blood, so less oxygen is carried around the body." },
+  { question: C4.saturated, points: pts(SATURATED), met: ["single", "no-more"], answer: "It has only single bonds and no double bond, so no more atoms can be added to it." },
+  { question: C4.condense, points: pts(CONDENSE), met: ["two", "join", "water"], answer: "A dicarboxylic acid and a diol react to form ester links in a long chain. Unlike addition polymerisation, a water molecule is lost for each link." }
 );
 
 // IAL Chemistry (Unit 1)
