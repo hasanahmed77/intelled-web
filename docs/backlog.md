@@ -564,6 +564,22 @@ Production migration run (baseline marked as applied, new migrations pushed), co
   Graph and drawing topics wait for C-6, M-18 and M-19:
   - motion, circuits, light, magnetism
 - **Chemistry 4CH1:** needs a chemical formula / balanced equation answer type (state symbols, ionic equations). Organic structures asked as names and formulae.
+  - Started 2026-12-22 (owner: O Level Chemistry alongside IAL Chemistry, after Physics).
+  - Setup ✅ 2026-12-22 (ba5ea45): `content/chemistry/sources.json` (the spec and 48 papers and mark schemes, May 2023 – Jun 2026; examiner reports only for May 2023) and `topics.json`: 28 topics over 4 sections, 24 on Paper 1 and 28 on Paper 2. Pearson's numbered statements are grouped into lettered spec points; C statements (Paper 2 only) have their own points, and topics made only of them are on Paper 2.
+  - Analysis ✅ 2026-12-22: all 28 pattern catalogues are in `content/chemistry/analysis/patterns/`. `content:gaps -- chemistry` needs:
+    - **M-21** chemical formulae and equations (`chem-formula`, `chem-equation`, `word-equation`): about two thirds of the topics write a formula or an equation. Shared with IAL Chemistry; the spec is agreed with that session before it is built.
+    - **M-22** electronic configurations (`electron-config`: 2.8.1).
+    - Drawing (M-9): dot-and-cross diagrams, displayed formulae and repeat units, energy level diagrams, metallic lattices. Until then these are asked in words, formulae and choices, and noted as skipped in each catalogue.
+    - Plotting (M-18): solubility curves and rate graphs; readings are given as numbers until then.
+- **M-21 · Chemical formulae and equations** · P0 · L
+  As a Chemistry student, I want to type a formula or an equation and get Pearson's marks for each part of it, so that I can practise the questions on almost every Chemistry paper.
+  - `chem-formula`: one substance or ion, typed as on paper (CuSO4, Ca(OH)2, CuSO4.5H2O, Fe3+, SO4 2-). `match: "exact"` (the same formula units) or `"composition"` (any formula with the right element counts); `charge` for ions; `accept` for other accepted forms.
+  - `chem-equation`: a whole equation with →, -> or ⇌, marked as Pearson does: formulae, balancing (multiples and fractions allowed) and state symbols as separate items under `regions`/`each`; `ionic` (charge must balance, no spectator ions); electrons for half-equations.
+  - `word-equation`: reactant and product names in any order, accepted name variants per species.
+  - Test: unit tests per type with ≥ 95% coverage, and a template per type in the Chemistry equations topic.
+- **M-22 · Electronic configurations** · P1 · S
+  As a Chemistry student, I want to give an electronic configuration like 2.8.1, so that the Periodic Table and bonding questions can be asked.
+  - Accepts 2.8.1, 2,8,1 and 2 8 1; IAL notation (1s2 2s2 2p6) if IAL Chemistry needs it.
 - **Owner decision before Physics** ✅ 2026-12-14 (owner): "explain/describe" answers are marked step by step: the marking engine's rules first, then OpenAI only for the mark-scheme points the rules can't decide. Every student (free and paid) gets it, with a daily cap per student; if OpenAI fails, times out or the cap is reached, those points score 0 and are shown as "couldn't be checked" (the student can retry). This reverses E3's "no AI at runtime" for this one purpose only: no AI generation, no AI for any other answer type. Story **M-12**.
 - **M-12 Written answers marked step by step** · P1 · L
   As a Physics student, I want my "explain" answers marked against the mark-scheme points, so that I get the marks I earned and see which points I missed.
