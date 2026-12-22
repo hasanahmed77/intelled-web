@@ -4,6 +4,9 @@ import { EXO_BONDS } from "../../content/chemistry/lib/energetics";
 import { YIELD_REASONS } from "../../content/chemistry/lib/moles-and-reacting-masses";
 import { UNREACTIVE } from "../../content/chemistry/lib/periodic-table";
 import { COLLISION } from "../../content/chemistry/lib/rates-of-reaction";
+import { LID } from "../../content/chemistry/lib/empirical-formulae";
+import { BASELINE, DISTIL, PURE } from "../../content/chemistry/lib/mixtures-and-separation";
+import { MELT, RING, SPREAD } from "../../content/chemistry/lib/states-of-matter";
 
 /** An answer and the ids of the points an examiner would award it. */
 export type EvalCase = { question: string; points: WrittenPoint[]; answer: string; met: string[] };
@@ -92,4 +95,32 @@ CASES.push(
   { question: C.temperature, points: TEMP_PTS, met: ["energy"], answer: "The particles get more energy so they become bigger and fill more space, so they react." },
   { question: C.yield, points: YIELD_PTS, met: ["lost", "incomplete"], answer: "Some of the crystals stayed stuck to the filter paper, and not all of the copper oxide had reacted with the acid." },
   { question: C.yield, points: YIELD_PTS, met: [], answer: "The student did not stir it enough, so the reaction was too slow." }
+);
+
+const C2 = {
+  melt: "Ice melts on a warm day. Explain, in terms of particles and energy, what happens when a solid melts. [3 marks]",
+  spread: "A crystal of copper(II) sulfate is left at the bottom of a beaker of water. The blue colour spreads through the water. Explain, in terms of particles, why this happens. [2 marks]",
+  ring: "Ammonia (Mr 17) and hydrogen chloride (Mr 36.5) diffuse from opposite ends of a tube and form a white ring nearer the hydrogen chloride end. Explain why. [2 marks]",
+  pure: "Explain how melting points show whether a substance is pure. [2 marks]",
+  distil: "Explain how fractional distillation separates ethanol (boiling point 78 °C) from water. [3 marks]",
+  baseline: "In paper chromatography, explain why the starting line is drawn in pencil, and why it must be above the level of the solvent. [2 marks]",
+  lid: "A student heats magnesium in a crucible and lifts the lid a little from time to time. Explain why. [2 marks]"
+};
+const pts = (p: unknown) => p as WrittenPoint[];
+
+CASES.push(
+  { question: C2.melt, points: pts(MELT), met: ["energy", "forces", "move"], answer: "Heating gives the particles more energy so they jiggle harder until they break free of the pull holding them in place, and then they can slide around each other." },
+  { question: C2.melt, points: pts(MELT), met: [], answer: "The particles get hot and expand, so the solid gets bigger and turns runny." },
+  { question: C2.spread, points: pts(SPREAD), met: ["random", "mix"], answer: "The blue particles are always moving about in random directions, so they gradually move away from the crystal into the water where there are fewer of them." },
+  { question: C2.spread, points: pts(SPREAD), met: [], answer: "The water heats the crystal up so the colour rises to the top like steam." },
+  { question: C2.ring, points: pts(RING), met: ["mr", "faster"], answer: "The ammonia molecules weigh less, so they zip along the tube quicker and cover more distance before meeting the hydrogen chloride." },
+  { question: C2.ring, points: pts(RING), met: [], answer: "Hydrogen chloride is the stronger gas so it pushes the ammonia back towards its own end." },
+  { question: C2.pure, points: pts(PURE), met: ["sharp", "range"], answer: "Something pure turns to liquid at one exact temperature, but if there is something else mixed in it melts gradually across several degrees." },
+  { question: C2.pure, points: pts(PURE), met: [], answer: "A pure substance has a higher melting point because it is stronger." },
+  { question: C2.distil, points: pts(DISTIL), met: ["boils", "column", "condenser"], answer: "The ethanol turns to vapour at a lower temperature than the water. Most of the water vapour turns back to liquid in the column and drips back into the flask. The ethanol vapour gets cooled in the condenser and turns back to a liquid." },
+  { question: C2.distil, points: pts(DISTIL), met: [], answer: "The water is heavier so it sinks to the bottom and the ethanol floats on top where it can be poured off." },
+  { question: C2.baseline, points: pts(BASELINE), met: ["pencil", "above"], answer: "Graphite is insoluble so the line won't move, but ink would spread up the paper. If the line was under the water the samples would just come off into the beaker." },
+  { question: C2.baseline, points: pts(BASELINE), met: [], answer: "Pencil is easier to see and it is above so the paper does not get soggy." },
+  { question: C2.lid, points: pts(LID), met: ["oxygen", "escape"], answer: "Opening it lets fresh air reach the magnesium so it can burn, but only opening it slightly means none of the white powder floats away." },
+  { question: C2.lid, points: pts(LID), met: [], answer: "To let the oxygen out so the crucible does not explode." }
 );

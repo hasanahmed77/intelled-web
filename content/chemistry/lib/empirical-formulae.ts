@@ -109,7 +109,7 @@ export const ef1: Pattern<EF1> = {
 
 const METALS: Array<[string, string]> = [["Mg", "MgO"], ["Cu", "CuO"], ["Zn", "ZnO"], ["Sn", "SnO2"], ["Ca", "CaO"]];
 
-const LID: Point[] = [
+export const LID: Point[] = [
   { id: "oxygen", text: "Lifting the lid lets oxygen (air) in to react with the metal", accept: [["oxygen|air", "in|into|enter*|reach*|react*|supply|get to|gets to|more"]], reject: [["oxygen out|air out|oxygen escap*|air escap*|keep oxygen|keeps oxygen|stop oxygen|stops oxygen|oxygen leav*|gases out|gas out"]] },
   { id: "escape", text: "Lifting it only a little (and putting it back) stops the oxide (white smoke) escaping", accept: [["not|stop*|prevent*|doesnt|dont|without|no|so none|isnt", "escap*|lost|leav*|get out|gets out|blown away|blow away", "oxide|product|solid|powder|smoke|fume*|mass|magnesium|copper|zinc|tin|calcium|any"]], reject: [["oxygen escap*|air escap*|oxygen out"]] }
 ];

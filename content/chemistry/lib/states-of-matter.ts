@@ -44,7 +44,7 @@ const POINTS: Array<[string, number, number]> = [
 const deg = (t: number) => (t < 0 ? `−${-t}` : `${t}`);
 const stateAt = (t: number, [, mp, bp]: [string, number, number]) => (t < mp ? "solid" : t < bp ? "liquid" : "gas");
 
-const GAS_PARTICLES: Point[] = [
+export const GAS_PARTICLES: Point[] = [
   { id: "far", text: "The particles are far apart (randomly arranged)", accept: [["far apart|spread out|widely spaced|lots of space|large gaps|big gaps|far from each other|very far|random arrangement|randomly arranged|no arrangement|no pattern|no fixed"]], reject: [["close together|closely packed|touching"]] },
   { id: "move", text: "They move quickly in all directions (randomly)", accept: [["move|moving|travel*|fly|flying|zoom", "fast|quick*|rapid*|random*|all directions|any direction|high speed|freely|everywhere"]], reject: [["vibrate only|only vibrate|vibrate in fixed|do not move|dont move|cannot move|cant move"]] }
 ];
@@ -52,7 +52,7 @@ const SOLID_PARTICLES: Point[] = [
   { id: "close", text: "The particles are close together in a regular arrangement (a lattice)", accept: [["close together|closely packed|tightly packed|packed together|touching|next to each other|regular|lattice|rows|fixed position*|in a pattern"]], reject: [["far apart|spread out|random arrangement|randomly arranged"]] },
   { id: "vibrate", text: "They vibrate about fixed positions", accept: [["vibrat*|jiggl*|wobbl*|shak*|oscillat*"]], reject: [["do not vibrate|dont vibrate|dont move at all|do not move at all|dont move|do not move|move freely|move around"]] }
 ];
-const MELT: Point[] = [
+export const MELT: Point[] = [
   { id: "energy", text: "The particles gain (kinetic) energy when heated", accept: [["gain*|take* in|absorb*|more|increase*|given|get*", "energy|heat"]], reject: [["lose energy|loses energy|lose heat|give out energy|release energy|releases energy|less energy"]] },
   { id: "forces", text: "The forces of attraction between the particles are (partly) overcome", accept: [["force*|attraction*|bond*|hold*", "overcom*|weaken*|broken|break*|loosen*|weaker"]], reject: [["forces get stronger|stronger forces|forces increase|forces are stronger|bonds break|bonds are broken|break the bonds|breaks the bonds|break bonds|bonds broken|covalent bonds"]] },
   { id: "move", text: "so the particles can move past each other (no longer in fixed positions)", accept: [["move|moving|slide|sliding|flow|roll|travel", "past|around|over|freely|about|away|each other|other particles"], ["no longer|not in|leave|break out|free from", "fixed position*|lattice|regular|place"]], reject: [["cannot move|cant move|do not move|dont move|only vibrate|vibrate only"]] }
@@ -115,11 +115,11 @@ export const sm1: Pattern<SM1> = {
 // SM3 · Diffusion and dilution
 // ---------------------------------------------------------------------------
 
-const SPREAD: Point[] = [
+export const SPREAD: Point[] = [
   { id: "random", text: "The particles move randomly (and continuously)", accept: [["random*|all directions|constantly|continuous*|all the time|never stop|in every direction|any direction"]], reject: [["not random|stop moving|stops moving"]] },
   { id: "mix", text: "They spread from where they are concentrated to where they are less concentrated (and mix with the water particles)", accept: [["high*|more|concentrated|crowded", "low*|less|fewer|dilute"], ["mix*|spread*|diffus*|intermingl*|between|gaps|spaces", "water|other particles|solvent|evenly|throughout|everywhere"]], reject: [["low concentration to high|low to high|less concentrated to more"]] }
 ];
-const RING: Point[] = [
+export const RING: Point[] = [
   { id: "mr", text: "Ammonia has a lower relative formula mass than hydrogen chloride (17 against 36.5; its molecules are lighter)", accept: [["ammonia|nh3|it", "lower|smaller|less|lighter|17"], ["hydrogen chloride|hcl", "higher|bigger|larger|greater|heavier|36"]], reject: [["ammonia is heavier|ammonia has a higher|ammonia has a larger|ammonia has a bigger|hydrogen chloride is lighter|hcl is lighter"]] },
   { id: "faster", text: "so ammonia molecules move (diffuse) faster and travel further before they meet", accept: [["ammonia|nh3|it|lighter", "faster|quicker|more quickly|further|more rapidly|quickly"], ["hydrogen chloride|hcl", "slower|more slowly|less far|shorter"]], reject: [["ammonia is heavier|ammonia is slower|hcl is lighter|hydrogen chloride is lighter|ammonia moves slower|ammonia diffuses slower|hydrogen chloride is faster|hcl is faster|hydrogen chloride moves faster|hcl moves faster"]] }
 ];

@@ -22,7 +22,7 @@ const DESCRIBED: Array<[string, string]> = [
   ["atoms of one element mixed with molecules of a compound", "mixture"]
 ];
 
-const PURE: Point[] = [
+export const PURE: Point[] = [
   { id: "sharp", text: "A pure substance melts at a fixed (sharp) temperature, its melting point", accept: [["pure", "sharp|fixed|exact|single|one|specific|particular|precise|definite|set"], ["sharp|fixed|exact|single|specific|definite|set", "melting point|melts at|temperature"]], reject: [["pure substances melt over a range|pure substance melts over a range|impure substances have a sharp|impure substance has a sharp|impure has a sharp|impure has a fixed|impure substances have a fixed"]] },
   { id: "range", text: "An impure substance melts over a range of temperatures (below the pure melting point)", accept: [["impur*|mixture|not pure|other substance*", "range|lower|below|different temperatures|gradually|over"], ["range of temperatures|over a range|melts over|melted over"]], reject: [["pure substances melt over a range|pure substance melts over a range|impurities raise|impurity raises|higher melting point"]] }
 ];
@@ -96,7 +96,7 @@ const ROCK_SALT = [
   "Pat the crystals dry between filter papers."
 ];
 
-const DISTIL: Point[] = [
+export const DISTIL: Point[] = [
   { id: "boils", text: "Ethanol has a lower boiling point than water, so it boils (evaporates) first", accept: [["ethanol|alcohol|it", "lower boiling|lower boiling point|boils first|boils at a lower|evaporates first|boiling point is lower|smaller boiling|boils before|vaporises first|turns to gas first|evaporates before"]], reject: [["water boils first|water evaporates first|water has a lower boiling|ethanol has a higher boiling|ethanol has a higher|higher boiling point than water"]] },
   { id: "column", text: "The vapours rise up the fractionating column; water condenses in the column and runs back", accept: [["water|less volatile|higher boiling", "condens*|runs back|drips back|falls back|returns|stays"], ["column|glass beads", "separat*|cool*|condens*|rise*|up"]] },
   { id: "thermometer", text: "The thermometer at the top stays at 78 °C while ethanol distils (shows which liquid is coming over)", accept: [["thermometer|temperature", "78|top|side arm|boiling point|reads|shows|constant|stays"]] },
@@ -163,7 +163,7 @@ export const ms2: Pattern<MS2> = {
 
 const rf = (v: number): NumberSpec => ({ type: "number", value: Math.round(v * 100) / 100, accuracy: { kind: "range", min: Math.round(v * 100) / 100 - 0.01, max: Math.round(v * 100) / 100 + 0.01 } });
 
-const BASELINE: Point[] = [
+export const BASELINE: Point[] = [
   { id: "pencil", text: "The line is drawn in pencil because pencil (graphite) does not dissolve in the solvent and run up the paper (ink would)", accept: [["pencil|graphite", "not dissolve|insoluble|wont dissolve|does not dissolve|doesnt dissolve|wont run|not run|doesnt run|does not run|wont move|not move|not separate|wont smudge|wont mix"], ["ink", "dissolve*|run*|separat*|move*|spread*|mix*|smudge*"]], reject: [["pencil dissolves|pencil would dissolve|pencil runs|ink does not dissolve|ink doesnt dissolve"]] },
   { id: "above", text: "The line is above the solvent so the spots do not dissolve into the solvent in the beaker", accept: [["spot*|dye*|ink|sample*|colour*", "dissolve* into|dissolve* in the solvent|wash* away|wash* off|wash* out|into the solvent|lost|mix* with the solvent|go into the solvent|run into"], ["above|higher than|not in|out of|not under|not below", "solvent", "dissolve*|wash*|run*|lost|mix*"], ["dont|doesnt|wont|not|stop*|prevent*|so that", "dissolve*|wash*|run*|lost|mix*", "solvent|water|beaker"]], reject: [["so the solvent can reach the spots faster|to make it faster"]] }
 ];
