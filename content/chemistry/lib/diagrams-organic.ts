@@ -4,7 +4,8 @@ import { describeDisplayed, displayedDrawing, renderDisplayed, type Displayed } 
 import { finish, panels } from "@/features/content/diagrams/svg";
 import type { QuestionContent, QuestionPart } from "@/features/content/template";
 import type { ChemFormulaSpec } from "@/features/marking/types";
-import { DISTINGUISH, SATURATED } from "./alkanes-and-alkenes";
+import { SATURATED } from "./alkanes-and-alkenes";
+import { DISTINGUISH } from "./diagrams-points";
 import { AR, calc, cap, explain, fmt, pickOne, plain, s3, tex, type Pattern } from "./common";
 import { count, drawn, letter, one, pickById } from "./diagrams";
 import { ADDITION, COMPOUNDS, compound, monomer, repeatUnit, type Compound } from "./structures";

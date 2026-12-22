@@ -70,6 +70,26 @@ describe("buildTopicWorksheets", () => {
     for (const w of worksheets) expect(w.marks).toBe(w.questions.reduce((s, q) => s + q.marks, 0));
   });
 
+  it("a release 3 takes over its share and leaves the other release 1 and release 2 questions as they were", () => {
+    const later = (release: number) =>
+      defineTemplate({ ...second, id: `test-indices-release-${release}`, release, accept: ({ p, q, k, x }) => p * x + q * (x + k) <= 110, pick: (rng, d) => ({ ...second.pick(rng, d), k: second.pick(rng, d).k + 12 * (release - 1) }) });
+    const [two, three] = [later(2), later(3)];
+    const before = build([approved, second, two]).worksheets.flatMap((w) => w.questions);
+    const { worksheets, problems } = build([three, approved, second, two]);
+    expect(problems).toEqual([]);
+    const after = worksheets.flatMap((w) => w.questions);
+    expect(after.map((q) => q.id)).toEqual(before.map((q) => q.id));
+    const kept = after.filter((q) => q.templateId !== three.id);
+    for (const q of kept) expect(q.hash).toBe(before.find((b) => b.id === q.id)!.hash);
+    expect(kept.some((q) => q.templateId === two.id)).toBe(true);
+    // a quarter of 300
+    expect(after.length - kept.length).toBeGreaterThanOrEqual(72);
+    expect(after.length - kept.length).toBeLessThanOrEqual(75);
+    // before release 3 is approved, nothing changes at all
+    const waiting = build([{ ...three, status: "draft" }, approved, second, two]).worksheets.flatMap((w) => w.questions);
+    expect(waiting.map((q) => q.hash)).toEqual(before.map((q) => q.hash));
+  });
+
   it("mixes templates within a worksheet", () => {
     const first = build().worksheets[0];
     expect(new Set(first.questions.map((q) => q.templateId)).size).toBe(2);

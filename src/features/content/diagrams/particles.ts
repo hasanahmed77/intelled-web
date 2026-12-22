@@ -58,13 +58,9 @@ export function mixtureDrawing(particles: Particle[]): Drawing {
   return { width: 3 * cell, height: 3 * cell, body: rect(0, 0, 3 * cell, 3 * cell) + body.join("") };
 }
 
+/** Lists every particle, so the counting is left to the reader. */
 export function describeMixture(particles: Particle[]): string {
-  const kinds = new Map<string, number>();
-  for (const p of particles) {
-    const words = p.length === 1 ? `single ${LOOK_WORDS[p[0]]} circle` : `group of ${p.length} joined circles (${p.map((l) => LOOK_WORDS[l]).join(", ")})`;
-    kinds.set(words, (kinds.get(words) ?? 0) + 1);
-  }
-  return [...kinds].map(([w, n]) => `${n} ${n === 1 ? w : w.replace("circle", "circles").replace(/^group/, "groups").replace("circless", "circles")}`).join(" and ");
+  return particles.map((p) => p.map((l) => LOOK_WORDS[l]).join("–")).join(", ");
 }
 
 /** Moves circles apart until none overlap; the same start always gives the same result. */

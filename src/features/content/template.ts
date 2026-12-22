@@ -110,7 +110,8 @@ export type TemplateMeta = {
    * Which release of its topic a template came with (default 1). Adding a template to release 1
    * reshuffles every worksheet of the topic, so all its live questions would be replaced. A template
    * added to a live topic takes the next release: it takes over its share of positions and leaves
-   * every other question exactly as it was. Never change it once published.
+   * every other question exactly as it was. Never change it once published, and never add to a release
+   * that is already live: a second batch for a topic whose release 2 is live needs release 3.
    */
   release?: number;
 };

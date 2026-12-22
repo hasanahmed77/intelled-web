@@ -57,7 +57,7 @@ export function chromatogramDrawing(c: Chromatogram): Drawing {
 export function describeChromatogram(c: Chromatogram): string {
   const ruler = c.ruler !== false;
   const spots = (l: Chromatogram["lanes"][number]) =>
-    l.spots.length === 0 ? "no spots" : `${l.spots.length} spot${l.spots.length > 1 ? "s" : ""}, at ${[...l.spots].sort((a, b) => a - b).map((s) => (s === 0 ? "the start line" : ruler ? `${s} cm` : `height ${s}`)).join(", ")}`;
+    l.spots.length === 0 ? "no spots" : `at ${[...l.spots].sort((a, b) => a - b).map((s) => (s === 0 ? "the start line" : ruler ? `${s} cm` : `height ${s}`)).join(", ")}`;
   return `Paper chromatogram. ${ruler ? `A ruler starts at the start line; the solvent front is at ${c.front} cm.` : `Heights above the start line are out of ${c.front}, where the solvent front is.`} ${c.lanes.map((l) => `${l.label}: ${spots(l)}`).join(". ")}.`;
 }
 

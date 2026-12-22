@@ -71,7 +71,7 @@ describe("atoms and ions", () => {
     expect(() => atomDrawing({ shells: [2, 9] })).toThrow(/at most 8/);
   });
   it("describes an atom shell by shell without naming the element", () => {
-    expect(describeAtom({ shells: [2, 8, 1] })).toBe("An atom with its nucleus in the middle. Electrons are drawn as crosses on 3 shells: 2 on the first (inner) shell, 8 on the second shell, 1 on the third shell.");
+    expect(describeAtom({ shells: [2, 8, 1] })).toBe("An atom with its nucleus in the middle. Electrons are drawn as crosses in rings: 2 on the first (inner) shell, 8 on the second shell, 1 on the third shell.");
   });
   it("draws ions with gained electrons in the other mark and the charge only when given", () => {
     const svg = renderIons([{ symbol: "Mg", own: 0, charge: "2+" }, { symbol: "O", own: 6, gained: 2 }]);
@@ -162,7 +162,7 @@ describe("chromatograms", () => {
     expect(letters(renderChromatogram({ ...c, ruler: false }))).not.toContain("cm");
   });
   it("describes distances, not Rf values", () => {
-    expect(describeChromatogram(c)).toBe("Paper chromatogram. A ruler starts at the start line; the solvent front is at 8 cm. X: 2 spots, at 2 cm, 5.5 cm. A: 1 spot, at the start line. B: no spots.");
+    expect(describeChromatogram(c)).toBe("Paper chromatogram. A ruler starts at the start line; the solvent front is at 8 cm. X: at 2 cm, 5.5 cm. A: at the start line. B: no spots.");
     expect(describeChromatogram({ ...c, ruler: false })).toContain("Heights above the start line are out of 8");
   });
   it("refuses spots off the paper, off the scale or overlapping", () => {
@@ -262,7 +262,7 @@ describe("particles and structures", () => {
     const list = circles(P.mixtureDrawing(box).body);
     expect(list).toHaveLength(27);
     list.forEach(([x, y, r], i) => list.forEach(([u, v, s], j) => { if (Math.floor(i / 3) !== Math.floor(j / 3)) expect(Math.hypot(x - u, y - v)).toBeGreaterThan(r + s); }));
-    expect(P.describeMixture([["open"], ["open"], ["filled", "filled"]])).toBe("2 single open circles and 1 group of 2 joined circles (filled, filled)");
+    expect(P.describeMixture([["open"], ["open"], ["filled", "filled"]])).toBe("open, open, filled–filled");
     expect(() => P.mixtureDrawing([...box, ["open"]])).toThrow(/at most 9/);
   });
   it("draws as many free electrons as the metal ions' charges need", () => {

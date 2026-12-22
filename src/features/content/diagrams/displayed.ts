@@ -96,7 +96,8 @@ export function displayedDrawing(d: Displayed): Drawing {
   let extra = "";
   if (d.repeat) {
     const [top, bottom] = [minY - 4, maxY + 4];
-    const [l, r] = [Math.min(-22, minX - 5), Math.max(end + 22, maxX + 5)];
+    // a side group that sticks out past the chain keeps clear of the brackets at phone width too
+    const [l, r] = [Math.min(-22, minX - 12), Math.max(end + 22, maxX + 12)];
     bonds.push(line(-GAP, 0, l - 12, 0), line(end + GAP, 0, r + 12, 0));
     extra =
       stroke(path("M", l + 7, top, "L", l, top, "L", l, bottom, "L", l + 7, bottom, "M", r - 7, top, "L", r, top, "L", r, bottom, "L", r - 7, bottom)) +

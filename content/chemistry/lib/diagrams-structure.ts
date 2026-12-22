@@ -13,7 +13,8 @@ import { count, drawn, letter, one, pickById, plural } from "./diagrams";
 import { ALLOY } from "./extraction-of-metals";
 import { FORM_ION } from "./ionic-bonding";
 import { MALLEABLE, METAL_CONDUCT } from "./metallic-bonding";
-import { GAS_PARTICLES, MELT } from "./states-of-matter";
+import { GAS_PARTICLES } from "./diagrams-points";
+import { MELT } from "./states-of-matter";
 import { DOT_CROSS } from "./structures";
 
 const exact = (value: string): ChemFormulaSpec => ({ type: "chem-formula", value });
@@ -448,7 +449,7 @@ export const boxDiagram: Pattern<BoxQ> = {
     const at = (k: Kind) => names[shown.indexOf(k)];
     const letters = shown.map((k) => at(k));
     const why = Object.fromEntries(shown.map((k) => [at(k), `In ${at(k)}, ${KIND_WHY[k]}.`]));
-    const diagram = { svg: renderParticlePanels(shown.map((k) => ({ label: at(k), drawing: mixtureDrawing(box(k)) }))), alt: shown.map((k) => `Box ${at(k)}: ${describeMixture(box(k))}.`).join(" ") };
+    const diagram = { svg: renderParticlePanels(shown.map((k) => ({ label: at(k), drawing: mixtureDrawing(box(k)) }))), alt: `The particles in each box, separated by commas; circles joined by a dash are touching. ${shown.map((k) => `Box ${at(k)}: ${describeMixture(box(k))}.`).join(" ")}` };
     const ask: Record<Kind, string> = { element: "Which box contains a pure element?", compound: "Which box contains only a compound?", "mixture of elements": difficulty === "easy" ? "Which box contains a mixture?" : "Which box contains a mixture of two elements?", "mixture with a compound": "Which box contains a mixture of an element and a compound?" };
     const find = (k: Kind) => letter(ask[k], at(k), letters, why, `In ${at(k)}, ${KIND_WHY[k]}.`);
     const stem = "Each box shows the particles in a gas. Circles that look different are atoms of different elements, and circles that touch are joined together.";

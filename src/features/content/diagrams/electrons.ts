@@ -54,7 +54,7 @@ const NTH = ["first (inner)", "second", "third", "fourth"];
 const many = (n: number, what: string) => `${n} ${what}${n === 1 ? "" : what.endsWith("s") ? "es" : "s"}`;
 
 export function describeAtom(atom: Atom): string {
-  return `${atom.centre ? `An atom labelled ${atom.centre}` : "An atom with its nucleus in the middle"}. Electrons are drawn as ${atom.mark === "dot" ? "dots" : "crosses"} on ${atom.shells.length === 1 ? "one shell" : `${atom.shells.length} shells`}: ${atom.shells.map((n, i) => `${n} on the ${NTH[i]} shell`).join(", ")}.`;
+  return `${atom.centre ? `An atom labelled ${atom.centre}` : "An atom with its nucleus in the middle"}. Electrons are drawn as ${atom.mark === "dot" ? "dots" : "crosses"} in rings: ${atom.shells.map((n, i) => `${n} on the ${NTH[i]} shell`).join(", ")}.`;
 }
 
 export type Ion = {

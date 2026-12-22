@@ -1,11 +1,13 @@
 // Mark points for the diagram questions (backlog C-7): the topics' own points with reversed answers
 // also refused. The originals are left alone because changing them would change live questions.
+import { DISTINGUISH as BROMINE } from "./alkanes-and-alkenes";
 import { EXO_BONDS as BONDS } from "./energetics";
 import { MOLTEN_WHY as MOLTEN } from "./electrolysis";
 import { COOL as COOLED } from "./gases-in-the-atmosphere";
 import { BASELINE as LINE, DISTIL as DISTILLED } from "./mixtures-and-separation";
 import { COLLISION as COLLIDE } from "./rates-of-reaction";
 import { BARRIER as COATING } from "./reactivity-series";
+import { GAS_PARTICLES as GAS } from "./states-of-matter";
 
 type Points = typeof COATING;
 /** The same points, also refusing these phrases (point id → phrases separated by |). */
@@ -24,3 +26,5 @@ export const COLLISION: Record<"surface" | "concentration" | "temperature", Poin
 // the volume left does read too big when hot, so only the oxygen or the percentage being too big is refused
 export const COOL = refuse(COOLED, { expand: "contract when hot|contract when heated|contract when they are hot|contract when they are heated|shrink when hot|shrink when heated" })
   .map((p) => (p.id === "result" ? { ...p, reject: [["percentage too high|percentage would be too high|percentage is too high|percentage would seem too high|higher percentage|oxygen used would seem too large|oxygen used would be too large|oxygen used would seem too big|oxygen used would be too big|oxygen used would look too big"]] } : p));
+export const DISTINGUISH = refuse(BROMINE, { alkene: "alkane turns it colourless|alkane decolourises it|alkane turns the bromine water colourless|alkane turns bromine water colourless|alkane decolourises the bromine water|alkene stays orange|alkene remains orange|alkene does not change|alkene doesnt change|alkene leaves it orange" });
+export const GAS_PARTICLES = refuse(GAS, { far: "particles are touching|particles touch|are touching|touching in no pattern|close together|closely packed|regular pattern" });

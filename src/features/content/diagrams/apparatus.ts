@@ -161,7 +161,7 @@ export function flaskAndSyringe(reading: number, max: number, labels: Labels<Gas
   return { width: 296, height: 154, body: b.join("") };
 }
 export const describeFlaskAndSyringe = (reading: number, max: number, labels: Labels<GasParts>) =>
-  `A stoppered conical flask with bubbles in a liquid over small solid pieces, joined by a tube to a gas syringe with a scale ${syringeWords(reading, max)}.${labelWords(labels, { flask: "the flask", syringe: "the syringe", solid: "the solid pieces", acid: "the liquid", gas: "the space inside the syringe" })}`;
+  `A stoppered conical flask with bubbles in a liquid over small solid pieces, joined by a tube to a barrel with a plunger and a scale ${syringeWords(reading, max)}.${labelWords(labels, { flask: "the flask", syringe: "the barrel", solid: "the solid pieces", acid: "the liquid", gas: "the space inside the barrel" })}`;
 
 /** Gas led under water into an upturned measuring cylinder. */
 export function overWater(labels: Labels<"flask" | "cylinder" | "trough" | "tube">): Drawing {
