@@ -614,5 +614,26 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.CH2. Plane-polarised light, racemic mixtures from planar intermediates (SN1, nucleophilic addition) with 2 written points, SN2 inversion.",
     "reviewer": "claude",
     "at": "2026-12-22T13:46:37.855Z"
+  },
+  {
+    "templateId": "ich4-carbonyls-tests",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.CC1. Tests for aldehydes and ketones (2,4-DNPH, Tollens', Fehling's, iodoform) as selects of positive results; which test separates a pair.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:31.501Z"
+  },
+  {
+    "templateId": "ich4-carbonyls-addition-reduction",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.CC2. HCN addition (product names checked, e.g. 2-ethyl-2-hydroxybutanenitrile), nucleophilic addition, reduction with LiAlH₄/NaBH₄ to the right alcohol class.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:32.501Z"
+  },
+  {
+    "templateId": "ich4-carbonyls-carboxylic-acids",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.CC3. Carboxylic acids from nitriles (acid or alkali hydrolysis, salt names), reduction to primary alcohols, reactions as acids; medium alternates the acid reduced for variety.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:33.501Z"
   }
 ]
