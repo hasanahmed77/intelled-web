@@ -117,5 +117,33 @@
     "note": "Read at least 5 samples per difficulty and checked every bond count, bond type, electronegativity comparison and explanation. Written points were tested against the model answers and the usual wrong ideas (weak covalent bonds between graphite layers, ions moving in a metal or graphite). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Dot-and-cross diagrams wait for M-9.CM4. Describe metallic bonding with malleability or the lattice particles (easy), why a metal conducts plus bonding, malleability or melting (medium), and compare the melting temperatures of two metals by ionic charge or size (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T04:36:23.258Z"
+  },
+  {
+    "templateId": "ich1-empirical-formula",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and recomputed every amount, ratio, yield and atom economy by hand with the IAL Ar values. Formulae are typed answers (M-21 chem-formula, any order of atoms). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.EF1. Empirical formula from percentages or sample masses: two elements (easy), three with one by difference plus the molecular formula from Mr (medium), and ratios needing × 2, × 3 or more, then the molecular formula (hard). Method boxes: the first amount (M1) and a ratio of amounts (M1), as in Pearson's schemes.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:46:58.854Z"
+  },
+  {
+    "templateId": "ich1-empirical-percentage-yield",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and recomputed every amount, ratio, yield and atom economy by hand with the IAL Ar values. Formulae are typed answers (M-21 chem-formula, any order of atoms). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.EF2. Percentage yield from one reactant mass, including hydrated crystals (easy), the reactant in excess from two masses then the yield, with the excess-reactant error (medium), and the reactant mass for a target product mass at a stated yield (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:46:59.854Z"
+  },
+  {
+    "templateId": "ich1-empirical-atom-economy",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and recomputed every amount, ratio, yield and atom economy by hand with the IAL Ar values. Formulae are typed answers (M-21 chem-formula, any order of atoms). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.EF3. Atom economy for one product of two with why it matters (easy), with coefficients and a follow-up on by-products or 100% atom economy (medium), and comparing four routes to ethanol, hydrogen or chloroethane, then one route's value (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:47:00.854Z"
+  },
+  {
+    "templateId": "ich1-empirical-crystallisation",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and recomputed every amount, ratio, yield and atom economy by hand with the IAL Ar values. Formulae are typed answers (M-21 chem-formula, any order of atoms). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.EF4. x in a hydrated salt from the masses of salt and water (easy) or before and after heating (medium), and the number of C=C bonds from the mass of bromine or iodine added, with the iodine number (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:47:01.854Z"
   }
 ]
