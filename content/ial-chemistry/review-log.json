@@ -376,5 +376,26 @@
     "note": "Read samples at every difficulty and redid every calculation by hand (titres rounded to 0.05 cm³, answers computed from the rounded titre). Method boxes follow Pearson's M marks: amount in titre, ratio, × 10 scale-up, back titration subtraction, mass. Common errors with feedback: no dilution factor, ratio missed or inverted, total acid instead of acid reacted, single-reading uncertainty. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AB2. End-point colour for methyl orange or phenolphthalein in either direction, plus an apparatus/technique question (easy); % uncertainty of a titre (two readings, ±0.10) and of a pipette or flask (medium); precise-not-accurate and accurate-not-precise sets, plus reducing uncertainty or a technique question (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T09:08:27.859Z"
+  },
+  {
+    "templateId": "ich2-group7-trends-displacement",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.GS1. Halogen colours (water, hexane, solid) and a Group 7 trend (easy); displacement: hexane colour, ionic equation, which mixture doesn't react (medium); explain the electronegativity of two halogens (3 points) plus oxidising power or a trend (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:49:09.061Z"
+  },
+  {
+    "templateId": "ich2-group7-sulfuric-acid",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.GS2. Observations for two halides with concentrated H₂SO₄ (easy); select the products for bromide or iodide and a sulfur oxidation number (medium); compare reducing power from the products (4 points) plus an acid–base/ON/phosphoric acid question (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:49:10.061Z"
+  },
+  {
+    "templateId": "ich2-group7-silver-nitrate-alkali",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.GS3. Silver halide colours and why nitric acid is added (easy); ionic precipitation equation with states, solubility in ammonia, and a test detail (medium); astatine predictions and chlorine with cold or hot alkali (molecular or ionic equation accepted) (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:49:11.061Z"
   }
 ]
