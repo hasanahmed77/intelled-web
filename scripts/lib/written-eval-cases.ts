@@ -43,6 +43,8 @@ import { LINES as IPH_LINES, PHOTOELECTRIC as IPH_PHOTOELECTRIC } from "../../co
 import { METAL_HOT as IPH_METAL_HOT } from "../../content/ial-physics/lib/current";
 import { THINNER as IPH_THINNER } from "../../content/ial-physics/lib/resistivity";
 import { NTC as IPH_NTC } from "../../content/ial-physics/lib/dividers";
+import { REDUCE as IPH_REDUCE } from "../../content/ial-physics/lib/practical";
+import { TERMINAL_CHECK as IPH_TERMINAL_CHECK } from "../../content/ial-physics/lib/practical1";
 /** An answer and the ids of the points an examiner would award it. */
 export type EvalCase = { question: string; points: WrittenPoint[]; answer: string; met: string[] };
 
@@ -469,4 +471,21 @@ CASES.push(
   { question: IPH2.ntc, points: pts(IPH_NTC), met: ["released", "n", "current"], answer: "As it warms up more electrons are released, so the number of charge carriers per unit volume n increases, and so the current increases for the same p.d., so the resistance falls." },
   { question: IPH2.ntc, points: pts(IPH_NTC), met: [], answer: "There are fewer charge carriers, so n decreases and the resistance goes up." },
   { question: IPH2.ntc, points: pts(IPH_NTC), met: [], answer: "The resistance decreases because it gets hotter." }
+);
+
+// IAL Physics (Unit 3, practical skills)
+const IPH3 = {
+  reduce: "A student times 5 oscillations of a pendulum and changes to timing 20 oscillations. Explain how this change reduces the percentage uncertainty. [2 marks]",
+  terminal: "A student plans to find the terminal velocity of a falling paper cake case. Describe how the student could check that the case has reached terminal velocity before the timed section. [2 marks]"
+};
+
+CASES.push(
+  { question: IPH3.reduce, points: pts(IPH_REDUCE), met: ["same", "smaller"], answer: "The reaction time uncertainty is still the same, but the time measured is four times bigger, so the percentage uncertainty is smaller." },
+  { question: IPH3.reduce, points: pts(IPH_REDUCE), met: ["same"], answer: "The absolute uncertainty is the same, but the percentage uncertainty increases." },
+  { question: IPH3.reduce, points: pts(IPH_REDUCE), met: [], answer: "It removes the uncertainty from reaction time completely." },
+  { question: IPH3.reduce, points: pts(IPH_REDUCE), met: [], answer: "The uncertainty gets smaller." },
+  { question: IPH3.terminal, points: pts(IPH_TERMINAL_CHECK), met: ["marks", "equal"], answer: "Put marks at two equal distances one after the other and time the case over each. If the times are the same it has reached terminal velocity." },
+  { question: IPH3.terminal, points: pts(IPH_TERMINAL_CHECK), met: ["marks"], answer: "Time it over two equal distances, and if the second time is shorter it has reached terminal velocity." },
+  { question: IPH3.terminal, points: pts(IPH_TERMINAL_CHECK), met: [], answer: "Measure the distance and the time." },
+  { question: IPH3.terminal, points: pts(IPH_TERMINAL_CHECK), met: [], answer: "Drop it from higher up." }
 );

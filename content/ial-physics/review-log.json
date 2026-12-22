@@ -327,5 +327,89 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). PD3. Direction of change; why an NTC thermistor's resistance falls (more carriers, n up, current up); hard: an LDR divider and making it switch on in the dark.",
     "reviewer": "claude",
     "at": "2026-12-22T19:37:05.103Z"
+  },
+  {
+    "templateId": "iph3-measurements-and-instruments-i-instruments-and-readings",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). MS2. Resolution of six instruments, metre-rule length, micrometer reading (sleeve with half-millimetre mark plus thimble); hard: instrument choice and zero-error correction.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:07.440Z"
+  },
+  {
+    "templateId": "iph3-measurements-and-instruments-i-measuring-techniques",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). MS1. Six Unit 1-2 measurements (pendulum, spring, wire diameter, falling ball, rebound, stationary wave): best technique, why it helps, a short calculation; hard: two experiments.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:08.440Z"
+  },
+  {
+    "templateId": "iph3-measurements-and-instruments-i-recording-data",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). MS3. A generated results table with one, two or three recording faults (missing unit, inconsistent decimal places, over-precise means, too few values, no repeats); select the criticisms, partial marks.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:09.440Z"
+  },
+  {
+    "templateId": "iph3-measurements-and-instruments-i-safety-and-repeats",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). MS4. Hazard and precaution for six set-ups; mean leaving out an anomaly; hard: half-range uncertainty.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:10.440Z"
+  },
+  {
+    "templateId": "iph3-uncertainties-i-comparing-with-accepted-values",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). UN3. % difference; consistent or not against the % uncertainty; hard: upper limit and the closest material.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:11.440Z"
+  },
+  {
+    "templateId": "iph3-uncertainties-i-mean-and-percentage-uncertainty",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). UN1. Mean of five readings, why repeats; % from half the resolution; hard: % from half the range.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:12.440Z"
+  },
+  {
+    "templateId": "iph3-uncertainties-i-reducing-uncertainty",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). UN2. Which change reduces the % uncertainty (more oscillations, longer wire, a stack of sheets, several loops); explain (same absolute uncertainty, larger value; 'removes the uncertainty' rejected); new %.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:13.440Z"
+  },
+  {
+    "templateId": "iph3-planning-i-method-and-measurements",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). PL1. Five plans (terminal velocity of a cake case, trolley on a ramp, Young modulus, speed of sound with an oscilloscope, e.m.f. and internal resistance): instrument, the key method step, a calculation; hard adds the terminal-velocity check for the cake case.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:14.440Z"
+  },
+  {
+    "templateId": "iph3-planning-i-variables-and-control",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). PL2. Eight investigations: dependent variable, step size for n readings, select the two controls; hard: meter connections for circuits or why controls matter.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:15.440Z"
+  },
+  {
+    "templateId": "iph3-graphs-and-results-i-calculations-from-data",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). GR1. Density of a cylinder, speed of sound from node spacing, resistivity from V, I and d, trolley through light gates; hard adds the % uncertainty or kinetic energy step.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:16.440Z"
+  },
+  {
+    "templateId": "iph3-graphs-and-results-i-gradients-and-constants",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). GR3. Gradient from two points on the best-fit line, the constant from it (g, mu, rho, h); why a large triangle.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:17.440Z"
+  },
+  {
+    "templateId": "iph3-graphs-and-results-i-linearising",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). GR2. Five laws (pendulum, waves on a string, free fall, R = rhoL/A, photoelectric): what to plot, a processed value, what the gradient means.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:18.440Z"
   }
 ]

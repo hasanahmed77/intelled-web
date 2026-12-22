@@ -638,6 +638,10 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Drawing (M-9): motion and SHM sketches, free-body diagrams, field lines, ray paths, H-R axes. Until then `choice` of sketches and `select` of forces. Plotting (M-18) for the Unit 3 and 6 graphs: processed values, gradients and constants are asked instead. Circuit drawing (M-19): `choice` of circuits.
     - Extended (*) questions: Pearson's indicative-content points are written points (1 mark each); the two linkage marks are not given, so these parts carry the indicative-content marks only.
     - Topics published locally (newest first):
+      - measurements-and-instruments-i ✅ measuring techniques, instruments and readings, recording data, safety and repeats (4 templates)
+      - uncertainties-i ✅ mean and percentage uncertainty, reducing uncertainty, comparing with accepted values (3 templates)
+      - planning-i ✅ method and measurements, variables and control (2 templates)
+      - graphs-and-results-i ✅ calculations from data, linearising, gradients and constants (3 templates)
       - wave-properties ✅ wave equation, longitudinal and transverse, wave graphs and phase (3 templates)
       - superposition-and-stationary-waves ✅ interference, stationary waves, waves on strings (3 templates)
       - refraction-and-polarisation ✅ refractive index, total internal reflection, polarisation (3 templates)

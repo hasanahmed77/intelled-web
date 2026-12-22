@@ -63,3 +63,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 3B Random and systematic errors, percentage uncertainty from half the resolution or half the range, mean values, comparing with an accepted value (Units 1 and 2) | UN1, UN2, UN3 |
+
+## Templates (2026-12-23)
+
+- mean-and-percentage-uncertainty (UN1), reducing-uncertainty (UN2), comparing-with-accepted-values (UN3).
