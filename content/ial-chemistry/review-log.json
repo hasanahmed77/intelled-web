@@ -649,5 +649,26 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AE2. Polyester repeat units and monomers (choices, hashed ids), condensation, hydrolysis and biodegradability.",
     "reviewer": "claude",
     "at": "2026-12-22T13:54:35.501Z"
+  },
+  {
+    "templateId": "ich4-nmr-fragments",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.SC1. Acylium and alkyl fragments of ketones, molecular ion and M+1 peaks; more ketones added for variety.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:36.501Z"
+  },
+  {
+    "templateId": "ich4-nmr-nmr",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.SC2. Number of ¹H environments, peak area ratios, n+1 splitting, chemical shifts from the Data Booklet, TMS and deuterated solvents.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:37.501Z"
+  },
+  {
+    "templateId": "ich4-nmr-chromatography",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.SC3. Rf values, substances present from reference Rf values (select), TLC/GC/HPLC principles and retention times.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:38.501Z"
   }
 ]
