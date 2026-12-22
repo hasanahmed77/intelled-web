@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "organic-basics",
   specRefs: ["4A"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: displayed formulae and isomers",
   ...structureDiagram

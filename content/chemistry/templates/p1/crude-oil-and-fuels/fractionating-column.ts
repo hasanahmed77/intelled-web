@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "crude-oil-and-fuels",
   specRefs: ["4B"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: the fractionating column",
   ...columnDiagram

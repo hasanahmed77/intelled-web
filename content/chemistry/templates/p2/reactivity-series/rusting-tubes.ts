@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "reactivity-series",
   specRefs: ["2F"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: nails in test tubes",
   ...nailDiagram

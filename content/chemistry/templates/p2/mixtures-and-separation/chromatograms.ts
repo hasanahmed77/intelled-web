@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "mixtures-and-separation",
   specRefs: ["1D"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: chromatograms and Rf values",
   ...chromatogramDiagram

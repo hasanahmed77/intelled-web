@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "mixtures-and-separation",
   specRefs: ["1C"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: elements, compounds and mixtures",
   ...boxDiagram

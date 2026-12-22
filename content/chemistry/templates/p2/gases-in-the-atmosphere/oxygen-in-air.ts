@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "gases-in-the-atmosphere",
   specRefs: ["2E"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: gas syringes and the oxygen in air",
   ...airDiagram

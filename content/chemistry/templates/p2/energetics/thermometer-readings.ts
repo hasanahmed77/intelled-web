@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "energetics",
   specRefs: ["3A"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: thermometer readings and heat energy",
   ...thermometerDiagram

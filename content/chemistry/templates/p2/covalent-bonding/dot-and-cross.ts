@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "covalent-bonding",
   specRefs: ["1L"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: dot-and-cross molecules",
   ...moleculeDiagram

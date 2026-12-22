@@ -102,7 +102,7 @@ export const chromatogramDiagram: Pattern<ChromQ> = {
     const moved = rf * p.far;
     return drawn(stem, diagram, [
       rfPart,
-      calc("b", "(b)", `The experiment is repeated with the same solvent and paper. This time the solvent moves ${p.far} cm from the start line. Calculate how far dye ${asked} moves.`, { label: "Distance (cm):", answer: reading(Number(moved.toFixed(2)), Math.max(0.2, 0.021 * p.far)), errors: [] }, 2, [`M1 ${rf.toFixed(2)} × ${p.far}`, `A1 ${moved.toFixed(1)} cm`, "Allow a small difference from rounding the Rf value."], `The \\(R_f\\) value stays the same: distance = ${rf.toFixed(2)} × ${p.far} = ${moved.toFixed(1)} cm.`),
+      calc("b", "(b)", `The experiment is repeated with the same solvent and paper. This time the solvent moves ${p.far} cm from the start line. Calculate how far dye ${asked} moves.`, { label: "Distance (cm):", answer: reading(Number(moved.toFixed(2)), Math.max(0.2, 0.021 * p.far)), errors: [] }, 2, [`M1 ${fmt(dist)} ÷ ${fmt(p.front)} × ${p.far}`, `A1 ${moved.toFixed(1)} cm`, "Allow a small difference from rounding the Rf value."], `The \\(R_f\\) value stays the same: distance = ${fmt(dist)} ÷ ${fmt(p.front)} × ${p.far} = ${moved.toFixed(1)} cm.`),
       explain("c", "(c)", "Explain why the start line is drawn in pencil, and why it must be above the level of the solvent in the beaker.", BASELINE, 2, "Pencil doesn't dissolve in the solvent, so the line stays in place, but ink would run. The line is above the solvent so that the spots don't dissolve into the solvent in the beaker.")
     ]);
   }
@@ -318,7 +318,8 @@ export const buretteDiagram: Pattern<BurQ> = {
     if (difficulty === "easy") return drawn(stem, diagram, [read("What is the burette reading at the start?", start), titrePart]);
     const conc = p.c / 1000;
     const nAcid = (conc * titre) / 1000;
-    const sci = (v: number) => `${fmt(Number(v.toPrecision(3)))}`;
+    // written in full, so that every line of the working adds up as shown
+    const sci = (v: number) => fmt(Number(v.toPrecision(7)));
     const near = (v: number, by = 0.012): NumberSpec => ({ type: "number", value: Number(v.toPrecision(4)), accuracy: { kind: "range", min: v * (1 - by), max: v * (1 + by) } });
     const moles = calc("b", "(b)", `The concentration of the acid is ${fmt(conc)} mol/dm³. Calculate the amount, in moles, of ${acid} added.`, { label: "Amount (mol):", answer: near(nAcid), errors: [{ match: near(nAcid * 1000), feedback: "Change cm³ to dm³ first: divide by 1000." }] }, 2, [`M1 ${fmt(conc)} × ${two(titre)} ÷ 1000`, `A1 ${sci(nAcid)} mol`], `${two(titre)} cm³ = ${two(titre)} ÷ 1000 dm³. Amount = ${fmt(conc)} × ${two(titre)} ÷ 1000 = ${sci(nAcid)} mol.`);
     if (difficulty === "medium") return drawn(stem, diagram, [titrePart, moles]);

@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "states-of-matter",
   specRefs: ["1A"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: particles in solids, liquids and gases",
   ...stateDiagram

@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "extraction-of-metals",
   specRefs: ["2G"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: atoms in a pure metal and an alloy",
   ...alloyDiagram

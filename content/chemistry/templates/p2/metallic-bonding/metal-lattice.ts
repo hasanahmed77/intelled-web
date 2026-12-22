@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "metallic-bonding",
   specRefs: ["1M"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: positive ions and delocalised electrons",
   ...metalDiagram

@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "alcohols-acids-and-esters",
   specRefs: ["4F", "4G", "4H"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: alcohols, carboxylic acids and esters",
   ...functionalDiagram

@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "polymers",
   specRefs: ["4I"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: monomers and repeat units",
   ...polymerDiagram

@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "electrolysis",
   specRefs: ["1N"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: electrolysis of a molten compound",
   ...cellDiagram

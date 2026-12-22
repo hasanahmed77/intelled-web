@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "acids-and-alkalis",
   specRefs: ["2I"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: burette readings and titration",
   ...buretteDiagram

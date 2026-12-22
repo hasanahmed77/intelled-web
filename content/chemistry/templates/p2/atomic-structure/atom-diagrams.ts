@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "atomic-structure",
   specRefs: ["1E"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: read an atom's particles from its shells",
   ...atomDiagram

@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "energetics",
   specRefs: ["3B"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: energy levels and bond energies",
   ...energyLevels

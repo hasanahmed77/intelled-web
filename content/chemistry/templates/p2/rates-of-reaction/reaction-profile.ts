@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "rates-of-reaction",
   specRefs: ["3D"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: reaction profiles and catalysts",
   ...reactionProfile

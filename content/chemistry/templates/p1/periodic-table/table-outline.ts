@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "periodic-table",
   specRefs: ["1F"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: lettered places in the Periodic Table",
   ...tableDiagram

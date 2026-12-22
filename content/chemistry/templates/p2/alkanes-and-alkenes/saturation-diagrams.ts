@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "alkanes-and-alkenes",
   specRefs: ["4D", "4E"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: alkanes and alkenes compared",
   ...saturationDiagram

@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "ionic-bonding",
   specRefs: ["1K"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Diagram: electrons in atoms and ions",
   ...ionDiagram

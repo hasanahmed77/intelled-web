@@ -9,7 +9,7 @@ export default defineTemplate({
   topic: "rates-of-reaction",
   specRefs: ["3C"],
   difficulties: ["easy", "medium", "hard"],
-  status: "draft",
+  status: "approved",
   release: 2,
   modelledOn: "Graph: volume of gas against time",
   ...rateGraph
