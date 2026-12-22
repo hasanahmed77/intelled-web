@@ -70,11 +70,10 @@ export default function AboutPage() {
             <p>
               <span className="text-white">Pearson Edexcel International GCSE Mathematics B</span> (4MB1) and{" "}
               <span className="text-white">Further Pure Mathematics</span> (4PM1),{" "}
-              <span className="text-white">Physics</span> (4PH1) and{" "}
+              <span className="text-white">Physics</span> (4PH1), <span className="text-white">Chemistry</span> (4CH1) and{" "}
               <span className="text-white">International A Level Mathematics</span> (P1 to P4, S1 and M1): every topic.
             </p>
             <p>
-              The first <span className="text-white">Chemistry</span> (4CH1) topics are live, with the rest on the way.
               A Level Chemistry is next, then A Level Physics.
             </p>
             <p className="text-sm text-zinc-500">

@@ -180,8 +180,8 @@ export default function HomePage() {
                 Ready today.
               </h2>
               <p className="mt-3 max-w-2xl text-sm text-zinc-300 sm:text-base">
-                Pearson Edexcel Mathematics B, Further Pure Mathematics, Physics and A Level Mathematics.
-                Every topic, at three levels. Chemistry has started too.
+                Pearson Edexcel Mathematics B, Further Pure Mathematics, Physics, Chemistry and A Level Mathematics.
+                Every topic, at three levels.
               </p>
             </div>
 
@@ -221,9 +221,9 @@ export default function HomePage() {
 
             <div className="card p-4">
               <p className="text-xs uppercase tracking-[0.16em] text-muted">Chemistry · 4CH1</p>
-              <p className="mt-2 text-base font-semibold">First topics live</p>
+              <p className="mt-2 text-base font-semibold">28 topics</p>
               <p className="mt-2 text-sm leading-6 text-zinc-300">
-                Moles, equations, energetics and more. New topics are on the way.
+                Atoms and moles to organic chemistry.
               </p>
             </div>
 
@@ -231,7 +231,7 @@ export default function HomePage() {
               <p className="text-xs uppercase tracking-[0.16em] text-muted">Coming next</p>
               <p className="mt-2 text-base font-semibold">A Level Chemistry</p>
               <p className="mt-2 text-sm leading-6 text-zinc-300">
-                The rest of IGCSE Chemistry, then A Level Physics.
+                Then A Level Physics.
               </p>
             </div>
 
