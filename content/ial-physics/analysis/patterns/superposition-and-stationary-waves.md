@@ -63,3 +63,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 2B Coherence, path and phase difference, interference, stationary waves, waves on strings, intensity (39-44) | SS1, SS2, SS3 |
+
+## Templates (2026-12-23)
+
+- interference (SS1), stationary-waves (SS2), waves-on-strings (SS3).

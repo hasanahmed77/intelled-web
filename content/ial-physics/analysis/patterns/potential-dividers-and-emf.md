@@ -64,3 +64,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 2H Potential dividers with variable resistors, thermistors and LDRs, e.m.f. and internal resistance, resistance changing with temperature and light (75-80) | PD1, PD2, PD3 |
+
+## Templates (2026-12-23)
+
+- potential-dividers (PD1), emf-and-internal-resistance (PD2), thermistors-and-ldrs (PD3).

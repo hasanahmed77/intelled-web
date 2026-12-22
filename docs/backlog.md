@@ -638,6 +638,14 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Drawing (M-9): motion and SHM sketches, free-body diagrams, field lines, ray paths, H-R axes. Until then `choice` of sketches and `select` of forces. Plotting (M-18) for the Unit 3 and 6 graphs: processed values, gradients and constants are asked instead. Circuit drawing (M-19): `choice` of circuits.
     - Extended (*) questions: Pearson's indicative-content points are written points (1 mark each); the two linkage marks are not given, so these parts carry the indicative-content marks only.
     - Topics published locally (newest first):
+      - wave-properties ✅ wave equation, longitudinal and transverse, wave graphs and phase (3 templates)
+      - superposition-and-stationary-waves ✅ interference, stationary waves, waves on strings (3 templates)
+      - refraction-and-polarisation ✅ refractive index, total internal reflection, polarisation (3 templates)
+      - diffraction-and-wave-particle ✅ diffraction, gratings, electron diffraction, pulse-echo (4 templates)
+      - photons-and-photoelectric-effect ✅ photon energy, photoelectric effect, energy levels (3 templates)
+      - current-and-resistance ✅ charge and current, resistors and power, I-V characteristics, resistance and temperature (4 templates)
+      - resistivity-and-charge-carriers ✅ resistivity, drift velocity, potential along a wire (3 templates)
+      - potential-dividers-and-emf ✅ potential dividers, e.m.f. and internal resistance, thermistors and LDRs (3 templates)
       - moments ✅ principle of moments, centre of gravity (2 templates)
       - work-energy-and-power ✅ work done, Ek and Egrav, power and efficiency (3 templates)
       - fluids ✅ density and upthrust, Stokes' law, falling-ball viscosity (3 templates)

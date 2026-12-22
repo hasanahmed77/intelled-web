@@ -35,6 +35,14 @@ import { HANGING as IPH_HANGING, LADDER as IPH_LADDER, PRINCIPLE as IPH_PRINCIPL
 import { DRAG_POWER as IPH_DRAG_POWER } from "../../content/ial-physics/lib/energy";
 import { FIRST_MARK as IPH_FIRST_MARK, TERMINAL as IPH_TERMINAL } from "../../content/ial-physics/lib/fluids";
 import { ELASTIC_PLASTIC as IPH_ELASTIC_PLASTIC } from "../../content/ial-physics/lib/materials";
+import { COMPRESSION as IPH_COMPRESSION, LONG_TRANS as IPH_LONG_TRANS } from "../../content/ial-physics/lib/waves";
+import { MINIMUM as IPH_MINIMUM, STATIONARY as IPH_STATIONARY } from "../../content/ial-physics/lib/superposition";
+import { CROSSED as IPH_CROSSED, TIR as IPH_TIR } from "../../content/ial-physics/lib/optics";
+import { BRIGHT as IPH_BRIGHT, PULSE_ECHO as IPH_PULSE_ECHO } from "../../content/ial-physics/lib/diffraction";
+import { LINES as IPH_LINES, PHOTOELECTRIC as IPH_PHOTOELECTRIC } from "../../content/ial-physics/lib/photons";
+import { METAL_HOT as IPH_METAL_HOT } from "../../content/ial-physics/lib/current";
+import { THINNER as IPH_THINNER } from "../../content/ial-physics/lib/resistivity";
+import { NTC as IPH_NTC } from "../../content/ial-physics/lib/dividers";
 /** An answer and the ids of the points an examiner would award it. */
 export type EvalCase = { question: string; points: WrittenPoint[]; answer: string; met: string[] };
 
@@ -399,4 +407,66 @@ CASES.push(
   { question: "An electric winch with an efficiency of 65% lifts a boat of total mass 680 kg through a height of 21 m at a steady speed. Its input power is 11 000 W. g = 9.81 m s⁻². Explain why the car needs much more than twice the power to travel at twice the speed.", points: pts(IPH_DRAG_POWER), met: ["drag", "pfv"], answer: "Going faster means a lot more air resistance, and power is force times speed so both go up." },
   { question: "An electric winch with an efficiency of 65% lifts a boat of total mass 680 kg through a height of 21 m at a steady speed. Its input power is 11 000 W. g = 9.81 m s⁻². Explain why the car needs much more than twice the power to travel at twice the speed.", points: pts(IPH_DRAG_POWER), met: [], answer: "The drag is less at higher speed, so the engine needs less force." },
   { question: "An electric winch with an efficiency of 65% lifts a boat of total mass 680 kg through a height of 21 m at a steady speed. Its input power is 11 000 W. g = 9.81 m s⁻². Explain why the car needs much more than twice the power to travel at twice the speed.", points: pts(IPH_DRAG_POWER), met: [], answer: "Twice the speed uses more fuel because the engine is working harder." }
+);
+
+// IAL Physics (Unit 2): for each point a right answer, a flipped one, a swapped one and a vague one
+const IPH2 = {
+  longTrans: "Describe the difference between a longitudinal wave and a transverse wave. [2 marks]",
+  compression: "A loudspeaker sends a sound wave through the air. Describe the air at a compression of the sound wave, compared with a rarefaction. [2 marks]",
+  minimum: "Two loudspeakers connected to the same signal generator give out sound in phase. Explain why there is a quiet point where the path difference is half a wavelength. [3 marks]",
+  stationary: "A string is fixed at one end and vibrated at the other. Explain how a stationary wave forms on the string. [3 marks]",
+  tir: "State the two conditions needed for total internal reflection. [2 marks]",
+  crossed: "Unpolarised light passes through two polarising filters with their transmission axes at 90° to each other. Explain why no light gets through. [2 marks]",
+  bright: "Laser light passes through a diffraction grating and forms bright spots on a screen. Explain why the bright spots form. [3 marks]",
+  pulse: "Explain how the pulse-echo technique finds the depth of a crack in a metal block. [3 marks]",
+  photo: "Explain, using the photon model, why light below a threshold frequency releases no electrons from a metal however bright it is, while light above it releases electrons straight away. [4 marks]",
+  lines: "Explain why light from a gas of excited atoms forms a line spectrum rather than a continuous spectrum. [3 marks]",
+  metal: "Explain why the resistance of a filament lamp increases as its temperature rises. [3 marks]",
+  thinner: "A wire has a short section that is thinner than the rest. Explain, referring to I = nqvA, why the thinner section gets hotter. [3 marks]",
+  ntc: "Explain, referring to I = nqvA, why the resistance of an NTC thermistor decreases as its temperature increases. [3 marks]"
+};
+
+CASES.push(
+  { question: IPH2.longTrans, points: pts(IPH_LONG_TRANS), met: ["long", "trans"], answer: "In a longitudinal wave the particles vibrate along the direction the wave travels, but in a transverse wave they vibrate at right angles to the direction of travel." },
+  { question: IPH2.longTrans, points: pts(IPH_LONG_TRANS), met: [], answer: "In a longitudinal wave the particles vibrate at right angles to the direction of travel, and in a transverse wave they vibrate parallel to it." },
+  { question: IPH2.longTrans, points: pts(IPH_LONG_TRANS), met: [], answer: "One goes up and down and the other goes side to side." },
+  { question: IPH2.compression, points: pts(IPH_COMPRESSION), met: ["close", "pressure"], answer: "At a compression the air molecules are squashed close together and the pressure is high; at a rarefaction they are spread out and the pressure is low." },
+  { question: IPH2.compression, points: pts(IPH_COMPRESSION), met: [], answer: "At a compression the particles are furthest apart and the pressure is lowest." },
+  { question: IPH2.compression, points: pts(IPH_COMPRESSION), met: [], answer: "The air is different there." },
+  { question: IPH2.minimum, points: pts(IPH_MINIMUM), met: ["path", "antiphase", "cancel"], answer: "The path difference is half a wavelength, so the two waves arrive in antiphase, 180° out of step, and interfere destructively, cancelling out." },
+  { question: IPH2.minimum, points: pts(IPH_MINIMUM), met: [], answer: "The path difference is half a wavelength so the waves arrive in phase and interfere constructively." },
+  { question: IPH2.minimum, points: pts(IPH_MINIMUM), met: [], answer: "The sound waves meet." },
+  { question: IPH2.stationary, points: pts(IPH_STATIONARY), met: ["reflect", "opposite", "nodes"], answer: "The wave is reflected at the fixed end, so two waves of the same frequency travel in opposite directions along the string and superpose. Where they are always in antiphase they cancel, making nodes." },
+  { question: IPH2.stationary, points: pts(IPH_STATIONARY), met: [], answer: "The wave travels along the string in one direction only and the nodes are where the waves add up constructively." },
+  { question: IPH2.stationary, points: pts(IPH_STATIONARY), met: [], answer: "The string vibrates." },
+  { question: IPH2.tir, points: pts(IPH_TIR), met: ["denser", "angle"], answer: "The light must be going from a material with a higher refractive index into one with a lower refractive index, and the angle of incidence must be larger than the critical angle." },
+  { question: IPH2.tir, points: pts(IPH_TIR), met: [], answer: "The light must go from a less dense medium to a denser one, and the angle of incidence must be smaller than the critical angle." },
+  { question: IPH2.tir, points: pts(IPH_TIR), met: [], answer: "The critical angle must be bigger than the angle of incidence." },
+  { question: IPH2.tir, points: pts(IPH_TIR), met: [], answer: "The angle must be big." },
+  { question: IPH2.crossed, points: pts(IPH_CROSSED), met: ["first", "second"], answer: "The first filter only lets through oscillations in one plane, so the light is plane polarised. The second filter is at 90° to that plane, so it absorbs all of it." },
+  { question: IPH2.crossed, points: pts(IPH_CROSSED), met: [], answer: "The second filter is parallel to the plane of the light so it lets the light through." },
+  { question: IPH2.crossed, points: pts(IPH_CROSSED), met: [], answer: "The filters are dark." },
+  { question: IPH2.bright, points: pts(IPH_BRIGHT), met: ["spread", "overlap", "inphase"], answer: "The light spreads out as it goes through each slit, the waves from different slits overlap, and where the path difference is a whole number of wavelengths they arrive in phase and interfere constructively." },
+  { question: IPH2.bright, points: pts(IPH_BRIGHT), met: ["spread", "overlap"], answer: "The light diffracts through each slit and the waves overlap, and where they arrive out of phase they cancel to make the bright spots." },
+  { question: IPH2.bright, points: pts(IPH_BRIGHT), met: [], answer: "The light is refracted by the grating." },
+  { question: IPH2.pulse, points: pts(IPH_PULSE_ECHO), met: ["pulse", "time", "distance"], answer: "A short pulse of ultrasound is sent into the block and reflects back from the crack. The time between sending the pulse and detecting the echo is measured, and the depth is the speed times the time divided by 2 because the pulse goes there and back." },
+  { question: IPH2.pulse, points: pts(IPH_PULSE_ECHO), met: [], answer: "The pulse goes through the crack and the depth is the speed times the time." },
+  { question: IPH2.pulse, points: pts(IPH_PULSE_ECHO), met: [], answer: "Ultrasound is used." },
+  { question: IPH2.photo, points: pts(IPH_PHOTOELECTRIC), met: ["one", "hf", "threshold", "intensity"], answer: "Each photon gives all of its energy to one electron. A photon's energy is hf, so it depends on the frequency. The electron escapes only if hf is at least the work function. Below the threshold frequency brighter light just means more photons, each still with too little energy, so no electrons are emitted." },
+  { question: IPH2.photo, points: pts(IPH_PHOTOELECTRIC), met: [], answer: "The electrons build up energy over time until they have enough to escape, and brighter light gives each electron more energy so they come out faster." },
+  { question: IPH2.photo, points: pts(IPH_PHOTOELECTRIC), met: [], answer: "The photon energy depends on the intensity, and electrons are released when the energy is less than the work function." },
+  { question: IPH2.photo, points: pts(IPH_PHOTOELECTRIC), met: [], answer: "Light is made of particles." },
+  { question: IPH2.lines, points: pts(IPH_LINES), met: ["levels", "difference", "frequency"], answer: "Electrons in the atoms can only have certain energy levels. When one drops to a lower level it emits a photon with energy equal to the difference between the levels, so only particular frequencies are given out." },
+  { question: IPH2.lines, points: pts(IPH_LINES), met: ["frequency"], answer: "Electrons jump up to a higher level and emit light of certain colours." },
+  { question: IPH2.lines, points: pts(IPH_LINES), met: [], answer: "The atoms give out light." },
+  { question: IPH2.metal, points: pts(IPH_METAL_HOT), met: ["vibrate", "collide", "drift"], answer: "The lattice ions vibrate more as it gets hotter, so the electrons collide with them more often and their drift velocity decreases, giving less current for the same p.d." },
+  { question: IPH2.metal, points: pts(IPH_METAL_HOT), met: [], answer: "The ions vibrate less so there are fewer collisions and the drift velocity increases." },
+  { question: IPH2.metal, points: pts(IPH_METAL_HOT), met: [], answer: "The electrons have more energy so they move faster." },
+  { question: IPH2.metal, points: pts(IPH_METAL_HOT), met: [], answer: "The resistance goes up because the wire gets hot." },
+  { question: IPH2.thinner, points: pts(IPH_THINNER), met: ["same", "faster", "hotter"], answer: "The current is the same all the way along because it is in series. The thin part has a smaller area so the drift velocity is bigger, and it has more resistance so more power is dissipated there." },
+  { question: IPH2.thinner, points: pts(IPH_THINNER), met: [], answer: "The current is bigger in the thin part, so the electrons move slower and it gets cooler." },
+  { question: IPH2.thinner, points: pts(IPH_THINNER), met: [], answer: "It gets hot." },
+  { question: IPH2.ntc, points: pts(IPH_NTC), met: ["released", "n", "current"], answer: "As it warms up more electrons are released, so the number of charge carriers per unit volume n increases, and so the current increases for the same p.d., so the resistance falls." },
+  { question: IPH2.ntc, points: pts(IPH_NTC), met: [], answer: "There are fewer charge carriers, so n decreases and the resistance goes up." },
+  { question: IPH2.ntc, points: pts(IPH_NTC), met: [], answer: "The resistance decreases because it gets hotter." }
 );
