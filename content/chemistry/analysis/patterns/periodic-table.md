@@ -71,3 +71,9 @@ Not found: May 2023 P1; May 2023 P1R; Nov 2023 P1; Nov 2023 P2; Nov 2024 P1; Nov
 | Spec point | Patterns |
 |---|---|
 | 1F The Periodic Table and electronic configuration (1.18–1.24) | PT1, PT2, PT3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/periodic-table/` (shared logic in `content/chemistry/lib/periodic-table.ts`): PT1–PT3 on both papers.
+
+**Skipped:** nothing.

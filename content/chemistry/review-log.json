@@ -159,5 +159,33 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; equations checked against right, unbalanced, wrong-formula and missing-state answers. CE3. What a spectator ion is; the ionic equation for neutralisation, precipitation or displacement (M1 species with no spectators, M2 balanced with charge; hard adds M3 states). Easy names the ions that react.",
     "reviewer": "claude",
     "at": "2026-12-22T04:24:26.094Z"
+  },
+  {
+    "templateId": "ch1-periodic-table-electronic-configuration",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. PT1. Configuration of an element up to calcium (B1; 2.8.9 for potassium is a common error), its group from the configuration; medium adds the period (group given instead is a common error); hard: identify an element from a configuration and explain why a group reacts alike (same number of outer electrons).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:30:08.829Z"
+  },
+  {
+    "templateId": "ch1-periodic-table-metals-and-non-metals",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. PT2–PT3. Metal or non-metal (B2, B1 for 3 of 4), a typical non-metal property, acidic or basic oxides; hard: why noble gases are unreactive (full outer shell; rejects 'not a full shell'; don't lose, gain or share).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:30:09.829Z"
+  },
+  {
+    "templateId": "ch2-periodic-table-electronic-configuration",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. PT1. Configuration of an element up to calcium (B1; 2.8.9 for potassium is a common error), its group from the configuration; medium adds the period (group given instead is a common error); hard: identify an element from a configuration and explain why a group reacts alike (same number of outer electrons).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:30:10.829Z"
+  },
+  {
+    "templateId": "ch2-periodic-table-metals-and-non-metals",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. PT2–PT3. Metal or non-metal (B2, B1 for 3 of 4), a typical non-metal property, acidic or basic oxides; hard: why noble gases are unreactive (full outer shell; rejects 'not a full shell'; don't lose, gain or share).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:30:11.829Z"
   }
 ]
