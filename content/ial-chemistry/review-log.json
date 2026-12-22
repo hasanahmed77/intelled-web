@@ -425,5 +425,26 @@
     "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.EI2. Why the temperature isn't lower, plus a process detail (easy); pressure and yield, why higher pressure isn't used (cost, safety) (medium); 4-point discussion: yield at low temperature, rate, catalyst, recycling (hard). Haber, Contact and methanol.",
     "reviewer": "claude",
     "at": "2026-12-22T09:49:15.061Z"
+  },
+  {
+    "templateId": "ich2-halo-classify-isomers",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.HA1. Classify one halogenoalkane and name another (easy); count structural isomers and how many are primary, secondary or tertiary (medium); reactivity by bond enthalpy (C–I fastest) or tertiary SN1 speed, with the reason (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:49:16.061Z"
+  },
+  {
+    "templateId": "ich2-halo-substitution",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.HA2. Reagent and conditions for an alcohol and its name (easy); why excess ammonia and a sealed tube, plus a nitrile/amine name or reaction type (medium); select the features of an SN1 or SN2 mechanism (3 marks) and define a nucleophile (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:49:17.061Z"
+  },
+  {
+    "templateId": "ich2-halo-elimination",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.HA3. Conditions for elimination plus the base role or competing conditions (easy); number of structurally different alkenes (medium); alkenes counting E/Z, the substitution product's name and the isomerism shown (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:49:18.061Z"
   }
 ]
