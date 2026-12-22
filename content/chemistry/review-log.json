@@ -915,5 +915,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; equilibrium points tested for every change on each reaction, including reasons phrased through the other direction. RV1. What ⇌ means and an observation (hydrated copper(II) sulfate heated or rehydrated, ammonium chloride heated); medium: the equation with ⇌ required (M1 formulae, M2 balance) and an observation; hard: why ammonium chloride disappears and reappears (decomposes, gases cool, recombine; melting and condensing rejected), the equation and an observation.",
     "reviewer": "claude",
     "at": "2026-12-22T08:25:09.321Z"
+  },
+  {
+    "templateId": "ch1-organic-basics-formulae-and-naming",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; formula boxes accept any arrangement of the right atoms; homologous-series points tested. OB1. Name a compound from its structural formula (and its molecular formula); medium: molecular formula or series, and the empirical formula (molecular formula as a common error); hard: which compound is an isomer and what structural isomers are.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:32:17.965Z"
+  },
+  {
+    "templateId": "ch1-organic-basics-homologous-series",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; formula boxes accept any arrangement of the right atoms; homologous-series points tested. OB2. General formula and functional group of alkanes, alkenes, alcohols or carboxylic acids; medium: general formula and the member with n carbons; hard: three features of a homologous series (general formula, functional group, CH₂, trend), a member's formula and the general formula or group.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:32:18.965Z"
+  },
+  {
+    "templateId": "ch1-organic-basics-reaction-types",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; formula boxes accept any arrangement of the right atoms; homologous-series points tested. OB3. Classify one reaction as substitution, addition or combustion; medium: four reactions in a tick table (B3); hard: classify and say what happens in substitution or addition.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:32:19.965Z"
+  },
+  {
+    "templateId": "ch2-organic-basics-formulae-and-naming",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; formula boxes accept any arrangement of the right atoms; homologous-series points tested. OB1. Name a compound from its structural formula (and its molecular formula); medium: molecular formula or series, and the empirical formula (molecular formula as a common error); hard: which compound is an isomer and what structural isomers are.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:32:20.965Z"
+  },
+  {
+    "templateId": "ch2-organic-basics-homologous-series",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; formula boxes accept any arrangement of the right atoms; homologous-series points tested. OB2. General formula and functional group of alkanes, alkenes, alcohols or carboxylic acids; medium: general formula and the member with n carbons; hard: three features of a homologous series (general formula, functional group, CH₂, trend), a member's formula and the general formula or group.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:32:21.965Z"
+  },
+  {
+    "templateId": "ch2-organic-basics-reaction-types",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; formula boxes accept any arrangement of the right atoms; homologous-series points tested. OB3. Classify one reaction as substitution, addition or combustion; medium: four reactions in a tick table (B3); hard: classify and say what happens in substitution or addition.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:32:22.965Z"
   }
 ]

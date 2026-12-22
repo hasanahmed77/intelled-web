@@ -92,3 +92,9 @@ Not found: May 2024 P1R; Jun 2026 P2R. Marks are the parts' marks; a question ca
 | Spec point | Patterns |
 |---|---|
 | 4A Hydrocarbons, formulae, homologous series, naming and isomers (4.1–4.6) | OB1, OB2, OB3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/organic-basics/` (shared logic in `content/chemistry/lib/organic-basics.ts`): OB1–OB3 on both papers.
+
+**Skipped:** drawing displayed formulae (needs drawing, M-9); structural formulae are given and molecular and empirical formulae typed.
