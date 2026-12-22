@@ -264,5 +264,40 @@
     "note": "Read samples at every difficulty and checked each E/Z assignment from CIP priorities, each 'E–Z only' compound (no group shared by the two carbons), each major/minor product from carbocation stability, and each repeat unit. Product names are typed text (nameVariants); mechanisms are asked through their features because curly arrows need drawing (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.AL3. Monomer from a repeat unit and the type of polymerisation (easy); repeat unit of a polymer (double bond left in, wrong side groups as distractors) and another monomer (medium); repeat unit and two disposal problems (2 written points) (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T07:41:34.396Z"
+  },
+  {
+    "templateId": "ich2-enthalpy-definitions",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and recomputed every ΔH, Q, amount, bond total and estimate by hand (data: standard ΔfH and ΔcH at 298 K, Pearson-style mean bond enthalpies). Signed numbers: the sign is part of the answer and a missing or flipped sign is a common error with feedback. Method boxes match Pearson's M1/M1/A1. content:check 0/0, stress 300 seeds × 3 with 0 problems, both topics build 10 worksheets per difficulty. Definition equations are a choice of four close equations: the equation answer type allows multiples, and these definitions need exactly one mole (engine option asked for).EC1. Sign of a standard enthalpy change and standard conditions (easy); ΔH and both activation energies from an enthalpy profile's values (medium); which equation matches a definition (one mole, standard states, elements not atoms or ions) (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:03:47.777Z"
+  },
+  {
+    "templateId": "ich2-enthalpy-calorimetry",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and recomputed every ΔH, Q, amount, bond total and estimate by hand (data: standard ΔfH and ΔcH at 298 K, Pearson-style mean bond enthalpies). Signed numbers: the sign is part of the answer and a missing or flipped sign is a common error with feedback. Method boxes match Pearson's M1/M1/A1. content:check 0/0, stress 300 seeds × 3 with 0 problems, both topics build 10 worksheets per difficulty. Definition equations are a choice of four close equations: the equation answer type allows multiples, and these definitions need exactly one mole (engine option asked for).EC2. Q = mcΔT and why values are low (easy); ΔcH of an alcohol from a spirit burner, Q and amount method boxes, sign and 3 sf, why less exothermic (medium); neutralisation (total volume) or displacement in a polystyrene cup and why polystyrene (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:03:48.777Z"
+  },
+  {
+    "templateId": "ich2-enthalpy-combustion-trends",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and recomputed every ΔH, Q, amount, bond total and estimate by hand (data: standard ΔfH and ΔcH at 298 K, Pearson-style mean bond enthalpies). Signed numbers: the sign is part of the answer and a missing or flipped sign is a common error with feedback. Method boxes match Pearson's M1/M1/A1. content:check 0/0, stress 300 seeds × 3 with 0 problems, both topics build 10 worksheets per difficulty. Definition equations are a choice of four close equations: the equation answer type allows multiples, and these definitions need exactly one mole (engine option asked for).EC3. Identify an alkane from ΔcH (easy); estimate a missing ΔcH for alkanes or alcohols (±40) and why it becomes more negative (medium); energy per gram, estimate, and the constant increment in bond terms (2 written points) (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:03:49.777Z"
+  },
+  {
+    "templateId": "ich2-hess-hess-cycles",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and recomputed every ΔH, Q, amount, bond total and estimate by hand (data: standard ΔfH and ΔcH at 298 K, Pearson-style mean bond enthalpies). Signed numbers: the sign is part of the answer and a missing or flipped sign is a common error with feedback. Method boxes match Pearson's M1/M1/A1. content:check 0/0, stress 300 seeds × 3 with 0 problems, both topics build 10 worksheets per difficulty. Definition equations are a choice of four close equations: the equation answer type allows multiples, and these definitions need exactly one mole (engine option asked for).HL1. ΔrH from ΔfH with 1:1 equations, with a Σ products box, and one Hess idea (easy); with coefficients, both sums as method boxes (medium); ΔfH from combustion data with the Σ ΔcH(reactants) box and why it can't be measured directly (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:03:50.777Z"
+  },
+  {
+    "templateId": "ich2-hess-bond-enthalpies",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and recomputed every ΔH, Q, amount, bond total and estimate by hand (data: standard ΔfH and ΔcH at 298 K, Pearson-style mean bond enthalpies). Signed numbers: the sign is part of the answer and a missing or flipped sign is a common error with feedback. Method boxes match Pearson's M1/M1/A1. content:check 0/0, stress 300 seeds × 3 with 0 problems, both topics build 10 worksheets per difficulty. Definition equations are a choice of four close equations: the equation answer type allows multiples, and these definitions need exactly one mole (engine option asked for).HL2. ΔH from mean bond enthalpies for simple gas reactions, exo/endo and a bond idea (easy); an unknown bond enthalpy from ΔH (medium); addition to ethene and combustion with every bond counted, and why mean values differ or why gases (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:03:51.777Z"
   }
 ]
