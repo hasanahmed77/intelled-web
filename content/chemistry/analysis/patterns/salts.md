@@ -120,3 +120,7 @@ Not found: Nov 2023 P2. Marks are the parts' marks; a question can mix topics.
 |---|---|
 | 2J Solubility rules, acids and bases, preparing soluble salts (2.34–2.39, 2.42) | SA1, SA2, SA3 |
 | 2K Preparing salts by titration and precipitation (2.40C, 2.41C, 2.43C) | SA4 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/salts/` (shared logic in `content/chemistry/lib/salts.ts`): SA1–SA3 on both papers, SA4 on Paper 2.

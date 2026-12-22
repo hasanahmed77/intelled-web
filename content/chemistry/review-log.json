@@ -803,5 +803,54 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; titre and mean answers exact to 2 dp with common errors for adding readings and including non-concordant results. AA3 (C, Paper 2). Titre from burette readings (2 dp; adding the readings is a common error) and which apparatus adds the acid; medium: mean of concordant titres (B2; including non-concordant or rough results are common errors) and why a rough titration is done; hard: order the method and why the flask is swirled, stands on a white tile, or why universal indicator isn't used.",
     "reviewer": "claude",
     "at": "2026-12-22T08:05:44.000Z"
+  },
+  {
+    "templateId": "ch1-salts-acid-reactions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written method points tested against full methods and common slips (evaporating to dryness rejected). SA2. Name the salt and the gas given off for an acid with a metal, oxide, hydroxide or carbonate (metals with nitric acid left out); medium: the word equation; hard: balanced equation with states (3 marks) and acid or base as proton donor or acceptor.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:14:19.176Z"
+  },
+  {
+    "templateId": "ch1-salts-solubility",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written method points tested against full methods and common slips (evaporating to dryness rejected). SA1. Soluble or insoluble (tick table; easy 4 rows, medium 5); hard: the precipitate formed by two solutions and its colour.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:14:20.176Z"
+  },
+  {
+    "templateId": "ch1-salts-soluble-salt-preparation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written method points tested against full methods and common slips (evaporating to dryness rejected). SA3. Order six method steps (3 marks) and why not to dryness; medium: why not to dryness and why the solid is added in excess (acid used up, excess filtered); hard: describe the method (4 of 5 points; to dryness rejected) plus one of: excess, dryness or why the acid is warmed.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:14:21.176Z"
+  },
+  {
+    "templateId": "ch2-salts-acid-reactions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written method points tested against full methods and common slips (evaporating to dryness rejected). SA2. Name the salt and the gas given off for an acid with a metal, oxide, hydroxide or carbonate (metals with nitric acid left out); medium: the word equation; hard: balanced equation with states (3 marks) and acid or base as proton donor or acceptor.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:14:22.176Z"
+  },
+  {
+    "templateId": "ch2-salts-solubility",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written method points tested against full methods and common slips (evaporating to dryness rejected). SA1. Soluble or insoluble (tick table; easy 4 rows, medium 5); hard: the precipitate formed by two solutions and its colour.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:14:23.176Z"
+  },
+  {
+    "templateId": "ch2-salts-soluble-salt-preparation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written method points tested against full methods and common slips (evaporating to dryness rejected). SA3. Order six method steps (3 marks) and why not to dryness; medium: why not to dryness and why the solid is added in excess (acid used up, excess filtered); hard: describe the method (4 of 5 points; to dryness rejected) plus one of: excess, dryness or why the acid is warmed.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:14:24.176Z"
+  },
+  {
+    "templateId": "ch2-salts-titration-and-precipitation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written method points tested against full methods and common slips (evaporating to dryness rejected). SA4 (C, Paper 2). Choose titration, precipitation or excess insoluble base for four salts; medium: the precipitation method (mix, filter, wash, dry; 3 of 4); hard: ionic equation with states for a precipitate (3 marks) and the method or why it is washed.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:14:25.176Z"
   }
 ]
