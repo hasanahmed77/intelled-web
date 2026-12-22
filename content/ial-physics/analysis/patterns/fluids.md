@@ -64,3 +64,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 1F Density, upthrust, laminar and turbulent flow, Stokes' law and terminal velocity, falling-ball viscosity (23-26) | FL1, FL2, FL3 |
+
+## Templates (2026-12-22)
+
+- density-and-upthrust (FL1), stokes-law (FL2), falling-ball-viscosity (FL3).

@@ -81,3 +81,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 1G Hooke's law, stress, strain and the Young modulus, force-extension and stress-strain graphs, elastic strain energy (27-32) | MA1, MA2, MA3, MA4 |
+
+## Templates (2026-12-22)
+
+- hookes-law (MA1), young-modulus (MA2), elastic-strain-energy (MA3), stress-strain-graphs (MA4). Graph points are asked by description.

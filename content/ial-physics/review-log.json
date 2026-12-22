@@ -61,5 +61,89 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. FM2. What is always true of a pair, which force pairs with a given one (decoy: equal and opposite on the same object); explain why weight and tension aren't a pair (same object, different types; 'different objects' and 'same type' rejected). Wording changed away from a past paper's.",
     "reviewer": "claude",
     "at": "2026-12-22T14:58:40.596Z"
+  },
+  {
+    "templateId": "iph1-moments-centre-of-gravity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). MO2. Meaning of centre of gravity, uniform rod; medium: why a hanging object's centre of gravity is below the support ('above the support' rejected); hard: ladder against a smooth wall (perpendicular distances) and why the wall force increases as someone climbs ('decreases' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:30.414Z"
+  },
+  {
+    "templateId": "iph1-moments-principle-of-moments",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). MO1. State the principle ('greater than' rejected, 'moments balance' alone not enough); seesaw distance; medium: plank with its own weight and the pivot force; hard: bridge on two supports with a lorry, and which support force grows as it moves.",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:31.414Z"
+  },
+  {
+    "templateId": "iph1-work-energy-and-power-kinetic-and-potential-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). WE2. Ek and Egrav; medium: speed at the bottom without friction and why mass doesn't matter; hard: friction along the slope and where the energy goes.",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:32.414Z"
+  },
+  {
+    "templateId": "iph1-work-energy-and-power-power-and-efficiency",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). WE3. P = W/t and the watt; medium: efficiency (percentage or decimal); hard: time from efficiency and input power, P = Fv, and why doubling speed needs much more than double the power (drag rises; 'drag decreases' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:33.414Z"
+  },
+  {
+    "templateId": "iph1-work-energy-and-power-work-done",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). WE1. W = Fs and the joule; medium: pull at an angle (F cos theta) and why the weight does no work; hard: cyclist freewheeling downhill, work against resistance and the average resistive force (seeds where a mistake lands near the answer are skipped).",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:34.414Z"
+  },
+  {
+    "templateId": "iph1-fluids-density-and-upthrust",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). FL1. Density of a cylinder (radius from the diameter) and Archimedes' principle; medium: upthrust on a submerged sphere and whether it rises; hard: lifting bags (net weight with the object's own upthrust, round up the number of bags).",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:35.414Z"
+  },
+  {
+    "templateId": "iph1-fluids-falling-ball-viscosity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). FL3. Core practical 2: terminal speed between marks (mm to m), why the upper mark is below the surface, the micrometer; medium and hard: viscosity from the force balance; hard also explains the first mark ('slows down' and 'before terminal' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:36.414Z"
+  },
+  {
+    "templateId": "iph1-fluids-stokes-law",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). FL2. F = 6 pi eta r v and laminar flow; medium: terminal velocity with upthrust and the effect of warming the liquid; hard: why it reaches terminal velocity (weight > upthrust + drag, drag rises with speed, forces balance; 'drag greater than weight' and 'drag decreases' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:37.414Z"
+  },
+  {
+    "templateId": "iph1-materials-elastic-strain-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). MA3. 1/2 F x and the area under a force-extension graph; medium: from k and F, and doubling F quadruples the energy; hard: extension of a wire from E, then the energy stored.",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:38.414Z"
+  },
+  {
+    "templateId": "iph1-materials-hookes-law",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). MA1. Stiffness from a hanging mass (g to kg, cm to m) and Hooke's law; medium: stretched length and an unknown weight from a length; hard: two identical springs in series or parallel, extension and combined stiffness.",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:39.414Z"
+  },
+  {
+    "templateId": "iph1-materials-stress-strain-graphs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). MA4. Name the point from its description (limit of proportionality, elastic limit, yield point, UTS, breaking stress), the gradient is the Young modulus; hard: elastic vs plastic deformation (the swapped answer rejected on both points).",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:40.414Z"
+  },
+  {
+    "templateId": "iph1-materials-young-modulus",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). MA2. Stress from force and diameter; medium: Young modulus from extension; hard: identify the metal from a table and the new length with double the load. Stresses kept to 40-300 MPa.",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:41.414Z"
   }
 ]

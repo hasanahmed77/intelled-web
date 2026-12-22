@@ -638,6 +638,10 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Drawing (M-9): motion and SHM sketches, free-body diagrams, field lines, ray paths, H-R axes. Until then `choice` of sketches and `select` of forces. Plotting (M-18) for the Unit 3 and 6 graphs: processed values, gradients and constants are asked instead. Circuit drawing (M-19): `choice` of circuits.
     - Extended (*) questions: Pearson's indicative-content points are written points (1 mark each); the two linkage marks are not given, so these parts carry the indicative-content marks only.
     - Topics published locally (newest first):
+      - moments ✅ principle of moments, centre of gravity (2 templates)
+      - work-energy-and-power ✅ work done, Ek and Egrav, power and efficiency (3 templates)
+      - fluids ✅ density and upthrust, Stokes' law, falling-ball viscosity (3 templates)
+      - materials ✅ Hooke's law, Young modulus, strain energy, stress-strain graphs (4 templates)
       - kinematics ✅ suvat, motion graphs, light-gate g (3 templates)
       - vectors-and-projectiles ✅ scalars and vectors, adding forces, projectiles (3 templates)
       - forces-and-momentum ✅ F = ma and free-body diagrams, third-law pairs, momentum (3 templates)

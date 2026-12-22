@@ -26,10 +26,15 @@ import { ACROSS as IAL_ACROSS, pairPoints as ialPairPoints, pPoints as ialPPoint
 import { CHARACTERISTICS as IAL_SERIES } from "../../content/ial-chemistry/lib/organic-intro";
 import { BRITTLE as IAL_BRITTLE, CONDUCT as IAL_CONDUCT } from "../../content/ial-chemistry/lib/ionic";
 import { METAL as IAL_METAL } from "../../content/ial-chemistry/lib/covalent";
+import { IAL_CHEMISTRY_CASES } from "./written-eval-cases-ial-chemistry";
 
 import { LIFT_GRAPH as IPH_LIFT, STOPWATCH as IPH_STOPWATCH } from "../../content/ial-physics/lib/kinematics";
 import { NO_HORIZONTAL as IPH_NO_HORIZONTAL } from "../../content/ial-physics/lib/vectors";
 import { CONSERVATION as IPH_CONSERVATION, THIRD_LAW as IPH_THIRD_LAW } from "../../content/ial-physics/lib/forces";
+import { HANGING as IPH_HANGING, LADDER as IPH_LADDER, PRINCIPLE as IPH_PRINCIPLE } from "../../content/ial-physics/lib/moments";
+import { DRAG_POWER as IPH_DRAG_POWER } from "../../content/ial-physics/lib/energy";
+import { FIRST_MARK as IPH_FIRST_MARK, TERMINAL as IPH_TERMINAL } from "../../content/ial-physics/lib/fluids";
+import { ELASTIC_PLASTIC as IPH_ELASTIC_PLASTIC } from "../../content/ial-physics/lib/materials";
 /** An answer and the ids of the points an examiner would award it. */
 export type EvalCase = { question: string; points: WrittenPoint[]; answer: string; met: string[] };
 
@@ -300,6 +305,8 @@ CASES.push(
   { question: IAL.metal, points: pts(IAL_METAL), met: [], answer: "Metal atoms share pairs of electrons with each other in strong covalent bonds, and there are attractions between oppositely charged ions." }
 );
 
+CASES.push(...IAL_CHEMISTRY_CASES);
+
 // IAL Physics (Unit 1)
 const IPH = {
   lift: "A lift's displacement–time graph is a straight line, then curves so that the gradient gets smaller until the line is horizontal. Explain what the graph shows about the velocity and the acceleration. [4 marks]",
@@ -321,4 +328,31 @@ CASES.push(
   { question: IPH.third, points: pts(IPH_THIRD_LAW), met: [], answer: "They act on different objects and they are the same type of force, so they cancel out." },
   { question: IPH.conservation, points: pts(IPH_CONSERVATION), met: ["total", "external"], answer: "The total momentum before a collision equals the total momentum after it, as long as no external force acts on the objects." },
   { question: IPH.conservation, points: pts(IPH_CONSERVATION), met: [], answer: "Momentum is conserved when an external force acts on the system." }
+);
+
+const IPH1 = {
+  principle: "State the principle of moments. [2 marks]",
+  hanging: "A picture hangs at rest from a single hook. Explain why its centre of gravity is directly below the hook. [2 marks]",
+  ladder: "A person climbs a ladder that leans against a smooth wall. Explain how the force from the wall on the ladder changes. [2 marks]",
+  drag: "Explain why a car needs much more than twice the power to travel at twice the speed. [2 marks]",
+  terminal: "A steel ball is released in a tall tube of oil. Explain why it reaches a terminal velocity. [3 marks]",
+  firstMark: "In the falling-ball experiment, explain why the upper timing mark is placed well below the surface of the liquid. [2 marks]",
+  elastic: "Explain the difference between elastic deformation and plastic deformation. [2 marks]"
+};
+
+CASES.push(
+  { question: IPH1.principle, points: pts(IPH_PRINCIPLE), met: ["sum", "point"], answer: "When something is balanced and not turning, the total of the clockwise moments about any pivot equals the total of the anticlockwise moments about the same pivot." },
+  { question: IPH1.principle, points: pts(IPH_PRINCIPLE), met: [], answer: "The clockwise moments are always bigger than the anticlockwise moments, otherwise it would fall over." },
+  { question: IPH1.hanging, points: pts(IPH_HANGING), met: ["moment", "turn"], answer: "If it hung with its centre of gravity off to one side, its weight would have a turning effect about the hook, so it swings round until the centre of gravity is directly under the hook and there is no moment." },
+  { question: IPH1.hanging, points: pts(IPH_HANGING), met: [], answer: "The centre of gravity is above the hook, which makes it stable." },
+  { question: IPH1.ladder, points: pts(IPH_LADDER), met: ["moment", "wall"], answer: "Higher up, the person is further from the foot horizontally, so the moment of their weight about the foot is bigger, and the wall has to push harder to balance it." },
+  { question: IPH1.ladder, points: pts(IPH_LADDER), met: [], answer: "The person's moment about the foot gets smaller, so the force from the wall decreases." },
+  { question: IPH1.drag, points: pts(IPH_DRAG_POWER), met: ["drag", "pfv"], answer: "The air resistance is much bigger at the higher speed, and the power needed is the force multiplied by the velocity, so both factors go up together." },
+  { question: IPH1.drag, points: pts(IPH_DRAG_POWER), met: [], answer: "At higher speeds the air resistance drops, so less power is needed, not more." },
+  { question: IPH1.terminal, points: pts(IPH_TERMINAL), met: ["accelerates", "drag", "balance"], answer: "To begin with its weight is more than the upthrust and drag together, so it speeds up. The faster it goes the larger the viscous drag becomes, until weight = upthrust + drag, there is no resultant force and it falls at a steady speed." },
+  { question: IPH1.terminal, points: pts(IPH_TERMINAL), met: [], answer: "The drag is bigger than the weight at the start, so it slows down, and the drag gets smaller as it slows." },
+  { question: IPH1.firstMark, points: pts(IPH_FIRST_MARK), met: ["accel", "terminal"], answer: "When the ball first goes into the oil it is still speeding up, so you start timing lower down, once it is falling at its terminal velocity." },
+  { question: IPH1.firstMark, points: pts(IPH_FIRST_MARK), met: [], answer: "The ball slows down when it hits the liquid, so the timing has to start before it reaches terminal velocity." },
+  { question: IPH1.elastic, points: pts(IPH_ELASTIC_PLASTIC), met: ["elastic", "plastic"], answer: "After elastic deformation the wire goes back to its original length once the load is removed; after plastic deformation it stays permanently stretched, unlike the elastic case." },
+  { question: IPH1.elastic, points: pts(IPH_ELASTIC_PLASTIC), met: [], answer: "Elastic deformation is permanent, while plastic deformation returns to the original length when the load is removed." }
 );
