@@ -124,7 +124,7 @@ const equation = (r: Reaction) =>
 
 export const YIELD_REASONS: Point[] = [
   { id: "incomplete", text: "The reaction may not go to completion (or is reversible)", accept: [["not complete*|incomplete|not go to completion|didn't finish|did not finish|not all .* react*|unreacted|reversible|equilibrium|not fully react*"]] },
-  { id: "lost", text: "Some product is lost when it is separated (filtering, transferring, crystallising)", accept: [["lost|loss|left behind|spill*|stuck|remain* (in|on)|transfer*|filter*|evaporat*"]] },
+  { id: "lost", text: "Some product is lost when it is separated (filtering, transferring, crystallising)", accept: [["lost|loss|left behind|spill*|stuck|remain* (in|on)|transfer*|filter*"]], reject: [["heat lost|heat was lost|heat is lost|energy lost|energy was lost|energy is lost|lost heat|lost energy|heat loss|energy loss|loss of heat|loss of energy"]] },
   { id: "side", text: "Other (side) reactions make different products", accept: [["side reaction*|other reaction*|unwanted reaction*|other product*|different product*|by-product*|byproduct*"]] },
   { id: "impure", text: "The reactants may be impure", accept: [["impur*|not pure"]] }
 ];

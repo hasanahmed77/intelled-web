@@ -44,8 +44,8 @@ const SAME_GROUP: Point[] = [
 ];
 
 export const UNREACTIVE: Point[] = [
-  { id: "full", text: "Noble gas atoms have a full outer shell (a stable arrangement of electrons)", accept: [["full|complete|stable", "outer shell|shell|outer electrons|electron arrangement|configuration|octet"], ["full|complete|stable", "outer shell|shell|outer electrons|electron arrangement|configuration|octet", "not|don't|do not|no need|doesn't|does not|don't need"]], reject: [["not have a full|don't have a full|do not have a full|doesn't have a full|does not have a full|not full|isn't full|is not full|incomplete outer|not a full|not complete"]] },
-  { id: "transfer", text: "so they do not need to lose, gain or share electrons", accept: [["not|don't|do not|no need|doesn't|does not", "lose|gain|share|give|take|transfer|bond"]] }
+  { id: "full", text: "Noble gas atoms have a full outer shell (a stable arrangement of electrons)", accept: [["full|complete|stable", "outer shell|shell|outer electrons|electron arrangement|configuration|octet"], ["full|complete|stable", "outer shell|shell|outer electrons|electron arrangement|configuration|octet", "not|don't|do not|no need|doesn't|does not|don't need"]], reject: [["full of protons|full of neutrons|full of atoms|full of gas|full of nuclei|not have a full|don't have a full|do not have a full|doesn't have a full|does not have a full|not full|isn't full|is not full|incomplete outer|not a full|not complete"]] },
+  { id: "transfer", text: "so they do not need to lose, gain or share electrons", accept: [["not|don't|do not|no need|doesn't|does not", "lose|gain|share|give away|give up|take in|accept|transfer|swap|exchange"]] }
 ];
 
 // ---------------------------------------------------------------------------

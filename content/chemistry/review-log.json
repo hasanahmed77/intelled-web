@@ -187,5 +187,152 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. PT2–PT3. Metal or non-metal (B2, B1 for 3 of 4), a typical non-metal property, acidic or basic oxides; hard: why noble gases are unreactive (full outer shell; rejects 'not a full shell'; don't lose, gain or share).",
     "reviewer": "claude",
     "at": "2026-12-22T04:30:11.829Z"
+  },
+  {
+    "templateId": "ch1-energetics-calorimetry",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: the bond-energy point needs both halves (breaking takes in, making gives out) in one sentence, with making/forming as bond phrases (the stemmer read 'makes it hot' and 'used as a fuel' as matches). Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch1-energetics-exo-and-endothermic",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: the bond-energy point needs both halves (breaking takes in, making gives out) in one sentence, with making/forming as bond phrases (the stemmer read 'makes it hot' and 'used as a fuel' as matches). Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch2-energetics-bond-energies",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: the bond-energy point needs both halves (breaking takes in, making gives out) in one sentence, with making/forming as bond phrases (the stemmer read 'makes it hot' and 'used as a fuel' as matches). Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch2-energetics-calorimetry",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: the bond-energy point needs both halves (breaking takes in, making gives out) in one sentence, with making/forming as bond phrases (the stemmer read 'makes it hot' and 'used as a fuel' as matches). Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch2-energetics-exo-and-endothermic",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: the bond-energy point needs both halves (breaking takes in, making gives out) in one sentence, with making/forming as bond phrases (the stemmer read 'makes it hot' and 'used as a fuel' as matches). Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch1-periodic-table-electronic-configuration",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: 'full of protons/neutrons' rejected; the no-transfer point no longer accepts 'take part' or 'bond'. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch1-periodic-table-metals-and-non-metals",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: 'full of protons/neutrons' rejected; the no-transfer point no longer accepts 'take part' or 'bond'. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch2-periodic-table-electronic-configuration",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: 'full of protons/neutrons' rejected; the no-transfer point no longer accepts 'take part' or 'bond'. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch2-periodic-table-metals-and-non-metals",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: 'full of protons/neutrons' rejected; the no-transfer point no longer accepts 'take part' or 'bond'. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch1-atomic-structure-isotopes",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: the isotope 'same element' point accepts 'one element' and 'of an element'. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch1-atomic-structure-particles",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: the isotope 'same element' point accepts 'one element' and 'of an element'. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch2-atomic-structure-isotopes",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: the isotope 'same element' point accepts 'one element' and 'of an element'. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch2-atomic-structure-particles",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: the isotope 'same element' point accepts 'one element' and 'of an element'. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch1-moles-and-reacting-masses-formula-mass",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: 'heat lost' no longer counts as product lost; lone 'evaporated' removed. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch1-moles-and-reacting-masses-reacting-masses",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: 'heat lost' no longer counts as product lost; lone 'evaporated' removed. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch2-moles-and-reacting-masses-formula-mass",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: 'heat lost' no longer counts as product lost; lone 'evaporated' removed. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch2-moles-and-reacting-masses-reacting-masses",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: 'heat lost' no longer counts as product lost; lone 'evaporated' removed. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch1-rates-of-reaction-catalysts",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: the activation-energy points need more (or fewer) collisions with enough energy, and reject 'lowers/raises the activation energy'; the energy and frequency points reject the opposite direction; the catalyst pathway point no longer accepts a lone 'way'. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch1-rates-of-reaction-measuring-rate",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: the activation-energy points need more (or fewer) collisions with enough energy, and reject 'lowers/raises the activation energy'; the energy and frequency points reject the opposite direction; the catalyst pathway point no longer accepts a lone 'way'. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch2-rates-of-reaction-catalysts",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: the activation-energy points need more (or fewer) collisions with enough energy, and reject 'lowers/raises the activation energy'; the energy and frequency points reject the opposite direction; the catalyst pathway point no longer accepts a lone 'way'. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch2-rates-of-reaction-measuring-rate",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: the activation-energy points need more (or fewer) collisions with enough energy, and reject 'lowers/raises the activation energy'; the energy and frequency points reject the opposite direction; the catalyst pathway point no longer accepts a lone 'way'. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:49:07.000Z"
   }
 ]

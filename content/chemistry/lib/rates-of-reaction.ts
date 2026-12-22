@@ -120,6 +120,7 @@ export const COLLISION: Record<string, Point[]> = {
           "more frequent|frequency|more often|per second|per unit time|every second|in a given time|rate of collision*|more successful collisions per|collide more often",
         ],
       ],
+      reject: [["lower frequency|less frequent|fewer collisions|less often|collide less|frequency of collisions decreas*"]],
     },
   ],
   concentration: [
@@ -143,6 +144,7 @@ export const COLLISION: Record<string, Point[]> = {
           "more frequent|frequency|more often|per second|per unit time|every second|in a given time|rate of collision*|collide more often",
         ],
       ],
+      reject: [["lower frequency|less frequent|fewer collisions|less often|collide less|frequency of collisions decreas*"]],
     },
   ],
   temperature: [
@@ -152,7 +154,7 @@ export const COLLISION: Record<string, Point[]> = {
       accept: [
         ["more|greater|higher|increase*", "kinetic energy|energy|faster|speed"],
       ],
-      reject: [["less energy|lower energy|slower"]],
+      reject: [["less energy|lower energy|slower|lower activation energy|lowers the activation energy|reduces the activation energy|reduced activation energy|decreases the activation energy|less activation energy|activation energy is lower*|activation energy decreas*|higher activation energy|more activation energy|activation energy increas*|increases the activation energy|activation energy is higher"]],
     },
     {
       id: "frequent",
@@ -162,15 +164,16 @@ export const COLLISION: Record<string, Point[]> = {
           "more frequent|frequency|more often|per second|per unit time|every second|in a given time|rate of collision*|collide more often",
         ],
       ],
+      reject: [["lower frequency|less frequent|fewer collisions|less often|collide less|frequency of collisions decreas*"]],
     },
     {
       id: "activation",
       text: "and more of the collisions have energy equal to or greater than the activation energy (more successful collisions)",
       accept: [
-        [
-          "activation energy|minimum energy|enough energy|sufficient energy|successful|effective",
-        ],
+        ["activation energy|minimum energy|enough energy|sufficient energy", "more|greater|higher|larger|most|proportion|fraction|percentage|enough|exceed*|above|over|equal"],
+        ["more successful|more effective|successful collisions|effective collisions"],
       ],
+      reject: [["lower activation energy|lowers the activation energy|reduces the activation energy|reduced activation energy|decreases the activation energy|less activation energy|activation energy is lower*|activation energy decreas*|higher activation energy|more activation energy|activation energy increas*|increases the activation energy|activation energy is higher|fewer successful|less successful"]],
     },
   ],
 };
@@ -359,7 +362,7 @@ function slower(pt: Point): Point {
           "kinetic energy|energy|move|speed",
         ],
       ],
-      reject: [["more energy|higher energy|faster"]],
+      reject: [["more energy|higher energy|faster|lower activation energy|lowers the activation energy|reduces the activation energy|reduced activation energy|decreases the activation energy|less activation energy|activation energy is lower*|activation energy decreas*|higher activation energy|more activation energy|activation energy increas*|increases the activation energy|activation energy is higher"]],
     },
     frequent: {
       id: "frequent",
@@ -374,10 +377,10 @@ function slower(pt: Point): Point {
       id: "activation",
       text: "and fewer of the collisions have energy equal to or greater than the activation energy (fewer successful collisions)",
       accept: [
-        [
-          "activation energy|minimum energy|enough energy|sufficient energy|successful|effective",
-        ],
+        ["activation energy|minimum energy|enough energy|sufficient energy", "fewer|less|smaller|lower proportion|lower fraction|lower percentage|not enough|below"],
+        ["fewer successful|less successful|fewer effective|less effective"],
       ],
+      reject: [["lower activation energy|lowers the activation energy|reduces the activation energy|reduced activation energy|decreases the activation energy|less activation energy|activation energy is lower*|activation energy decreas*|higher activation energy|more activation energy|activation energy increas*|increases the activation energy|activation energy is higher|more successful"]],
     },
   };
   return map[pt.id];
@@ -411,7 +414,7 @@ const HOW_CATALYST: Point[] = [
   {
     id: "pathway",
     text: "A catalyst provides an alternative reaction pathway",
-    accept: [["alternative|different|another|other", "pathway|route|path|way"]],
+    accept: [["alternative|different|another|other|new", "pathway|route|path|mechanism"]],
   },
   {
     id: "lower",

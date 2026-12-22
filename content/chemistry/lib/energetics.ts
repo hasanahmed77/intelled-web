@@ -27,13 +27,13 @@ export const EXO_BONDS: Point[] = [
   {
     id: "energy",
     text: "Breaking bonds takes in energy and making bonds gives out energy",
-    accept: [["break*", "take* in|taken in|absorb*|need*|requir*|endothermic|put in|use*"], ["mak*|form*", "release*|give* out|given out|exothermic"]],
+    accept: [["break*", "take* in|taken in|absorb*|needs energy|need energy|needed|requir*|endothermic|put in|uses energy|uses up energy", "making bonds|making the bonds|making new bonds|making them|bond making|bonds are made|bonds made|bonds form|bonds are formed|forming bonds|forming the bonds|forming new bonds|forming them|bond forming|bond formation|formation of bonds|formation of the bonds|form bonds|form new bonds|new bonds|bonds in the products", "release*|give* out|given out|exothermic"]],
     reject: [["breaking bonds releases|bond breaking releases|breaking bonds gives out|bond breaking gives out|breaking bonds is exothermic|making bonds takes in|making bonds absorbs|forming bonds takes in|forming bonds absorbs|bond making is endothermic|making bonds is endothermic"]]
   },
   {
     id: "more",
     text: "More energy is given out making the bonds in the products than is taken in breaking the bonds in the reactants",
-    accept: [["more energy|more heat|greater energy|more is released|more is given out", "releas*|given out|give* out|produc*", "mak*|form*|made"]],
+    accept: [["more energy|more heat|greater energy|more is released|more is given out", "releas*|given out|give* out|produc*", "making bonds|making the bonds|making new bonds|making them|bond making|bonds are made|bonds made|bonds form|bonds are formed|forming bonds|forming the bonds|forming new bonds|forming them|bond forming|bond formation|formation of bonds|formation of the bonds|form bonds|form new bonds|new bonds|bonds in the products"]],
     reject: [["more energy is needed to break|more energy to break|more energy needed to break|more energy is taken in|more energy is absorbed|more energy is used to break|more energy is required to break|less energy is released|less energy is given out|more energy breaking"]]
   }
 ];
