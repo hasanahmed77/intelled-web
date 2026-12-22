@@ -1,4 +1,6 @@
+import chemistry from "../../../content/chemistry/topics.json";
 import furtherPure from "../../../content/further-pure/topics.json";
+import ialChemistry from "../../../content/ial-chemistry/topics.json";
 import ialMaths from "../../../content/ial-maths/topics.json";
 import mathsB from "../../../content/maths-b/topics.json";
 import physics from "../../../content/physics/topics.json";
@@ -14,7 +16,7 @@ type Layout = {
   sections: Array<{ id: number; title: string }>;
   papers: Array<{ id: number; short?: string }>;
 };
-const SOURCES: Layout[] = [mathsB, furtherPure, ialMaths, physics];
+const SOURCES: Layout[] = [mathsB, furtherPure, ialMaths, physics, chemistry, ialChemistry];
 
 export function sectionTitles(): Record<string, Record<number, string>> {
   return Object.fromEntries(

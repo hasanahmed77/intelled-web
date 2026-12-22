@@ -5,10 +5,11 @@ import { TypedHeadline } from "@/shared/ui/typed-headline";
 import { StartPracticeLink } from "@/features/practice/components/start-practice-link";
 
 const points = [
-  "Pearson Edexcel IGCSE",
-  "Mathematics B",
+  "Pearson Edexcel IGCSE & A Level",
+  "Mathematics",
   "Further Pure Mathematics",
-  "Physics next"
+  "Physics",
+  "Chemistry"
 ];
 
 export default function HomePage() {
@@ -174,13 +175,13 @@ export default function HomePage() {
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-accent">Available now</p>
               <h2 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
-                Edexcel IGCSE Maths.
+                IGCSE and A Level.
                 <br />
                 Ready today.
               </h2>
               <p className="mt-3 max-w-2xl text-sm text-zinc-300 sm:text-base">
-                Mathematics B and Further Pure Mathematics. Every topic, on both papers, at
-                three levels.
+                Pearson Edexcel Mathematics B, Further Pure Mathematics, Physics and A Level Mathematics.
+                Every topic, at three levels. Chemistry has started too.
               </p>
             </div>
 
@@ -203,14 +204,38 @@ export default function HomePage() {
             </div>
 
             <div className="card p-4">
-              <p className="text-xs uppercase tracking-[0.16em] text-muted">Coming next</p>
-              <p className="mt-2 text-base font-semibold">Physics</p>
+              <p className="text-xs uppercase tracking-[0.16em] text-muted">Physics · 4PH1</p>
+              <p className="mt-2 text-base font-semibold">28 topics</p>
               <p className="mt-2 text-sm leading-6 text-zinc-300">
-                Then Chemistry, Biology and A Level.
+                Motion and forces to stars and the universe.
               </p>
             </div>
 
-            <div className="card p-4 md:col-span-2 xl:col-span-1">
+            <div className="card p-4">
+              <p className="text-xs uppercase tracking-[0.16em] text-muted">A Level Mathematics · IAL</p>
+              <p className="mt-2 text-base font-semibold">58 topics</p>
+              <p className="mt-2 text-sm leading-6 text-zinc-300">
+                P1 to P4, Statistics 1 and Mechanics 1.
+              </p>
+            </div>
+
+            <div className="card p-4">
+              <p className="text-xs uppercase tracking-[0.16em] text-muted">Chemistry · 4CH1</p>
+              <p className="mt-2 text-base font-semibold">First topics live</p>
+              <p className="mt-2 text-sm leading-6 text-zinc-300">
+                Moles, equations, energetics and more. New topics are on the way.
+              </p>
+            </div>
+
+            <div className="card p-4">
+              <p className="text-xs uppercase tracking-[0.16em] text-muted">Coming next</p>
+              <p className="mt-2 text-base font-semibold">A Level Chemistry</p>
+              <p className="mt-2 text-sm leading-6 text-zinc-300">
+                The rest of IGCSE Chemistry, then A Level Physics.
+              </p>
+            </div>
+
+            <div className="card p-4">
               <p className="text-xs uppercase tracking-[0.16em] text-muted">Free to start</p>
               <p className="mt-2 text-base font-semibold">Every Easy set, free.</p>
               <p className="mt-2 text-sm leading-6 text-zinc-300">
