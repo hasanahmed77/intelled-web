@@ -747,5 +747,19 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TR2. Ions from NaOH and NH₃ observations, deprotonation vs ligand exchange, complex formula in excess ammonia (composition match, charge styles accepted), chelation therapy, ammonia as a ligand.",
     "reviewer": "claude",
     "at": "2026-12-22T14:10:09.754Z"
+  },
+  {
+    "templateId": "ich5-tmcat-heterogeneous",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TK1. Adsorption steps (order), converter equations, honeycomb support, lead poisoning, adsorption strength, Haber iron, how bonds are weakened; V₂O₅ two-step equations.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:10.754Z"
+  },
+  {
+    "templateId": "ich5-tmcat-homogeneous",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TK2. Autocatalysis by Mn²⁺ (rate profile, definition, anion repulsion, homogeneous); Fe²⁺/Fe³⁺ catalysis steps as equations; E°cell for each step, another couple that could catalyse (E° between the two reactant couples).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:11.754Z"
   }
 ]
