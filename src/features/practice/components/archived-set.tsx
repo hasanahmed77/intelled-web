@@ -63,7 +63,7 @@ export async function ArchivedSet({ worksheetId }: { worksheetId: string }) {
               : "This set is from before the new worksheets and wasn't submitted. It can't be submitted any more."}
           </p>
         </div>
-        <Link className="button-primary" href={cataloguePath()}>
+        <Link className="button" href={cataloguePath()}>
           Practise with new worksheets
         </Link>
       </div>
