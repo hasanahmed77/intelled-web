@@ -1,4 +1,5 @@
 import type { CheckResult, PointStatus, WrittenPoint, WrittenSpec } from "@/features/marking/types";
+import { mayBeOpposite } from "./opposites";
 
 /**
  * Written ("explain") answers, marked point by point against the mark scheme.
@@ -10,6 +11,9 @@ import type { CheckResult, PointStatus, WrittenPoint, WrittenSpec } from "@/feat
  * (move, moves, moved, moving).
  *
  *   accept: [["particle*|molecule*", "move faster|speed up|more kinetic energy"]]
+ *
+ * A phrasing in full isn't enough when the sentence may say the opposite of the point's text
+ * ("a shorter wavelength" for "a longer wavelength", see opposites.ts): that point is unsure.
  *
  * The rules say each point is met, not met, unsure or unmatched (see PointStatus).
  * Unsure and unmatched points are for a second opinion
@@ -117,11 +121,12 @@ export function pointStatus(point: WrittenPoint, text: string): PointStatus {
   if ((point.reject ?? []).some((phrasing) => all.some((s) => matchPhrasing(phrasing, s) === "full"))) return "not-met";
 
   let best: Match = "none";
+  const pointWords = words(normalizeWritten(point.text));
   for (const phrasing of point.accept) {
     for (const sentence of all) {
       const m = matchPhrasing(phrasing, sentence);
-      if (m === "full") return "met";
-      if (m === "negated" || (m === "partial" && best === "none")) best = m;
+      if (m === "full" && !mayBeOpposite(pointWords, sentence, phrasing.flatMap((c) => alternatives(c).flat()))) return "met";
+      if (m === "full" || m === "negated" || (m === "partial" && best === "none")) best = m === "full" ? "negated" : m;
     }
   }
   // anything short of a clear match is worth a second opinion only if the answer reads like an attempt

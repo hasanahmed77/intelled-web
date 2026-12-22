@@ -11,6 +11,7 @@
 import { pointStatuses } from "@/features/marking/answers/written";
 import { askSecondOpinion } from "@/features/written-marking/second-opinion";
 import { CASES } from "./lib/written-eval-cases";
+import { OPPOSITE_CASES } from "./lib/written-eval-opposites";
 
 async function main() {
   const apiKey = process.env.OPENAI_API_KEY;
@@ -21,7 +22,7 @@ async function main() {
   }
   console.log(`model: ${model}\n`);
   const rows = await Promise.all(
-    CASES.map(async ({ question, points, answer, met }) => {
+    [...CASES, ...OPPOSITE_CASES].map(async ({ question, points, answer, met }) => {
       const statuses = pointStatuses({ type: "written", points, modelAnswer: "" }, answer);
       const open = points.filter((p) => statuses[p.id] === "unsure" || statuses[p.id] === "unmatched");
       const verdicts = open.length ? await askSecondOpinion({ apiKey, model, timeoutMs: 30_000 }, { question, points: open, answer }) : {};

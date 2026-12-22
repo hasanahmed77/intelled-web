@@ -83,6 +83,27 @@ describe("written answers: rules", () => {
     expect(pointStatus(point, "There is no resultant force")).toBe("met");
   });
 
+  it("is unsure, not met, when the sentence may say the opposite of the point", () => {
+    const wavelength = { id: "w", text: "Infrared has a longer wavelength", accept: [["wavelength"]] };
+    expect(pointStatus(wavelength, "Infrared has a longer wavelength.")).toBe("met");
+    expect(pointStatus(wavelength, "Infrared has a shorter wavelength.")).toBe("unsure");
+    // the right word is there too, or the opposite is about something else
+    expect(pointStatus(wavelength, "It has a longer wavelength and violet has a shorter one.")).toBe("met");
+    expect(pointStatus(wavelength, "Its wavelength is easier to measure.")).toBe("met");
+  });
+
+  it("is unsure when a point with both sides has them in another order", () => {
+    const swing = { id: "s", text: "The gravitational store decreases and the kinetic store increases", accept: [["gravitational", "decreas*|less"], ["kinetic", "increas*|gain*"]] };
+    expect(pointStatus(swing, "The gravitational store decreases and the kinetic store increases.")).toBe("met");
+    expect(pointStatus(swing, "The gravitational store increases and the kinetic store decreases.")).toBe("unsure");
+    expect(pointStatus(swing, "The kinetic store increases.")).toBe("met");
+  });
+
+  it("an opposite word the phrasing itself lists doesn't count against it", () => {
+    const point = { id: "n", text: "Different numbers of neutrons, so a larger mass", accept: [["neutrons", "more|fewer"]] };
+    expect(pointStatus(point, "One of them has fewer neutrons.")).toBe("met");
+  });
+
   it("checkAnswer gives per-point results", () => {
     expect(checkAnswer(heating, heating.modelAnswer)).toEqual({
       correct: true,
