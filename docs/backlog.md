@@ -256,6 +256,38 @@ As a Further Pure student, I want the figures Pearson prints (sectors and segmen
 - Found by the Further Pure catalogues: radians, vectors, triangles-and-3d, rates-of-change.
 - Done: `renderFigure` takes `arcs` (arc, sector or segment, optionally shaded or dashed), `shaded` polygons, `arrow: "end" | "middle"` on segments and `ellipses` (`hiddenBack` dashes the far half); `project()` turns 3D points into figure points (oblique view). Hidden edges are marked `dashed` by the template.
 
+**C-7 · Chemistry diagrams** · P1 · L · in progress (2026-12-22)
+As an O Level Chemistry student, I want the diagrams Pearson prints, so that I practise reading them and not only words about them.
+- **Why:** 126 templates went live without a drawing. In the 2023–2026 papers about 100 questions are built on one (4CH1, both papers): apparatus most often, then electron diagrams, graphs, particle and structure diagrams, chromatograms and scales, displayed formulae.
+- **Rule:** the diagram is needed for the answer (read, count, identify, compare, choose). Never decoration, never a copy of Pearson's. The description for screen readers says what is drawn, not what it means (dots and crosses, not "shared pairs").
+- **Renderers** (`src/features/content/diagrams/`, pure, one colour, text at least 13 on a 340-wide canvas so it reads at phone width): `svg.ts` (shared pieces, lettered panels), `electrons.ts` (atoms with shells, ions, dot-and-cross), `displayed.ts` (displayed formulae, repeat units), `chromatogram.ts`, `energy.ts` (levels and profiles), `science-graph.ts` (plotted curves on a fine grid, for Physics too), `particles.ts` (states, mixtures, lattices, alloys, giant covalent), `scales.ts` (burette, thermometer, gas syringe, measuring cylinder), `apparatus.ts` (line drawings with lettered parts). `graph.ts` stays as it is: changing its output would replace every live Maths B graph question.
+- **Storage:** SVG in the question, as before. Postgres compresses it: a dot-and-cross or displayed formula is 1.3–1.6 KB as text and adds about 0.3 KB stored. A new question with its answer key and indexes is about 3.3 KB in all.
+- **Adding to live topics:** a new template used to reshuffle every worksheet of its topic (all its questions replaced). `release: 2` on a template now makes it take over only its share of positions; the other questions stay exactly as they were (`buildTopicWorksheets`).
+
+| Topic | Pattern | The student reads | Papers |
+|---|---|---|---|
+| atomic-structure | AS | an atom's shells: protons, group, period, mass number | 1, 2 |
+| periodic-table | PT | lettered places on an outline of the table | 1, 2 |
+| ionic-bonding | IB2 | atoms before and ions after electron transfer | 1, 2 |
+| covalent-bonding | CB1, CB3 | dot-and-cross molecules; diamond, graphite, C60, silicon dioxide | 1, 2 |
+| metallic-bonding | MB1 | a metal lattice with its parts lettered | 2 |
+| extraction-of-metals | EX2 | a pure metal and its alloy | 2 |
+| states-of-matter | SM1, SM2, SM4 | particle diagrams; a heating or cooling curve; solubility curves | 1, 2 |
+| mixtures-and-separation | MS1, MS2, MS3 | element, compound and mixture particles; separation apparatus; a chromatogram with a ruler | 1, 2 |
+| gases-in-the-atmosphere | GA1 | gas syringe before and after heating copper | 1, 2 |
+| electrolysis | EL | a cell with lettered electrodes and ions | 2 |
+| reactivity-series | RS3 | the rusting tubes | 1, 2 |
+| acids-and-alkalis | AA3 | burette readings, start and end | 2 |
+| energetics | EN1, EN3 | thermometer readings; energy level diagrams | 1, 2 |
+| rates-of-reaction | RR1, RR3 | volume–time curves; gas collection; reaction profiles | 1, 2 |
+| organic-basics | OB1 | displayed formulae: name, formulae, isomers | 1, 2 |
+| crude-oil-and-fuels | CO1 | the fractionating column | 1, 2 |
+| alkanes-and-alkenes | AL | displayed formulae: saturated or not, bromine products | 1, 2 |
+| alcohols-acids-and-esters | AC | functional groups and esters from displayed formulae | 2 |
+| polymers | PO1 | monomer to repeat unit and back | 1, 2 |
+
+- **Skipped, with reasons:** anything the student draws or labels on the figure (M-9) or plots (M-18); figures that only set the scene (Bunsen burner, thermite, rusting-prevention photos, heating a hydrated salt: the question is answerable without them); empirical-formulae, moles, equations, salts, chemical-tests, group-1, group-7 and reversible-reactions: their papers' figures are apparatus of that kind, or repeat a diagram asked in another topic (atoms of a group are in atomic-structure and periodic-table).
+
 ### E7 New data model
 
 **D-1 · Practice schema** · P0 · M
