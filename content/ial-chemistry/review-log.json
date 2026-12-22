@@ -544,5 +544,26 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.LE3. ΔsolH = −L + ΣΔhydH with multiples, which ion hydrates more, charge density explanation (2 points).",
     "reviewer": "claude",
     "at": "2026-12-22T13:46:27.855Z"
+  },
+  {
+    "templateId": "ich4-kc-expressions",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EK1. Kc and Kp expressions as choices (heterogeneous systems leave out solids), units of Kc.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:28.855Z"
+  },
+  {
+    "templateId": "ich4-kc-calculations",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EK2. Kc from equilibrium amounts and volume; Kp from percentage dissociation with method marks for amounts, mole fraction and partial pressure.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:29.855Z"
+  },
+  {
+    "templateId": "ich4-kc-conditions",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EK3. Effect of temperature, pressure and catalysts on K and the quotient; the quotient argument for shifting position.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:30.855Z"
   }
 ]
