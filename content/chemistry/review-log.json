@@ -957,5 +957,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; formula boxes accept any arrangement of the right atoms; homologous-series points tested. OB3. Classify one reaction as substitution, addition or combustion; medium: four reactions in a tick table (B3); hard: classify and say what happens in substitution or addition.",
     "reviewer": "claude",
     "at": "2026-12-22T08:32:22.965Z"
+  },
+  {
+    "templateId": "ch1-crude-oil-and-fuels-combustion-and-pollution",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; distillation, carbon monoxide, acid rain and cracking points tested, with cracking-in-the-column and 'reacts with the lungs' rejected. CO2. Products of complete or incomplete combustion or the danger of CO, and which gas causes acid rain; medium: plus why CO is toxic (haemoglobin, less oxygen; 'lungs' rejected) or how engines cause acid rain (sulfur, nitrogen from the air at high temperature, dissolve in rain); hard: a balanced combustion equation (M1 formulae, M2 balance), one explanation and a products question.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:50:25.590Z"
+  },
+  {
+    "templateId": "ch1-crude-oil-and-fuels-cracking",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; distillation, carbon monoxide, acid rain and cracking points tested, with cracking-in-the-column and 'reacts with the lungs' rejected. CO3. Cracking conditions and products; medium: give X in a cracking equation (atoms must balance) and which substance is an alkene or the conditions; hard: X and why refineries crack (demand for short chains, excess long chains, alkenes for polymers).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:50:26.590Z"
+  },
+  {
+    "templateId": "ch1-crude-oil-and-fuels-fractional-distillation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; distillation, carbon monoxide, acid rain and cracking points tested, with cracking-in-the-column and 'reacts with the lungs' rejected. CO1. Match fractions to uses (one spare) and what crude oil is; medium: uses and the trends towards bitumen (tick table); hard: describe fractional distillation (heat to vaporise, temperature gradient, condense at different heights, small molecules at the top; 'cracking' rejected) and the trends.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:50:27.590Z"
+  },
+  {
+    "templateId": "ch2-crude-oil-and-fuels-combustion-and-pollution",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; distillation, carbon monoxide, acid rain and cracking points tested, with cracking-in-the-column and 'reacts with the lungs' rejected. CO2. Products of complete or incomplete combustion or the danger of CO, and which gas causes acid rain; medium: plus why CO is toxic (haemoglobin, less oxygen; 'lungs' rejected) or how engines cause acid rain (sulfur, nitrogen from the air at high temperature, dissolve in rain); hard: a balanced combustion equation (M1 formulae, M2 balance), one explanation and a products question.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:50:28.590Z"
+  },
+  {
+    "templateId": "ch2-crude-oil-and-fuels-cracking",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; distillation, carbon monoxide, acid rain and cracking points tested, with cracking-in-the-column and 'reacts with the lungs' rejected. CO3. Cracking conditions and products; medium: give X in a cracking equation (atoms must balance) and which substance is an alkene or the conditions; hard: X and why refineries crack (demand for short chains, excess long chains, alkenes for polymers).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:50:29.590Z"
+  },
+  {
+    "templateId": "ch2-crude-oil-and-fuels-fractional-distillation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; distillation, carbon monoxide, acid rain and cracking points tested, with cracking-in-the-column and 'reacts with the lungs' rejected. CO1. Match fractions to uses (one spare) and what crude oil is; medium: uses and the trends towards bitumen (tick table); hard: describe fractional distillation (heat to vaporise, temperature gradient, condense at different heights, small molecules at the top; 'cracking' rejected) and the trends.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:50:30.590Z"
   }
 ]

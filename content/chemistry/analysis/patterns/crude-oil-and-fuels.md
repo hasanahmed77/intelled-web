@@ -87,3 +87,7 @@ Not found: Nov 2023 P2; May 2024 P2R; Nov 2025 P2; Jun 2026 P2. Marks are the pa
 |---|---|
 | 4B Crude oil, fractions, fuels, combustion and pollution (4.7–4.16) | CO1, CO2 |
 | 4C Cracking (4.17, 4.18) | CO3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/crude-oil-and-fuels/` (shared logic in `content/chemistry/lib/crude-oil-and-fuels.ts`): CO1–CO3 on both papers.
