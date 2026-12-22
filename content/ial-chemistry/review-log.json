@@ -341,5 +341,26 @@
     "note": "Read samples at every difficulty and checked every oxidation number, electron count and combined equation by hand (the combiner multiplies to a common electron count and cancels H⁺/H₂O; pairs sharing a species are excluded). Typed half-equations accept ⁺/⁻, ^ and spaced charges (probed); signed number boxes accept +7 and 7. Ambiguous VO2+/VO 2+ kept out of typed equations. content:check 0/0, stress 300 seeds × 3 with 0 problems, topic builds with drafts.RC3. n electrons and oxidation or reduction (easy); write two simple half-equations (halogens, metal ions) (medium); write an acid half-equation (MnO₄⁻, Cr₂O₇²⁻, H₂O₂, SO₄²⁻, IO₃⁻, ClO⁻, O₂, NO₃⁻) and combine it with a given oxidation into the overall ionic equation, M1 species A1 balance (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T08:35:21.880Z"
+  },
+  {
+    "templateId": "ich2-groups12-group2-trends",
+    "decision": "approved",
+    "note": "Read samples at every difficulty; checked trends, uses, decomposition products (Group 1 nitrites, Li like Group 2, Na₂CO₃ stable at Bunsen temperature), flame colours and the mass-loss arithmetic (residue computed from real Ar, answer range ±3%). Equations with state symbols use the two-mark equation part (species/balance, states). Past-paper wording overlap reworded. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.G1. Two Group 2 trends (easy); a use of a Group 2 compound and an equation with state symbols (medium); barium or calcium with sulfuric acid: equation, why it stops (2 written points: insoluble sulfate, layer on the metal), plus reactivity, pH or hydroxide solubility (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:57:47.982Z"
+  },
+  {
+    "templateId": "ich2-groups12-thermal-stability",
+    "decision": "approved",
+    "note": "Read samples at every difficulty; checked trends, uses, decomposition products (Group 1 nitrites, Li like Group 2, Na₂CO₃ stable at Bunsen temperature), flame colours and the mass-loss arithmetic (residue computed from real Ar, answer range ±3%). Equations with state symbols use the two-mark equation part (species/balance, states). Past-paper wording overlap reworded. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.G2. Products of heating two carbonates or nitrates (easy); explain thermal stability for a Group 2 pair, 3 points (charge density, polarises the anion, weakens C–O/N–O) with a reject for 'the anion polarises the cation', and the most stable compound (medium); Ar of M from mass loss with amount and Mr method boxes, then identify M (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:57:48.982Z"
+  },
+  {
+    "templateId": "ich2-groups12-flame-tests",
+    "decision": "approved",
+    "note": "Read samples at every difficulty; checked trends, uses, decomposition products (Group 1 nitrites, Li like Group 2, Na₂CO₃ stable at Bunsen temperature), flame colours and the mass-loss arithmetic (residue computed from real Ar, answer range ±3%). Equations with state symbols use the two-mark equation part (species/balance, states). Past-paper wording overlap reworded. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.G3. Flame colours of two ions (easy); identify a solid from a flame colour and an anion test (medium); how a flame colour forms, 3 points (excite, fall back, light emitted), plus why Mg gives none, why colours differ, or the wire used (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:57:49.982Z"
   }
 ]
