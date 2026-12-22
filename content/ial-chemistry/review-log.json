@@ -299,5 +299,26 @@
     "note": "Read samples at every difficulty and recomputed every ΔH, Q, amount, bond total and estimate by hand (data: standard ΔfH and ΔcH at 298 K, Pearson-style mean bond enthalpies). Signed numbers: the sign is part of the answer and a missing or flipped sign is a common error with feedback. Method boxes match Pearson's M1/M1/A1. content:check 0/0, stress 300 seeds × 3 with 0 problems, both topics build 10 worksheets per difficulty. Definition equations are a choice of four close equations: the equation answer type allows multiples, and these definitions need exactly one mole (engine option asked for).HL2. ΔH from mean bond enthalpies for simple gas reactions, exo/endo and a bond idea (easy); an unknown bond enthalpy from ΔH (medium); addition to ethene and combustion with every bond counted, and why mean values differ or why gases (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T08:03:51.777Z"
+  },
+  {
+    "templateId": "ich2-imf-identify-forces",
+    "decision": "approved",
+    "note": "Read samples at every difficulty; checked electron counts, polarity and boiling data (standard values). Written points probed with right and wrong answers: covalent-bond-breaking and 'bonds within the molecules' answers fail the energy point, 'the other compound has hydrogen bonds' fails the hydrogen-bond point, 'water has hydrogen bonds so it doesn't dissolve' doesn't meet 'cannot hydrogen bond with water'. content:check 0/0, stress 300 seeds × 3 with 0 problems, topic builds with drafts.IF1. Which forms hydrogen bonds (easy); strongest London forces by electron count, and select the molecules with a permanent dipole (2 marks, right − wrong) (medium); which solid only overcomes London forces on melting, and why SiH₄ has no dipole (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:21:08.360Z"
+  },
+  {
+    "templateId": "ich2-imf-boiling-temperatures",
+    "decision": "approved",
+    "note": "Read samples at every difficulty; checked electron counts, polarity and boiling data (standard values). Written points probed with right and wrong answers: covalent-bond-breaking and 'bonds within the molecules' answers fail the energy point, 'the other compound has hydrogen bonds' fails the hydrogen-bond point, 'water has hydrogen bonds so it doesn't dissolve' doesn't meet 'cannot hydrogen bond with water'. content:check 0/0, stress 300 seeds × 3 with 0 problems, topic builds with drafts.IF2. Branched isomers and why branching lowers the boiling temperature (easy); order a series and explain with electrons → London forces → energy (3 points) (medium); hydrogen-bonding anomaly explained (3 points) plus a hydrogen-bond fact (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:21:09.360Z"
+  },
+  {
+    "templateId": "ich2-imf-solubility",
+    "decision": "approved",
+    "note": "Read samples at every difficulty; checked electron counts, polarity and boiling data (standard values). Written points probed with right and wrong answers: covalent-bond-breaking and 'bonds within the molecules' answers fail the energy point, 'the other compound has hydrogen bonds' fails the hydrogen-bond point, 'water has hydrogen bonds so it doesn't dissolve' doesn't meet 'cannot hydrogen bond with water'. content:check 0/0, stress 300 seeds × 3 with 0 problems, topic builds with drafts.IF3. Ion–dipole attraction for cations and anions (easy); why an alcohol is miscible (2 points) and why long-chain alcohols are less soluble (medium); why a halogenoalkane is insoluble (2 points), or ethanol as a perfume solvent (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:21:10.360Z"
   }
 ]
