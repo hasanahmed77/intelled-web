@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { pointStatuses } from "@/features/marking/answers/written";
 import type { Point } from "./common";
 import { SITUATIONS } from "./concepts";
+import { DAY_BOOK_PURPOSE } from "./daybooks";
+import { CASH_REASON, TRADE_REASON } from "./documents";
 import { PUBLIC_INTEREST } from "./ethics";
+import { DEFINE_CAP, DEFINE_REV, EXPENDITURE_WHY, WHY_CAPITAL, WHY_REVENUE } from "./expenditure";
 import { PARTNER_ADVANTAGES, PARTNER_DRAWBACKS, READERS, SOLE_ADVANTAGES, SOLE_DRAWBACKS } from "./organisations";
 import { INCIDENTS, METHODS, SOFT_BAD, SOFT_GOOD } from "./technology";
 
@@ -173,6 +176,56 @@ const CASES: Case[] = [
       ["People could make wrong decisions if the information is misleading.", ["harm"]]
     ],
     wrong: ["Only the client relies on the accounts.", "Because the client pays.", "It is the law.", "It is important to be good."]
+  },
+  {
+    name: "why offer a trade discount",
+    points: TRADE_REASON,
+    right: [["To encourage bulk buying.", ["bulk"]], ["So customers buy in large quantities.", ["bulk"]], ["To reward loyal customers.", ["loyal"]]],
+    wrong: ["To make customers pay early.", "To get more money.", "To encourage small orders.", "For customers.", "So that customers buy less."]
+  },
+  {
+    name: "why offer a cash discount",
+    points: CASH_REASON,
+    right: [["To encourage prompt payment.", ["early"]], ["So that the customer pays quickly.", ["early"]], ["So customers pay on time.", ["early"]]],
+    wrong: ["To encourage bulk buying.", "So the customer pays late.", "So that customers pay in cash.", "To make customers happy.", "So that they buy more goods."]
+  },
+  {
+    name: "why keep day books",
+    points: DAY_BOOK_PURPOSE,
+    right: [
+      ["Transactions are recorded in them before being posted to the ledger.", ["list"]], ["It reduces the number of entries in the ledger.", ["detail"]], ["It is easier to trace errors.", ["errors"]], ["Similar transactions are kept together.", ["group"]]
+    ],
+    wrong: ["It is easier.", "They are recorded after the ledger.", "It makes more entries in the ledger.", "It makes it harder to find errors.", "It is a rule.", "To calculate the profit."]
+  },
+  {
+    name: "meaning of capital expenditure",
+    points: DEFINE_CAP,
+    right: [["Money spent on buying non-current assets.", ["cap"]], ["Spending to improve a non-current asset.", ["cap"]]],
+    wrong: ["Money spent on day-to-day running costs.", "Money the owner puts into the business.", "Money spent on the business.", "Money from selling non-current assets.", "Buying inventory."]
+  },
+  {
+    name: "meaning of revenue expenditure",
+    points: DEFINE_REV,
+    right: [["Spending on the day-to-day running of the business.", ["rev"]], ["Money spent on running costs.", ["rev"]]],
+    wrong: ["Money spent on buying non-current assets.", "Money received from sales.", "The money spent to earn revenue.", "Spending on things that last a long time."]
+  },
+  {
+    name: "why the treatment matters",
+    points: EXPENDITURE_WHY,
+    right: [["Otherwise profit will be overstated.", ["profit"]], ["So that the correct profit is calculated.", ["profit"]], ["The non-current assets would be understated.", ["assets"]], ["The owner could make wrong decisions.", ["decisions"]]],
+    wrong: ["So that the profit is higher.", "To make profit higher.", "To make more profit.", "It is important.", "It does not affect the profit.", "To avoid tax.", "So that the business has more assets."]
+  },
+  {
+    name: "why an extension is capital",
+    points: [WHY_CAPITAL],
+    right: [["It adds value to the building.", ["improve"]], ["It improves the premises.", ["improve"]]],
+    wrong: ["It is a repair to the building.", "It costs a lot of money.", "It is a day-to-day cost.", "It only maintains the premises.", "It is new."]
+  },
+  {
+    name: "why a repair is revenue",
+    points: [WHY_REVENUE],
+    right: [["It keeps the shop in good condition.", ["repair"]], ["It does not add value to the building.", ["repair"]], ["It is a day-to-day running cost.", ["repair"]]],
+    wrong: ["It improves the building.", "It adds value to the shop.", "It is cheap.", "It increases the value of the premises.", "It is not a day-to-day running cost."]
   }
 ];
 

@@ -68,5 +68,75 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). PE2, with the public interest (1.4c) from the specification; not yet examined in the fetched papers.",
     "reviewer": "claude",
     "at": "2026-12-22T19:30:10.653Z"
+  },
+  {
+    "templateId": "ac1-business-documents-which-document",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). BD1. All seven documents in the specification; each event fits one document only; hard asks who prepares it.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:05.367Z"
+  },
+  {
+    "templateId": "ac1-business-documents-invoices",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). BD2. Invoice, credit note and (from the specification, not yet examined) a remittance advice, with own figures; hard finds the error in an invoice. Totals recomputed by hand.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:06.367Z"
+  },
+  {
+    "templateId": "ac1-business-documents-discounts",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). BD3. Late payment gets no cash discount; hard works back. The reasons for the two discounts are kept apart (swapped answers earn nothing).",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:07.367Z"
+  },
+  {
+    "templateId": "ac1-business-documents-statement-of-account",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). BD4. Running balance with own figures from the line above; hard finds an unreadable entry.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:08.367Z"
+  },
+  {
+    "templateId": "ac1-day-books-which-book",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). DB1. All seven books; returns inwards/outwards and journal names accepted.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:09.367Z"
+  },
+  {
+    "templateId": "ac1-day-books-writing-up",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). DB2. Net of trade discount, returns at the price charged, a cash distractor at hard. Totals have their own line; 1 mark for all dates.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:10.367Z"
+  },
+  {
+    "templateId": "ac1-day-books-posting",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). DB3. Side and account for each total; reasons for keeping the books tested with vague and flipped answers.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:11.367Z"
+  },
+  {
+    "templateId": "ac1-capital-and-revenue-expenditure-classify",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CR1. Each cost has one clear treatment; training staff is revenue under IFRS. Definitions reject the opposite kind and money received from selling assets.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:12.367Z"
+  },
+  {
+    "templateId": "ac1-capital-and-revenue-expenditure-totals",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CR2. Delivery and installation included; hard: trade discount and part-year insurance, with method marks.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:13.367Z"
+  },
+  {
+    "templateId": "ac1-capital-and-revenue-expenditure-wrong-treatment",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CR3. Direction of both effects checked for each story; hard corrects two opposite errors with method marks. Fixed in review: 'so that the profit is higher' earned the mark.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:14.367Z"
   }
 ]
