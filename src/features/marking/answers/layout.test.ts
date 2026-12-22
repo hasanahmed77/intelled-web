@@ -295,6 +295,50 @@ describe("several figures in a row, rounding and nil", () => {
   it("lets a nil be left out only if the row is there", () => expect(mark(book, { ...good, "nil.bank": "-" }).marks.nil).toBe(1));
 });
 
+describe("balances of cash and bank on one row", () => {
+  const both: LayoutSpec = {
+    type: "layout",
+    form: { title: "Cash book", columns: [{ id: "cash", label: "Cash $" }, { id: "bank", label: "Bank $" }], sections: [{ id: "dr", side: "debit", rows: 3 }, { id: "cr", side: "credit", rows: 5 }] },
+    entries: [
+      { id: "sales", section: "dr", label: "Sales", values: { cash: 500 } },
+      { id: "loan", section: "dr", label: "Bank loan", values: { bank: 2000 } },
+      { id: "wages", section: "cr", label: "Wages", values: { cash: 300 } },
+      { id: "rent", section: "cr", label: "Rent", values: { bank: 700 } },
+      {
+        id: "cd", section: "cr", label: "Balance c/d", values: { cash: 200, bank: 1300 },
+        own: Object.fromEntries(["cash", "bank"].map((c) => [c, { terms: [{ ref: "#dr" }, { ref: "#cr", times: -1, but: ["cd"] }] }]))
+      }
+    ],
+    marks: [
+      { id: "sales", entries: ["sales"], marks: 1 }, { id: "loan", entries: ["loan"], marks: 1 }, { id: "wages", entries: ["wages"], marks: 1 }, { id: "rent", entries: ["rent"], marks: 1 },
+      { id: "cash", entries: ["cd"], marks: 1, columns: ["cash"] }, { id: "bank", entries: ["cd"], marks: 1, columns: ["bank"] }
+    ]
+  };
+  const book = { "dr.0.d": "Sales", "dr.0.cash": "500", "dr.1.d": "Loan", "dr.1.bank": "2000", "cr.0.d": "Wages", "cr.0.cash": "300", "cr.1.d": "Rent", "cr.1.bank": "700" };
+  it("is valid and right", () => {
+    expect(validateSpec(both)).toEqual([]);
+    expect(mark(both, { ...book, "cr.2.d": "Balance c/d", "cr.2.cash": "200", "cr.2.bank": "1300" })).toMatchObject({ score: 6, correct: true });
+  });
+  it("marks each balance on its own", () => {
+    expect(mark(both, { ...book, "cr.2.d": "Balance c/d", "cr.2.cash": "200", "cr.2.bank": "1200" }).marks).toMatchObject({ cash: 1, bank: 0 });
+    expect(mark(both, { ...book, "cr.2.d": "Balance c/d", "cr.2.bank": "1300" }).marks).toMatchObject({ cash: 0, bank: 1 });
+    expect(mark(both, { ...book, "cr.2.d": "Drawings", "cr.2.cash": "200", "cr.2.bank": "1300" }).marks).toMatchObject({ cash: 0, bank: 0 });
+  });
+  it("follows the student's own figure in one column", () =>
+    expect(mark(both, { ...book, "cr.1.bank": "600", "cr.2.d": "Bal c/d", "cr.2.cash": "200", "cr.2.bank": "1400" }).marks).toMatchObject({ rent: 0, cash: 1, bank: 1 }));
+  it("takes the two balances on two rows", () => {
+    const split = mark(both, { ...book, "cr.2.d": "Balance c/d", "cr.2.cash": "200", "cr.3.d": "balance c/d", "cr.3.bank": "1300" });
+    expect(split).toMatchObject({ score: 6, correct: true });
+    expect(split.rows["cr.3"]).toEqual(split.rows["cr.2"]);
+  });
+  it("doesn't join rows for different items or the same column", () => {
+    expect(mark(both, { ...book, "cr.2.d": "Balance c/d", "cr.2.cash": "200", "cr.3.d": "Rent", "cr.3.bank": "1300" }).marks.bank).toBe(0);
+    expect(mark(both, { ...book, "cr.2.d": "Balance c/d", "cr.2.cash": "200", "cr.3.d": "Balance c/d", "cr.3.cash": "1300" }).marks.bank).toBe(0);
+  });
+  it("refuses a mark for a column the entry doesn't have", () =>
+    expect(validateSpec({ ...both, marks: [...both.marks, { id: "x", entries: ["sales"], marks: 1, columns: ["bank"] }] }).join()).toContain("column bank"));
+});
+
 describe("own figures from earlier parts", () => {
   const parts: MarkablePart[] = [
     { id: "a", boxes: [{ id: "x", answer: { type: "number", value: 75 } }], rule: { kind: "all", marks: 1 } },

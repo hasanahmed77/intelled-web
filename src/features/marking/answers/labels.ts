@@ -150,6 +150,9 @@ export function labelMatches(raw: string, label: string, accept: string[] = []):
   return [...wanted].some((w) => w.length >= 8 && KNOWN_N.has(w) && oneSlip(given, w));
 }
 
+/** Every name accepted for an account, for a text box that asks for the account alone. */
+export const namesFor = (label: string): string[] => [label, ...(ALSO[label] ?? [])];
+
 /** The current term, if `raw` is an old one for it. */
 export function currentTerm(raw: string): string | undefined {
   return OLD_N.get(normalizeLabel(raw));

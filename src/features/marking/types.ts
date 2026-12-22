@@ -369,8 +369,9 @@ export type LayoutEntry = {
  * What earns marks: every entry listed must be right. Default: details and figures together.
  * "figures": the figures alone. "details": the details alone. "dates": the dates.
  * `ownMarks`: worth this much when a figure is the student's own (Pearson's "2/1of").
+ * `columns`: only these figures count, so a cash book's cash and bank balances on one row earn a mark each.
  */
-export type LayoutMark = { id: string; entries: string[]; marks: number; ownMarks?: number; on?: "figures" | "details" | "dates" };
+export type LayoutMark = { id: string; entries: string[]; marks: number; ownMarks?: number; on?: "figures" | "details" | "dates"; columns?: string[] };
 
 /** An accounting layout (M-25): ledger account, journal, cash book, trial balance or statement. */
 export type LayoutSpec = { type: "layout"; form: LayoutForm; entries: LayoutEntry[]; marks: LayoutMark[] };

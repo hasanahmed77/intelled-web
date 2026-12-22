@@ -238,7 +238,8 @@ const layoutSpec = z
             entries: z.array(layoutId).min(1),
             marks: z.number(),
             ownMarks: z.number().int().optional(),
-            on: z.enum(["figures", "details", "dates"]).optional()
+            on: z.enum(["figures", "details", "dates"]).optional(),
+            columns: z.array(columnId).min(1).optional()
           })
           .strict()
       )
