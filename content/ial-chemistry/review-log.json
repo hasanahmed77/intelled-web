@@ -33,5 +33,40 @@
     "note": "Read at least 5 samples per difficulty and recomputed the chemistry by hand (Ar values from the IAL Periodic Table, L = 6.02e23, 24.0 dm3 at r.t.p., R = 8.31). Wording is our own: 10-word overlaps (data lines, two stems) were reworded during review. content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Units are named in each question with plain number boxes until the unit reader knows mol and dm.MC5. ppm by volume with m3 to cm3, ppm by mass of fluoride from moles of NaF, and the most molecules allowed under an exposure limit with a yes/no comparison.",
     "reviewer": "claude",
     "at": "2026-12-22T04:08:13.849Z"
+  },
+  {
+    "templateId": "ich1-atomic-particles",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and checked every count, abundance and ratio by hand. Wording is our own (one 10-word overlap reworded during review). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.AS1. Protons, neutrons and electrons for an atom (easy), an atom and an ion with the ion-electron error (medium), and a tick table of atoms and ions from particle counts plus a similarity and a difference between real isotope pairs (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:15:24.107Z"
+  },
+  {
+    "templateId": "ich1-atomic-relative-atomic-mass",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and checked every count, abundance and ratio by hand. Wording is our own (one 10-word overlap reworded during review). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.AS2. Ar from two isotopes to 3 or 4 sf with the Σ(mass × abundance) method box (easy), four or five isotopes to 4 sf (medium, real abundances), and two missing abundances from Ar and one known abundance (hard: M1 for the equation's total, both answers needed for the A marks).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:15:25.107Z"
+  },
+  {
+    "templateId": "ich1-atomic-mass-spectrometer",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and checked every count, abundance and ratio by hand. Wording is our own (one 10-word overlap reworded during review). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.AS3. Stages and the vacuum (easy), most deflected ion with a reason and the m/z of a 2+ ion (medium), and the molecular-ion peaks and their height ratio for Cl2, Br2 or a diatomic element X with stated isotope ratios (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:15:26.107Z"
+  },
+  {
+    "templateId": "ich1-shapes-shape-and-angle",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and checked every shape, angle and pair count against electron-pair repulsion theory (angles as Pearson accepts them: 107 ± 1, 104.5 ± 0.5, 109.5 ± 0.5). Wording is our own. content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.SM1. Shape and angle with no lone pairs (easy); pair counts, shape, angle and why it is below 109.5° for one or two lone pairs (medium); five or six pairs including XeF4, XeF2 and ICl4- with the justification (hard: pairs, minimum repulsion, lone pairs repel more).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:21:58.004Z"
+  },
+  {
+    "templateId": "ich1-shapes-compare-angles",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and checked every shape, angle and pair count against electron-pair repulsion theory (angles as Pearson accepts them: 107 ± 1, 104.5 ± 0.5, 109.5 ± 0.5). Wording is our own. content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.SM2. Two related species: angles and a choice of explanation (easy); a shape or pair count, the smaller angle and a three-point explanation (medium); an ion and the molecule it forms from by gaining or losing H+, both angles, the explanation and a shape, pair count or dative-bond question (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:21:59.004Z"
   }
 ]
