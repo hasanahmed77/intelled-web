@@ -41,7 +41,7 @@ const USES: Array<[string, string, Array<[string, string]>]> = [
 ];
 const STOPS = (m: string): Point[] => [
   { id: "insoluble", text: `${m} sulfate forms and it is insoluble`, accept: [["sulfate|baso4|caso4", "insoluble|not soluble|doesnt dissolve|does not dissolve|sparingly soluble|slightly soluble|precipitat*"]] },
-  { id: "layer", text: `It forms a layer on the surface of the ${m.toLowerCase()}, which stops the acid reaching the metal`, accept: [["layer|coat*|covers|covering|surface", "metal|barium|calcium|acid|contact|prevent*|stops|block*"]] }
+  { id: "layer", text: `It forms a layer on the surface of the ${m.toLowerCase()}, which stops the acid reaching the metal`, accept: [["layer|coat*|covers|covering|cover the|film|crust|barrier|on the surface|on its surface|over the surface|on the outside|sticks to the|stays on the|remains on the", "metal|barium|calcium|strontium|magnesium|acid|contact|prevent*|stop*|block*|reaching|reach"]] }
 ];
 
 type G1 = { t: number[]; r: number; u: number; m: number; v: number };
@@ -97,7 +97,7 @@ const DECOMP: Array<{ what: string; right: string; wrong: Array<[string, string]
 const PAIRS: Array<[string, string, string, string]> = [["Mg", "magnesium", "Sr", "strontium"], ["Mg", "magnesium", "Ba", "barium"], ["Ca", "calcium", "Ba", "barium"], ["Mg", "magnesium", "Ca", "calcium"], ["Be", "beryllium", "Ca", "calcium"], ["Ca", "calcium", "Sr", "strontium"]];
 const stability = (small: string, anion: string, bond: string): Point[] => [
   { id: "size", text: `The ${small}²⁺ ion is smaller (same charge), so it has a higher charge density`, accept: [["smaller|small|radius|size", "ion|cation|charge|2+|²⁺"], ["charge density", "higher|greater|larger|more|high"]] },
-  { id: "polarise", text: `It polarises the ${anion} ion (distorts its electron cloud) more`, accept: [["polari*|distort*", `${anion}|anion|negative ion|electron cloud|electron density`]], reject: [["anion polarises|anion polarizes|polarises the cation|polarizes the cation|polarises the metal|polarizes the metal|polarises the positive|polarizes the positive"]] },
+  { id: "polarise", text: `It polarises the ${anion} ion (distorts its electron cloud) more`, accept: [[`polari* the ${anion} ion more|polari* the ${anion} more|polari* ${anion} ions more|polari* ${anion} more|polari* the ${anion} ion* more strongly|polari* the anion more|polari* anion* more|polari* the anion more strongly|polari* it more|polari* them more|polari* more|polari* * more|polari* * more strongly|polari* the ${anion} ion to a greater extent|more polarising|more polarizing|more strongly polari*|polari* more strongly|greater polarising|greater polarizing|higher polarising|higher polarizing|stronger polarising|stronger polarizing|polarising power is greater|polarising power is higher|polarizing power is greater|polarizing power is higher|distort* the ${anion} ion more|distort* the ${anion} more|distort* the anion more|distort* the electron cloud more|distort* the electron cloud of the ${anion} ion more|distort* its electron cloud more|distort* it more|distort* * more|distort* more|more distortion|greater distortion|more strongly distort*|distort* more strongly`]], reject: [["anion polarises|anion polarizes|polarises the cation|polarizes the cation|polarises the metal|polarizes the metal|polarises the positive|polarizes the positive"]] },
   { id: "weaken", text: `This weakens the ${bond} bonds, so it decomposes at a lower temperature`, accept: [["weak*", "bond*|c-o|c–o|c=o|n-o|n–o|n=o"], ["lower temperature|less energy|less heat|more easily|decomposes easily"]] }
 ];
 const MET: Array<[string, number]> = [["magnesium", 24.3], ["calcium", 40.1], ["strontium", 87.6], ["barium", 137.3]];
@@ -160,7 +160,7 @@ const ANIONS: Array<[string, string, string]> = [
 const MED_CAT = [0, 1, 2, 3, 4];
 const FLAME_POINTS: Point[] = [
   { id: "excite", text: "Heat excites electrons to higher energy levels", accept: [["excit*|promot*|jump*|move up|moves up|higher energy level*|higher level*|higher shell*|higher orbital*", "electron*"]] },
-  { id: "fall", text: "The electrons then fall back to lower energy levels", accept: [["fall*|drop*|return*|relax*|go back|goes back|move down|moves down|come back|back down|lower energy level*|lower level*|ground state"]] },
+  { id: "fall", text: "The electrons then fall back to lower energy levels", accept: [["fall* back|drop* back|go* back down|come* back down|move* back down|fall* back down|drop* back down|return* to a lower|return* to the lower|return* to lower|return* to the ground|return* to their ground|return* to their original|return* to the original|relax* back|relax* to a lower|relax* to the ground|back to the ground state|back to a lower|back to lower|back to their original|back to the original|fall* to a lower energy level|fall* to lower energy levels|fall* to the lower energy level|drop* to a lower energy level|drop* to lower energy levels|fall* to the ground state|drop* to the ground state|then fall*|then drop*|then return*|then go* back|then move* down|later fall*"]] },
   { id: "light", text: "Energy is given out as light of a particular frequency (colour)", accept: [["light|photon*|radiation|visible", "emit*|give* out|given out|release*|produce*|energy|frequenc*|wavelength*|colour*"]] }
 ];
 const WHY_LIGHT: Array<() => QuestionPart> = [

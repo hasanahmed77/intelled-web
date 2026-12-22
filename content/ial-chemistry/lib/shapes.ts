@@ -55,7 +55,29 @@ const pairsPoint = (s: Species): Point => ({
   text: `There are ${s.bp} bond pairs and ${s.lp === 0 ? "no" : s.lp} lone pair${s.lp === 1 ? "" : "s"} around the ${s.centre} atom`,
   accept: [[`${s.bp} bond* pair*|${["", "one", "two", "three", "four", "five", "six"][s.bp]} bond* pair*|${s.bp} bonding|${["", "one", "two", "three", "four", "five", "six"][s.bp]} bonding`]]
 });
-const lpCount = (s: Species) => (s.lp === 0 ? ["no lone pair*|zero lone pair*|0 lone pair*|no lone"] : [`${s.lp} lone pair*|${["", "one", "two", "three"][s.lp]} lone pair*|a lone pair`]);
+const lpWords = (s: Species) => (s.lp === 0 ? ["no", "zero", "0"] : s.lp === 1 ? ["1", "one", "a", "only one", "a single", "just one"] : [String(s.lp), ["", "one", "two", "three"][s.lp]]);
+/** "n lone pairs" for the one species asked about (never a bare "a lone pair" when there are two or three). */
+const lpCount = (s: Species) => [lpWords(s).map((n) => `${n} lone pair*`).join("|")];
+/** Names a student may use for a species: its name (without "the"), its formula, and "the ion" forms. */
+const speciesNames = (s: Species) => {
+  const name = s.name.replace(/^the /, "");
+  const formula = s.f.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return [...new Set([name, formula, name.replace(/ ion$/, ""), `${formula} ion`])];
+};
+/**
+ * A lone-pair count tied to its species ("water has two lone pairs", "two lone pairs on water"), for
+ * comparing two species: a count next to the wrong name, or one sentence naming both, is left for
+ * the second opinion rather than awarded.
+ */
+const lpTied = (s: Species) => {
+  const alts: string[] = [];
+  for (const nm of speciesNames(s)) {
+    for (const n of lpWords(s)) {
+      alts.push(`${nm} has ${n} lone pair*`, `${nm} has only ${n} lone pair*`, `${nm} with ${n} lone pair*`, `${nm} contains ${n} lone pair*`, `${n} lone pair* in ${nm}`, `${n} lone pair* on ${nm}`, `${n} lone pair* in the ${nm}`);
+    }
+  }
+  return [alts.join("|")];
+};
 
 function shapePart(id: string, label: string, s: Species): QuestionPart {
   const sh = shapeOf(s);
@@ -127,7 +149,7 @@ export const sm1: Pattern<SM> = {
         pairCounts("a", "(a)", s),
         shapePart("b", "(b)", s),
         anglePart("c", "(c)", s),
-        explain("d", "(d)", `Explain why ${f(s.f)} has this shape.`, s.lp === 0 ? [{ ...pairsPoint(s), text: `There are ${s.bp} bond pairs around ${s.centre}` }, REPEL] : [{ ...pairsPoint(s), accept: [[...pairsPoint(s).accept[0], ...lpCount(s)]], text: `There are ${s.bp} bond pairs and ${s.lp} lone pairs around ${s.centre}` }, REPEL, LONE_MORE], s.lp === 0 ? 2 : 3, s.lp === 0 ? `${s.bp} bond pairs around ${s.centre} repel each other equally and get as far apart as possible, which gives the ${shapeOf(s).name} shape.` : `${s.bp} bond pairs and ${s.lp} lone pairs around ${s.centre} repel to get as far apart as possible. The lone pairs repel most, so they take positions as far from each other as they can, leaving the atoms in a ${shapeOf(s).name} shape.`)
+        explain("d", "(d)", `Explain why ${f(s.f)} has this shape.`, s.lp === 0 ? [{ ...pairsPoint(s), text: `There are ${s.bp} bond pairs around ${s.centre}` }, REPEL] : [{ ...pairsPoint(s), accept: [[pairsPoint(s).accept[0][0], lpCount(s)[0]]], text: `There are ${s.bp} bond pairs and ${s.lp} lone pairs around ${s.centre}` }, REPEL, LONE_MORE], s.lp === 0 ? 2 : 3, s.lp === 0 ? `${s.bp} bond pairs around ${s.centre} repel each other equally and get as far apart as possible, which gives the ${shapeOf(s).name} shape.` : `${s.bp} bond pairs and ${s.lp} lone pairs around ${s.centre} repel to get as far apart as possible. The lone pairs repel most, so they take positions as far from each other as they can, leaving the atoms in a ${shapeOf(s).name} shape.`)
       ]
     };
   }
@@ -151,11 +173,11 @@ export const sm2: Pattern<SM> = {
       };
     }
     const points: Point[] = [
-      { id: "small", text: `${cap1(small.name)} has ${small.lp} lone pair${small.lp === 1 ? "" : "s"} (and ${small.bp} bond pairs)`, accept: [lpCount(small)] },
-      { id: "big", text: `${cap1(big.name)} has ${big.lp === 0 ? "no" : big.lp} lone pair${big.lp === 1 ? "" : "s"} (and ${big.bp} bond pairs)`, accept: [lpCount(big)] },
+      { id: "small", text: `${cap1(small.name)} has ${small.lp} lone pair${small.lp === 1 ? "" : "s"} (and ${small.bp} bond pairs)`, accept: [lpTied(small)] },
+      { id: "big", text: `${cap1(big.name)} has ${big.lp === 0 ? "no" : big.lp} lone pair${big.lp === 1 ? "" : "s"} (and ${big.bp} bond pairs)`, accept: [lpTied(big)] },
       LONE_MORE
     ];
-    const comparison = explain(difficulty === "medium" ? "c" : "b", difficulty === "medium" ? "(c)" : "(b)", `Explain why the bond angle in ${f(small.f)} is smaller than the bond angle in ${f(big.f)}.`, points, 3, `${f(small.f)} has ${small.lp} lone pair${small.lp === 1 ? "" : "s"} and ${small.bp} bond pairs; ${f(big.f)} has ${big.lp} lone pair${big.lp === 1 ? "" : "s"} and ${big.bp} bond pairs. Lone pairs repel more than bond pairs, so the more lone pairs, the more the bonds are pushed together.`);
+    const comparison = explain(difficulty === "medium" ? "c" : "b", difficulty === "medium" ? "(c)" : "(b)", `Explain why the bond angle in ${f(small.f)} is smaller than the bond angle in ${f(big.f)}.`, points, 3, `${cap1(small.name)} has ${small.lp} lone pair${small.lp === 1 ? "" : "s"} and ${small.bp} bond pairs; ${big.name} has ${big.lp} lone pair${big.lp === 1 ? "" : "s"} and ${big.bp} bond pairs. Lone pairs repel more than bond pairs, so the more lone pairs, the more the bonds are pushed together.`);
     if (difficulty === "medium") {
       const lead = [shapePart("a", "(a)", a), shapePart("a", "(a)", b), pairCounts("a", "(a)", a), pairCounts("a", "(a)", b)][p.x];
       return { stem: `${cap1(a.name)}, ${f(a.f)}, and ${b.name}, ${f(b.f)}, have different bond angles.`, parts: [lead, { ...anglePart("b", "(b)", small), stem: `Give the bond angle in ${f(small.f)}.` }, comparison] };
@@ -165,8 +187,8 @@ export const sm2: Pattern<SM> = {
     const gain = /\+$/.test(ion.f);
     const [hs, hb] = [shapeOf(ion).angles[0] < shapeOf(parent).angles[0] ? ion : parent, shapeOf(ion).angles[0] < shapeOf(parent).angles[0] ? parent : ion];
     const hardCompare = explain("c", "(c)", `Explain why the bond angle in ${f(hs.f)} is smaller than the bond angle in ${f(hb.f)}.`, [
-      { id: "small", text: `${cap1(hs.name)} has ${hs.lp} lone pair${hs.lp === 1 ? "" : "s"} (and ${hs.bp} bond pairs)`, accept: [lpCount(hs)] },
-      { id: "big", text: `${cap1(hb.name)} has ${hb.lp === 0 ? "no" : hb.lp} lone pair${hb.lp === 1 ? "" : "s"} (and ${hb.bp} bond pairs)`, accept: [lpCount(hb)] },
+      { id: "small", text: `${cap1(hs.name)} has ${hs.lp} lone pair${hs.lp === 1 ? "" : "s"} (and ${hs.bp} bond pairs)`, accept: [lpTied(hs)] },
+      { id: "big", text: `${cap1(hb.name)} has ${hb.lp === 0 ? "no" : hb.lp} lone pair${hb.lp === 1 ? "" : "s"} (and ${hb.bp} bond pairs)`, accept: [lpTied(hb)] },
       LONE_MORE
     ], 3, `${cap1(hs.name)} has ${hs.lp} lone pair${hs.lp === 1 ? "" : "s"}; ${hb.name} has ${hb.lp}. Lone pairs repel more than bond pairs, so the bonds in ${f(hs.f)} are pushed closer together.`);
     const extra = [shapePart("d", "(d)", ion), shapePart("d", "(d)", parent), pairCounts("d", "(d)", ion), pickOne("d", "(d)", `What type of bond ${gain ? "forms" : "is broken"} when ${f(ion.f)} ${gain ? "forms from" : "forms from"} ${f(parent.f)}?`, gain ? "a dative covalent bond from the lone pair to H+" : "a covalent N–H or O–H bond, whose pair stays behind as a lone pair", [[gain ? "an ionic bond between the molecule and H+" : "an ionic bond between the ion and H+", "The bond to hydrogen is covalent: both electrons are shared."], [gain ? "a covalent bond with one electron from each atom" : "a dative bond from H to the central atom", gain ? "H+ has no electrons: both electrons come from the lone pair, so it is dative." : "The electron pair stays on the central atom when H+ leaves."]], gain ? `H+ has no electrons, so both electrons in the new bond come from the lone pair on ${parent.centre}: a dative covalent bond. Once formed it is the same as the other bonds.` : `When H+ leaves, both electrons of the bond stay on ${parent.centre}, becoming a new lone pair.`)][p.x];

@@ -38,8 +38,8 @@ const SERIES: Array<{ name: string; general: string; f: (n: number) => string; f
   { name: "chloroalkanes", general: "C_{n}H_{2n+1}Cl", f: (n) => `C${n > 1 ? n : ""}H${2 * n + 1}Cl`, fg: "C–Cl", start: 1, mr: (n) => 14 * n + 36.5 }
 ];
 export const CHARACTERISTICS: Point[] = [
-  { id: "general", text: "They have the same general formula", accept: [["general formula"]] },
-  { id: "group", text: "They have the same functional group and similar chemical properties", accept: [["functional group|chemical propert*|react* similar*|similar reaction*|same reaction*|chemically similar"]] },
+  { id: "general", text: "They have the same general formula", accept: [["general formula"]], reject: [["different general formula*|general formula* are different|general formula* is different|general formula* differ*|no general formula|no common general formula"]] },
+  { id: "group", text: "They have the same functional group and similar chemical properties", accept: [["same functional group*|functional group is the same|functional groups are the same|identical functional group*|similar chemical propert*|same chemical propert*|chemical propert* are similar|chemical propert* are the same|react* similar*|react* in a similar way|react* in the same way|react* the same|similar reaction*|same reaction*|chemically similar|similar chemistry"]] },
   { id: "ch2", text: "Each member differs from the next by CH2", accept: [["ch2|ch 2|one carbon|one more carbon"]] },
   { id: "trend", text: "There is a gradual trend in physical properties such as boiling temperature", accept: [["trend|gradual*|gradation|increas*", "physical|boiling|melting|propert*"]], reject: [["same physical|identical physical"]] }
 ];

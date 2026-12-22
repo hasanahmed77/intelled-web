@@ -156,7 +156,7 @@ const POLYMERS: Array<{ monomer: string; polymer: string; unit: string; wrongUni
   { monomer: "but-2-ene", polymer: "poly(but-2-ene)", unit: "–[CH(CH₃)–CH(CH₃)]–", wrongUnits: ["–[CH₂–CH(C₂H₅)]–", "–[CH(CH₃)=CH(CH₃)]–", "–[CH₂–CH₂–CH₂–CH₂]–"] }
 ];
 const DISPOSAL: Point[] = [
-  { id: "landfill", text: "In landfill they are non-biodegradable, so they persist for a very long time", accept: [["biodegrad*|decompos*|break down|breaks down|rot|persist*|last* for|hundreds of years|landfill"]] },
+  { id: "landfill", text: "In landfill they are non-biodegradable, so they persist for a very long time", accept: [["non biodegradable|nonbiodegradable|not biodegradable|arent biodegradable|isnt biodegradable|dont biodegrade|do not biodegrade|doesnt biodegrade|cannot biodegrade|cant biodegrade|not broken down|dont break down|do not break down|doesnt break down|cannot be broken down|cant be broken down|dont decompose|do not decompose|doesnt decompose|dont rot|do not rot|persist*|last* for years|last* for hundreds|last* for centuries|last* for a long time|stay* for years|stay* for hundreds|remain* for years|remain* for hundreds|hundreds of years|thousands of years|centuries|very long time"]] },
   { id: "burn", text: "Burning them releases toxic gases such as hydrogen chloride or carbon monoxide (and CO2)", accept: [["burn*|incinerat*|combust*", "toxic|poison*|harmful|hcl|hydrogen chloride|carbon monoxide|co2|carbon dioxide|greenhouse|pollut*|fumes"]] }
 ];
 

@@ -29,7 +29,7 @@ const BONDING: Point[] = [
   { id: "ions", text: "between oppositely charged ions (in a giant lattice)", accept: [["opposite* charge*|oppositely charged|positive and negative|positive ions and negative|cations and anions|positive and negatively|positively and negatively"]], reject: [["between atoms|between molecules|shared pair*|sharing electron*"]] }
 ];
 export const CONDUCT: Point[] = [
-  { id: "solid", text: "In the solid the ions are held in fixed positions and cannot move", accept: [["solid", "fixed|held in place|cannot move|cant move|not free|not mobile|unable to move|vibrate only|locked|held in position*|cannot flow"]], reject: [["electron* are fixed|electrons are held|electron* cannot move|electron* cant move|fixed electron*|electron* are not free|electron* not free|electron* are locked|electrons are free to move|electrons can move|electrons move|electrons flow|electrons carry"]] },
+  { id: "solid", text: "In the solid the ions are held in fixed positions and cannot move", accept: [["solid", "fixed|held in place|cannot move|cant move|not free|not mobile|unable to move|vibrate only|locked|held in position*|cannot flow"]], reject: [["electron* are fixed|electrons are held|electron* cannot move|electron* cant move|fixed electron*|electron* are not free|electron* are locked|electron* are held in"], ["electrons are free to move|electrons can move|electrons move|electrons flow|electrons carry"]] },
   { id: "molten", text: "When molten (or dissolved) the ions are free to move and carry the charge", accept: [["molten|melted|liquid|melt*|dissolved|solution|aqueous", "ion*", "move|mobile|free|flow|carry"]], reject: [["electron* move*|electron* flow*|electrons carry|free electron*|delocalised electron*|mobile electron*"]] }
 ];
 export const BRITTLE: Point[] = [
@@ -196,7 +196,7 @@ const formula = (c: Cation, a: { s: string }) => `${c.f.replace(/\s.*|[+-]$/, ""
 
 const POLAR: Point[] = [
   { id: "cation", text: "The cation is small and highly charged (a high charge density)", accept: [["small|smaller|high charge|highly charged|charge density|3+|2+|large charge|greater charge|higher charge"]] , reject: [["large cation|big cation|cation is large|cation is big|anion is small|small anion|anion is smaller|anion is highly charged"]] },
-  { id: "anion", text: "so it distorts (polarises) the electron cloud of the large anion", accept: [["distort*|polaris*|polariz*|pull* the electron*|pull* electron*|draw* electron*|attract* the electron*|attract* electron*", "electron cloud|electron density|electrons|anion|iodide|bromide|chloride|large ion|negative ion"]], reject: [["anion polaris* the cation|anion distort* the cation"]] }
+  { id: "anion", text: "so it strongly distorts (polarises) the electron cloud of the large anion", accept: [["distort*|polaris*|polariz*|pull* the electron*|pull* electron*|draw* electron*|attract* the electron*|attract* electron*", "electron cloud|electron density|electrons|anion|iodide|bromide|chloride|large ion|negative ion", "strong*|great*|a lot|significant*|highly|very|more|most|considerabl*|easily|high charge density|charge density is high|so much|large extent|great extent"]], reject: [["anion polaris* the cation|anion distort* the cation"]] }
 ];
 
 type IB3 = { c: number[]; a: number; b: number };
@@ -225,7 +225,7 @@ export const ib3: Pattern<IB3> = {
         stem: `Consider the cations ${cs.map((c) => f(c.f)).join(", ")}.`,
         parts: [
           pickOne("a", "(a)", "Which cation has the greatest polarising power?", i2t({ f: best.f } as Ion), cs.filter((c) => c !== best).map((c) => [i2t({ f: c.f } as Ion), c.q < best.q ? `${i2t({ f: c.f } as Ion)} has a smaller charge.` : c.q === best.q ? `${i2t({ f: c.f } as Ion)} is larger, with the same charge.` : `${i2t({ f: c.f } as Ion)} has a higher charge but is much larger: compare charge densities.`] as [string, string]), `Polarising power depends on charge density: ${i2t({ f: best.f } as Ion)} (charge ${best.q}+, radius ${best.r} pm) has the highest.`),
-          explain("b", "(b)", `Explain why ${i2t({ f: best.f } as Ion)} polarises anions so strongly.`, [{ ...POLAR[0], text: `${i2t({ f: best.f } as Ion)} is small and highly charged (a high charge density)` }, { ...POLAR[1], text: "so it attracts and distorts the electron cloud of an anion" }], 2, `${i2t({ f: best.f } as Ion)} packs its charge into a small ion. Its high charge density pulls the electron cloud of a neighbouring anion towards it, giving the bond some covalent character.`)
+          explain("b", "(b)", `Explain why ${i2t({ f: best.f } as Ion)} polarises anions so strongly.`, [{ ...POLAR[0], text: `${i2t({ f: best.f } as Ion)} is small and highly charged (a high charge density)` }, { ...POLAR[1], text: "so it strongly attracts and distorts the electron cloud of an anion" }], 2, `${i2t({ f: best.f } as Ion)} packs its charge into a small ion. Its high charge density pulls the electron cloud of a neighbouring anion towards it, giving the bond some covalent character.`)
         ]
       };
     }

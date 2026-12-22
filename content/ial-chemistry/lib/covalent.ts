@@ -108,7 +108,7 @@ const ROWS: Array<[string, string]> = [
 const HARD: Point[] = [
   { id: "four", text: "Each carbon atom forms covalent bonds to four other carbon atoms", accept: [["four|4", "bond*|bonded|joined|attached|linked"]] },
   { id: "giant", text: "in a giant (three-dimensional) lattice of strong covalent bonds", accept: [["giant|3d|three-dimensional|three dimensional|network|lattice|macromolecul*", "covalent|bond*|strong"]], reject: [["strong intermolecular|strong london|strong van der waals|break* the intermolecular|break* intermolecular|overcome the intermolecular|overcome intermolecular|break* the london|overcome the london|break* london|overcome london|ionic bond*|ionic lattice"]] },
-  { id: "energy", text: "so a lot of energy is needed to break the bonds", accept: [["energy|difficult|hard to break|hard to overcome|lots of", "break|overcome|separate"]], reject: [["strong intermolecular|strong london|strong van der waals|break* the intermolecular|break* intermolecular|overcome the intermolecular|overcome intermolecular|break* the london|overcome the london|break* london|overcome london"]] }
+  { id: "energy", text: "so a lot of energy is needed to break the bonds", accept: [["lot of energy|lots of energy|much energy|large amount* of energy|great deal of energy|high energy|more energy|large energy|huge amount* of energy|lot of heat|lots of heat|much heat|large amount* of heat|difficult|hard to break|hard to overcome", "break|overcome|separate"]], reject: [["strong intermolecular|strong london|strong van der waals|break* the intermolecular|break* intermolecular|overcome the intermolecular|overcome intermolecular|break* the london|overcome the london|break* london|overcome london"]] }
 ];
 export const GRAPHITE: Point[] = [
   { id: "deloc", text: "Each carbon uses three electrons in bonding; the fourth is delocalised", accept: [["delocalised|delocalized|free electron*|mobile electron*|sea of electron*"]] },
@@ -118,7 +118,7 @@ export const GRAPHITE: Point[] = [
 const SIO2: Point[] = [
   { id: "si", text: "Each silicon atom is covalently bonded to four oxygen atoms (and each oxygen to two silicon atoms)", accept: [["four|4|tetrahedral*", "oxygen*|o atom*|bond*|silicon"]] },
   { id: "giant", text: "in a giant lattice of strong covalent bonds", accept: [["giant|3d|three-dimensional|network|lattice|macromolecul*", "covalent|bond*|strong"]], reject: [["strong intermolecular|strong london|strong van der waals|break* the intermolecular|break* intermolecular|overcome the intermolecular|overcome intermolecular|break* the london|overcome the london|break* london|overcome london|molecules of silicon dioxide|sio2 molecules"]] },
-  { id: "energy", text: "so a lot of energy is needed to break the bonds", accept: [["energy|difficult|hard to break|lots of", "break|overcome|separate"]], reject: [["strong intermolecular|strong london|strong van der waals|break* the intermolecular|break* intermolecular|overcome the intermolecular|overcome intermolecular|break* the london|overcome the london|break* london|overcome london"]] }
+  { id: "energy", text: "so a lot of energy is needed to break the bonds", accept: [["lot of energy|lots of energy|much energy|large amount* of energy|great deal of energy|high energy|more energy|large energy|huge amount* of energy|lot of heat|lots of heat|much heat|large amount* of heat|difficult|hard to break|hard to overcome", "break|overcome|separate"]], reject: [["strong intermolecular|strong london|strong van der waals|break* the intermolecular|break* intermolecular|overcome the intermolecular|overcome intermolecular|break* the london|overcome the london|break* london|overcome london"]] }
 ];
 
 type CM2 = { rows: number[]; v: number };
@@ -226,9 +226,9 @@ export const cm3: Pattern<CM3> = {
 // ---------------------------------------------------------------------------
 
 export const METAL: Point[] = [
-  { id: "ions", text: "A lattice of positive ions (cations)", accept: [["positive ion*|cation*|positively charged ion*|metal ion*"]], reject: [["negative ion*|anion*"]] },
+  { id: "ions", text: "A lattice of positive ions (cations)", accept: [["positive ion*|cation*|positively charged ion*|metal ion*"]], reject: [["lattice of negative|lattice of anion*|sea of negative|negative ions in a sea|anions in a sea|negative metal ion*|metal* form* negative|metal* contain* negative|metal* contain* anion*|metal* ha* negative ion*|metal* ha* anion*"]] },
   { id: "deloc", text: "in a sea of delocalised electrons", accept: [["delocalised|delocalized|sea of electron*"]] },
-  { id: "attract", text: "held together by electrostatic attraction between the positive ions and the delocalised electrons", accept: [["attract*|electrostatic|force*", "electron*"]], reject: [["negative ion*|anion*|oppositely charged ions|between ions"]] }
+  { id: "attract", text: "held together by electrostatic attraction between the positive ions and the delocalised electrons", accept: [["attract*|electrostatic|force*", "electron*"]], reject: [["attraction* between oppositely charged ions|attraction* between the oppositely charged ions|attraction* between positive and negative ions|attraction* between the positive and negative ions|attraction* between ions|attraction* between the ions|attraction* between cations and anions|attract* the negative ions|attract* negative ions|attract* the anions|attract* anions|positive ions and negative ions attract|positive and negative ions attract"]] }
 ];
 const CONDUCTS: Point[] = [{ id: "move", text: "The delocalised electrons can move through the structure (carrying charge)", accept: [["delocalised|delocalized|free|mobile|sea of", "electron*", "move|flow|carry|mobile|free|travel"]], reject: [["ions move|ions carry|ions flow|ions are free"]] }];
 const PAIRS_M: Array<{ hi: string; lo: string; hiIon: string; loIon: string; why: "charge" | "size" }> = [

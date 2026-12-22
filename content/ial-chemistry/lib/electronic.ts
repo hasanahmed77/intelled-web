@@ -130,7 +130,7 @@ export const ACROSS: Point[] = [
 ];
 const DOWN: Point[] = [
   { id: "shells", text: "The outer electron is in a shell further from the nucleus (larger atom)", accept: [["shell*|energy level*|radius|atom*|electron*", "further|farther|larger|bigger|more shells|extra shell|distance"]] },
-  { id: "shield", text: "There is more shielding by inner electrons", accept: [["shield*|screen*|repulsion from inner"]] },
+  { id: "shield", text: "There is more shielding by inner electrons", accept: [["more shield*|more screen*|greater shield*|greater screen*|increased shield*|increase* in shield*|extra shield*|additional shield*|shield* increase*|shield* is greater|shield* is more|more inner electron*|more inner shell*|more electron shield*|more electrons shield*|more repulsion from inner|shielded more|more shielded|better shielded|more full shells|more filled shells|more complete shells"]] },
   { id: "pull", text: "So the attraction to the nucleus is weaker, despite the extra protons", accept: [["attract*|pull*|held|hold", "weak*|less|lower|smaller"]] }
 ];
 const ANOMALY: Array<{ hi: string; lo: string; kind: "p" | "pair"; shell: number }> = [
@@ -139,12 +139,14 @@ const ANOMALY: Array<{ hi: string; lo: string; kind: "p" | "pair"; shell: number
 ];
 export const pPoints = (n: number): Point[] => [
   { id: "sub", text: `The outer electron removed is in a ${n}p sub-shell (orbital), not ${n}s`, accept: [[`${n}p|p sub-shell|p subshell|p sub shell|p orbital|p-orbital|p-subshell|p-sub-shell|p electron|p-electron`]] },
-  { id: "energy", text: `The ${n}p electron is higher in energy (further from the nucleus and shielded by the ${n}s electrons)`, accept: [["higher energy|higher in energy|further from|farther from|shield*|screen*"]] },
+  { id: "energy", text: `The ${n}p electron is higher in energy (further from the nucleus and shielded by the ${n}s electrons)`, accept: [["higher energy|higher in energy|further from|farther from|more shield*|greater shield*|extra shield*|shielded by|screened by|shielding from the|shielding by the|partly shielded|partially shielded|partly screened"]] },
   { id: "easier", text: "So less energy is needed to remove it", accept: [["less energy|lower energy|easier|more easily|less ionisation energy|lower ionisation energy"]] }
 ];
+/** The Group 15 element before the pairing drop (N before O, P before S): it has no paired p electron. */
+const G5: Record<number, string> = { 2: "nitrogen", 3: "phosphorus" };
 export const pairPoints = (n: number): Point[] => [
-  { id: "pair", text: `The electron removed is one of a pair in the same ${n}p orbital`, accept: [["pair*|paired|two electrons|spin pair*", "orbital|same|sub-shell|subshell|box"]] },
-  { id: "repel", text: "The paired electrons repel each other", accept: [["repel*|repulsion"]] },
+  { id: "pair", text: `The electron removed is one of a pair in the same ${n}p orbital`, accept: [["pair*|paired|two electrons|spin pair*", "orbital|same|sub-shell|subshell|box"]], reject: [[`${G5[n]} has a pair|${G5[n]} has paired|${G5[n]} has two electrons in|${G5[n]} has a spin pair|${G5[n]} has an electron pair|${G5[n]} has a paired|${G5[n]} electron* * paired|${G5[n]} electron* are paired|${G5[n]} electron is paired|in ${G5[n]} two electrons|in ${G5[n]} the electrons are paired|in ${G5[n]} the electron is paired`]] },
+  { id: "repel", text: "The paired electrons repel each other", accept: [["repel*|repulsion"]], reject: [[`${G5[n]} has a pair|${G5[n]} has paired|${G5[n]} has two electrons in|${G5[n]} has a spin pair|${G5[n]} has an electron pair|${G5[n]} has a paired|${G5[n]} electron* are paired|${G5[n]} electron is paired|in ${G5[n]} two electrons|in ${G5[n]} the electrons are paired`]] },
   { id: "easier", text: "So less energy is needed to remove it", accept: [["less energy|lower energy|easier|more easily|less ionisation energy|lower ionisation energy"]] }
 ];
 
@@ -267,8 +269,8 @@ const BLOCKS: Array<[string, string]> = [["Na", "s"], ["Ca", "s"], ["K", "s"], [
 const MELT: Array<[string, number]> = [["Na", 98], ["Mg", 650], ["Al", 660], ["Si", 1410], ["P", 44], ["S", 115], ["Cl", -101], ["Ar", -189]];
 export const SIP: Point[] = [
   { id: "giant", text: "Silicon has a giant covalent lattice", accept: [["giant|3d|three-dimensional|three dimensional|network|lattice|macromolecul*", "covalent|bond*"]], reject: [["silicon has london|silicon has weak|silicon is simple|simple molecular silicon"]] },
-  { id: "bonds", text: "Melting silicon breaks many strong covalent bonds, which needs a lot of energy", accept: [["strong|many|lots", "covalent", "bond*"]], reject: [["phosphorus has strong|phosphorus has many|phosphorus has covalent|break the covalent bonds in phosphorus"]] },
-  { id: "weak", text: "Phosphorus is simple molecular (P4), with weak London forces between molecules", accept: [["london|van der waals|intermolecular|dispersion|between molecules|between the molecules", "weak*|easily|little energy|less energy"]] }
+  { id: "bonds", text: "Melting silicon breaks many strong covalent bonds, which needs a lot of energy", accept: [["silicon|si", "strong|many|lots", "covalent", "bond*"]], reject: [["phosphorus has strong|phosphorus has many|phosphorus has covalent|phosphorus has a giant|phosphorus is giant|phosphorus is a giant|phosphorus has a network|break the covalent bonds in phosphorus|silicon has weak|silicon has london|silicon has intermolecular|silicon is simple|silicon is molecular|silicon has van der waals"]] },
+  { id: "weak", text: "Phosphorus is simple molecular (P4), with weak London forces between molecules", accept: [["phosphorus|p4|p 4|p₄", "london|van der waals|intermolecular|dispersion|between molecules|between the molecules", "weak*|easily|little energy|less energy"]], reject: [["silicon has weak|silicon has london|silicon has intermolecular|silicon is simple|silicon is molecular|silicon has van der waals|phosphorus has strong|phosphorus has a giant|phosphorus is giant|phosphorus is a giant|phosphorus has a network"]] }
 ];
 
 type IE4 = { b: number; ms: number[]; v: number };

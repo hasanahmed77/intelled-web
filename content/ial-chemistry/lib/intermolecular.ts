@@ -96,7 +96,7 @@ const SERIES: Array<{ what: string; items: Array<[string, number, number]> }> = 
 const RISE: Point[] = [
   { id: "electrons", text: "The molecules (or atoms) have more electrons", accept: [["electron*", "more|increas*|greater|larger|bigger|higher number"]] },
   { id: "london", text: "So the London forces between them are stronger", accept: [["london|dispersion|instantaneous dipole*|induced dipole*|temporary dipole*|van der waals", "strong*|greater|larger|more"]] },
-  { id: "energy", text: "And more energy is needed to overcome them", accept: [["energy|heat", "more|greater|larger|higher", "overcome|break|separate"]], reject: [["break* the covalent|covalent bonds are broken|covalent bonds break|break* covalent|bonds within the molecule*|bonds in the molecule*|intramolecular|break the h-|break the h–"]] }
+  { id: "energy", text: "And more energy is needed to overcome them", accept: [["energy|heat", "more|greater|larger|higher", "overcome|break|separate"]], reject: [["break* the covalent|covalent bonds are broken|covalent bonds break|break* covalent|bonds within the molecule*|bonds in the molecule*|intramolecular|break the h-|break the h–"], ["covalent bond*", "break*|broken|overcome"]] }
 ];
 const ANOM: Array<{ hi: string; hiName: string; lo: string; loName: string; text: string }> = [
   { hi: "HF", hiName: "hydrogen fluoride", lo: "HCl", loName: "hydrogen chloride", text: "HF boils at 20 °C but HCl at −85 °C, although HCl has more electrons." },
@@ -117,8 +117,8 @@ const HB_DRAW: Array<() => QuestionPart> = [
 ];
 const anomPoints = (a: (typeof ANOM)[number]): Point[] => [
   { id: "hbond", text: `${a.hiName[0].toUpperCase() + a.hiName.slice(1)} molecules form hydrogen bonds with each other`, accept: [["hydrogen bond*|h bond*|h-bond*|hydrogen-bond*|hydrogen bonding"]], reject: [[`${a.loName} has hydrogen bond*|${a.loName} forms hydrogen bond*|${a.lo.toLowerCase().replace(/[₀-₉]/g, (d) => String("₀₁₂₃₄₅₆₇₈₉".indexOf(d)))} has hydrogen bond*|${a.lo.toLowerCase().replace(/[₀-₉]/g, (d) => String("₀₁₂₃₄₅₆₇₈₉".indexOf(d)))} forms hydrogen bond*`]] },
-  { id: "stronger", text: `Hydrogen bonds are stronger than the other intermolecular forces between ${a.loName} molecules`, accept: [["hydrogen bond*|h bond*|h-bond*|hydrogen-bond*|hydrogen bonding", "strong*|greater|more energy"]] },
-  { id: "energy", text: "So more energy is needed to separate the molecules", accept: [["energy|heat", "more|greater|larger|higher", "overcome|break|separate"]], reject: [["break* the covalent|covalent bonds are broken|covalent bonds break|break* covalent|bonds within the molecule*|bonds in the molecule*|intramolecular"]] }
+  { id: "stronger", text: `Hydrogen bonds are stronger than the other intermolecular forces between ${a.loName} molecules`, accept: [["hydrogen bond* are stronger|hydrogen bond* are much stronger|hydrogen bond* are the strongest|hydrogen bond* is stronger|hydrogen bond* are strong|hydrogen bonding is stronger|hydrogen bonding is much stronger|hydrogen bonding is strong|hydrogen bond* * stronger|hydrogen bond* * * stronger|hydrogen bond* * * * stronger|hydrogen bond* * * * * stronger|hydrogen bond* which are stronger|hydrogen bond* that are stronger|stronger hydrogen bond*|strong hydrogen bond*|hydrogen bond* need* more energy|hydrogen bond* require* more energy|hydrogen bond* take* more energy|more energy to break the hydrogen bond*|more energy to overcome the hydrogen bond*|more energy to break hydrogen bond*|more energy to overcome hydrogen bond*|h bond* are stronger|h bonds * stronger|hydrogen bond* are stronger than"]], reject: [["london forces which are stronger|london forces are stronger|london forces are the strongest|stronger london|van der waals forces are stronger|van der waals which are stronger|dipole forces are stronger|dipole dipole forces are stronger|stronger dipole"]] },
+  { id: "energy", text: "So more energy is needed to separate the molecules", accept: [["energy|heat", "more|greater|larger|higher", "overcome|break|separate"]], reject: [["break* the covalent|covalent bonds are broken|covalent bonds break|break* covalent|bonds within the molecule*|bonds in the molecule*|intramolecular"], ["covalent bond*", "break*|broken|overcome"]] }
 ];
 
 type IF2 = { i: number; low: number; s: number; ord: number[]; a: number; q: number };
@@ -169,7 +169,7 @@ const MISCIBLE: Point[] = [
 ];
 const INSOLUBLE: Point[] = [
   { id: "cannot", text: "The halogenoalkane cannot form hydrogen bonds with water", accept: [["hydrogen bond*|h bond*|h-bond*|hydrogen-bond*|hydrogen bonding", "cannot|cant|unable|no|not|doesnt|does not|dont", "with water|to water|with the water|and water|with h2o|with water molecules"]] },
-  { id: "water", text: "The hydrogen bonds between water molecules are stronger than any attractions to the halogenoalkane, so too much energy is needed to break them", accept: [["water", "hydrogen bond*|h bond*|h-bond*|hydrogen-bond*|hydrogen bonding", "strong*|more energy|energy|break|overcome"]] }
+  { id: "water", text: "The hydrogen bonds between water molecules are stronger than any attractions to the halogenoalkane, so too much energy is needed to break them", accept: [["between water molecules|between the water molecules|between molecules of water|water molecules to each other|water molecules with each other|water molecules themselves|among water molecules|in water|in the water|of water|water water", "hydrogen bond*|h bond*|h-bond*|hydrogen-bond*|hydrogen bonding", "strong*|more energy|energy|break|overcome|disrupt*"]] }
 ];
 
 const ALCS: Array<[string, string]> = [["methanol", "CH₃OH"], ["ethanol", "C₂H₅OH"], ["propan-1-ol", "C₃H₇OH"], ["propan-2-ol", "(CH₃)₂CHOH"]];
