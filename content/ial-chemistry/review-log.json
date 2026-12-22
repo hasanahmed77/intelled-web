@@ -866,5 +866,26 @@
     "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MD4. End point from extrapolated lines and why extrapolate (easy); acid concentration from the end-point volume (medium); ΔH neutralisation from the extrapolated maximum, total volume, sign (hard). Temperatures follow ΔH ≈ −57 kJ mol⁻¹ with small scatter.",
     "reviewer": "claude",
     "at": "2026-12-22T14:47:19.640Z"
+  },
+  {
+    "templateId": "ich3-prep-preparation-steps",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.PT1. Reasons for granules, venting, NaHCO₃ wash, drying agent, ice cooling, water bath (easy); which layer from densities (medium); % yield from volume and density with method marks (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:20.640Z"
+  },
+  {
+    "templateId": "ich3-prep-apparatus",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.PT2. Naming reflux, distillation, extraction, recrystallisation and their uses (easy); distil for the aldehyde vs reflux for the acid, dichromate colour (medium); select the wrong features of a distillation set-up (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:21.640Z"
+  },
+  {
+    "templateId": "ich3-prep-hazards",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.PT3. Main hazard of common reagents (easy), with a matching precaution (medium), plus why eye protection alone isn't a precaution (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:22.640Z"
   }
 ]
