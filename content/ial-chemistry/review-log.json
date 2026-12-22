@@ -670,5 +670,33 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.SC3. Rf values, substances present from reference Rf values (select), TLC/GC/HPLC principles and retention times.",
     "reviewer": "claude",
     "at": "2026-12-22T13:54:38.501Z"
+  },
+  {
+    "templateId": "ich5-electrodes-measuring",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EP1. SHE features (select), half-cell items for a given couple (select with wrong items such as an ammeter or a metal electrode for an ion/ion couple), mass of salt for 1.00 mol dm⁻³ with the ions per formula unit, conventional cell diagram (choice).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:09:59.754Z"
+  },
+  {
+    "templateId": "ich5-electrodes-feasibility",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EP2. E°cell from two metal half-cells and the negative electrode; feasibility from E°cell with sign; final vanadium oxidation state with a reducing agent from stepwise E° values; feasible but slow.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:00.754Z"
+  },
+  {
+    "templateId": "ich5-electrodes-entropy-k",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EP3. Sign of ΔS total and K from E°cell; K from ln K = nFE/RT (method mark for ln K, n errors); ΔS total = nFE/T; effect of concentration on E.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:01.754Z"
+  },
+  {
+    "templateId": "ich5-electrodes-fuel-cells",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EP4. Where fuel is oxidised, electron flow, advantages/disadvantages; half-equations in acid and alkali (H₂/O₂ and methanol); mass of fuel from It/F with electrons per molecule. Reworded to avoid past-paper phrasing.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:02.754Z"
   }
 ]
