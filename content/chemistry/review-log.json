@@ -439,5 +439,33 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MS2. Match four mixtures to methods with one spare (3 marks, B for 3 or 2); medium: order the rock-salt steps (5 or 6) and why not boil dry; hard: thermometer at the side arm and how fractional distillation separates ethanol and water (any three of four points; 'water boils first' rejected).",
     "reviewer": "claude",
     "at": "2026-12-22T05:17:18.330Z"
+  },
+  {
+    "templateId": "ch1-states-of-matter-changes-of-state",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: every particle point (melting, gas, solid, diffusion) rejects the 'particles expand / get bigger' misconception, and the melting 'move' point now says the particles themselves move past each other. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:16:25.000Z"
+  },
+  {
+    "templateId": "ch1-states-of-matter-diffusion",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: every particle point (melting, gas, solid, diffusion) rejects the 'particles expand / get bigger' misconception, and the melting 'move' point now says the particles themselves move past each other. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:16:25.000Z"
+  },
+  {
+    "templateId": "ch2-states-of-matter-changes-of-state",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: every particle point (melting, gas, solid, diffusion) rejects the 'particles expand / get bigger' misconception, and the melting 'move' point now says the particles themselves move past each other. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:16:25.000Z"
+  },
+  {
+    "templateId": "ch2-states-of-matter-diffusion",
+    "decision": "approved",
+    "note": "Re-reviewed after the written-marking eval: every particle point (melting, gas, solid, diffusion) rejects the 'particles expand / get bigger' misconception, and the melting 'move' point now says the particles themselves move past each other. Checks clean, stress 300 seeds.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:16:25.000Z"
   }
 ]
