@@ -89,3 +89,9 @@ Not found: May 2023 P2R; Nov 2024 P2; May 2025 P2; Nov 2025 P2; Jun 2026 P2R. Ma
 | Spec point | Patterns |
 |---|---|
 | 1G Word and balanced equations with state symbols (1.25) | CE1, CE2, CE3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/equations/` (shared logic in `content/chemistry/lib/equations.ts`): CE1–CE3 on both papers, on the `word-equation` and `chem-equation` answer types (M-21).
+
+**Skipped:** nothing.

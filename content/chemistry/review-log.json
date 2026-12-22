@@ -131,5 +131,33 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. RR1–RR2. Variables (tick table), mean rate with units, the effect of a change (chip size only for marble chips, acid changes only in acid experiments); medium and hard explain with collision theory (more frequent collisions; activation energy for temperature; the slower direction has its own points and rejects); hard: rate in a later interval and why it falls.",
     "reviewer": "claude",
     "at": "2026-12-22T04:13:21.246Z"
+  },
+  {
+    "templateId": "ch1-equations-balanced-equations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; equations checked against right, unbalanced, wrong-formula and missing-state answers. CE1–CE2. Easy: word equation (M1 reactants, M2 products) and state symbols for a given balanced equation. Medium: word equation and balancing a second reaction. Hard: the full equation from a description with M1 formulae, M2 balancing, M3 states (water from burning may be (l) or (g)), plus balancing another reaction. Multiples and fractions allowed, as Pearson does.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:24:23.094Z"
+  },
+  {
+    "templateId": "ch1-equations-ionic-equations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; equations checked against right, unbalanced, wrong-formula and missing-state answers. CE3. What a spectator ion is; the ionic equation for neutralisation, precipitation or displacement (M1 species with no spectators, M2 balanced with charge; hard adds M3 states). Easy names the ions that react.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:24:24.094Z"
+  },
+  {
+    "templateId": "ch2-equations-balanced-equations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; equations checked against right, unbalanced, wrong-formula and missing-state answers. CE1–CE2. Easy: word equation (M1 reactants, M2 products) and state symbols for a given balanced equation. Medium: word equation and balancing a second reaction. Hard: the full equation from a description with M1 formulae, M2 balancing, M3 states (water from burning may be (l) or (g)), plus balancing another reaction. Multiples and fractions allowed, as Pearson does.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:24:25.094Z"
+  },
+  {
+    "templateId": "ch2-equations-ionic-equations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; equations checked against right, unbalanced, wrong-formula and missing-state answers. CE3. What a spectator ion is; the ionic equation for neutralisation, precipitation or displacement (M1 species with no spectators, M2 balanced with charge; hard adds M3 states). Easy names the ions that react.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:24:26.094Z"
   }
 ]
