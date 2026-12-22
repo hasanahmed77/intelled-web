@@ -27,7 +27,8 @@ jobs:
       - run: npm ci
       - name: AI only in written-answer marking
         run: |
-          if grep -rniE "openai|anthropic|@ai-sdk" src --exclude-dir=written-marking; then
+          # The privacy page only names the AI provider in its text.
+          if grep -rniE "openai|anthropic|@ai-sdk" src --exclude-dir=written-marking | grep -v "^src/app/privacy/page.tsx:"; then
             echo "::error::AI/LLM code found outside src/features/written-marking/. AI is only for marking written answers (M-12)."
             exit 1
           fi
