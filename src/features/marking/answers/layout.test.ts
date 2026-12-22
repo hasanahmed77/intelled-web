@@ -1,0 +1,388 @@
+import { describe, expect, it } from "vitest";
+import { dateMatches, formatDate, formatMoney, layoutNoteText, parseMoney } from "@/features/marking/answers/layout";
+import { canonicalAnswer, checkAnswer, validateSpec } from "@/features/marking/check";
+import { markQuestion, validateQuestion, type MarkablePart } from "@/features/marking/mark";
+import { answerSpecSchema } from "@/features/marking/schema";
+import type { LayoutNote, LayoutSpec } from "@/features/marking/types";
+
+/** A supplier's account: owed 900, bought 1,200, returned 100, paid 855 after 45 discount; 1,100 still owed. */
+const account: LayoutSpec = {
+  type: "layout",
+  form: {
+    title: "Osman Account",
+    columns: [{ id: "a", label: "$" }],
+    dates: "month",
+    sections: [
+      { id: "dr", side: "debit", rows: 6, total: true },
+      { id: "cr", side: "credit", rows: 5, total: true },
+      { id: "dr2", side: "debit", rows: 1 },
+      { id: "cr2", side: "credit", rows: 1 }
+    ]
+  },
+  entries: [
+    { id: "ret", section: "dr", label: "Returns outwards", date: "2026-03-12", values: { a: 100 } },
+    { id: "bank", section: "dr", label: "Bank", date: "2026-03-20", values: { a: 855 } },
+    { id: "disc", section: "dr", label: "Discount received", date: "2026-03-20", values: { a: 45 } },
+    { id: "cd", section: "dr", label: "Balance c/d", date: "2026-03-31", values: { a: 1100 }, own: { a: { terms: [{ ref: "#cr" }, { ref: "#dr", times: -1, but: ["cd"] }] } } },
+    { id: "open", section: "cr", label: "Balance b/d", date: "2026-03-01", values: { a: 900 } },
+    { id: "buy", section: "cr", label: "Purchases", date: "2026-03-08", values: { a: 1200 } },
+    { id: "bd", section: "cr2", label: "Balance b/d", date: "2026-04-01", values: { a: 1100 }, own: { a: { terms: [{ ref: "cd" }] } } }
+  ],
+  marks: [
+    { id: "m1", entries: ["buy"], marks: 1 },
+    { id: "m2", entries: ["ret"], marks: 1 },
+    { id: "m3", entries: ["bank", "disc"], marks: 1 },
+    { id: "m4", entries: ["open", "cd"], marks: 1 },
+    { id: "m5", entries: ["bd"], marks: 1 },
+    { id: "m6", entries: ["ret", "bank", "disc", "cd", "open", "buy", "bd"], marks: 1, on: "dates" }
+  ]
+};
+const right = canonicalAnswer(account) as Record<string, string>;
+const mark = (spec: LayoutSpec, input: Record<string, string>) => {
+  const r = checkAnswer(spec, input);
+  return { score: r.score, correct: r.correct, rows: r.layout?.rows ?? {}, marks: r.layout?.marks ?? {} };
+};
+const without = (input: Record<string, string>, row: string) => Object.fromEntries(Object.entries(input).filter(([k]) => !k.startsWith(`${row}.`)));
+
+describe("amounts and dates", () => {
+  it.each([["3500", 3500], ["3,500", 3500], ["$3 500.00", 3500], ["1,20,000", 120000], ["(250)", -250], ["−250", -250], ["-250.5", -250.5], ["-", 0], ["nil", 0], ["$ 12", 12], ["($1 200)", -1200]])("reads %s", (s, v) =>
+    expect(parseMoney(s)).toBe(v)
+  );
+  it.each(["", "abc", "12a", "3,5", "1.2.3", "(12", "12 3", "3500 Dr"])("doesn't read %s", (s) => expect(parseMoney(s)).toBeNull());
+  it("writes amounts", () => expect([3500, -250, 12.5].map(formatMoney)).toEqual(["3,500", "(250)", "12.50"]));
+  it.each(["31 Mar", "Mar 31", "31st March 2026", "31/3", "31/03/26", "31.3.2026", "31 mar 26", "March 31, 2026"])("reads %s", (s) => expect(dateMatches(s, "2026-03-31", false)).toBe(true));
+  it.each(["", "31", "30 Mar", "31 Apr", "31 Mar 2025", "31/3/25", "3/31", "31 ma", "Mar", "31 Marxh 31 31"])("refuses %s", (s) => expect(dateMatches(s, "2026-03-31", false)).toBe(false));
+  it("takes the day alone in a one-month account", () => {
+    expect(dateMatches("31", "2026-03-31", true)).toBe(true);
+    expect(dateMatches("30", "2026-03-31", true)).toBe(false);
+  });
+  it("writes dates", () => expect(formatDate("2026-04-01")).toBe("1 Apr"));
+});
+
+describe("a ledger account", () => {
+  it("is a valid spec whose own answer is right", () => {
+    expect(answerSpecSchema.safeParse(account).error?.issues ?? []).toEqual([]);
+    expect(validateSpec(account)).toEqual([]);
+    expect(mark(account, right)).toMatchObject({ score: 6, correct: true });
+  });
+
+  it("takes the rows in any order, with any accepted name and amount style", () => {
+    const input = {
+      "dr.0.t": "31", "dr.0.d": "Bal c/d", "dr.0.a": "$1,100.00",
+      "dr.2.t": "20", "dr.2.d": "discount received", "dr.2.a": "45",
+      "dr.3.t": "20/3", "dr.3.d": "Cash book", "dr.3.a": "855",
+      "dr.4.t": "12 March", "dr.4.d": "Purchases returns", "dr.4.a": "100",
+      "cr.1.t": "1", "cr.1.d": "Balance b/d", "cr.1.a": "900",
+      "cr.4.t": "8", "cr.4.d": "Purchases day book", "cr.4.a": "1 200",
+      "cr2.0.t": "1 April", "cr2.0.d": "Balance b/d", "cr2.0.a": "1100"
+    };
+    expect(mark(account, input)).toMatchObject({ score: 6, correct: true });
+  });
+
+  it("gives nothing for a blank account", () => {
+    expect(checkAnswer(account, "")).toMatchObject({ correct: false, reason: "empty", score: 0 });
+    expect(checkAnswer(account, { "dr.0.a": "  " })).toMatchObject({ reason: "empty" });
+    expect(checkAnswer(account, ["x"])).toMatchObject({ reason: "unreadable" });
+  });
+
+  it("follows the student's own balance, carried down and brought down", () => {
+    // list price taken for the purchase: 1,300, so 1,200 is left
+    const r = mark(account, { ...right, "cr.1.a": "1300", "dr.3.a": "1200", "cr2.0.a": "1200" });
+    expect(r.marks).toEqual({ m1: 0, m2: 1, m3: 1, m4: 1, m5: 1, m6: 1 });
+    expect(r.rows["dr.3"]).toEqual({ ok: true, own: true, entry: "cd" });
+    expect(r.rows["cr.1"]).toEqual({ ok: false, entry: "buy", note: { kind: "amount" } });
+  });
+
+  it("counts a stray row in the own balance", () => {
+    const r = mark(account, { ...right, "dr.4.d": "Carriage", "dr.4.a": "50", "dr.3.a": "1050", "cr2.0.a": "1050" });
+    expect(r.marks).toMatchObject({ m4: 1, m5: 1 });
+    expect(r.rows["dr.4"].note).toEqual({ kind: "extra" });
+  });
+
+  it("gives no own figure when the balance doesn't follow", () => {
+    const r = mark(account, { ...right, "cr.1.a": "1300", "dr.3.a": "1500", "cr2.0.a": "900" });
+    expect(r.marks).toMatchObject({ m4: 0, m5: 0 });
+  });
+
+  it("gives no own figure for a balance built on almost nothing", () => {
+    const r = mark(account, { "cr.0.d": "Balance b/d", "cr.0.t": "1", "cr.0.a": "900", "dr.0.d": "Balance c/d", "dr.0.a": "900", "cr2.0.d": "Balance b/d", "cr2.0.a": "900" });
+    expect(r.marks).toEqual({ m1: 0, m2: 0, m3: 0, m4: 0, m5: 1, m6: 0 });
+  });
+
+  it("an unreadable amount stops own figures and says so", () => {
+    const r = mark(account, { ...right, "cr.1.a": "12oo", "dr.3.a": "1000" });
+    expect(r.rows["cr.1"].note).toEqual({ kind: "unreadable" });
+    expect(r.marks.m4).toBe(0);
+  });
+
+  it("marks an item on the wrong side wrong and says so", () => {
+    const moved = { ...without(right, "dr.0"), "cr.2.d": "Returns outwards", "cr.2.a": "100" };
+    const r = mark(account, moved);
+    expect(r.marks.m2).toBe(0);
+    expect(r.rows["cr.2"]).toEqual({ ok: false, note: { kind: "wrong-side" } });
+  });
+
+  it("gives nothing for the same item on both sides", () => {
+    const r = mark(account, { ...right, "cr.3.d": "Returns outwards", "cr.3.a": "100" });
+    expect(r.marks.m2).toBe(0);
+    expect(r.rows["dr.0"].note).toEqual({ kind: "both-sides" });
+  });
+
+  it("needs details and amount together", () => {
+    expect(mark(account, { ...right, "dr.1.d": "Cheque" }).rows["dr.1"].note).toEqual({ kind: "method" });
+    expect(mark(account, { ...right, "dr.1.d": "Osman" }).rows["dr.1"].note).toEqual({ kind: "details" });
+    expect(mark(account, { ...right, "dr.1.d": "" }).rows["dr.1"].note).toEqual({ kind: "no-details" });
+    const noAmount = { ...right };
+    delete noAmount["dr.1.a"];
+    expect(mark(account, noAmount).rows["dr.1"].note).toEqual({ kind: "no-amount" });
+    for (const d of ["Cheque", "Osman", ""]) expect(mark(account, { ...right, "dr.1.d": d }).marks.m3).toBe(0);
+  });
+
+  it("loses only the dates mark for a wrong date", () => {
+    const r = mark(account, { ...right, "dr.1.t": "21" });
+    expect(r).toMatchObject({ score: 5, correct: false });
+    expect(r.rows["dr.1"]).toEqual({ ok: true, entry: "bank", note: { kind: "date" } });
+  });
+
+  it("ignores keys that aren't on the form", () => {
+    expect(mark(account, { ...right, "zz.0.a": "5", "dr.9.a": "7", "dr.0.zz": "1", a: "9" })).toMatchObject({ correct: true });
+  });
+
+  it("gives nothing for copying every figure to one side", () => {
+    const all = Object.fromEntries(["900", "1200", "100", "855", "45", "1100"].map((a, i) => [`dr.${i}.a`, a]));
+    expect(mark(account, all).score).toBe(0);
+  });
+});
+
+/** A statement with printed lines, a free group and own figures through the totals. */
+const statement: LayoutSpec = {
+  type: "layout",
+  form: {
+    title: "Income statement",
+    columns: [{ id: "a", label: "$" }],
+    sections: [
+      { id: "top", lines: [{ id: "rev", label: "Revenue" }, { id: "cos", label: "Cost of sales", given: { a: 400 } }, { id: "gp", label: "Gross profit" }] },
+      { id: "exp", title: "Expenses", rows: 5 },
+      { id: "end", lines: [{ id: "pfy", label: "Profit for the year" }] }
+    ]
+  },
+  entries: [
+    { id: "rev", section: "top", label: "Revenue", values: { a: 1000 } },
+    { id: "gp", section: "top", label: "Gross profit", values: { a: 600 }, own: { a: { plus: -400, terms: [{ ref: "rev" }] } }, signed: true },
+    { id: "wages", section: "exp", label: "Wages", values: { a: 250 } },
+    { id: "prov", section: "exp", label: "Increase in provision for irrecoverable debts", values: { a: 50 } },
+    { id: "rent", section: "exp", label: "Rent", values: { a: 100 } },
+    { id: "pfy", section: "end", label: "Profit for the year", values: { a: 200 }, own: { a: { terms: [{ ref: "gp" }, { ref: "#exp", times: -1 }] } }, signed: true }
+  ],
+  marks: [
+    { id: "m1", entries: ["rev"], marks: 1 },
+    { id: "m2", entries: ["gp"], marks: 2, ownMarks: 1 },
+    { id: "m3", entries: ["wages"], marks: 1 },
+    { id: "m4", entries: ["rent"], marks: 1, on: "details" },
+    { id: "m5", entries: ["prov"], marks: 1, on: "figures" },
+    { id: "m6", entries: ["pfy"], marks: 1 }
+  ]
+};
+const goodStatement = canonicalAnswer(statement) as Record<string, string>;
+
+describe("a statement", () => {
+  it("is valid and right", () => {
+    expect(validateSpec(statement)).toEqual([]);
+    expect(mark(statement, goodStatement)).toMatchObject({ score: 7, correct: true });
+  });
+
+  it("gives fewer marks for an own figure than the right one", () => {
+    const r = mark(statement, { ...goodStatement, "rev.a": "1100", "gp.a": "700", "pfy.a": "300" });
+    expect(r.marks).toMatchObject({ m1: 0, m2: 1, m6: 1 });
+  });
+
+  it("takes expenses in brackets, but not a loss for a profit", () => {
+    expect(mark(statement, { ...goodStatement, "exp.0.a": "(250)" }).correct).toBe(true);
+    const r = mark(statement, { ...goodStatement, "pfy.a": "(200)" });
+    expect(r.marks.m6).toBe(0);
+    expect(r.rows.pfy.note).toEqual({ kind: "sign" });
+  });
+
+  it("marks details alone or figures alone where the scheme does", () => {
+    const r = mark(statement, { ...goodStatement, "exp.2.a": "99", "exp.1.d": "Provision" });
+    expect(r.marks).toMatchObject({ m4: 1, m5: 1 });
+  });
+
+  it("doesn't mind where in the group an expense is, but does mind the group", () => {
+    const r = mark(statement, { "rev.a": "1000", "gp.a": "600", "exp.4.d": "Rent", "exp.4.a": "100" });
+    expect(r.marks.m4).toBe(1);
+    // one of three expenses isn't enough to follow a profit from
+    expect(mark(statement, { "rev.a": "1000", "gp.a": "600", "exp.4.d": "Rent", "exp.4.a": "100", "pfy.a": "500" }).marks.m6).toBe(0);
+  });
+});
+
+/** Two journal entries: rows with a debit and a credit column, one section each. */
+const journal: LayoutSpec = {
+  type: "layout",
+  form: {
+    title: "Journal",
+    columns: [{ id: "dr", label: "Debit $" }, { id: "cr", label: "Credit $" }],
+    detailsLabel: "Account",
+    sections: [{ id: "one", title: "Error 1", rows: 3 }, { id: "two", title: "Error 2", rows: 3 }]
+  },
+  entries: [
+    { id: "a", section: "one", label: "Irrecoverable debts", values: { dr: 75 } },
+    { id: "b", section: "one", label: "Osman", values: { cr: 75 } },
+    { id: "c", section: "two", label: "Purchases", values: { dr: 90 } },
+    { id: "d", section: "two", label: "Suspense", values: { cr: 90 } }
+  ],
+  marks: ["a", "b", "c", "d"].map((id) => ({ id: `m${id}`, entries: [id], marks: 1 }))
+};
+const goodJournal = canonicalAnswer(journal) as Record<string, string>;
+
+describe("a journal", () => {
+  it("marks each row", () => expect(mark(journal, goodJournal)).toMatchObject({ score: 4, correct: true }));
+  it("says when debit and credit are the wrong way round", () => {
+    const r = mark(journal, { "one.0.d": "Irrecoverable debts", "one.0.cr": "75", "one.1.d": "Osman", "one.1.dr": "75" });
+    expect(r.score).toBe(0);
+    expect(r.rows["one.0"].note).toEqual({ kind: "column" });
+  });
+  it("gives nothing for the amount in both columns", () => expect(mark(journal, { "one.0.d": "Osman", "one.0.cr": "75", "one.0.dr": "75" }).score).toBe(0));
+  it("allows a nil in the other column", () => expect(mark(journal, { "one.0.d": "Osman", "one.0.cr": "75", "one.0.dr": "0" }).score).toBe(1));
+  it("names the current term for an old one", () => {
+    const r = mark(journal, { ...goodJournal, "one.0.d": "Bad debts" });
+    expect(r.rows["one.0"].note).toEqual({ kind: "old-term", term: "Irrecoverable debts" });
+    expect(r.score).toBe(3);
+  });
+  it("notices an entry under the wrong heading", () => {
+    const r = mark(journal, { "one.0.d": "Suspense", "one.0.cr": "90" });
+    expect(r.rows["one.0"].note).toEqual({ kind: "wrong-place" });
+    expect(r.score).toBe(0);
+  });
+});
+
+describe("several figures in a row, rounding and nil", () => {
+  const book: LayoutSpec = {
+    type: "layout",
+    form: {
+      title: "Cash book",
+      columns: [{ id: "dis", label: "Discount" }, { id: "bank", label: "Bank" }],
+      sections: [
+        { id: "x", rows: 2, lines: [{ id: "start", label: "Balance b/d", given: { bank: 50 } }] },
+        { id: "y", columns: ["bank"], lines: [{ id: "tot", label: "Total" }, { id: "dep", label: "20% of it" }, { id: "nil", label: "Drawings" }] }
+      ]
+    },
+    entries: [
+      { id: "p", section: "x", label: "Osman", values: { dis: 5, bank: 95 } },
+      { id: "less", section: "x", label: "Refund", values: { bank: 10 }, minus: true },
+      { id: "tot", section: "y", label: "Total", values: { bank: 135 }, own: { bank: { terms: [{ ref: "#x" }] } } },
+      { id: "dep", section: "y", label: "20%", values: { bank: 27 }, own: { bank: { terms: [{ ref: "tot", times: 0.2 }] } } },
+      { id: "nil", section: "y", label: "Drawings", values: { bank: 0 } }
+    ],
+    marks: ["p", "less", "tot", "dep", "nil"].map((id) => ({ id, entries: [id], marks: 1 }))
+  };
+  const good = canonicalAnswer(book) as Record<string, string>;
+  it("is right, with deductions taken off and the printed balance counted", () => {
+    expect(validateSpec(book)).toEqual([]);
+    expect(good["x.1.bank"]).toBe("(10)");
+    expect(mark(book, good)).toMatchObject({ score: 5, correct: true });
+    expect(mark(book, { ...good, "x.1.bank": "10" }).correct).toBe(true);
+  });
+  it("needs both figures of a row", () => {
+    const r = mark(book, { ...good, "x.0.dis": "4" });
+    expect(r.marks.p).toBe(0);
+    expect(mark(book, { ...good, "x.0.dis": "95", "x.0.bank": "5" }).rows["x.0"].note).toEqual({ kind: "column" });
+  });
+  it("lets an own percentage be rounded either way", () => {
+    for (const dep of ["28.4", "28", "29"]) expect(mark(book, { ...good, "x.0.bank": "102", "tot.bank": "142", "dep.bank": dep }).marks.dep).toBe(1);
+    expect(mark(book, { ...good, "x.0.bank": "102", "tot.bank": "142", "dep.bank": "31" }).marks.dep).toBe(0);
+  });
+  it("lets a nil be left out only if the row is there", () => expect(mark(book, { ...good, "nil.bank": "-" }).marks.nil).toBe(1));
+});
+
+describe("own figures from earlier parts", () => {
+  const parts: MarkablePart[] = [
+    { id: "a", boxes: [{ id: "x", answer: { type: "number", value: 75 } }], rule: { kind: "all", marks: 1 } },
+    { id: "b", boxes: [{ id: "j", answer: { ...journal, entries: journal.entries.map((e) => (e.id === "a" ? { ...e, own: { dr: { terms: [{ ref: "a/x" }] } } } : e.id === "b" ? { ...e, own: { cr: { terms: [{ ref: "a/x" }] } } } : e)) } }], rule: { kind: "layout", box: "j", marks: 4 } },
+    {
+      id: "c",
+      boxes: [{ id: "s", answer: { ...statement, entries: statement.entries.map((e) => (e.id === "prov" ? { ...e, values: { a: 90 }, own: { a: { terms: [{ ref: "b/j#c", column: "dr" }] } } } : e.id === "pfy" ? { ...e, values: { a: 160 } } : e)) } }],
+      rule: { kind: "layout", box: "s", marks: 7 }
+    },
+    { id: "d", boxes: [{ id: "n", answer: { type: "number", value: 160 }, ft: { kind: "expression", value: "p", inputs: { p: "c/s#pfy" } } }], rule: { kind: "all", marks: 1 } }
+  ];
+  const good = Object.fromEntries(parts.flatMap((p) => p.boxes.map((b) => [`${p.id}/${b.id}`, canonicalAnswer(b.answer)])));
+
+  it("is a valid question, all right", () => {
+    expect(validateQuestion(parts)).toEqual([]);
+    expect(markQuestion(parts, good)).toMatchObject({ awarded: 13, available: 13 });
+  });
+  it("follows a number, a layout entry, and a layout into a number", () => {
+    const j = { ...(good["b/j"] as Record<string, string>), "one.0.dr": "80", "one.1.cr": "80", "two.0.dr": "100" };
+    const s = { ...(good["c/s"] as Record<string, string>), "exp.1.a": "100", "pfy.a": "150" };
+    const r = markQuestion(parts, { "a/x": "80", "b/j": j, "c/s": s, "d/n": "150" });
+    expect(r.parts.map((p) => p.awarded)).toEqual([0, 3, 7, 1]);
+    expect(r.parts[3].boxes[0].followThrough).toBe(true);
+  });
+  it("gives none when the earlier part is blank or unreadable", () => {
+    const j = { ...(good["b/j"] as Record<string, string>), "one.0.dr": "80", "one.1.cr": "80" };
+    expect(markQuestion(parts, { "b/j": j }).parts[1].awarded).toBe(2);
+    expect(markQuestion(parts, { "a/x": "eighty", "b/j": j }).parts[1].awarded).toBe(2);
+    const s = { ...(good["c/s"] as Record<string, string>), "exp.1.a": "100" };
+    expect(markQuestion(parts, { "b/j": "x", "c/s": s, "d/n": "1" }).parts.slice(2).map((p) => p.awarded)).toEqual([6, 0]);
+    expect(markQuestion(parts, { "d/n": "150" }).awarded).toBe(0);
+  });
+  it("refuses references to boxes that aren't earlier, or that don't fit", () => {
+    const bad = (ref: string) => validateQuestion([{ ...parts[1], id: "a", boxes: [{ id: "j", answer: { ...journal, entries: journal.entries.map((e) => (e.id === "a" ? { ...e, own: { dr: { terms: [{ ref }] } } } : e)) } }] }]);
+    expect(bad("b/x")[0]).toMatch(/isn't an earlier number/);
+    expect(bad("b/x#y")[0]).toMatch(/isn't an earlier number/);
+    const off = structuredClone(parts);
+    off[0].boxes[0].answer = { type: "number", value: 70 };
+    expect(validateQuestion(off).join()).toMatch(/gives 70 from the earlier answers, not 75/);
+    const ft = structuredClone(parts);
+    ft[3].boxes[0].ft = { kind: "expression", value: "p", inputs: { p: "c/s#nope" } };
+    expect(validateQuestion(ft).join()).toMatch(/isn't an entry of a layout/);
+  });
+  it("checks the layout rule itself", () => {
+    const errors = (rule: MarkablePart["rule"], boxes = parts[1].boxes) => validateQuestion([parts[0], { id: "b", boxes, rule }]).join();
+    expect(errors({ kind: "layout", box: "z", marks: 4 })).toMatch(/doesn't exist/);
+    expect(errors({ kind: "layout", box: "j", marks: 5 })).toMatch(/add up to 4/);
+    expect(errors({ kind: "layout", box: "x", marks: 1 }, parts[0].boxes)).toMatch(/isn't an accounting layout/);
+    expect(errors({ kind: "layout", box: "j", marks: 4 }, [...parts[1].boxes, { id: "k", answer: { type: "number", value: 1 } }])).toMatch(/exactly one box/);
+  });
+});
+
+describe("validating a layout", () => {
+  const broken = (change: (s: LayoutSpec) => void) => {
+    const spec = structuredClone(account);
+    change(spec);
+    return validateSpec(spec).join("; ");
+  };
+  it.each<[string, (s: LayoutSpec) => void, RegExp]>([
+    ["section id twice", (s) => (s.form.sections[1].id = "dr"), /dr is used twice/],
+    ["entry id twice", (s) => (s.entries[1].id = "ret"), /entry id ret is used twice/],
+    ["mark id twice", (s) => (s.marks[1].id = "m1"), /mark id m1 is used twice/],
+    ["unknown section column", (s) => (s.form.sections[0].columns = ["z"]), /unknown column z/],
+    ["too few rows", (s) => (s.form.sections[0].rows = 2), /2 rows for 4 entries/],
+    ["no rows", (s) => delete s.form.sections[0].rows, /0 rows for 4/],
+    ["line with nothing", (s) => (s.form.sections[0].lines = [{ id: "l", label: "L" }]), /line l needs either/],
+    ["unknown section", (s) => (s.entries[0].section = "zz"), /unknown section zz/],
+    ["line of another section", (s) => (s.form.sections[1].lines = [{ id: "ret", label: "R" }]), /line of another section/],
+    ["no figure", (s) => (s.entries[0].values = {}), /has no figure/],
+    ["column not there", (s) => (s.entries[0].values = { b: 1 }), /column b/],
+    ["own without value", (s) => (s.entries[3].own = { b: { terms: [{ ref: "ret" }] } }), /own figure for b/],
+    ["date without dates", (s) => delete s.form.dates, /no date column/],
+    ["entry without marks", (s) => (s.marks = s.marks.slice(1, 5)), /buy earns no marks/],
+    ["follows unknown", (s) => (s.entries[6].own = { a: { terms: [{ ref: "zz" }, { ref: "#yy" }] } }), /unknown zz.*unknown #yy/],
+    ["follows itself", (s) => (s.entries[6].own = { a: { terms: [{ ref: "bd" }] } }), /follows itself/],
+    ["bad marks", (s) => (s.marks[0].marks = 0), /positive whole number/],
+    ["bad own marks", (s) => (s.marks[0].ownMarks = 2), /between 0 and 1/],
+    ["mark for unknown entry", (s) => s.marks[0].entries.push("zz"), /unknown entry zz/],
+    ["dates mark without a date", (s) => delete s.entries[0].date, /an entry has none/],
+    ["own rule that doesn't give the answer", (s) => (s.entries[3].values.a = 1000), /gives 1100, not 1000/],
+    ["two entries alike", (s) => Object.assign(s.entries[2], { label: "Bank", values: { a: 855 } }), /are the same/]
+  ])("%s", (_, change, message) => expect(broken(change)).toMatch(message));
+
+  it("has words for every note", () => {
+    const kinds: LayoutNote[] = [
+      { kind: "old-term", term: "Inventory" },
+      ...(["details", "no-details", "method", "amount", "no-amount", "unreadable", "column", "sign", "date", "both-sides", "wrong-side", "wrong-place", "extra"] as const).map((kind) => ({ kind }))
+    ];
+    expect(new Set(kinds.map(layoutNoteText)).size).toBe(kinds.length);
+  });
+});

@@ -14,6 +14,7 @@ import {
   validateTickTable
 } from "@/features/marking/answers/tables";
 import { canonicalGaps, checkGaps, validateGaps } from "@/features/marking/answers/gaps";
+import { canonicalLayout, checkLayout, validateLayout } from "@/features/marking/answers/layout";
 import { checkFormula, validateFormula } from "@/features/marking/answers/formula";
 import { checkMatrix, checkSet, checkTuple } from "@/features/marking/answers/collections";
 import { canonicalExact, checkExact } from "@/features/marking/answers/exact";
@@ -73,6 +74,8 @@ const asList = (input: AnswerInput): string | string[] | null =>
  */
 export function checkAnswer(spec: AnswerSpec, input: AnswerInput): CheckResult {
   switch (spec.type) {
+    case "layout":
+      return isNamed(input) ? checkLayout(spec, input) : input === "" ? checkLayout(spec, {}) : wrong("unreadable");
     case "number":
     case "exact":
     case "expression":
@@ -167,6 +170,8 @@ function canonicalItem(spec: ItemSpec): string {
  */
 export function canonicalAnswer(spec: AnswerSpec): AnswerInput {
   switch (spec.type) {
+    case "layout":
+      return canonicalLayout(spec);
     case "number":
     case "exact":
     case "expression":
@@ -235,6 +240,9 @@ export function validateSpec(spec: AnswerSpec): string[] {
     if (variables.length === 0 && evalReal(node) === null) problems.push(`"${value}" isn't a real number`);
   };
   switch (spec.type) {
+    case "layout":
+      problems.push(...validateLayout(spec));
+      break;
     case "number":
       if (!Number.isFinite(spec.value)) problems.push("number value isn't finite");
       if (spec.form === "prime-factors" && !(Number.isInteger(spec.value) && spec.value >= 2)) {

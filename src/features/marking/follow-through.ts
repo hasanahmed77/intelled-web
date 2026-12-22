@@ -1,5 +1,6 @@
 import { countListed } from "@/features/marking/answers/collections";
 import { parseNumber } from "@/features/marking/answers/number";
+import { layoutFigure } from "@/features/marking/answers/layout";
 import { evalReal, math, parseMath } from "@/features/marking/expr";
 import type { Accuracy, AnswerInput, AnswerSpec, NumberSpec, VennSpec } from "@/features/marking/types";
 
@@ -9,7 +10,8 @@ import type { Accuracy, AnswerInput, AnswerSpec, NumberSpec, VennSpec } from "@/
  * in answer keys), and refer to earlier boxes as "partId/boxId".
  *
  * - expression:        a formula in the student's earlier numeric answers,
- *                      e.g. { value: "36 - x", inputs: { x: "b/x" } }
+ *                      e.g. { value: "36 - x", inputs: { x: "b/x" } }; an entry of an accounting
+ *                      layout is "b/account#balance"
  * - venn-count:        the total in some regions of their Venn diagram
  *                      (elements listed, or the counts written)
  * - venn-probability:  their numerator regions over their denominator regions
@@ -73,6 +75,12 @@ export function followThroughSpecs(ft: FollowThrough, ctx: QuestionContext): Ans
   }
   const scope: Record<string, number> = {};
   for (const [variable, ref] of Object.entries(ft.inputs)) {
+    if (ref.includes("#")) {
+      const figure = layoutFigure(ref, ctx);
+      if (figure === null) return null;
+      scope[variable] = figure;
+      continue;
+    }
     const input = ctx.responses[ref];
     if (typeof input !== "string") return null;
     const value = parseNumber(input)?.value;
@@ -106,8 +114,12 @@ export function validateFollowThrough(ft: FollowThrough, earlier: Map<string, An
     if (!node) problems.push(`follow-through formula "${ft.value}" can't be parsed`);
     for (const [variable, ref] of Object.entries(ft.inputs)) {
       if (!/^[a-zA-Z]$/.test(variable)) problems.push(`follow-through variable ${variable} must be one letter`);
-      const spec = earlier.get(ref);
+      const [box, entry] = ref.split("#");
+      const spec = earlier.get(box);
       if (!spec) problems.push(`follow-through refers to ${ref}, which isn't an earlier box`);
+      else if (entry !== undefined) {
+        if (spec.type !== "layout" || !spec.entries.some((e) => e.id === entry)) problems.push(`follow-through input ${ref} isn't an entry of a layout`);
+      }
       else if (!["number", "exact"].includes(spec.type)) problems.push(`follow-through input ${ref} must be a number answer`);
     }
     if (node) {

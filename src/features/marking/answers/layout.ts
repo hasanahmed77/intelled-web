@@ -1,0 +1,470 @@
+import { currentTerm, isPaymentMethod, labelMatches } from "@/features/marking/answers/labels";
+import { parseNumber } from "@/features/marking/answers/number";
+import type { AnswerInput, AnswerSpec, CheckResult, LayoutEntry, LayoutForm, LayoutMark, LayoutNote, LayoutOwn, LayoutRowResult, LayoutSection, LayoutSpec } from "@/features/marking/types";
+
+/**
+ * Accounting layouts (M-25): ledger accounts, journals, cash books and statements, marked entry by
+ * entry as Pearson does. Pure.
+ *
+ * Input keys: a printed line's figure is "<line>.<column>"; a blank row i of a section is
+ * "<section>.<i>.<column>", with ".d" for its details and ".t" for its date.
+ */
+
+type Context = { specs: Map<string, AnswerSpec>; responses: Record<string, AnswerInput | undefined> };
+
+/** An amount: 3500, 3,500, 3 500, 1,20,000, $3 500.00; (250) or −250 for a negative; "-" for nil. Null if it can't be read. */
+export function parseMoney(raw: string): number | null {
+  let s = raw.normalize("NFKC").trim().replace(/[−–—]/g, "-").replace(/[$£€৳]/g, "").trim();
+  if (s === "-" || /^nil$/i.test(s)) return 0;
+  let negative = false;
+  const bracketed = /^\((.*)\)$/.exec(s);
+  if (bracketed) {
+    negative = true;
+    s = bracketed[1].trim();
+  } else if (s.startsWith("-")) {
+    negative = true;
+    s = s.slice(1).trim();
+  }
+  if (!/^(\d+|\d{1,3}([ ,]\d{2,3})*[ ,]\d{3})(\.\d+)?$/.test(s)) return null;
+  const value = Number(s.replace(/[ ,]/g, ""));
+  return negative ? -value : value;
+}
+
+/** 3500 → "3,500"; −250 → "(250)"; cents only when there are any. */
+export function formatMoney(value: number): string {
+  const abs = Math.abs(value);
+  const text = abs.toLocaleString("en-US", Number.isInteger(abs) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return value < 0 ? `(${text})` : text;
+}
+
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+/** Whether a written date is `iso` ("2026-03-31"). The year may be left out; in a one-month account so may the month. */
+export function dateMatches(raw: string, iso: string, dayAlone: boolean): boolean {
+  const [year, month, day] = iso.split("-").map(Number);
+  const s = raw.normalize("NFKC").toLowerCase().replace(/(\d)(st|nd|rd|th)\b/g, "$1").trim();
+  const y = (text: string) => (text.length === 2 ? 2000 + Number(text) : Number(text));
+  const slashes = /^(\d{1,2})\s*[/.-]\s*(\d{1,2})(?:\s*[/.-]\s*(\d{4}|\d{2}))?$/.exec(s);
+  if (slashes) return Number(slashes[1]) === day && Number(slashes[2]) === month && (!slashes[3] || y(slashes[3]) === year);
+  const word = /[a-z]+/.exec(s);
+  const numbers = (s.match(/\d+/g) ?? []).map(String);
+  if (!word) return dayAlone && numbers.length === 1 && Number(numbers[0]) === day;
+  const name = word[0];
+  if (name.length < 3 || MONTHS.findIndex((m) => name.startsWith(m)) + 1 !== month) return false;
+  const years = numbers.filter((n) => n.length === 4);
+  const days = numbers.filter((n) => n.length <= 2);
+  // "31 Mar 26": the second short number is the year
+  if (days.length === 2 && years.length === 0) years.push(days.pop() as string);
+  return days.length === 1 && Number(days[0]) === day && years.length <= 1 && (years.length === 0 || y(years[0]) === year);
+}
+
+type Row = {
+  key: string;
+  section: string;
+  /** Set for a printed line. */
+  line?: string;
+  details: string;
+  date: string;
+  amounts: Record<string, number | null>;
+};
+
+const columnsOf = (form: LayoutForm, section: LayoutSection) => section.columns ?? form.columns.map((c) => c.id);
+
+/** The rows a student filled in, in reading order. Keys that aren't part of the form are ignored. */
+function readRows(form: LayoutForm, input: Record<string, string>): Row[] {
+  const rows: Row[] = [];
+  for (const section of form.sections) {
+    const columns = columnsOf(form, section);
+    const read = (key: string, line?: string): void => {
+      const cell = (name: string) => (typeof input[`${key}.${name}`] === "string" ? input[`${key}.${name}`].trim() : "");
+      const amounts: Record<string, number | null> = {};
+      for (const c of columns) if (cell(c)) amounts[c] = parseMoney(cell(c));
+      const row = { key, section: section.id, details: cell("d"), date: cell("t"), amounts, ...(line ? { line } : {}) };
+      if (row.details || row.date || Object.keys(amounts).length) rows.push(row);
+    };
+    for (const line of section.lines ?? []) if (!line.given) read(line.id, line.id);
+    for (let i = 0; i < (section.rows ?? 0); i += 1) read(`${section.id}.${i}`);
+  }
+  return rows;
+}
+
+const TOLERANCE = 0.005;
+const same = (a: number, b: number, tolerance = TOLERANCE) => Math.abs(a - b) < tolerance;
+
+/** An entry's figure against what's written: the sign matters only when the entry says so. */
+const equalFigure = (entry: LayoutEntry, given: number, expected: number, tolerance?: number) =>
+  entry.signed ? same(given, expected, tolerance) : same(Math.abs(given), Math.abs(expected), tolerance);
+
+/** Every figure right, in its own column, with nothing in the others (a nil there is fine). */
+function figuresRight(entry: LayoutEntry, row: Row, expected: (column: string) => number | null = (c) => entry.values[c], tolerance?: number): boolean {
+  for (const [c, given] of Object.entries(row.amounts)) if (!(c in entry.values) && given !== 0) return false;
+  return Object.keys(entry.values).every((c) => {
+    const want = expected(c);
+    const given = row.amounts[c];
+    if (want === null) return false;
+    if (given === undefined) return want === 0;
+    return given !== null && equalFigure(entry, given, want, tolerance);
+  });
+}
+
+type Matched = { rowFor: Map<string, Row>; entryFor: Map<string, LayoutEntry> };
+
+/** Pairs each entry with at most one row of its own section, best matches first, in any order. */
+function matchRows(spec: LayoutSpec, rows: Row[]): Matched {
+  const rowFor = new Map<string, Row>();
+  const entryFor = new Map<string, LayoutEntry>();
+  const pair = (entry: LayoutEntry, row: Row) => {
+    rowFor.set(entry.id, row);
+    entryFor.set(row.key, entry);
+  };
+  const dayAlone = spec.form.dates === "month";
+  const candidates: Array<{ entry: LayoutEntry; row: Row; score: number }> = [];
+  for (const entry of spec.entries) {
+    for (const row of rows) {
+      if (row.line) {
+        if (row.line === entry.id) pair(entry, row);
+        continue;
+      }
+      if (row.section !== entry.section) continue;
+      const details = labelMatches(row.details, entry.label, entry.accept);
+      const figures = figuresRight(entry, row);
+      if (!details && !figures) continue;
+      const date = entry.date !== undefined && dateMatches(row.date, entry.date, dayAlone);
+      candidates.push({ entry, row, score: (details && figures ? 8 : details ? 4 : 2) + (date ? 1 : 0) });
+    }
+  }
+  candidates.sort((a, b) => b.score - a.score); // stable: ties go in the order written
+  for (const { entry, row } of candidates) if (!rowFor.has(entry.id) && !entryFor.has(row.key)) pair(entry, row);
+  return { rowFor, entryFor };
+}
+
+/** What a row adds to its section's total: taken off when its entry is a deduction or it's written as a negative. */
+function contribution(row: Row, entry: LayoutEntry | undefined, column: string): number {
+  const amount = row.amounts[column] ?? 0;
+  if (entry?.minus) return -Math.abs(amount);
+  return entry && !entry.signed ? Math.abs(amount) : amount;
+}
+
+type Student = { spec: LayoutSpec; rows: Row[]; matched: Matched };
+
+function sectionTotal(student: Student, id: string, column: string, but: string[]): number | null {
+  const { spec, rows, matched } = student;
+  const section = spec.form.sections.find((s) => s.id === id);
+  let total = 0;
+  for (const line of section?.lines ?? []) total += line.given?.[column] ?? 0;
+  const own = rows.filter((r) => r.section === id && !but.includes(matched.entryFor.get(r.key)?.id ?? ""));
+  for (const row of own) {
+    if (row.amounts[column] === null) return null; // unreadable
+    total += contribution(row, matched.entryFor.get(row.key), column);
+  }
+  // an own figure needs figures to follow from: at least half of what the section should hold
+  const expected = spec.entries.filter((e) => e.section === id && !but.includes(e.id) && column in e.values).length;
+  const filled = own.filter((r) => r.amounts[column] !== undefined).length;
+  return filled * 2 >= expected ? total : null;
+}
+
+function readStudent(spec: LayoutSpec, input: Record<string, string>): Student {
+  const rows = readRows(spec.form, input);
+  return { spec, rows, matched: matchRows(spec, rows) };
+}
+
+const isNamed = (input: AnswerInput | undefined): input is Record<string, string> => typeof input === "object" && !Array.isArray(input);
+
+/** The student's own figure for one entry, or null if they gave none that can be read. */
+function entryFigure(student: Student, id: string, column: string): number | null {
+  const entry = student.spec.entries.find((e) => e.id === id);
+  const row = student.matched.rowFor.get(id);
+  const amount = row?.amounts[column];
+  if (!entry || !row || amount === undefined || amount === null) return null;
+  return entry.signed ? amount : Math.abs(amount);
+}
+
+/** A figure in another box, "part/box" (a number) or "part/box#entry" (a layout). */
+function figureElsewhere(ref: string, column: string, ctx: Context | undefined): number | null {
+  const [box, entry] = ref.split("#");
+  const spec = ctx?.specs.get(box);
+  const input = ctx?.responses[box];
+  if (!spec || input === undefined) return null;
+  if (entry === undefined) return typeof input === "string" ? (parseNumber(input)?.value ?? parseMoney(input)) : null;
+  if (spec.type !== "layout" || !isNamed(input)) return null;
+  return entryFigure(readStudent(spec, input), entry, column);
+}
+
+/** The value an own-figure rule gives for this student, or null when what it's built from is missing. */
+function ownValue(own: LayoutOwn, column: string, student: Student, ctx: Context | undefined): number | null {
+  let total = own.plus ?? 0;
+  for (const term of own.terms) {
+    const col = term.column ?? column;
+    const value = term.ref.startsWith("#")
+      ? sectionTotal(student, term.ref.slice(1), col, term.but ?? [])
+      : term.ref.includes("/")
+        ? figureElsewhere(term.ref, col, ctx)
+        : entryFigure(student, term.ref, col);
+    if (value === null) return null;
+    total += (term.times ?? 1) * value;
+  }
+  return total;
+}
+
+/** Whole-number sums follow exactly; a percentage may be rounded either way. */
+const ownTolerance = (own: LayoutOwn | undefined) => (own?.terms.every((t) => Number.isInteger(t.times ?? 1)) ? TOLERANCE : 1);
+
+type EntryState = { details: boolean; figure: boolean; own: boolean; date: boolean; bothSides: boolean };
+
+const total = (marks: LayoutMark[]) => marks.reduce((sum, m) => sum + m.marks, 0);
+export const layoutMarks = (spec: LayoutSpec): number => total(spec.marks);
+
+export function checkLayout(spec: LayoutSpec, input: Record<string, string>, ctx?: Context): CheckResult {
+  const student = readStudent(spec, input);
+  const { rows, matched } = student;
+  if (rows.length === 0) {
+    const regions = Object.fromEntries(spec.entries.map((e) => [e.id, false]));
+    return { correct: false, reason: "empty", regions, score: 0, layout: { rows: {}, marks: Object.fromEntries(spec.marks.map((m) => [m.id, 0])) } };
+  }
+  const dayAlone = spec.form.dates === "month";
+  const sideOf = (section: string) => spec.form.sections.find((s) => s.id === section)?.side;
+  const extras = rows.filter((r) => !matched.entryFor.has(r.key));
+
+  const state = new Map<string, EntryState>();
+  for (const entry of spec.entries) {
+    const row = matched.rowFor.get(entry.id);
+    if (!row) {
+      state.set(entry.id, { details: false, figure: false, own: false, date: false, bothSides: false });
+      continue;
+    }
+    const details = row.line !== undefined || labelMatches(row.details, entry.label, entry.accept);
+    const figure = figuresRight(entry, row);
+    const own =
+      !figure &&
+      entry.own !== undefined &&
+      figuresRight(
+        entry,
+        row,
+        (c) => {
+          const rule = entry.own?.[c];
+          return rule ? ownValue(rule, c, student, ctx) : entry.values[c];
+        },
+        Math.max(...Object.values(entry.own).map(ownTolerance))
+      );
+    // the same item on the debit and the credit side: neither is an answer
+    const side = sideOf(entry.section);
+    const bothSides =
+      side !== undefined &&
+      extras.some((x) => sideOf(x.section) !== undefined && sideOf(x.section) !== side && labelMatches(x.details, entry.label, entry.accept) && figuresRight(entry, x));
+    const date = entry.date === undefined || dateMatches(row.date, entry.date, dayAlone);
+    state.set(entry.id, { details, figure, own, date, bothSides });
+  }
+
+  const marks: Record<string, number> = {};
+  for (const mark of spec.marks) {
+    const states = mark.entries.map((id) => state.get(id) as EntryState);
+    let usedOwn = false;
+    const earned = states.every((s) => {
+      if (s.bothSides) return false;
+      if (mark.on === "dates") return s.date && (s.details || s.figure);
+      if (mark.on === "details") return s.details;
+      if (!s.figure && !s.own) return false;
+      if (!s.figure) usedOwn = true;
+      return mark.on === "figures" || s.details;
+    });
+    marks[mark.id] = earned ? (usedOwn ? (mark.ownMarks ?? mark.marks) : mark.marks) : 0;
+  }
+
+  const results: Record<string, LayoutRowResult> = {};
+  for (const row of rows) {
+    const entry = matched.entryFor.get(row.key);
+    results[row.key] = entry ? judgeRow(entry, row, state.get(entry.id) as EntryState) : { ok: false, note: extraNote(spec, row, matched) };
+  }
+  const regions = Object.fromEntries(
+    spec.entries.map((e) => {
+      const s = state.get(e.id) as EntryState;
+      return [e.id, s.details && (s.figure || s.own) && !s.bothSides];
+    })
+  );
+  const score = Object.values(marks).reduce((a, b) => a + b, 0);
+  const detail = { regions, score, layout: { rows: results, marks } };
+  return score === layoutMarks(spec) ? { correct: true, ...detail } : { correct: false, reason: "wrong", ...detail };
+}
+
+function judgeRow(entry: LayoutEntry, row: Row, s: EntryState): LayoutRowResult {
+  const about = { entry: entry.id };
+  if (s.bothSides) return { ok: false, ...about, note: { kind: "both-sides" } };
+  if (!s.details) {
+    const current = currentTerm(row.details);
+    if (current && labelMatches(current, entry.label, entry.accept)) return { ok: false, ...about, note: { kind: "old-term", term: current } };
+    return { ok: false, ...about, note: { kind: !row.details ? "no-details" : isPaymentMethod(row.details) ? "method" : "details" } };
+  }
+  if (!s.figure && !s.own) return { ok: false, ...about, note: { kind: amountNote(entry, row) } };
+  const date: { note?: LayoutNote } = s.date ? {} : { note: { kind: "date" } };
+  return { ok: true, ...about, ...(s.own ? { own: true as const } : {}), ...date };
+}
+
+function amountNote(entry: LayoutEntry, row: Row): "no-amount" | "unreadable" | "column" | "sign" | "amount" {
+  const given = Object.values(row.amounts);
+  if (given.length === 0) return "no-amount";
+  if (given.includes(null)) return "unreadable";
+  const wanted = Object.values(entry.values).map(Math.abs).sort((a, b) => a - b);
+  const amounts = (given as number[]).map(Math.abs).sort((a, b) => a - b);
+  if (wanted.length === amounts.length && wanted.every((w, i) => same(w, amounts[i]))) {
+    return Object.keys(entry.values).every((c) => c in row.amounts) && Object.keys(row.amounts).length === 1 ? "sign" : "column";
+  }
+  return "amount";
+}
+
+/** A row that matches nothing in its own section: on the wrong side, or not part of this layout. */
+function extraNote(spec: LayoutSpec, row: Row, matched: Matched): LayoutNote {
+  const elsewhere = spec.entries.find((e) => e.section !== row.section && !matched.rowFor.has(e.id) && labelMatches(row.details, e.label, e.accept));
+  if (!elsewhere) return { kind: "extra" };
+  const side = (id: string) => spec.form.sections.find((s) => s.id === id)?.side;
+  const [from, to] = [side(row.section), side(elsewhere.section)];
+  return { kind: from !== undefined && to !== undefined && from !== to ? "wrong-side" : "wrong-place" };
+}
+
+/** What a note tells the student. */
+export function layoutNoteText(note: LayoutNote): string {
+  switch (note.kind) {
+    case "old-term":
+      return `The current term is "${note.term}".`;
+    case "method":
+      return "Name the other account, not how it was paid or what happened.";
+    case "no-details":
+      return "The details are missing.";
+    case "details":
+      return "The figure is right, but these details aren't.";
+    case "no-amount":
+      return "The amount is missing.";
+    case "unreadable":
+      return "This amount couldn't be read.";
+    case "column":
+      return "The amount is in the wrong column.";
+    case "sign":
+      return "Check whether this is added or taken away.";
+    case "amount":
+      return "Check the amount.";
+    case "date":
+      return "Check the date.";
+    case "both-sides":
+      return "This is on both sides, so it can't be marked.";
+    case "wrong-side":
+      return "This belongs on the other side.";
+    case "wrong-place":
+      return "This belongs in another section.";
+    case "extra":
+      return "This doesn't belong here.";
+  }
+}
+
+const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export const formatDate = (iso: string): string => {
+  const [, month, day] = iso.split("-").map(Number);
+  return `${day} ${SHORT_MONTHS[month - 1]}`;
+};
+
+/** The layout filled in correctly. */
+export function canonicalLayout(spec: LayoutSpec): Record<string, string> {
+  const out: Record<string, string> = {};
+  const next = new Map<string, number>();
+  const lines = new Set(spec.form.sections.flatMap((s) => (s.lines ?? []).map((l) => l.id)));
+  for (const entry of spec.entries) {
+    let key = entry.id;
+    if (!lines.has(entry.id)) {
+      const i = next.get(entry.section) ?? 0;
+      next.set(entry.section, i + 1);
+      key = `${entry.section}.${i}`;
+      out[`${key}.d`] = entry.label;
+      if (entry.date) out[`${key}.t`] = formatDate(entry.date);
+    }
+    for (const [c, value] of Object.entries(entry.values)) out[`${key}.${c}`] = formatMoney(entry.minus ? -Math.abs(value) : value);
+  }
+  return out;
+}
+
+/** Content problems: broken references, marks that don't add up, own-figure rules that don't give the answer back. */
+export function validateLayout(spec: LayoutSpec): string[] {
+  const problems: string[] = [];
+  const { form, entries, marks } = spec;
+  const duplicates = (ids: string[]) => ids.filter((id, i) => ids.indexOf(id) !== i);
+  const lineIds = form.sections.flatMap((s) => (s.lines ?? []).map((l) => l.id));
+  for (const id of duplicates([...form.sections.map((s) => s.id), ...lineIds])) problems.push(`section or line id ${id} is used twice`);
+  for (const id of duplicates(entries.map((e) => e.id))) problems.push(`entry id ${id} is used twice`);
+  for (const id of duplicates(marks.map((m) => m.id))) problems.push(`mark id ${id} is used twice`);
+  const columnIds = form.columns.map((c) => c.id);
+
+  for (const section of form.sections) {
+    for (const c of section.columns ?? []) if (!columnIds.includes(c)) problems.push(`section ${section.id} uses unknown column ${c}`);
+    const free = entries.filter((e) => e.section === section.id && !lineIds.includes(e.id));
+    if (free.length > (section.rows ?? 0)) problems.push(`section ${section.id} has ${section.rows ?? 0} rows for ${free.length} entries`);
+    // printed lines need a figure from the paper or an entry to mark them
+    for (const line of section.lines ?? []) {
+      if (line.given ? entries.some((e) => e.id === line.id) : !entries.some((e) => e.id === line.id)) problems.push(`line ${line.id} needs either a given figure or an entry`);
+    }
+  }
+  for (const entry of entries) {
+    const section = form.sections.find((s) => s.id === entry.section);
+    if (!section) {
+      problems.push(`entry ${entry.id} is in unknown section ${entry.section}`);
+      continue;
+    }
+    if (lineIds.includes(entry.id) && !(section.lines ?? []).some((l) => l.id === entry.id)) problems.push(`entry ${entry.id} is a line of another section`);
+    const columns = columnsOf(form, section);
+    if (Object.keys(entry.values).length === 0) problems.push(`entry ${entry.id} has no figure`);
+    for (const c of Object.keys(entry.values)) if (!columns.includes(c)) problems.push(`entry ${entry.id} uses column ${c}, which its section doesn't have`);
+    for (const c of Object.keys(entry.own ?? {})) if (!(c in entry.values)) problems.push(`entry ${entry.id} has an own figure for ${c} but no value`);
+    if (entry.date && !form.dates) problems.push(`entry ${entry.id} has a date but the form has no date column`);
+    if (!marks.some((m) => m.entries.includes(entry.id))) problems.push(`entry ${entry.id} earns no marks`);
+    for (const own of Object.values(entry.own ?? {})) {
+      for (const term of own.terms) {
+        const ref = term.ref.startsWith("#") ? term.ref.slice(1) : term.ref;
+        if (term.ref.includes("/")) continue; // another box: checked with the question
+        if (term.ref.startsWith("#") ? !form.sections.some((s) => s.id === ref) : !entries.some((e) => e.id === ref)) problems.push(`entry ${entry.id} follows unknown ${term.ref}`);
+        if (ref === entry.id) problems.push(`entry ${entry.id} follows itself`);
+      }
+    }
+  }
+  for (const mark of marks) {
+    if (!Number.isInteger(mark.marks) || mark.marks < 1) problems.push(`mark ${mark.id} must be a positive whole number`);
+    if (mark.ownMarks !== undefined && !(mark.ownMarks >= 0 && mark.ownMarks <= mark.marks)) problems.push(`mark ${mark.id} own-figure marks must be between 0 and ${mark.marks}`);
+    for (const id of mark.entries) if (!entries.some((e) => e.id === id)) problems.push(`mark ${mark.id} needs unknown entry ${id}`);
+    if (mark.on === "dates" && mark.entries.some((id) => entries.find((e) => e.id === id)?.date === undefined)) problems.push(`mark ${mark.id} is for dates, but an entry has none`);
+  }
+  if (problems.length) return problems;
+
+  // two entries a student can't tell apart would let one row earn the other's mark
+  for (const [i, a] of entries.entries()) {
+    for (const b of entries.slice(i + 1)) {
+      if (a.section !== b.section || lineIds.includes(a.id) || a.date !== b.date) continue;
+      if (labelMatches(a.label, b.label, b.accept) && JSON.stringify(a.values) === JSON.stringify(b.values)) problems.push(`entries ${a.id} and ${b.id} are the same`);
+    }
+  }
+  const student = readStudent(spec, canonicalLayout(spec));
+  for (const entry of entries) {
+    for (const [c, own] of Object.entries(entry.own ?? {})) {
+      if (own.terms.some((t) => t.ref.includes("/"))) continue;
+      const value = ownValue(own, c, student, undefined);
+      if (value === null || !equalFigure(entry, value, entry.values[c], ownTolerance(own))) problems.push(`entry ${entry.id}: its own-figure rule gives ${value}, not ${entry.values[c]}`);
+    }
+  }
+  return problems;
+}
+
+/** Problems with own-figure rules that use other boxes, given the question so far and every correct answer. */
+export function validateLayoutRefs(spec: LayoutSpec, ctx: Context): string[] {
+  const problems: string[] = [];
+  const student = readStudent(spec, canonicalLayout(spec));
+  for (const entry of spec.entries) {
+    for (const [c, own] of Object.entries(entry.own ?? {})) {
+      if (!own.terms.some((t) => t.ref.includes("/"))) continue;
+      const value = ownValue(own, c, student, ctx);
+      if (value === null || !equalFigure(entry, value, entry.values[c], ownTolerance(own))) problems.push(`entry ${entry.id}: its own-figure rule gives ${value} from the earlier answers, not ${entry.values[c]}`);
+    }
+  }
+  return problems;
+}
+
+/** The student's own figure for "part/box#entry" (the entry's first column), for follow-through in a number box. */
+export function layoutFigure(ref: string, ctx: Context): number | null {
+  const [box, id] = ref.split("#");
+  const spec = ctx.specs.get(box);
+  const entry = spec?.type === "layout" ? spec.entries.find((e) => e.id === id) : undefined;
+  return entry ? figureElsewhere(ref, Object.keys(entry.values)[0], ctx) : null;
+}

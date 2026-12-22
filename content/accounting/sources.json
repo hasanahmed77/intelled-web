@@ -5,6 +5,11 @@
   "note": "Source list only. The files are Pearson's copyrighted material: downloaded into the git-ignored sources/ folder for internal reference, never committed or served. Collected 2026-12-23: question papers and mark schemes from the Paperlords archive (June 2023 to June 2026; its archive has no Nov 2024 papers), specification and examiner reports from Pearson (June 2023 to Nov 2025).",
   "files": [
     {
+      "path": "pearson/sams.pdf",
+      "kind": "sample-assessments",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Accounting/2017/Specification-and-sample-assessments/ig-accountancy-sams.pdf"
+    },
+    {
       "path": "pearson/specification.pdf",
       "kind": "specification",
       "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Accounting/2017/Specification-and-sample-assessments/ig-accountancy-spec.pdf"

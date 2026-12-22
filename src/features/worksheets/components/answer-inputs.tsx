@@ -8,6 +8,7 @@ import type { AnswerInput, VennLayout } from "@/features/marking/types";
 import { MAX_INPUT_CHARACTERS, MAX_WRITTEN_CHARACTERS } from "@/features/worksheets/limits";
 import type { BoxShape } from "@/features/worksheets/types";
 import { regionLabel } from "@/features/worksheets/venn-regions";
+import { LayoutBox } from "@/features/worksheets/components/layout-box";
 import { OptionContent, optionLetter } from "@/features/worksheets/components/options";
 import { MathText } from "@/shared/ui/math-text";
 import { Diagram } from "@/shared/ui/question-text";
@@ -464,6 +465,8 @@ export function AnswerBoxInput({
       return <SelectBox {...common} value={value as string[] | undefined} shape={shape} />;
     case "tick-table":
       return <TickTableBox {...common} value={value as Record<string, string> | undefined} shape={shape} />;
+    case "layout":
+      return <LayoutBox {...common} value={value as Record<string, string> | undefined} form={shape.form} />;
     case "gaps":
       return <GapsBox {...common} value={value as Record<string, string> | undefined} shape={shape} />;
     case "match":

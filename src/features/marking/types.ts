@@ -305,6 +305,89 @@ export type FormulaSpec = {
   alternatives?: string[];
 };
 
+/** A money column of an accounting layout: { id: "dr", label: "Debit $" }. */
+export type LayoutColumn = { id: string; label: string };
+
+/** A printed line. `given`: a figure on the paper (an opening balance), not answered. `hint`: text beside the label ("$18,450"). */
+export type LayoutLine = { id: string; label: string; hint?: string; given?: Record<string, number> };
+
+/** Printed lines, then blank rows for the student's own details and figures. */
+export type LayoutSection = {
+  id: string;
+  title?: string;
+  /** Which side of an account or cash book it's on; without it the section takes the full width. */
+  side?: "debit" | "credit";
+  /** The money columns it uses (default: all). */
+  columns?: string[];
+  lines?: LayoutLine[];
+  rows?: number;
+  /** Show the total of each column as the student types. */
+  total?: boolean;
+};
+
+/** Everything the student sees of a layout. Nothing here may depend on the answer. */
+export type LayoutForm = {
+  /** e.g. "Bank Account", "Trial balance at 30 April 2026". */
+  title: string;
+  columns: LayoutColumn[];
+  /** Rows have a date. "month": the layout covers one month, so the day alone will do. */
+  dates?: "any" | "month";
+  /** What the details column is called (default "Details"). */
+  detailsLabel?: string;
+  sections: LayoutSection[];
+  /** Figures may be negative or taken away: the phone keyboard needs brackets and a minus sign. */
+  negatives?: boolean;
+  /** Names printed in the question (customers, partners), offered as suggestions. */
+  names?: string[];
+};
+
+/**
+ * A figure worked out from the student's own ones: plus + the sum of times × term. A term is an entry ("cost"),
+ * a whole section ("#debit", stray rows included, leaving out the entries in `but`), a number box
+ * ("a/x") or an entry of an earlier layout ("a/account#charge").
+ */
+export type LayoutOwn = { plus?: number; terms: Array<{ ref: string; column?: string; times?: number; but?: string[] }> };
+
+/** One expected row. For a printed line its id is the line's. */
+export type LayoutEntry = {
+  id: string;
+  section: string;
+  /** The details as the mark scheme gives them; answers/labels.ts knows the other names. */
+  label: string;
+  accept?: string[];
+  /** "2026-03-31". */
+  date?: string;
+  values: Record<string, number>;
+  own?: Record<string, LayoutOwn>;
+  /** The sign matters (a loss, an overdraft, an adjustment to profit). */
+  signed?: boolean;
+  /** Taken away in its section's total (closing inventory, returns), however it's written. */
+  minus?: boolean;
+};
+
+/**
+ * What earns marks: every entry listed must be right. Default: details and figures together.
+ * "figures": the figures alone. "details": the details alone. "dates": the dates.
+ * `ownMarks`: worth this much when a figure is the student's own (Pearson's "2/1of").
+ */
+export type LayoutMark = { id: string; entries: string[]; marks: number; ownMarks?: number; on?: "figures" | "details" | "dates" };
+
+/** An accounting layout (M-25): ledger account, journal, cash book, trial balance or statement. */
+export type LayoutSpec = { type: "layout"; form: LayoutForm; entries: LayoutEntry[]; marks: LayoutMark[] };
+
+/** Why a row wasn't credited (or, for a date, what else is wrong with it). */
+export type LayoutNote =
+  | { kind: "old-term"; term: string }
+  | {
+      kind:
+        | "details" | "no-details" | "method" | "amount" | "no-amount" | "unreadable" | "column" | "sign" | "date"
+        | "both-sides" | "wrong-side" | "wrong-place" | "extra";
+    };
+
+/** One row the student filled in: `own` when credited on their own figure. */
+export type LayoutRowResult = { ok: boolean; own?: true; entry?: string; note?: LayoutNote };
+export type LayoutResult = { rows: Record<string, LayoutRowResult>; marks: Record<string, number> };
+
 /**
  * What the rules decided about one point. "unsure" (close to the mark scheme) and "unmatched" (a
  * genuine answer with none of the mark scheme's words, perhaps the same idea in other words) may
@@ -317,6 +400,7 @@ import type { ChemEquationSpec, ChemFormulaSpec, ElectronConfigSpec, WordEquatio
 export type { ChemEquationSpec, ChemFormulaSpec, ChemTerm, ElectronConfigSpec, EquationItem, WordEquationSpec } from "@/features/marking/answers/chemistry";
 
 export type AnswerSpec =
+  | LayoutSpec
   | ChemFormulaSpec
   | ChemEquationSpec
   | WordEquationSpec
@@ -370,8 +454,8 @@ export type RegionResults = Record<string, boolean>;
 
 /** `score`: the items credited when it isn't the number of right regions (select: right ticks − wrong ticks). */
 export type CheckResult =
-  | { correct: true; regions?: RegionResults; points?: Record<string, PointStatus>; score?: number }
-  | { correct: false; reason: WrongReason; regions?: RegionResults; points?: Record<string, PointStatus>; score?: number };
+  | { correct: true; regions?: RegionResults; points?: Record<string, PointStatus>; score?: number; layout?: LayoutResult }
+  | { correct: false; reason: WrongReason; regions?: RegionResults; points?: Record<string, PointStatus>; score?: number; layout?: LayoutResult };
 
 export const CORRECT: CheckResult = { correct: true };
 export const wrong = (reason: WrongReason): CheckResult => ({ correct: false, reason });
