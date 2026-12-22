@@ -200,10 +200,10 @@ export default async function PricingPage() {
                       href={`/billing/manual?planId=${tier.id}`}
                       className="button button-primary w-full"
                     >
-                      Pay with bKash
+                      Pay with Bangla QR
                     </Link>
                     <p className="text-center text-xs text-muted">
-                      Access is activated after payment approval.
+                      Use bKash or your bank app. Your plan starts once we approve the payment.
                     </p>
                   </div>
                 )

@@ -19,12 +19,29 @@ type SearchParams = Promise<{ planId?: string; status?: string; error?: string; 
 const field =
   "w-full rounded-xl border border-ink-700 bg-transparent px-4 py-3 text-[15px] text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-accent";
 
+function StepNumber({ n }: { n: number }) {
+  return (
+    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-ink-700 text-xs font-semibold text-zinc-400">
+      {n}
+    </span>
+  );
+}
+
+function PaymentNumber({ value }: { value: string }) {
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-xl border border-ink-700 px-4 py-3">
+      <span className="font-mono text-xl tracking-wide text-white" data-testid="bkash-number">
+        {value}
+      </span>
+      <CopyButton value={value} />
+    </div>
+  );
+}
+
 function Step({ n, title, children }: { n: number; title: string; children?: React.ReactNode }) {
   return (
     <li className="flex gap-4">
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-ink-700 text-xs font-semibold text-zinc-400">
-        {n}
-      </span>
+      <StepNumber n={n} />
       <div className="min-w-0 flex-1 space-y-3 pt-0.5">
         <p className="font-medium text-zinc-100">{title}</p>
         {children}
@@ -138,46 +155,56 @@ export default async function ManualBillingPage({ searchParams }: { searchParams
           <input type="hidden" name="code" value={price.code ?? ""} />
           <input type="hidden" name="shownPriceBdt" value={price.priceBdt} />
           <ol className="space-y-8">
-            <Step n={1} title={`Send ৳${price.priceBdt} with bKash Send Money to`}>
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-ink-700 px-4 py-3">
-                <span className="font-mono text-xl tracking-wide text-white" data-testid="bkash-number">
-                  {bkashNumber}
-                </span>
-                <CopyButton value={bkashNumber} />
-              </div>
-            </Step>
-
             {qr ? (
-              <li className="space-y-3">
-                <div className="space-y-1 text-center">
-                  <p className="font-medium text-zinc-100">Or scan to pay ৳{price.priceBdt}</p>
-                  <p className="text-sm text-zinc-400">
-                    {price.discountBdt > 0 ? "Your discount is already in this QR code." : "The amount is already in this QR code."}
-                  </p>
+              <li className="space-y-4">
+                <div className="flex gap-4">
+                  <StepNumber n={1} />
+                  <div className="space-y-1 pt-0.5">
+                    <p className="font-medium text-zinc-100">Scan to pay ৳{price.priceBdt}</p>
+                    <p className="text-sm text-zinc-400">
+                      Use bKash or any bank app that scans Bangla QR.{" "}
+                      {price.discountBdt > 0 ? "Your discount is already in the code." : "The amount is already in the code."}
+                    </p>
+                  </div>
                 </div>
                 <Image
                   src={qr.src}
-                  alt={`bKash QR code to pay ৳${price.priceBdt}`}
+                  alt={`Bangla QR code to pay ৳${price.priceBdt}`}
                   width={qr.width}
                   height={qr.height}
                   className="h-auto w-full rounded-xl bg-white"
                   priority
                   data-testid="payment-qr"
                 />
+                <p className="text-center text-sm text-zinc-400 sm:hidden">
+                  Paying on this phone?{" "}
+                  <a href={qr.src} download={`intelled-qr-${price.priceBdt}.jpg`} className="text-accent hover:underline">
+                    Save the QR
+                  </a>{" "}
+                  and open it in your app&rsquo;s scanner.
+                </p>
+                <div className="space-y-2 border-t border-ink-700 pt-4">
+                  <p className="text-sm text-zinc-400">Or send ৳{price.priceBdt} with bKash Send Money to</p>
+                  <PaymentNumber value={bkashNumber} />
+                </div>
               </li>
-            ) : null}
+            ) : (
+              <Step n={1} title={`Send ৳${price.priceBdt} with bKash Send Money to`}>
+                <PaymentNumber value={bkashNumber} />
+              </Step>
+            )}
 
             <Step n={2} title="Tell us which payment is yours">
               <label className="block space-y-1.5">
-                <span className="text-sm text-zinc-400">The bKash number you paid from</span>
+                <span className="text-sm text-zinc-400">Your phone number (if you used bKash, that bKash number)</span>
                 <input name="payerNumber" type="tel" inputMode="numeric" placeholder="01XXXXXXXXX" className={field} required />
               </label>
               <label className="block space-y-1.5">
-                <span className="text-sm text-zinc-400">Transaction ID</span>
+                <span className="text-sm text-zinc-400">Transaction ID or reference number</span>
                 <input name="transactionId" type="text" placeholder="e.g. 9A1BC2D3EF" className={`${field} uppercase placeholder:normal-case`} required />
               </label>
               <label className="block space-y-1.5">
-                <span className="text-sm text-zinc-400">Note (optional)</span>
+                <span className="text-sm text-zinc-400">Note (optional). If you used a bank app, add the bank and account name.</span>
                 <input name="notes" type="text" maxLength={400} className={field} />
               </label>
             </Step>

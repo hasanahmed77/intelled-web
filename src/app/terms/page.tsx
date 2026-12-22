@@ -48,7 +48,7 @@ export default function TermsPage() {
                   are added on.
                 </li>
                 <li>
-                  You pay by bKash and send us the transaction ID. We check each payment by hand and switch on your
+                  You pay with bKash or a bank app and send us the transaction ID. We check each payment by hand and switch on your
                   plan once it is confirmed. Nothing renews automatically: you choose whether to pay again.
                 </li>
                 <li>

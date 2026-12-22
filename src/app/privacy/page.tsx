@@ -28,7 +28,7 @@ export default function PrivacyPage() {
                 work out from them (level, streak, XP, badges and your place on the guided path).
               </li>
               <li>
-                <strong>Payments:</strong> when you pay by bKash, the bKash number you paid from, the transaction ID,
+                <strong>Payments:</strong> when you pay, the phone number you give us, the transaction ID,
                 the amount, any note you add and any code you used.
               </li>
               <li>

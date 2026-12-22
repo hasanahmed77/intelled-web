@@ -11,7 +11,7 @@ const topics = [
   },
   {
     title: "Payments",
-    body: "Include the bKash transaction ID and the number you paid from, so we can find your payment quickly."
+    body: "Include the transaction ID and the phone number you gave at checkout, so we can find your payment quickly."
   },
   {
     title: "A mark you think is wrong",

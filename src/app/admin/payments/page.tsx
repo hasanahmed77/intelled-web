@@ -38,9 +38,9 @@ export default async function AdminPaymentsPage({
       <div className="w-full max-w-6xl space-y-8">
         <div className="space-y-3">
           <p className="text-sm uppercase tracking-[0.24em] text-accent">Admin</p>
-          <h1 className="text-4xl font-semibold">bKash payment review</h1>
+          <h1 className="text-4xl font-semibold">Payment review</h1>
           <p className="max-w-3xl text-muted">
-            Review bKash transactions, approve verified requests, and activate paid access without
+            Review payments, approve verified requests, and activate paid access without
             exposing subscription changes to regular users.{" "}
             <Link href="/admin/promoters" className="text-accent hover:underline">
               Promoters
@@ -114,7 +114,7 @@ export default async function AdminPaymentsPage({
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-4">
             <h2 className="text-2xl font-semibold">Pending verification</h2>
-            <p className="text-sm text-muted">Approve only after matching the transaction in bKash.</p>
+            <p className="text-sm text-muted">Approve only after finding the payment in your bKash account. A bank app may show a different ID, so match the amount, time and name too.</p>
           </div>
 
           {pendingRequests.length === 0 ? (
@@ -145,9 +145,9 @@ export default async function AdminPaymentsPage({
                             </p>
                           ) : null}
                           {request.discount_bdt > 0 && reusedNumbers.has(request.payer_number) ? (
-                            <p className="text-red-200">This bKash number has already paid for another account. Check it&rsquo;s a new student.</p>
+                            <p className="text-red-200">This number has already paid for another account. Check it&rsquo;s a new student.</p>
                           ) : null}
-                          <p>Payer number: {request.payer_number}</p>
+                          <p>Phone number: {request.payer_number}</p>
                           <p>Transaction ID: {request.transaction_id}</p>
                           <p>Submitted: {new Date(request.submitted_at).toLocaleString()}</p>
                           {request.notes ? <p>User note: {request.notes}</p> : null}

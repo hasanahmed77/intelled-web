@@ -19,8 +19,8 @@ const createManualPaymentSchema = z.object({
   payerNumber: z
     .string()
     .trim()
-    .min(11, "Enter the bKash number you paid from.")
-    .max(20, "Use a valid bKash number."),
+    .min(11, "Enter your full phone number.")
+    .max(20, "Use a valid phone number."),
   transactionId: z
     .string()
     .trim()

@@ -54,14 +54,14 @@ async function sendEmail(to: string, subject: string, text: string) {
 
 export async function notifyAdminOfManualPayment(input: AdminPaymentNotificationInput) {
   const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL;
-  const subject = `New bKash payment request for ${input.planName}`;
+  const subject = `New payment request for ${input.planName}`;
   const text = [
-    "A new manual bKash payment request was submitted.",
+    "A new payment request was submitted.",
     "",
     `Plan: ${input.planName}`,
     `Amount: ৳${input.amountBdt}`,
     `Transaction ID: ${input.transactionId}`,
-    `Payer number: ${input.payerNumber}`,
+    `Phone number: ${input.payerNumber}`,
     `Account email: ${input.submittedByEmail}`,
     "",
     `Review: ${input.reviewUrl}`

@@ -66,7 +66,7 @@ CI (`.github/workflows/ci.yml`) runs the no-AI guard, lint, typecheck, unit test
 | `/profile` | Dashboard: progress, topic mastery, streak, badges, past attempts, subscription | Signed in |
 | `/leaderboard` | Top 10 by attempts, then average score | Public |
 | `/pricing` | Plans | Public |
-| `/billing/manual` | bKash manual payment request (off unless `ENABLE_MANUAL_BILLING=true`) | Signed in |
+| `/billing/manual` | Manual payment request (Bangla QR or bKash) (off unless `ENABLE_MANUAL_BILLING=true`) | Signed in |
 | `/admin/payments` | Approve/reject payment requests, refresh catalog and plan caches (`/admin` redirects here) | Emails in `ADMIN_EMAILS` |
 | `/auth/sign-in`, `/auth/sign-up`, `/auth/forgot-password`, `/auth/reset-password` | Email/password auth, plus Google sign-in | Public |
 | `/about`, `/contact`, `/privacy`, `/terms` | Static pages | Public |
