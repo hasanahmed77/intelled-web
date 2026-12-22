@@ -523,5 +523,26 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EN2. ΔS surroundings = −ΔH/T, ΔS total, feasibility, the temperature where ΔS total = 0, feasible but slow.",
     "reviewer": "claude",
     "at": "2026-12-22T13:46:24.855Z"
+  },
+  {
+    "templateId": "ich4-lattice-born-haber",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.LE1. Born–Haber cycle: lattice energy or a missing step from data with multiples; electron affinity equations; naming a step.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:25.855Z"
+  },
+  {
+    "templateId": "ich4-lattice-theoretical-trends",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.LE2. Trends in lattice energy with ion size and charge; Born–Haber vs theoretical values and polarisation (2 points); ionic character.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:26.855Z"
+  },
+  {
+    "templateId": "ich4-lattice-solution-hydration",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.LE3. ΔsolH = −L + ΣΔhydH with multiples, which ion hydrates more, charge density explanation (2 points).",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:27.855Z"
   }
 ]
