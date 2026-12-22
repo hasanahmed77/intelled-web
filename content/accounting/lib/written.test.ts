@@ -1,0 +1,188 @@
+import { describe, expect, it } from "vitest";
+import { pointStatuses } from "@/features/marking/answers/written";
+import type { Point } from "./common";
+import { SITUATIONS } from "./concepts";
+import { PUBLIC_INTEREST } from "./ethics";
+import { PARTNER_ADVANTAGES, PARTNER_DRAWBACKS, READERS, SOLE_ADVANTAGES, SOLE_DRAWBACKS } from "./organisations";
+import { INCIDENTS, METHODS, SOFT_BAD, SOFT_GOOD } from "./technology";
+
+/**
+ * Written answers as students give them. `right`: the answer earns these points on the rules alone.
+ * `wrong`: flipped, swapped and vague answers must never be met by the rules (unsure is fine: those
+ * go to the second opinion).
+ */
+type Case = { name: string; points: Point[]; right: Array<[string, string[]]>; wrong: string[] };
+
+const situation = (start: string) => {
+  const s = SITUATIONS.find((x) => x.text.includes(start));
+  if (!s) throw new Error(`no situation with "${start}"`);
+  return [...s.points, s.effect];
+};
+const reader = (who: string) => READERS.find((r) => r.who.includes(who))!.points;
+const incident = (text: string) => [INCIDENTS.find((i) => i.text.includes(text))!.fix];
+
+const CASES: Case[] = [
+  {
+    name: "sole trader advantages",
+    points: SOLE_ADVANTAGES,
+    right: [
+      ["You keep all the profits for yourself.", ["profit"]],
+      ["They do not have to share the profit. Decisions can be made quickly.", ["profit", "decisions"]],
+      ["Has full control of the business.", ["control"]],
+      ["It is easier to set up.", ["simple"]]
+    ],
+    wrong: ["The owner shares the profit with a partner.", "Decisions take longer.", "It is better and gives more money.", "The owner has less control of the business.", "It is hard to set up.", "The owner bears all the losses."]
+  },
+  {
+    name: "sole trader drawbacks",
+    points: SOLE_DRAWBACKS,
+    right: [
+      ["The owner has to bear all the losses.", ["losses"]],
+      ["It is difficult to raise capital.", ["capital"]],
+      ["If the owner is ill the business may have to close.", ["absence"]],
+      ["There is a heavy workload.", ["workload"]]
+    ],
+    wrong: ["The losses are shared.", "More capital can be raised.", "It is harder.", "The owner keeps all the profit.", "There are more skills and ideas.", "If one is ill a partner can take over."]
+  },
+  {
+    name: "partnership advantages",
+    points: PARTNER_ADVANTAGES,
+    right: [
+      ["More capital can be invested into the business.", ["capital"]],
+      ["The workload is shared between the partners.", ["work"]],
+      ["Losses are shared.", ["losses"]],
+      ["The partner may bring new skills.", ["skills"]]
+    ],
+    wrong: ["The profit has to be shared.", "There is less capital.", "One owner bears all the losses.", "It is good for the business.", "The partners have fewer skills."]
+  },
+  {
+    name: "partnership drawbacks",
+    points: PARTNER_DRAWBACKS,
+    right: [
+      ["Profits have to be shared.", ["profit"]],
+      ["There may be arguments between the partners.", ["disagree"]],
+      ["Decision making will be slower.", ["slow"]],
+      ["Loss of control over the business.", ["control"]]
+    ],
+    wrong: ["The owner keeps all the profit.", "Decisions are made faster.", "The owner has more control.", "Fewer arguments.", "Losses are shared.", "It is bad for the business."]
+  },
+  {
+    name: "why a bank reads the statements",
+    points: reader("a bank"),
+    right: [["To see if they can repay the loan.", ["repay"]], ["To check that the business can afford the interest.", ["interest"]], ["To see if there are assets for security.", ["security"]]],
+    wrong: ["To see how the business is doing.", "To see if the bank should pay its wages.", "Because it is a stakeholder."]
+  },
+  {
+    name: "why an employee reads the statements",
+    points: reader("an employee"),
+    right: [["For job security.", ["job"]], ["To see if they can get a pay rise.", ["wages"]]],
+    wrong: ["To see how the business is doing.", "To see if the loan can be repaid."]
+  },
+  {
+    name: "rent paid in advance",
+    points: situation("part of the rent"),
+    right: [
+      ["The rent relates to the next year so should not be an expense of this year.", ["period"]],
+      ["Expenses should be matched to the period they relate to.", ["period"]],
+      ["Without this the profit would be too low.", ["effect"]],
+      ["Profit would be understated because expenses would be overstated.", ["effect"]]
+    ],
+    wrong: [
+      "The rent for next year is an expense of this year.", "The profit would be overstated.", "Profit is too high because expenses are too low.", "The rent has not been paid yet.", "It is accruals.", "Without this the profit would be higher."
+    ]
+  },
+  {
+    name: "wages owing",
+    points: situation("owed wages"),
+    right: [
+      ["The work was done this year so the wages are an expense of this year even though they are not paid.", ["period"]],
+      ["Without this the profit would be too high.", ["effect"]],
+      ["Profit would be overstated as the expenses are understated.", ["effect"]]
+    ],
+    wrong: ["The wages belong to next year when they are paid.", "Profit would be understated.", "Profit is too low because wages are too high.", "The expenses would be overstated.", "Wages must be paid."]
+  },
+  {
+    name: "depreciation",
+    points: situation("machine that will be used"),
+    right: [["The cost is spread over the years that the machine is used.", ["spread"]], ["It matches the cost of the asset to the periods that benefit from it.", ["spread"]], ["Profit would be overstated.", ["effect"]]],
+    wrong: ["It saves money to replace the machine.", "The machine loses value.", "Profit would be understated.", "The cash is put aside each year to spread the cost of a new machine."]
+  },
+  {
+    name: "provision for irrecoverable debts",
+    points: situation("may not pay what they owe"),
+    right: [
+      ["So that trade receivables are not overstated.", ["overstate"]],
+      ["Anticipated losses should be recorded.", ["overstate"]],
+      ["It reduces the profit for the year.", ["effect"]],
+      ["Profit will decrease.", ["effect"]]
+    ],
+    wrong: ["So that trade receivables are not understated.", "It increases the profit.", "Trade receivables are overstated.", "To be careful.", "The profit is higher because the receivables are lower."]
+  },
+  {
+    name: "inventory below cost",
+    points: situation("out of fashion"),
+    right: [["So the inventory is not overstated.", ["overstate"]], ["Inventory is valued at the lower of cost and net realisable value.", ["overstate"]], ["Profit falls.", ["effect"]]],
+    wrong: ["Inventory is valued at the higher of cost and selling price.", "The profit increases.", "The inventory is not understated.", "Because the goods are old."]
+  },
+  {
+    name: "goods for own use",
+    points: situation("took goods from the business"),
+    right: [["The owner is separate from the business.", ["separate"]], ["The profit would be too low.", ["effect"]], ["Without this the cost of sales would be overstated.", ["effect"]]],
+    wrong: ["The owner and the business are the same.", "The profit would be too high.", "The owner needed the goods.", "Profit would be too high because purchases would be too low."]
+  },
+  {
+    name: "keeping the same method",
+    points: situation("changing the method of depreciation"),
+    right: [["So that the profits of different years can be compared.", ["compare"]], ["Changing would be misleading.", ["effect"]]],
+    wrong: ["Using the same method means years cannot be compared.", "Because it gives a higher profit.", "It is easier."]
+  },
+  {
+    name: "an $8 calculator",
+    points: situation("bought a calculator"),
+    right: [["The amount is too small to matter.", ["small"]], ["It is not worth the time to record it as an asset.", ["effect"]]],
+    wrong: ["It is a large amount.", "It should be depreciated every year.", "It is used in the office."]
+  },
+  {
+    name: "benefits of software",
+    points: SOFT_GOOD,
+    right: [
+      ["Transactions are recorded faster.", ["speed"]], ["Fewer errors are made.", ["accuracy"]], ["Less storage space is needed.", ["storage"]], ["It is easier to find information.", ["access"]]
+    ],
+    wrong: ["It is faster.", "There will never be any mistakes.", "More errors are made.", "It takes longer to record transactions.", "More storage space is needed.", "It costs money.", "It is better."]
+  },
+  {
+    name: "drawbacks of software",
+    points: SOFT_BAD,
+    right: [["The software is expensive.", ["cost"]], ["Staff need training.", ["training"]], ["Data can be lost if the computer crashes.", ["failure"]], ["It could be hacked.", ["security"]]],
+    wrong: ["It is cheaper than books.", "No training is needed.", "It is worse.", "The data cannot be lost.", "The records cannot be hacked.", "Fewer errors when typing."]
+  },
+  {
+    name: "protecting data",
+    points: METHODS,
+    right: [["Use strong passwords and back up the data.", ["password", "backup"]], ["Install anti-virus software and a firewall.", ["antivirus", "firewall"]], ["Lock the office.", ["lock"]]],
+    wrong: ["Be careful.", "Everyone should use the same password.", "Turn off the firewall.", "Leave the room unlocked."]
+  },
+  { name: "a destroyed computer", points: incident("water leak"), right: [["Keep a backup on the cloud.", ["backup"]]], wrong: ["Use a password.", "Keep the backup on the same computer.", "Buy a new computer."] },
+  { name: "a hacker", points: incident("through the internet"), right: [["They should have a firewall.", ["firewall"]]], wrong: ["Keep a backup copy.", "Turn off the firewall.", "Lock the office."] },
+  {
+    name: "the public interest",
+    points: PUBLIC_INTEREST,
+    right: [
+      ["Investors and lenders rely on the financial statements.", ["rely"]],
+      ["The public must have confidence in the accounting profession.", ["trust"]],
+      ["People could make wrong decisions if the information is misleading.", ["harm"]]
+    ],
+    wrong: ["Only the client relies on the accounts.", "Because the client pays.", "It is the law.", "It is important to be good."]
+  }
+];
+
+describe.each(CASES)("$name", ({ points, right, wrong }) => {
+  it.each(right)("credits: %s", (answer, ids) => {
+    const status = pointStatuses({ type: "written", points, modelAnswer: "" }, answer);
+    for (const id of ids) expect(status[id], id).toBe("met");
+  });
+  it.each(wrong)("never credits on the rules: %s", (answer) => {
+    const status = pointStatuses({ type: "written", points, modelAnswer: "" }, answer);
+    expect(Object.entries(status).filter(([, s]) => s === "met").map(([id]) => id)).toEqual([]);
+  });
+});

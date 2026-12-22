@@ -1,0 +1,72 @@
+[
+  {
+    "templateId": "ac1-business-organisations-sectors",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). BO1. Ownership and main aim; hard: sole trader, partnership and public sector together. Each feature fits exactly one column.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:30:01.653Z"
+  },
+  {
+    "templateId": "ac1-business-organisations-sole-trader-or-partnership",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). BO2. Points are distinct (shared profit counted once). Fixed in review: 'fewer arguments' no longer earns the disagreement mark.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:30:02.653Z"
+  },
+  {
+    "templateId": "ac1-business-organisations-stakeholders",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). BO3. Each interest fits one stakeholder only; hard asks why and which figure.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:30:03.653Z"
+  },
+  {
+    "templateId": "ac1-accounting-concepts-name-the-concept",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CO1. Definitions, scenarios, confusable pairs; 'matching' and 'separate entity' accepted as Pearson does.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:30:04.653Z"
+  },
+  {
+    "templateId": "ac1-accounting-concepts-apply-the-concept",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CO2. Fresh figures; hard names the broken concept and gives the corrected figure with a method mark. Fixed in review: inventory options can no longer coincide.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:30:05.653Z"
+  },
+  {
+    "templateId": "ac1-accounting-concepts-explain-the-concept",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CO3. Fixed in review: 'too high' and 'too low' are tied to their own noun, so 'profit is too high because expenses are too low' never earns the understated mark.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:30:06.653Z"
+  },
+  {
+    "templateId": "ac1-technology-in-accounting-software-and-spreadsheets",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). TE1. 'It is faster' alone earns nothing; 'no errors at all' rejected. The five-mark evaluation is not asked (backlog).",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:30:07.653Z"
+  },
+  {
+    "templateId": "ac1-technology-in-accounting-data-security",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). TE2. One best protection per risk; a backup on the same computer and shared passwords are rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:30:08.653Z"
+  },
+  {
+    "templateId": "ac1-professional-ethics-principles",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). PE1. Five principles, each description fits one; integrity and objectivity kept apart. Fixed in review: the false-accounts case no longer turns on tax law.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:30:09.653Z"
+  },
+  {
+    "templateId": "ac1-professional-ethics-applying-ethics",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). PE2, with the public interest (1.4c) from the specification; not yet examined in the fetched papers.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:30:10.653Z"
+  }
+]
