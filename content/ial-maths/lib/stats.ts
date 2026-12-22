@@ -2,7 +2,7 @@
 import { renderValueTable } from "@/features/content/diagrams/table";
 import type { ExactSpec, NumberSpec } from "@/features/marking/types";
 import type { Rng } from "@/shared/lib/rng";
-import { dp, sf } from "./common";
+import { dp, fracValue, sf } from "./common";
 
 export type Cell = number | string | null;
 /** A table drawn as a diagram, with every value in the alt text. */
@@ -62,7 +62,7 @@ export const terminates = (d: number) => { let n = Math.abs(d); while (n % 2 ===
  * rounds to the same 3 significant figures is also right (Pearson's "awrt").
  */
 export function prob(r: [number, number]): ExactSpec | NumberSpec {
-  return terminates(r[1]) ? { type: "exact", value: `${r[0]}/${r[1]}` } : sf(r[0] / r[1], 3);
+  return terminates(r[1]) ? { type: "exact", value: fracValue(r[0], r[1]) } : sf(r[0] / r[1], 3);
 }
 /** A probability as LaTeX: 0.35 when it is a short decimal, otherwise a fraction. */
 export const probL = (r: [number, number]) => { const v = r[0] / r[1]; return Math.abs(v * 1000 - Math.round(v * 1000)) < 1e-9 ? `${tidy(v)}` : `\\frac{${r[0]}}{${r[1]}}`; };

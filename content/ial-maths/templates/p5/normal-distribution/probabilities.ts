@@ -14,8 +14,10 @@ import { near, phi, tidy } from "../../../lib/stats";
 type Params = { ctx: number; mu: number; sd: number; i: number; j: number; above: boolean; N: number };
 
 const ok = (d: number, sd: number) => { const z = (d / sd) * 100; return Math.abs(z - Math.round(z)) < 1e-9; };
+/** Standard deviations that give many z values with 2 decimal places. */
+const FRIENDLY = [2, 4, 5, 8, 10, 16, 20, 25, 32, 40, 50];
 const pattern: Pattern<Params> = {
-  pick(rng) { const ctx = rng.int(0, 4), c = NORMAL[ctx], sd = rng.int(c.sd[0], c.sd[1]); return { ctx, mu: rng.int(c.mu[0] / 10, c.mu[1] / 10) * 10, sd, i: rng.int(-2 * sd, 2 * sd), j: rng.int(-2 * sd, 2 * sd), above: rng.bool(), N: 100 * rng.int(2, 20) }; },
+  pick(rng) { const ctx = rng.int(0, 4), c = NORMAL[ctx], sd = rng.pick(FRIENDLY.filter((x) => x >= c.sd[0] && x <= c.sd[1])); return { ctx, mu: rng.int(c.mu[0] / 10, c.mu[1] / 10) * 10, sd, i: rng.int(-2 * sd, 2 * sd), j: rng.int(-2 * sd, 2 * sd), above: rng.bool(), N: 100 * rng.int(2, 20) }; },
   accept({ sd, i, j }, difficulty) {
     if (!ok(i, sd) || i === 0 || Math.abs(i / sd) < 0.2) return false;
     if (difficulty === "easy") return true;
@@ -65,7 +67,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "is1-normal-probabilities",
   subject: "ial-maths", paper: 5, topic: "normal-distribution", specRefs: ["5M"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "ND1: probabilities by standardising",
   ...pattern
 });

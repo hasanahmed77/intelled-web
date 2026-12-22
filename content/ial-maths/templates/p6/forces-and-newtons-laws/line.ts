@@ -56,7 +56,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "im1-forces-line",
   subject: "ial-maths", paper: 6, topic: "forces-and-newtons-laws", specRefs: ["6E"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "FN1: Newton's second law in a line",
   ...neatly(pattern)
 });

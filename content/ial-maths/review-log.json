@@ -789,5 +789,278 @@
     "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Parametric volumes with the integrand in t as a working box.",
     "reviewer": "claude",
     "at": "2026-12-21T18:48:52.109Z"
+  },
+  {
+    "templateId": "is1-correlation-interpret",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Response variable, gradient meaning, interpolation vs extrapolation, correlation is not causation; options in our own words.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:32.323Z"
+  },
+  {
+    "templateId": "is1-correlation-pmcc",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.PMCC from S values and from sums, and coding that leaves r unchanged; S values checked by hand.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:33.323Z"
+  },
+  {
+    "templateId": "is1-correlation-regression",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.b and a from S values or sums, estimates, and undoing coding on a regression line.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:34.323Z"
+  },
+  {
+    "templateId": "is1-data-box-plots",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Quartiles by the n/4 rule, outlier limits, whisker ends, effect of correcting a value; IQR follows through. Drawing the box plot itself waits for M-9.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:35.323Z"
+  },
+  {
+    "templateId": "is1-data-histograms",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Frequency density, bar width and height from a given bar, and estimating counts across part classes.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:36.323Z"
+  },
+  {
+    "templateId": "is1-data-models",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Reasons for and limits of a statistical model, and the modelling cycle as an order question.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:37.323Z"
+  },
+  {
+    "templateId": "is1-data-skewness",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Quartile and mean-median skew, the 3(mean - median)/sd measure. During review: medium now needs a clear gap between the mean and the median.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:38.323Z"
+  },
+  {
+    "templateId": "is1-discrete-distributions",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Unknown constants from the sum of 1 and E(X), CDF questions; fractions exact.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:39.323Z"
+  },
+  {
+    "templateId": "is1-discrete-expectation",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.E(X), Var(X), E and Var of aX + b, and an inequality in aX + b translated back to X.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:40.323Z"
+  },
+  {
+    "templateId": "is1-discrete-uniform",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Uniform distribution name, E, Var, n from E(X), Y = aX + b. During review: whole-number answers no longer show as 8/1.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:41.323Z"
+  },
+  {
+    "templateId": "is1-dispersion-changes",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Effect of adding, removing or correcting a value on the mean and standard deviation, with the reason.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:42.323Z"
+  },
+  {
+    "templateId": "is1-dispersion-coding",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Undoing coding for the mean, sd and variance, and from coded sums.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:43.323Z"
+  },
+  {
+    "templateId": "is1-dispersion-interpolation",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Median, quartiles and percentiles by interpolation from grouped tables.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:44.323Z"
+  },
+  {
+    "templateId": "is1-dispersion-mean-sd",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Mean and sd from sums and grouped tables, and combining two groups.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:45.323Z"
+  },
+  {
+    "templateId": "is1-normal-inverse",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Values from upper, lower and middle percentages using the table z values.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:46.323Z"
+  },
+  {
+    "templateId": "is1-normal-parameters",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Unknown sigma, mu, or both from two conditions; means kept below 1000 so 4 s.f. ranges hold.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:47.323Z"
+  },
+  {
+    "templateId": "is1-normal-probabilities",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Standardising, between two values using table values, expected counts and a conditional probability. During review: standard deviations limited to values that give many 2 d.p. z values, so Hard never runs out.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:48.323Z"
+  },
+  {
+    "templateId": "is1-probability-conditional",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Addition rule, conditional probability, independence test by product, and a quadratic for independent events.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:49.323Z"
+  },
+  {
+    "templateId": "is1-probability-trees",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.With and without replacement, Bayes from a tree, and n from a given probability.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:50.323Z"
+  },
+  {
+    "templateId": "is1-probability-venn",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Venn counts (regions rule with partial marks), unknown probabilities in a three-set diagram, conditional from a Venn.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:51.323Z"
+  },
+  {
+    "templateId": "im1-connected-plane",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Smooth table, rough slope with friction, mu from a known acceleration, and the force on the pulley with the correct angle. During review: reworded after 10-word overlaps with past papers.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:37.442Z"
+  },
+  {
+    "templateId": "im1-connected-pulley",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Acceleration and tension, k from a given acceleration in terms of m and g, and the slack-string time 2v/g.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:38.442Z"
+  },
+  {
+    "templateId": "im1-connected-towing",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Car and trailer tension, braking thrust (sign explained), and a lift: cable tension, floor reaction and the greatest load.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:39.442Z"
+  },
+  {
+    "templateId": "im1-forces-angles",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Pulls at an angle, tension from motion with resistance, two ropes on a boat; hard acceleration kept clearly positive.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:40.442Z"
+  },
+  {
+    "templateId": "im1-forces-friction",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Friction on horizontal and sloping surfaces, deceleration and distance.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:41.442Z"
+  },
+  {
+    "templateId": "im1-forces-line",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.F = ma in a line with resistances, and finding a force from suvat data.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:42.442Z"
+  },
+  {
+    "templateId": "im1-forces-modelling",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Modelling assumptions (particle, light, inextensible, smooth) and what each one ignores.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:43.442Z"
+  },
+  {
+    "templateId": "im1-kinematics-graphs",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Speed-time graph areas and gradients, an unknown top speed, and one vehicle catching another. Sketching waits for M-9.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:44.442Z"
+  },
+  {
+    "templateId": "im1-kinematics-suvat",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.suvat with a deceleration, two stages for a and u, and the speed at a midpoint.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:45.442Z"
+  },
+  {
+    "templateId": "im1-kinematics-vertical",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Greatest height, time of flight, landing below the start, and time above a point.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:46.442Z"
+  },
+  {
+    "templateId": "im1-moments-rods",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Reactions on two supports, a load position from a ratio of tensions, the tilting load and how far a person can walk.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:47.442Z"
+  },
+  {
+    "templateId": "im1-moments-tilting",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Non-uniform rods: centre of mass from reactions and from tilting, and W and d from two tilting conditions. During review: support positions picked so the loads come out exact, and wording changed after an overlap with a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:48.442Z"
+  },
+  {
+    "templateId": "im1-momentum-collisions",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Coalescing, reversal and impulse, and two values of k. During review: no collision gains kinetic energy. Also reworded after 10-word overlaps with past papers.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:49.442Z"
+  },
+  {
+    "templateId": "im1-momentum-rebound",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Wall rebound impulse and average force, a drop and bounce, and the height and total time after a given impulse.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:50.442Z"
+  },
+  {
+    "templateId": "im1-statics-equilibrium",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.A horizontal force on a hanging particle, two strings, and the size and direction of a balancing third force.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:51.442Z"
+  },
+  {
+    "templateId": "im1-statics-limiting",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Limiting friction on a floor with an angled pull, the range of P on a slope, and a horizontal push on a slope.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:52.442Z"
+  },
+  {
+    "templateId": "im1-vectors-acceleration",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Acceleration from velocity change, F = ma magnitude, back to an initial velocity, and a direction condition.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:53.442Z"
+  },
+  {
+    "templateId": "im1-vectors-position",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Position after time t, velocity and bearing, and one ship due south or east of another.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:54.442Z"
+  },
+  {
+    "templateId": "im1-vectors-resultant",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty with the maths checked by hand. Wording is our own. 120-seed sweeps were clean, stress showed 0 problems, and the rendered text was scanned for slips.Resultants and angles, acceleration and speed from rest, and p from a direction condition. During review: reworded after a 10-word overlap with a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:43:55.442Z"
   }
 ]

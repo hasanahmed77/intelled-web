@@ -62,7 +62,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "im1-forces-friction",
   subject: "ial-maths", paper: 6, topic: "forces-and-newtons-laws", specRefs: ["6E", "6H"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "FN3: friction F = μR and inclined planes",
   ...neatly(pattern)
 });

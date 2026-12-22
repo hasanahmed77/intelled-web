@@ -66,7 +66,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "is1-probability-trees",
   subject: "ial-maths", paper: 5, topic: "probability", specRefs: ["5G"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "PB3: tree diagrams, with and without replacement",
   ...pattern
 });

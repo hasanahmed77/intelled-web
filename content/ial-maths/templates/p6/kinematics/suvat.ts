@@ -60,7 +60,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "im1-kinematics-suvat",
   subject: "ial-maths", paper: 6, topic: "kinematics", specRefs: ["6C"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "KN1: suvat in a straight line",
   ...neatly(pattern)
 });

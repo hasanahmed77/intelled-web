@@ -78,7 +78,7 @@ function mids(v: Params): number[] {
 export default defineTemplate<Params>({
   id: "is1-dispersion-mean-sd",
   subject: "ial-maths", paper: 5, topic: "location-and-dispersion", specRefs: ["5C", "5D"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "LD2: mean and standard deviation from summaries, combined groups",
   ...pattern
 });

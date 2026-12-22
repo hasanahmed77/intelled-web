@@ -54,7 +54,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "im1-kinematics-vertical",
   subject: "ial-maths", paper: 6, topic: "kinematics", specRefs: ["6C"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "KN2: vertical motion under gravity",
   ...neatly(pattern)
 });

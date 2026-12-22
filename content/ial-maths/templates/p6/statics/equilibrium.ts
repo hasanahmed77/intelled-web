@@ -60,7 +60,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "im1-statics-equilibrium",
   subject: "ial-maths", paper: 6, topic: "statics", specRefs: ["6I"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "ST1: equilibrium of concurrent forces",
   ...neatly(pattern)
 });

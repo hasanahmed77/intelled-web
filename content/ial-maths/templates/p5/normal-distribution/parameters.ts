@@ -59,7 +59,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "is1-normal-parameters",
   subject: "ial-maths", paper: 5, topic: "normal-distribution", specRefs: ["5M"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "ND3: unknown mean or standard deviation",
   ...pattern
 });

@@ -77,7 +77,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "is1-data-box-plots",
   subject: "ial-maths", paper: 5, topic: "data-representation", specRefs: ["5B", "5E"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "DR2: quartiles, outliers and box plots",
   ...pattern
 });

@@ -48,7 +48,7 @@ const pattern: Pattern<Params> = {
     const x = s * d[1] - 2 * c, y = s * d[0] - c, F: V2 = [s * d[0], s * d[1]], k = d[1] - 2 * d[0];
     const two = (n: number) => `${n < 0 ? "-" : "+"} ${Math.abs(n)}`, u = tidy(mag(F) / m);
     return {
-      stem: `Two forces, \\((p\\mathbf{i} ${two(x)}\\mathbf{j})\\) N and \\((${y}\\mathbf{i} + 2p\\mathbf{j})\\) N, act on a particle of mass ${m} kg. \\(p\\) is a constant. The resultant force acts in the direction of the vector \\(${ij(d)}\\).`,
+      stem: `Two forces, \\((p\\mathbf{i} ${two(x)}\\mathbf{j})\\) N and \\((${y}\\mathbf{i} + 2p\\mathbf{j})\\) N, act on a particle of mass ${m} kg. \\(p\\) is a constant. The resultant force is parallel to the vector \\(${ij(d)}\\).`,
       parts: [
         { id: "a", label: "(a)", stem: "Find the value of \\(p\\).", boxes: [{ id: "p", label: "\\(p =\\)", answer: plain(c) }], rule: { kind: "all", marks: 4 }, markScheme: [`M1 A1 (on the paper) for the resultant \\((p ${two(y)})\\mathbf{i} + (2p ${two(x)})\\mathbf{j}\\)`, `M1 (on the paper) for \\(\\frac{2p ${two(x)}}{p ${two(y)}} = \\frac{${d[1]}}{${d[0]}}\\)`, `A1 (4 marks) for \\(p = ${c}\\)`], explanation: `The resultant is \\((p ${two(y)})\\mathbf{i} + (2p ${two(x)})\\mathbf{j}\\). It is a multiple of \\(${ij(d)}\\), so its parts are in the same ratio: \\(${d[0]}(2p ${two(x)}) = ${d[1]}(p ${two(y)})\\). This gives \\(${-k}p = ${-k * c}\\), so \\(p = ${c}\\).` },
         { id: "b", label: "(b)", stem: `Find the resultant force, and the magnitude of the acceleration to 3 significant figures. ${HOW_IJ}`, boxes: [{ id: "f", label: "Resultant force (N):", answer: ijSpec(F) }, { id: "a", label: "Magnitude (m s\\(^{-2}\\)):", answer: about(u) }], rule: { kind: "final", final: "a", marks: 3, method: [{ box: "f", marks: 1 }] }, markScheme: [`B1 (1 mark) for the resultant \\(${ij(F)}\\)`, `M1 A1 (3 in all) for \\(\\frac{\\sqrt{${Math.abs(F[0])}^{2} + ${Math.abs(F[1])}^{2}}}{${m}} = ${s3(u)}\\)`], explanation: `With \\(p = ${c}\\) the resultant is \\(${ij(F)}\\), with magnitude \\(${s3(mag(F))}\\) N. Divide by the mass: \\(${s3(u)}\\) m s\\(^{-2}\\).` }
@@ -60,7 +60,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "im1-vectors-resultant",
   subject: "ial-maths", paper: 6, topic: "vectors-in-mechanics", specRefs: ["6B"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "VM1: resultant forces and F = ma in vector form",
   ...neatly(pattern)
 });

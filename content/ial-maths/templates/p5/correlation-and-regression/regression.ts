@@ -57,7 +57,7 @@ function mid({ x }: Pair): number { let v = Math.round((x[0] + x[x.length - 1]) 
 export default defineTemplate<Params>({
   id: "is1-correlation-regression",
   subject: "ial-maths", paper: 5, topic: "correlation-and-regression", specRefs: ["5H"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "CR2: least squares regression line, coded data",
   ...neatly(pattern)
 });

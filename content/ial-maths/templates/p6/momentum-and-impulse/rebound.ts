@@ -60,7 +60,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "im1-momentum-rebound",
   subject: "ial-maths", paper: 6, topic: "momentum-and-impulse", specRefs: ["6G"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "MI2: impulse with a surface",
   ...neatly(pattern)
 });

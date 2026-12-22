@@ -57,7 +57,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "is1-dispersion-coding",
   subject: "ial-maths", paper: 5, topic: "location-and-dispersion", specRefs: ["5C", "5D"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "LD4: coding",
   ...pattern
 });

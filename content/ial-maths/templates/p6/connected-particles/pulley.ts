@@ -60,7 +60,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "im1-connected-pulley",
   subject: "ial-maths", paper: 6, topic: "connected-particles", specRefs: ["6F"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "CP1: two particles over a pulley",
   ...neatly(pattern)
 });

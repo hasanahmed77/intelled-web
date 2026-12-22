@@ -76,7 +76,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "is1-discrete-distributions",
   subject: "ial-maths", paper: 5, topic: "discrete-random-variables", specRefs: ["5J", "5K"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "DV1: probability distributions and cumulative distribution functions",
   ...pattern
 });

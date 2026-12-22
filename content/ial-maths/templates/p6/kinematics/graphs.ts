@@ -62,7 +62,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "im1-kinematics-graphs",
   subject: "ial-maths", paper: 6, topic: "kinematics", specRefs: ["6D"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "KN3: speed-time graphs (sketching itself: M-9)",
   ...neatly(pattern)
 });

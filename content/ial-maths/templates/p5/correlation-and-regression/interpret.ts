@@ -59,7 +59,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "is1-correlation-interpret",
   subject: "ial-maths", paper: 5, topic: "correlation-and-regression", specRefs: ["5H", "5I"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "CR3: interpretation and reliability",
   ...pattern
 });

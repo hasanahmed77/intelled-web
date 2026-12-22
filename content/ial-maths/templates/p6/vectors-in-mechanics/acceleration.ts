@@ -56,7 +56,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "im1-vectors-acceleration",
   subject: "ial-maths", paper: 6, topic: "vectors-in-mechanics", specRefs: ["6B"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "VM3: constant acceleration vectors",
   ...neatly(pattern)
 });

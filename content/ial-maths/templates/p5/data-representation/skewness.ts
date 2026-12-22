@@ -23,7 +23,7 @@ const pattern: Pattern<Params> = {
   pick: (rng) => ({ q: rng.int(15, 60), a: rng.int(3, 14), b: rng.int(3, 14), m: rng.int(1, 30) / 5, s: rng.int(20, 60) / 5, ctx: rng.int(0, 5), kind: rng.int(0, 2) }),
   accept({ a, b, m, s, kind }, difficulty) {
     if (difficulty === "easy") return kind === 2 ? true : Math.abs(a - b) >= 2;
-    if (difficulty === "medium") return Math.abs(a - b) >= 2;
+    if (difficulty === "medium") return Math.abs(a - b) >= 2 && m >= 2;
     const k = (3 * m) / s;
     return kind === 2 ? m <= 0.6 && clearSf(k, 2) && m < s / 10 : k > 0.6 && k < 2.5 && clearSf(k, 2, 0.08);
   },
@@ -75,7 +75,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "is1-data-skewness",
   subject: "ial-maths", paper: 5, topic: "data-representation", specRefs: ["5E"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "DR3: skewness and choosing a model",
   ...pattern
 });

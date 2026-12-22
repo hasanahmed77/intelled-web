@@ -59,7 +59,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "im1-statics-limiting",
   subject: "ial-maths", paper: 6, topic: "statics", specRefs: ["6I"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "ST2: limiting friction on a plane",
   ...neatly(pattern)
 });

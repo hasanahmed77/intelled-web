@@ -60,7 +60,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "im1-moments-rods",
   subject: "ial-maths", paper: 6, topic: "moments", specRefs: ["6J"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "MO1: rod on two supports or ropes",
   ...neatly(pattern)
 });

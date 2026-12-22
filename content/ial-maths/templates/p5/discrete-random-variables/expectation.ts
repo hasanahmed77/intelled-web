@@ -41,7 +41,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "is1-discrete-expectation",
   subject: "ial-maths", paper: 5, topic: "discrete-random-variables", specRefs: ["5K"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "DV2: expectation and variance, E(aX + b), Var(aX + b)",
   ...pattern
 });

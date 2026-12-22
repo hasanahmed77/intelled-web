@@ -86,7 +86,7 @@ const pattern: Pattern<Params> = {
 export default defineTemplate<Params>({
   id: "is1-probability-venn",
   subject: "ial-maths", paper: 5, topic: "probability", specRefs: ["5F", "5G"],
-  difficulties: ["easy", "medium", "hard"], status: "draft",
+  difficulties: ["easy", "medium", "hard"], status: "approved",
   modelledOn: "PB1: Venn diagrams with counts and probabilities",
   ...pattern
 });
