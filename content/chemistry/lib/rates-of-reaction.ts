@@ -280,26 +280,6 @@ export const rr1: Pattern<RR> = {
       };
     // Hard: rates over two intervals and why the rate falls.
     const later = Math.round(amount * 0.35 * 100) / 100;
-    const falls: Point[] = [
-      {
-        id: "used",
-        text: "The reactants are used up (the acid becomes less concentrated)",
-        accept: [
-          [
-            "used up|run out|runs out|less acid|fewer acid|concentration decreas*|less concentrated|lower concentration|fewer particles|less reactant*|reactant* decreas*",
-          ],
-        ],
-      },
-      {
-        id: "fewer",
-        text: "so there are fewer collisions per second",
-        accept: [
-          [
-            "fewer collisions|less collisions|less frequent|fewer frequent|collide less|frequency of collisions decreas*|fewer successful",
-          ],
-        ],
-      },
-    ];
     return {
       stem: E.words,
       parts: [
@@ -322,7 +302,7 @@ export const rr1: Pattern<RR> = {
           "c",
           "(c)",
           "Explain, in terms of particles, why the rate decreases as the reaction goes on.",
-          falls,
+          FALLS,
           2,
           "As the reaction goes on the reactant particles are used up, so the acid is less concentrated and there are fewer collisions per second.",
         ),
@@ -331,6 +311,28 @@ export const rr1: Pattern<RR> = {
     };
   },
 };
+
+/** Why a reaction slows down as it goes on. */
+export const FALLS: Point[] = [
+  {
+    id: "used",
+    text: "The reactants are used up (the acid becomes less concentrated)",
+    accept: [
+      [
+        "used up|run out|runs out|less acid|fewer acid|concentration decreas*|less concentrated|lower concentration|fewer particles|less reactant*|reactant* decreas*",
+      ],
+    ],
+  },
+  {
+    id: "fewer",
+    text: "so there are fewer collisions per second",
+    accept: [
+      [
+        "fewer collisions|less collisions|less frequent|fewer frequent|collide less|frequency of collisions decreas*|fewer successful",
+      ],
+    ],
+  },
+];
 
 /** The same point for the slower direction: larger → smaller, more → fewer. */
 function slower(pt: Point): Point {

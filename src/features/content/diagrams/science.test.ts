@@ -190,6 +190,21 @@ describe("energy diagrams", () => {
     expect(validateEnergy({ ...e, peak: 60, peak2: 58 })).toHaveLength(2);
     expect(() => renderEnergy({ ...e, reactants: 0 })).toThrow(/5 to 100/);
   });
+
+  it("draws bonds breaking and forming as a level between the two, not a curve", () => {
+    const bonds: EnergyDiagram = { reactants: 22, products: 58, names: { reactants: "2HBr", products: "H₂ + Br₂" }, peak: 92, middle: "separate atoms", arrows: [{ from: "reactants", to: "peak", label: "A" }, { from: "peak", to: "products", label: "B" }] };
+    const svg = renderEnergy(bonds);
+    expect(svg).toContain("separate atoms");
+    expect(svg).not.toMatch(/ ?C[\d.]+[ ,][\d.]+[^"]*C/);
+    expect(describeEnergy(bonds)).toContain("Between them is a level labelled separate atoms at height 92. Arrow A runs from the 2HBr level to the separate atoms level.");
+    expect(validateEnergy({ ...bonds, peak2: 75 })).toContain("a middle level needs a peak and no second curve");
+  });
+
+  it("leaves the heat out of the copper and air apparatus once it has cooled", () => {
+    expect(renderApparatusOf(true)).toContain("heat");
+    expect(renderApparatusOf(false)).not.toContain("heat");
+    expect(A.describeCopperAndAir(75, 5, 100, false)).toMatch(/^Two gas syringes joined by a tube of small pieces/);
+  });
 });
 
 describe("Periodic Table outline", () => {
@@ -295,10 +310,12 @@ describe("apparatus", () => {
     expect(x(right, "P")).toBeGreaterThan(x(right, "N"));
   });
   it("describes readings in divisions and labels by part", () => {
-    expect(A.describeFlaskAndSyringe(45, 100, { flask: "A" })).toContain("1 divisions past 40. Labels: A points to the flask.");
+    expect(A.describeFlaskAndSyringe(45, 100, { flask: "A" })).toContain("1 division past 40. Labels: A points to the flask.");
     expect(A.describeCopperAndAir(75, 5)).toContain("Left syringe: numbered every 50 cm³ with 10 equal divisions between numbers; the front of the plunger is 5 divisions past 50.");
     expect(A.describeNailTubes([{ label: "B", water: true, oil: true, stopper: true }])).toBe("Tube B: an iron nail, half under water with a dark layer floating on top, a stopper.");
     expect(() => A.flaskAndSyringe(46, 100, {})).toThrow(/on the scale/);
     expect(() => A.fractionatingColumn(["a"], "x")).toThrow(/4 to 7/);
   });
 });
+
+const renderApparatusOf = (heated: boolean) => finish(A.copperAndAir(75, 5, {}, 100, heated));

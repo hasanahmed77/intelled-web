@@ -12,7 +12,7 @@ export type Curve = {
   /** Written beside the curve at `labelAt` (an x value; default the last point). */
   label?: string;
   labelAt?: number;
-  labelSide?: "above" | "below" | "right";
+  labelSide?: "above" | "below" | "left" | "right";
   style?: "solid" | "dashed" | "dotted";
 };
 export type ScienceGraph = {
@@ -85,7 +85,7 @@ export function scienceGraphDrawing(g: ScienceGraph): Drawing {
       const at = c.labelAt ?? c.points[c.points.length - 1][0];
       const near = [at, valueAt(c, at) ?? c.points[0][1]] as const;
       const side = c.labelSide ?? "above";
-      body.push(text(X(near[0]) + (side === "right" ? 13 : 0), Y(near[1]) + (side === "above" ? -12 : side === "below" ? 13 : 0), c.label, { size: 15, bold: true }));
+      body.push(text(X(near[0]) + (side === "right" ? 13 : side === "left" ? -13 : 0), Y(near[1]) + { above: -12, below: 13, left: -5, right: 5 }[side], c.label, { size: 15, bold: true }));
     }
   }
   for (const l of g.lines ?? []) body.push(stroke(line(X(l.from[0]), Y(l.from[1]), X(l.to[0]), Y(l.to[1])), ' stroke-width="1.4"'));

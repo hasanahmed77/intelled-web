@@ -64,7 +64,7 @@ export function describeScale(s: Scale): string {
   const past = whole % s.minor;
   const half = steps - whole > 0.25;
   // positions counted in divisions, as they are seen; the reading itself is the question
-  return `Part of a ${what}. Numbered marks from ${num(s.from)} to ${num(s.to)} in steps of ${num(s.major)}, with ${s.minor} equal divisions between numbers. The level is ${past || half ? `${past}${half ? " and a half" : ""} divisions past` : "at"} the ${num(lower)} mark, towards ${num(lower + s.major)}.`;
+  return `Part of a ${what}. Numbered marks from ${num(s.from)} to ${num(s.to)} in steps of ${num(s.major)}, with ${s.minor} equal divisions between numbers. The level is ${past || half ? `${past}${half ? " and a half" : ""} division${past === 1 && !half ? "" : "s"} past` : "at"} the ${num(lower)} mark, towards ${num(lower + s.major)}.`;
 }
 
 export const renderScale = (s: Scale) => finish(scaleDrawing(s));

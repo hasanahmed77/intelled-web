@@ -58,7 +58,7 @@ const MORE_REACTIVE: Point[] = [
   { id: "reactive", text: "The metal is more reactive than hydrogen", accept: [["more reactive|higher in the reactivity series|above hydrogen", "metal|sodium|potassium|magnesium|it"], ["hydrogen", "less reactive|lower in the reactivity series|below"]], reject: [["hydrogen is more reactive|metal is less reactive|sodium is less reactive|potassium is less reactive|magnesium is less reactive|less reactive than hydrogen"]] },
   { id: "discharged", text: "so hydrogen ions (from the water) are discharged instead and hydrogen gas forms", accept: [["hydrogen|h\\+|h\\+ ions", "discharged|gain electrons|gains electrons|reduced|forms|form|given off|produced|made|released"]], reject: [["hydrogen ions lose electrons|hydrogen is oxidised|hydrogen at the anode"]] }
 ];
-const MOLTEN_WHY: Point[] = [
+export const MOLTEN_WHY: Point[] = [
   { id: "solid", text: "In the solid the ions are held in fixed positions (cannot move)", accept: [["ion*|particles", "fixed|cannot move|cant move|can not move|not free|held|locked|vibrate", "solid"], ["ion*|particles", "fixed|cannot move|cant move|can not move|not free|held|locked"]], reject: [["electrons cannot move|electrons are fixed|no free electrons|no electrons"]] },
   { id: "free", text: "When molten the ions are free to move (and carry charge to the electrodes)", accept: [["ion*|particles", "free|move|moving|mobile|flow|carry", "molten|melt*|liquid|dissolved|solution"], ["ion*", "free|mobile|can move"]], reject: [["electrons move|electrons are free|free electrons|delocalised electrons|electrons carry"]] }
 ];

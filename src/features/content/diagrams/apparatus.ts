@@ -136,7 +136,7 @@ const syringeWords = (reading: number, max: number, numbers = 5) => {
   const step = max / 20;
   const base = Math.min(Math.floor(reading / (max / numbers) + 1e-9) * (max / numbers), max);
   const past = (reading - base) / step;
-  return `numbered every ${max / numbers} cm³ with ${20 / numbers} equal divisions between numbers; the front of the plunger is ${past < 1e-9 ? `at ${base}` : `${past % 1 ? `${Math.floor(past)} and a half` : past} divisions past ${base}`}`;
+  return `numbered every ${max / numbers} cm³ with ${20 / numbers} equal divisions between numbers; the front of the plunger is ${past < 1e-9 ? `at ${base}` : `${past % 1 ? `${Math.floor(past)} and a half` : past} division${past === 1 ? "" : "s"} past ${base}`}`;
 };
 
 export type GasParts = "flask" | "syringe" | "solid" | "acid" | "gas";
@@ -210,7 +210,7 @@ export function calorimeter(labels: Labels<CalorimeterParts>, shielded = false):
 }
 
 /** Copper heated in a tube between two gas syringes; `left` and `right` are the volumes of gas in them, in cm³. */
-export function copperAndAir(left: number, right: number, labels: Labels<"copper" | "syringe">, max = 100): Drawing {
+export function copperAndAir(left: number, right: number, labels: Labels<"copper" | "syringe">, max = 100, heated = true): Drawing {
   checkReading(left, max);
   checkReading(right, max);
   const b = [
@@ -219,14 +219,14 @@ export function copperAndAir(left: number, right: number, labels: Labels<"copper
     stroke("M119 33H132M119 41H132M202 33H215M202 41H215"),
     rect(132, 28, 70, 18),
     Array.from({ length: 18 }, (_, i) => circle(141 + (i % 9) * 6.5, 34 + Math.floor(i / 9) * 6, 2.6, SOLID)).join(""),
-    heat(167, 52),
+    heated ? heat(167, 52) : "",
     labels.copper ? text(167, 12, labels.copper, labels.copper.length <= 2 ? { size: 15, bold: true } : small) + stroke("M167 20V31", THIN) : "",
     tag(labels.syringe, 60, 74, 72, 50)
   ];
   return { width: 334, height: 98, body: b.join("") };
 }
-export const describeCopperAndAir = (left: number, right: number, max = 100) =>
-  `Two gas syringes joined by a heated tube of small pieces. Left syringe: ${syringeWords(left, max, 2)}. Right syringe: ${syringeWords(right, max, 2)}.`;
+export const describeCopperAndAir = (left: number, right: number, max = 100, heated = true) =>
+  `Two gas syringes joined by a ${heated ? "heated " : ""}tube of small pieces. Left syringe: ${syringeWords(left, max, 2)}. Right syringe: ${syringeWords(right, max, 2)}.`;
 
 export type CellParts = "positive" | "negative" | "electrolyte" | "supply";
 /** An electrolysis cell. The supply shows + and − unless `signs` is false; ions can be shown in the liquid. */
