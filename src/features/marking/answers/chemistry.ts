@@ -103,8 +103,8 @@ export function normalizeChem(raw: string): string {
     .trim();
 }
 
-/** A parsed formula: its groups as a canonical string, its atom counts and its charge. */
-export type Formula = { canonical: string; atoms: Map<string, number>; charge: number };
+/** A parsed formula: its groups as a canonical string, its atom counts, its charge, and whether it is a radical (Cl•). */
+export type Formula = { canonical: string; atoms: Map<string, number>; charge: number; radical?: boolean };
 
 type Group = { text: string; atoms: Map<string, number> };
 
@@ -177,8 +177,15 @@ function parseNeutral(s: string): Group | null {
  * with 1−, so both are returned; the checker accepts the answer if any reading is right.
  */
 export function readFormula(raw: string): Formula[] {
-  const s = normalizeChem(raw);
+  let s = normalizeChem(raw);
   if (!s || s.length > 60) return [];
+  // A radical's dot: last (Cl•, Cl·, Cl., Cl*) or a raised dot first (•CH3). A dot inside is a hydrate (CuSO4.5H2O).
+  const dot = /^[·•∙⋅]/.test(raw.trim()) ? /^\.\s*/.exec(s) : /\s*[.*]$/.exec(s);
+  if (dot) {
+    const rest = s.slice(0, dot.index) + s.slice(dot.index + dot[0].length);
+    if (/[.*]/.test(rest)) return []; // a radical isn't a hydrate, and has one dot
+    return readFormula(rest).flatMap((f): Formula[] => (f.radical || f.charge !== 0 ? [] : [{ ...f, canonical: `${f.canonical}•`, radical: true }]));
+  }
   const out: Formula[] = [];
   const add = (body: string, charge: number) => {
     const g = parseNeutral(body);
@@ -228,14 +235,18 @@ function specFormula(value: string): Formula {
 function specFormulaProblems(value: string): string[] {
   const f = readFormula(value);
   if (!f.length) return [`can't read the formula "${value}"`];
-  if (f.length > 1) return [`"${value}" can be read two ways: write a charge above 1 apart, as "SO4 2-" or "Fe^3+"`];
+  // In a spec a charge stuck to the formula is 1+ or 1− ("NO3-", "MnO4-"): the first reading. Flag the
+  // cases where that is surely not what was meant: a count of 10 or more at the end (SO42-, PO43-) or
+  // a count after a complex ion's bracket ([Fe(CN)6]4-).
+  if (f.length > 1 && /(\d{2,}|\]\d+)[+-]$/.test(normalizeChem(value).replace(/\s/g, "")))
+    return [`"${value}" can be read two ways: write a charge above 1 apart, as "SO4 2-" or "Fe^3+"`];
   return [];
 }
 
 function formulaMatches(typed: Formula[], targets: Formula[], match: "exact" | "composition"): boolean {
   return typed.some((t) =>
     targets.some((g) =>
-      match === "exact" ? t.canonical === g.canonical : t.charge === g.charge && sameAtoms(t.atoms, g.atoms)
+      match === "exact" ? t.canonical === g.canonical : t.charge === g.charge && !!t.radical === !!g.radical && sameAtoms(t.atoms, g.atoms)
     )
   );
 }
@@ -288,7 +299,7 @@ function parseTerm(raw: string): TypedTerm | null {
     coefficient = c;
     s = s.slice(co[0].length);
   }
-  if (/^e\s*-?$/.test(s)) return { coefficient, readings: "electron", state };
+  if (/^e\s*(?:\^\{?-\}?|-)?$/.test(s)) return { coefficient, readings: "electron", state };
   const readings = readFormula(s);
   return readings.length ? { coefficient, readings, state } : null;
 }
@@ -485,6 +496,8 @@ export function checkChemEquation(spec: ChemEquationSpec, raw: string): CheckRes
 
 /** A formula as printed: subscript counts and a superscript charge ("SO4 2-" → "SO₄²⁻", "CuSO4.5H2O" → "CuSO₄·5H₂O"). It reads back the same. */
 export function prettyFormula(value: string): string {
+  const read = readFormula(value);
+  if (read.length && read[0].radical) return `${prettyFormula(read[0].canonical.slice(0, -1))}•`;
   const s = normalizeChem(value);
   const m = /^(.*?)(?:(?:\s|\^\{?)(\d*[+-])\}?|([+-]+))?$/.exec(s)!;
   const body = m[1]
@@ -592,7 +605,8 @@ function readOrbitals(raw: string): Map<string, number> | null {
     if (!m) return null;
     const key = m[1] + m[2];
     const n = Number(m[3]);
-    if (out.has(key) || n < 1 || n > CAPACITY[m[2]]) return null;
+    if (out.has(key) || n > CAPACITY[m[2]]) return null;
+    if (n === 0) continue; // 4s0: an empty sub-shell, as mark schemes allow for ions
     out.set(key, n);
   }
   return out.size ? out : null;

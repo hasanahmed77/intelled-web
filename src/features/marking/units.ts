@@ -4,10 +4,11 @@
  * Prefixes (k, M, m, µ, n …) are converted, so 25 kJ and 25 000 J are the same energy.
  * A unit is accepted when, with its prefixes taken off, it has the same base units as one
  * of the accepted ones: "g/cm³" matches "kg/m³", but "J" never matches "N m".
+ * Chemistry units too: mol (mmol), dm³ (deci prefix), atm (its own unit, never converted to Pa).
  */
 
 const PREFIXES: Record<string, number> = {
-  T: 1e12, G: 1e9, M: 1e6, k: 1e3, c: 1e-2, m: 1e-3, µ: 1e-6, u: 1e-6, n: 1e-9, p: 1e-12
+  T: 1e12, G: 1e9, M: 1e6, k: 1e3, d: 1e-1, c: 1e-2, m: 1e-3, µ: 1e-6, u: 1e-6, n: 1e-9, p: 1e-12
 };
 
 /** Base units: SI factor, and whether an SI prefix may go in front. */
@@ -32,6 +33,8 @@ const BASE: Record<string, { si: number; prefix: boolean }> = {
   Sv: { si: 1, prefix: true },
   eV: { si: 1.602176634e-19, prefix: true },
   l: { si: 1e-3, prefix: true },
+  mol: { si: 1, prefix: true },
+  atm: { si: 1, prefix: false },
   h: { si: 3600, prefix: false },
   min: { si: 60, prefix: false },
   day: { si: 86400, prefix: false },
@@ -47,7 +50,7 @@ const SYMBOLS = [...Object.keys(BASE), ...Object.keys(ALIASES)].sort((a, b) => b
 const canonicalSymbol = (s: string) => ALIASES[s] ?? s;
 
 const PREFIX_WORDS: Record<string, string> = {
-  tera: "T", giga: "G", mega: "M", kilo: "k", centi: "c", milli: "m", micro: "µ", nano: "n", pico: "p"
+  tera: "T", giga: "G", mega: "M", kilo: "k", deci: "d", centi: "c", milli: "m", micro: "µ", nano: "n", pico: "p"
 };
 const UNIT_WORDS: Array<[string, string]> = [
   ["degrees? (?:celsius|centigrade|c)", "°C"],
@@ -71,6 +74,8 @@ const UNIT_WORDS: Array<[string, string]> = [
   ["grays?", "Gy"],
   ["sieverts?", "Sv"],
   ["litres?|liters?", "l"],
+  ["moles?", "mol"],
+  ["atmospheres?", "atm"],
   ["hours?|hrs?", "h"],
   ["minutes?|mins?", "min"],
   ["days?", "day"],

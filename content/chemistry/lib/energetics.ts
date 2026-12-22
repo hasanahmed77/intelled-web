@@ -23,7 +23,7 @@ const CHANGES: Array<[string, "exothermic" | "endothermic"]> = [
   ["Copper(II) carbonate is decomposed by heating.", "endothermic"]
 ];
 
-const EXO_BONDS: Point[] = [
+export const EXO_BONDS: Point[] = [
   {
     id: "energy",
     text: "Breaking bonds takes in energy and making bonds gives out energy",

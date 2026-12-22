@@ -109,7 +109,7 @@ const ISOTOPES: Array<{ sym: string; masses: number[]; base: number[] }> = [
   { sym: "S", masses: [32, 33, 34], base: [95.0, 0.8, 4.2] }
 ];
 
-const ISOTOPE_DEF: Point[] = [
+export const ISOTOPE_DEF: Point[] = [
   { id: "protons", text: "Atoms with the same number of protons (the same atomic number, the same element)", accept: [["same number of protons|same numbers of protons|same proton number|same atomic number|same element|equal number of protons|same amount of protons|same protons|same no of protons"]], reject: [["different number of protons|different numbers of protons|different proton number*|different atomic number*|different protons"]] },
   { id: "neutrons", text: "but different numbers of neutrons (different mass numbers)", accept: [["different number of neutrons|different numbers of neutrons|different neutron number*|different mass number*|different amount of neutrons|different neutrons|more neutrons|fewer neutrons|less neutrons|different no of neutrons"]], reject: [["same number of neutrons|same numbers of neutrons|same neutrons|same mass number"]] }
 ];

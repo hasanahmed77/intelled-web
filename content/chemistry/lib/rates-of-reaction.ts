@@ -95,7 +95,7 @@ const FACTORS = [
   },
 ] as const;
 
-const COLLISION: Record<string, Point[]> = {
+export const COLLISION: Record<string, Point[]> = {
   surface: [
     {
       id: "area",

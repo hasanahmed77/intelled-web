@@ -122,7 +122,7 @@ const REACTIONS: Reaction[] = [
 const equation = (r: Reaction) =>
   `\\(${r.reactants.map((s) => `${s.c > 1 ? s.c : ""}${tex(s.f)}`).join(" + ")} \\rightarrow ${r.products.map((s) => `${s.c > 1 ? s.c : ""}${tex(s.f)}`).join(" + ")}\\)`;
 
-const YIELD_REASONS: Point[] = [
+export const YIELD_REASONS: Point[] = [
   { id: "incomplete", text: "The reaction may not go to completion (or is reversible)", accept: [["not complete*|incomplete|not go to completion|didn't finish|did not finish|not all .* react*|unreacted|reversible|equilibrium|not fully react*"]] },
   { id: "lost", text: "Some product is lost when it is separated (filtering, transferring, crystallising)", accept: [["lost|loss|left behind|spill*|stuck|remain* (in|on)|transfer*|filter*|evaporat*"]] },
   { id: "side", text: "Other (side) reactions make different products", accept: [["side reaction*|other reaction*|unwanted reaction*|other product*|different product*|by-product*|byproduct*"]] },

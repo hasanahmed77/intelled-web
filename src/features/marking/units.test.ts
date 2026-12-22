@@ -152,3 +152,27 @@ describe("superscriptsToPowers", () => {
     expect(si("m³")).toBe(1);
   });
 });
+
+describe("chemistry units", () => {
+  it("reads mol, dm³ and atm, with prefixes", () => {
+    for (const [typed, accept] of [
+      ["mol dm^-3", "mol dm^-3"],
+      ["mol/dm³", "mol dm^-3"],
+      ["moles per cubic decimetre", "mol dm^-3"],
+      ["g dm-3", "g dm^-3"],
+      ["kJ mol⁻¹", "kJ mol^-1"],
+      ["J K^-1 mol^-1", "J K^-1 mol^-1"],
+      ["dm³ mol⁻¹ s⁻¹", "dm^3 mol^-1 s^-1"],
+      ["mol^-1 dm^3", "dm^3 mol^-1"],
+      ["atm^-1", "atm^-1"],
+      ["mmol", "mol"],
+      ["cm3", "dm^3"]
+    ] as const)
+      expect(matchUnit(typed, [accept]), typed).not.toBeNull();
+    expect(matchUnit("atm", ["Pa"])).toBeNull();
+    expect(matchUnit("katm", ["atm"])).toBeNull();
+    expect(matchUnit("days", ["day"])).not.toBeNull();
+    expect(convert(250, unitOf("cm^3")!, unitOf("dm^3")!)).toBeCloseTo(0.25);
+    expect(convert(2, unitOf("mol dm^-3")!, unitOf("mmol cm^-3")!)).toBeCloseTo(2);
+  });
+});

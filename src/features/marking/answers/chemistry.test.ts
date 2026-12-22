@@ -352,3 +352,40 @@ describe("chemistry answers in the marking engine", async () => {
     expect(markPart(part, { eq: "H2 + O → H2O" }).awarded).toBe(0);
   });
 });
+
+describe("IAL additions", () => {
+  it("reads radicals written with a dot, a full stop or a star", () => {
+    for (const t of ["Cl•", "Cl·", "Cl.", "Cl*", "•Cl"]) expect(checkChemistry(formula("Cl•"), t).correct, t).toBe(true);
+    expect(checkChemistry(formula("Cl•"), "Cl").correct).toBe(false);
+    expect(checkChemistry(formula("Cl•"), "Cl-").correct).toBe(false);
+    expect(checkChemistry(formula("CH3•"), "CH3*").correct).toBe(true);
+    expect(checkChemistry({ type: "chem-formula", value: "CH3•", match: "composition" }, "H3C•").correct).toBe(true);
+    expect(checkChemistry({ type: "chem-formula", value: "CH3•", match: "composition" }, "H3C").correct).toBe(false);
+    expect(readFormula("Cl..")).toEqual([]);
+    expect(readFormula("Cl-•")).toEqual([]);
+    expect(canonicalChemistry(formula("CH3•"))).toBe("CH₃•");
+    expect(checkChemistry(formula("CuSO4.5H2O"), "CuSO4•5H2O").correct).toBe(true);
+    const step: ChemEquationSpec = { type: "chem-equation", reactants: [{ formula: "CH4" }, { formula: "Cl•" }], products: [{ formula: "CH3•" }, { formula: "HCl" }] };
+    expect(validateChemistry(step)).toEqual([]);
+    expect(checkChemistry(step, "CH4 + Cl. → CH3. + HCl").correct).toBe(true);
+    expect(checkChemistry(step, "CH4 + Cl → CH3 + HCl").correct).toBe(false);
+  });
+
+  it("reads ^ charges inside an equation, and a compact 1− charge in a spec", () => {
+    const half: ChemEquationSpec = { type: "chem-equation", reactants: [{ formula: "MnO4-" }, { formula: "H+", coefficient: 8 }, { formula: "e-", coefficient: 5 }], products: [{ formula: "Mn^2+" }, { formula: "H2O", coefficient: 4 }] };
+    expect(validateChemistry(half)).toEqual([]);
+    expect(checkChemistry(half, "MnO4^- + 8H^+ + 5e^- → Mn^2+ + 4H2O").correct).toBe(true);
+    expect(checkChemistry(half, "MnO4⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O").correct).toBe(true);
+    expect(validateChemistry(formula("SO42-"))).toHaveLength(1);
+    expect(validateChemistry(formula("[Fe(CN)6]4-"))).toHaveLength(1);
+    expect(validateChemistry(formula("[Fe(CN)6] 4-"))).toEqual([]);
+    expect(validateChemistry(formula("NO3-"))).toEqual([]);
+  });
+
+  it("treats an empty sub-shell as absent", () => {
+    const fe2: ElectronConfigSpec = { type: "electron-config", value: "1s2 2s2 2p6 3s2 3p6 3d6", notation: "orbitals" };
+    expect(checkChemistry(fe2, "[Ar] 3d6 4s0").correct).toBe(true);
+    expect(checkChemistry(fe2, "[Ar] 3d6").correct).toBe(true);
+    expect(checkChemistry(fe2, "[Ar] 3d6 4s2").correct).toBe(false);
+  });
+});
