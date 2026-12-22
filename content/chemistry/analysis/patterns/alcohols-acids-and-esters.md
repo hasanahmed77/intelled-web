@@ -75,3 +75,7 @@ Not found: none (every sitting has a question on this topic). Marks are the part
 | 4F Alcohols (4.29C–4.33C) | AL1 |
 | 4G Carboxylic acids (4.34C–4.37C) | AL2 |
 | 4H Esters (4.38C–4.43C) | AL3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p2/alcohols-acids-and-esters/` (shared logic in `content/chemistry/lib/alcohols-acids-and-esters.ts`): AL1–AL3 on Paper 2.

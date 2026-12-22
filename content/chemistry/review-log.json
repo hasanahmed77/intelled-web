@@ -1027,5 +1027,26 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; equations accept structural formulae (CH3CH2Br, CH2BrCH2Br, CH3CH2OH); bromine-water points tested with 'clear', swapped results and mixed sentences. AK2. Bromine water with an alkene (orange to colourless; 'clear' rejected) and the functional group or formula; medium: the product of adding bromine, hydrogen or steam; hard: describe the test that tells an alkene from an alkane (B3), the addition equation, and a question on C=C or addition.",
     "reviewer": "claude",
     "at": "2026-12-22T08:56:43.811Z"
+  },
+  {
+    "templateId": "ch2-alcohols-acids-and-esters-carboxylic-acids",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on Paper 2; read samples at every difficulty; ester formulae accept RCOOR', RCO2R', C2H5 forms, either end and the molecular formula; written points tested. AL2 (C). Functional group and the salt formed with a metal, carbonate or alkali; medium: group or formula and what is seen; hard: formula, word equation and what is seen.",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:02:08.404Z"
+  },
+  {
+    "templateId": "ch2-alcohols-acids-and-esters-esters",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on Paper 2; read samples at every difficulty; ester formulae accept RCOOR', RCO2R', C2H5 forms, either end and the molecular formula; written points tested. AL3 (C). Name the ester from an alcohol and an acid (backwards names as distractors) and a use or the other product; medium: name and formula; hard: describe making it (mix, sulfuric acid catalyst, warm, smell), the formula, and a use or the other product.",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:02:09.404Z"
+  },
+  {
+    "templateId": "ch2-alcohols-acids-and-esters-making-ethanol",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on Paper 2; read samples at every difficulty; ester formulae accept RCOOR', RCO2R', C2H5 forms, either end and the molecular formula; written points tested. AL1 (C). Tick conditions as fermentation or hydration of ethene (B2) and an oxidation question (dichromate colour, product, souring); medium: why about 30 °C (too slow / enzymes denatured) or why air is kept out (oxidised to ethanoic acid); hard: that explanation, oxidation and a word equation (fermentation or hydration).",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:02:10.404Z"
   }
 ]
