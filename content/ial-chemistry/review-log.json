@@ -173,5 +173,33 @@
     "note": "Read at least 5 samples per difficulty and balanced every equation by hand (each element and charge). Equations are typed (M-21 chem-equation): B1 equation (species and balance, multiples and fractions allowed), B1 state symbols when asked, as Pearson marks them; water (l) or (g) both accepted. content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.FE4. Naming the type of a given reaction (easy), the metal + acid or water reaction that is not a neutralisation (medium), and the formula from two electronic configurations as a typed chem-formula (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T04:57:36.393Z"
+  },
+  {
+    "templateId": "ich1-electronic-ionisation-equations",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked each configuration, unpaired-electron count and ionisation energy value by hand (configurations come from one aufbau helper with the Cr and Cu exceptions and ions losing 4s before 3d). Configurations are typed (M-22 electron-config, orbitals; [Ar] core or full, 4s/3d in either order). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Known gap: ionisation equations are marked on species and charges only, state symbols not required, because the engine can't yet skip the electron's state (asked of the 4CH1 session); the stem and mark scheme say so.IE1. First IE equation of a metal and telling electron affinity from ionisation (easy); defining first IE (2 written points) and equations for a non-metal (single atoms) and a later ionisation (medium); a second, third or fourth ionisation and why successive energies rise (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:17:23.543Z"
+  },
+  {
+    "templateId": "ich1-electronic-ionisation-trends",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked each configuration, unpaired-electron count and ionisation energy value by hand (configurations come from one aufbau helper with the Cr and Cu exceptions and ions losing 4s before 3d). Configurations are typed (M-22 electron-config, orbitals; [Ar] core or full, 4s/3d in either order). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Known gap: ionisation equations are marked on species and charges only, state symbols not required, because the engine can't yet skip the electron's state (asked of the 4CH1 session); the stem and mark scheme say so.IE2. Group from real successive energies of Na to Cl, and why the jump (easy); the trend across Period 3 or down Group 2 (3 written points) and the highest/lowest first IE of four elements from real data (medium); the Mg/Al, Be/B, P/S or N/O anomaly with the configuration and 3 written points (sub-shell, energy or shielding, less energy; or pair, repulsion, less energy) (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:17:24.543Z"
+  },
+  {
+    "templateId": "ich1-electronic-configurations",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked each configuration, unpaired-electron count and ionisation energy value by hand (configurations come from one aufbau helper with the Cr and Cu exceptions and ions losing 4s before 3d). Configurations are typed (M-22 electron-config, orbitals; [Ar] core or full, 4s/3d in either order). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Known gap: ionisation equations are marked on species and charges only, state symbols not required, because the engine can't yet skip the electron's state (asked of the 4CH1 session); the stem and mark scheme say so.IE3. Full configuration to Ar and counting s or p electrons (easy); [Ar] form of a d-block atom, 4p element or ion and which electrons go first (medium); Cr/Cu and ions, unpaired electrons, what an orbital is (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:17:25.543Z"
+  },
+  {
+    "templateId": "ich1-electronic-periodicity",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked each configuration, unpaired-electron count and ionisation energy value by hand (configurations come from one aufbau helper with the Cr and Cu exceptions and ions losing 4s before 3d). Configurations are typed (M-22 electron-config, orbitals; [Ar] core or full, 4s/3d in either order). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Known gap: ionisation equations are marked on species and charges only, state symbols not required, because the engine can't yet skip the electron's state (asked of the 4CH1 session); the stem and mark scheme say so.IE4. Block of an element and what orders the table (easy); ordering four Period 3 elements by melting temperature (Mg and Al never together, 10 °C apart) (medium); Si vs P by structure and bonding (3 written points) and why Na to Al rises (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:17:26.543Z"
   }
 ]

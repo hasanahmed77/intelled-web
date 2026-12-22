@@ -187,7 +187,7 @@ const PICK: Array<{ words: string; right: string; wrong: Array<[string, string]>
 
 /** Sub- and superscript digits and signs to plain text, so option ids made from the words stay distinct. */
 const fold = (t: string) => t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]/g, (ch) => String("⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(ch) >= 0 ? "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(ch) : "₀₁₂₃₄₅₆₇₈₉".indexOf(ch))).replace(/⁺/g, "plus").replace(/⁻/g, "minus").replace(/→/g, "gives");
-function pickEquation(id: string, label: string, stem: string, right: string, wrong: Array<[string, string]>, explanation: string): QuestionPart {
+export function pickEquation(id: string, label: string, stem: string, right: string, wrong: Array<[string, string]>, explanation: string): QuestionPart {
   const opt = (text: string, feedback?: string) => ({ id: slug(fold(text)), text, ...(feedback ? { feedback } : {}) });
   return { id, label, stem, boxes: [{ id: "c", label: "Answer:", answer: { type: "choice", answer: slug(fold(right)), options: [opt(right), ...wrong.map(([t, fb]) => opt(t, fb))] } }], rule: { kind: "all", marks: 1 }, markScheme: [`B1 ${right}`], explanation };
 }
