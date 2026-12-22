@@ -579,5 +579,26 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on Paper 2; read samples at every difficulty; written points tested against right and wrong answers. MB2 (C). Four substances' melting points and conductivity: tick giant metallic, giant ionic, simple molecular or giant covalent (B3, 2 for 3, 1 for 2; the ranges don't overlap); medium adds why the metal conducts; hard adds the bonding in the metal.",
     "reviewer": "claude",
     "at": "2026-12-22T07:29:33.955Z"
+  },
+  {
+    "templateId": "ch2-electrolysis-electrode-products",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on Paper 2; read samples at every difficulty; written points tested against right and wrong answers; half-equations marked as species then balance. EL1 (C). Name the product at each electrode (choice; wrong options explain the mistake: hydrogen from a molten salt, a reactive metal from solution, products at the wrong electrode): easy molten binary salts plus why molten conducts (ions fixed / free; electrons rejected), medium solutions of copper or silver salts plus what is seen at the anode, hard solutions of reactive metals plus why hydrogen forms (more reactive than hydrogen; reversed comparison rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:35:09.290Z"
+  },
+  {
+    "templateId": "ch2-electrolysis-electrolysis-practical",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on Paper 2; read samples at every difficulty; written points tested against right and wrong answers; half-equations marked as species then balance. EL3 (C). Gas tests and inert electrode material; medium orders the five method steps (2 marks, 1 for 3 in place); hard describes the tests for hydrogen and oxygen (swapped tests rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:35:10.290Z"
+  },
+  {
+    "templateId": "ch2-electrolysis-half-equations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on Paper 2; read samples at every difficulty; written points tested against right and wrong answers; half-equations marked as species then balance. EL2 (C). Half-equations typed with e- (M1 species with electrons on the right side, M2 balanced): easy a metal deposited plus oxidation or reduction (OIL RIG); medium a halogen and a metal; hard oxygen from hydroxide or hydrogen from H+ plus one from the other electrode.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:35:11.290Z"
   }
 ]

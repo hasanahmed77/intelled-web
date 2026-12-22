@@ -66,3 +66,9 @@ Not found: May 2025 P2R. Marks are the parts' marks; a question can mix topics.
 | Spec point | Patterns |
 |---|---|
 | 1N Electrolysis (1.55C–1.60C) | EL1, EL2, EL3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p2/electrolysis/` (shared logic in `content/chemistry/lib/electrolysis.ts`): EL1–EL3, Paper 2 only.
+
+**Skipped:** labelling the electrolysis apparatus diagram (needs diagrams).
