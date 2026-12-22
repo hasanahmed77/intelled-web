@@ -2,6 +2,7 @@
 // Spec: 1M Differentiation; gradients.
 import { defineTemplate } from "@/features/content/template";
 import { Q, div, exactQ, expr, fracLatex, type Pattern } from "../../../lib/common";
+import { neatly } from "../../../lib/neat";
 import { diff, termsL, termsV, type Term } from "../../../lib/calculus";
 
 /**
@@ -109,5 +110,5 @@ export default defineTemplate<Params>({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "DF2: a point with a given gradient",
-  ...pattern
+  ...neatly(pattern)
 });

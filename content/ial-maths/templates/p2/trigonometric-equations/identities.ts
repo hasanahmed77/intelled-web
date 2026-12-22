@@ -2,6 +2,7 @@
 // Spec: 2I Trigonometric identities and equations.
 import { defineTemplate } from "@/features/content/template";
 import { Q, exactQ, fracLatex, polyLatex, type Pattern } from "../../../lib/common";
+import { neatly } from "../../../lib/neat";
 import { listL, safe1dp, setDp, solveDeg } from "../../../lib/trig";
 
 /**
@@ -98,5 +99,5 @@ export default defineTemplate<Params>({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "TE2 + TE3: identities and quadratics in sin or cos",
-  ...pattern
+  ...neatly(pattern)
 });

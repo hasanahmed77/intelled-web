@@ -2,6 +2,7 @@
 // Spec: 1O Integration; finding the constant.
 import { defineTemplate } from "@/features/content/template";
 import { Q, exactQ, expr, fracLatex, sub, type Pattern } from "../../../lib/common";
+import { neatly } from "../../../lib/neat";
 import { evalAt, integrate, termsL, termsV, tidy, type Term } from "../../../lib/calculus";
 
 /**
@@ -62,5 +63,5 @@ export default defineTemplate<Params>({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "IG2: f(x) from f′(x) and a point",
-  ...pattern
+  ...neatly(pattern)
 });

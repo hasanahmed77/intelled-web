@@ -3,6 +3,7 @@
 import { defineTemplate } from "@/features/content/template";
 import type { SetSpec } from "@/features/marking/types";
 import { Q, div, exactQ, fracLatex, mul, type Pattern } from "../../../lib/common";
+import { neatly } from "../../../lib/neat";
 
 type Rat = [number, number];
 /** "shiftx": f(x + a); "shifty": f(x) + a; "stretchy": a f(x); "stretchx": f(a x) (a may be a fraction p/q). */
@@ -103,5 +104,5 @@ export default defineTemplate<Params>({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "TG1 and TG3: the image of a point and the roots after a transformation",
-  ...pattern
+  ...neatly(pattern)
 });

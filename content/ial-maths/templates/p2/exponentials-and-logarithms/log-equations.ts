@@ -2,6 +2,7 @@
 // Spec: 2H Laws of logarithms.
 import { defineTemplate } from "@/features/content/template";
 import { exactQ, expr, polyLatex, Q, type Pattern } from "../../../lib/common";
+import { neatly } from "../../../lib/neat";
 
 /**
  * easy: log_b x = a: write log_b(b^m x) and log_b(x^k / b^n) in terms of a.
@@ -101,5 +102,5 @@ export default defineTemplate<Params>({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "EL2 + EL4: laws of logs",
-  ...pattern
+  ...neatly(pattern)
 });

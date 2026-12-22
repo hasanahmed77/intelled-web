@@ -3,6 +3,7 @@
 import { defineTemplate } from "@/features/content/template";
 import type { EquationSpec, ExactSpec } from "@/features/marking/types";
 import { Q, exactQ, fracLatex, type Pattern } from "../../../lib/common";
+import { neatly } from "../../../lib/neat";
 
 /**
  * easy: the points of the circle nearest to and farthest from the x-axis.
@@ -113,5 +114,5 @@ export default defineTemplate<Params>({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "CI4: nearest points, tangents, line–circle intersection",
-  ...pattern
+  ...neatly(pattern)
 });

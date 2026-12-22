@@ -2,6 +2,7 @@
 // Spec: 2D Arithmetic series, Σ notation; 2E Sequences given by a recurrence relation.
 import { defineTemplate } from "@/features/content/template";
 import { Q, exactQ, fracLatex, type Pattern } from "../../../lib/common";
+import { neatly } from "../../../lib/neat";
 
 /**
  * easy: evaluate Σ_{r=1}^{n} (a + b r).
@@ -138,5 +139,5 @@ export default defineTemplate<Params>({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "AS3 + SE1: sigma notation, recurrences, periodic sums",
-  ...pattern
+  ...neatly(pattern)
 });

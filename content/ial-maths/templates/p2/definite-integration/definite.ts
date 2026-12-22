@@ -2,6 +2,7 @@
 // Spec: 2K Definite integrals.
 import { defineTemplate } from "@/features/content/template";
 import { Q, exactQ, expr, sub, type Pattern } from "../../../lib/common";
+import { neatly } from "../../../lib/neat";
 import { evalAt, integrate, ratL, termsL, termsV, type Term } from "../../../lib/calculus";
 
 /**
@@ -92,5 +93,5 @@ export default defineTemplate<Params>({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "DI1: evaluate, or an unknown limit",
-  ...pattern
+  ...neatly(pattern)
 });

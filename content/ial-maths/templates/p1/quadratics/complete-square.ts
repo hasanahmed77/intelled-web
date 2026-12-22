@@ -2,6 +2,7 @@
 // Spec: 1C Quadratic functions, completing the square (1.3).
 import { defineTemplate, type QuestionPart } from "@/features/content/template";
 import { Q, add, exactQ, fracLatex, mul, neg, polyLatex, sub, type Pattern } from "../../../lib/common";
+import { neatly } from "../../../lib/neat";
 
 type Rat = [number, number];
 /** f(x) = a x² + b x + c = a(x + p)² + q */
@@ -106,5 +107,5 @@ export default defineTemplate<Params>({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "QD1, QD2: complete the square and read off the turning point",
-  ...pattern
+  ...neatly(pattern)
 });

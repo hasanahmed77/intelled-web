@@ -2,6 +2,7 @@
 // Spec: 2B The factor and remainder theorems.
 import { defineTemplate } from "@/features/content/template";
 import { Q, add, exactQ, fracLatex, mul, polyLatex, polyMul, type Pattern } from "../../../lib/common";
+import { neatly } from "../../../lib/neat";
 
 /**
  * easy: f(x) = x³ + px² + cx + d with factor (x − a): find p.
@@ -98,5 +99,5 @@ export default defineTemplate<Params>({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "FR2: unknown coefficients from factor and remainder facts",
-  ...pattern
+  ...neatly(pattern)
 });

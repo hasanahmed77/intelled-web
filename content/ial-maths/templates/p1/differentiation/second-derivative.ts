@@ -2,6 +2,7 @@
 // Spec: 1M Differentiation; second derivatives.
 import { defineTemplate } from "@/features/content/template";
 import { Q, exactQ, expr, fracLatex, type Pattern } from "../../../lib/common";
+import { neatly } from "../../../lib/neat";
 import { diff, evalAt, termsL, termsV, type Term } from "../../../lib/calculus";
 
 /**
@@ -117,5 +118,5 @@ export default defineTemplate<Params>({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "DF4: second derivative and constants from a tangent",
-  ...pattern
+  ...neatly(pattern)
 });

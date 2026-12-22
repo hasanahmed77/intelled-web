@@ -2,6 +2,7 @@
 // Spec: 2G Binomial expansion.
 import { defineTemplate } from "@/features/content/template";
 import { Q, exactQ, fracLatex, type Pattern } from "../../../lib/common";
+import { neatly } from "../../../lib/neat";
 
 /**
  * easy: (1 + px)ⁿ has x-coefficient c: find p, then the x² coefficient.
@@ -95,5 +96,5 @@ export default defineTemplate<Params>({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "BE2 + BE3: unknowns from coefficients, products",
-  ...pattern
+  ...neatly(pattern)
 });

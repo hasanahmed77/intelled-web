@@ -2,6 +2,7 @@
 // Spec: 1N Tangents and normals.
 import { defineTemplate } from "@/features/content/template";
 import { Q, div, exactQ, fracLatex, mul, neg, type Pattern } from "../../../lib/common";
+import { neatly } from "../../../lib/neat";
 import { diff, evalAt, termsL, type Term } from "../../../lib/calculus";
 import { lineL, lineSpec, slopeL, withGradient, type Rat } from "../../../lib/lines";
 
@@ -119,5 +120,5 @@ export default defineTemplate<Params>({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "DF3: tangent or normal at a point",
-  ...pattern
+  ...neatly(pattern)
 });

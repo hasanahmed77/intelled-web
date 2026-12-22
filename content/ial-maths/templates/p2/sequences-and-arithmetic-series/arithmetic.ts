@@ -2,6 +2,7 @@
 // Spec: 2D Arithmetic sequences and series.
 import { defineTemplate } from "@/features/content/template";
 import { Q, add, exactQ, fracLatex, mul, type Pattern } from "../../../lib/common";
+import { neatly } from "../../../lib/neat";
 
 /** easy: whole-number a and d > 0. medium: d < 0 with halves. hard: find n from Sₙ. */
 type Params = { a: number; d: number; den: number; k: number; n: number };
@@ -77,5 +78,5 @@ export default defineTemplate<Params>({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "AS1: nth term and sum of an arithmetic series",
-  ...pattern
+  ...neatly(pattern)
 });

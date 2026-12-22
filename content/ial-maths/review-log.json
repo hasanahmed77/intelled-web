@@ -432,5 +432,362 @@
     "note": "Read samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems, 10 worksheets per difficulty build. TZ1-TZ3: estimate from a drawn table, a related integral (factor, added constant), and over or under from the curve's shape, which is computed from the second difference. Estimates kept away from rounding edges.",
     "reviewer": "claude",
     "at": "2026-12-21T17:51:43.417Z"
+  },
+  {
+    "templateId": "im3-algebraic-fractions-division",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.AF2: linear and quadratic divisors with unknown constants, one box per constant.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:15.963Z"
+  },
+  {
+    "templateId": "im3-algebraic-fractions-simplify",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.AF1: adding fractions, cancelling to one fraction (numerator as a method box) and ff(x). Reworded after a 14-word overlap with a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:16.963Z"
+  },
+  {
+    "templateId": "im3-functions-composite",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Composite functions: values, gf as one fraction with an equation, and fg = gf as a quadratic.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:17.963Z"
+  },
+  {
+    "templateId": "im3-functions-range-inverse",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Range on a restricted domain (vertex inside), inverse of a rational function, ln inverse with its domain. Needs the wider sampling in the marking engine (a56e241, live) for ln(x - k). Fixed 1e^x during review.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:18.963Z"
+  },
+  {
+    "templateId": "im3-modulus-equations",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Modulus equations, V-shaped graphs (vertex, intercept, solutions) and an inequality whose boundaries are checked on both branches.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:19.963Z"
+  },
+  {
+    "templateId": "im3-modulus-transform-point",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.The image of one turning point under single and combined transformations, then finding a and b. No sketch is asked (M-9).",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:20.963Z"
+  },
+  {
+    "templateId": "im3-reciprocal-trig-equations",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Reciprocal equations to 1 d.p., quadratics in tan and cosec; roots with |cosec| < 1 rejected through a working box.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:21.963Z"
+  },
+  {
+    "templateId": "im3-reciprocal-trig-identities",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Identities proved in marked steps (numerator, denominator, last step) because a free-form proof can't be marked (M-20).",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:22.963Z"
+  },
+  {
+    "templateId": "im3-inverse-trig",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Exact values, domain and range of a transformed inverse function, and exact solutions.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:23.963Z"
+  },
+  {
+    "templateId": "im3-addition-double-angle",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Double-angle equations, including the factor that is lost by dividing; degrees to 1 d.p. and radians to 3 d.p.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:24.963Z"
+  },
+  {
+    "templateId": "im3-addition-exact-values",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Exact compound and double angles from Pythagorean triples, with acute and obtuse signs checked.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:25.963Z"
+  },
+  {
+    "templateId": "im3-addition-r-form",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.R cos(x +/- a): greatest value, least value of a fraction, and equations with every solution in range.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:26.963Z"
+  },
+  {
+    "templateId": "im3-e-and-ln-equations",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Exact solutions of e and ln equations; a quadratic in e^kx with both values.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:27.963Z"
+  },
+  {
+    "templateId": "im3-e-and-ln-graphs",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Asymptotes and intercepts of exponential and log graphs, exact.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:28.963Z"
+  },
+  {
+    "templateId": "im3-log-graphs-growth-law",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.y = kb^t from a line, meaning of b and k in context, and a time from the line's own equation so rounding of k and b doesn't matter.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:29.963Z"
+  },
+  {
+    "templateId": "im3-log-graphs-power-law",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.y = ax^n from a line in log10 and ln. Review found contexts with absurd sizes (log x up to 7), so medium and hard now use plain variables.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:30.963Z"
+  },
+  {
+    "templateId": "im3-differentiation-chain-product",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Chain and product rules; any equal form is accepted.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:31.963Z"
+  },
+  {
+    "templateId": "im3-differentiation-quotient",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Quotient rule with unknown constants, and stationary points of a rational function with an exact greatest value.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:32.963Z"
+  },
+  {
+    "templateId": "im3-differentiation-stationary",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Exact stationary points with e and ln, and a condition for two stationary points from the discriminant.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:33.963Z"
+  },
+  {
+    "templateId": "im3-differentiation-inverse",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.dy/dx from x = f(y), in terms of y and then in terms of x only.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:34.963Z"
+  },
+  {
+    "templateId": "im3-exponential-models-growth",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Growth models: value, exact k, rate, and when two populations are equal.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:35.963Z"
+  },
+  {
+    "templateId": "im3-exponential-models-limits",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Cooling and logistic models: start, long-term value, exact time and rate.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:36.963Z"
+  },
+  {
+    "templateId": "im3-integration-recognition",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Integrals of f'/f and f'(f)^n, indefinite and exact definite.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:37.963Z"
+  },
+  {
+    "templateId": "im3-integration-standard-functions",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Standard integrals, division before integrating, and exact definite integrals.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:38.963Z"
+  },
+  {
+    "templateId": "im3-integration-trig-identities",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.sin^2, cos^2 and tan^2 by identity, then an exact definite integral.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:39.963Z"
+  },
+  {
+    "templateId": "im3-numerical-iteration",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Sign change, two iterates to 4 d.p. and the root to 3 d.p., with convergence checked by the template.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:40.963Z"
+  },
+  {
+    "templateId": "im3-numerical-rearrange",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording (content:check 0/0), stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for slips such as 1x, + 0 and double signs.Rearranging to x = g(x) and proving a root to 3 d.p. Whole-number roots are now rejected, because they make that part pointless.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:28:41.963Z"
+  },
+  {
+    "templateId": "im4-contradiction-assumption",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Choosing the assumption that starts a proof; for a converse, the smallest counterexample.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:29.109Z"
+  },
+  {
+    "templateId": "im4-contradiction-irrational",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Irrationality proofs and an AM-GM style inequality in marked steps, because a free-form proof can't be marked (M-20).",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:30.109Z"
+  },
+  {
+    "templateId": "im4-contradiction-no-integers",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Integer-solution proofs in marked steps; both factor cases are covered.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:31.109Z"
+  },
+  {
+    "templateId": "im4-partial-fractions-decompose",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Linear, repeated and improper forms, one box per constant.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:32.109Z"
+  },
+  {
+    "templateId": "im4-partial-fractions-integrate",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Partial fractions then an indefinite or exact definite integral, with the limits away from the asymptotes.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:33.109Z"
+  },
+  {
+    "templateId": "im4-parametric-cartesian",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Cartesian equation and the values x and y can take.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:34.109Z"
+  },
+  {
+    "templateId": "im4-parametric-area",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Area under a parametric curve with the integrand as a working box.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:35.109Z"
+  },
+  {
+    "templateId": "im4-binomial-series-expand",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Expansions with a factor taken out and with partial fractions; range of validity checked.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:36.109Z"
+  },
+  {
+    "templateId": "im4-binomial-series-coefficients",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Unknown constants, and estimating a surd. During review: more surds added (x = 0.0025 too) because Hard ran out of new questions, and a label that printed a placeholder was fixed.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:37.109Z"
+  },
+  {
+    "templateId": "im4-implicit-differentiation",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Implicit derivatives, tangents, and points where the tangent is parallel to an axis.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:38.109Z"
+  },
+  {
+    "templateId": "im4-parametric-differentiation",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Parametric gradients and tangents. Reworded after a 10-word overlap with a past paper.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:39.109Z"
+  },
+  {
+    "templateId": "im4-connected-rates-related",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Related rates for spheres, cubes, cones and circles, exact answers.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:40.109Z"
+  },
+  {
+    "templateId": "im4-connected-rates-form-equation",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Forming a differential equation from a description, with the constant of proportionality checked.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:41.109Z"
+  },
+  {
+    "templateId": "im4-differential-equations-separate",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Separable equations with a condition; the constant found and y made the subject.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:42.109Z"
+  },
+  {
+    "templateId": "im4-differential-equations-model",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Growth, a leaking tank and an in-out tank. Part (c) asks for a time the tank reaches before it is full, so the model still holds there.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:43.109Z"
+  },
+  {
+    "templateId": "im4-integration-parts",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Parts with e^kx and ln x, indefinite and exact definite.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:44.109Z"
+  },
+  {
+    "templateId": "im4-integration-substitution",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Given substitutions with the new limits and integrand as working boxes.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:45.109Z"
+  },
+  {
+    "templateId": "im4-vector-lines-equation",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Line through two points (any point and any direction multiple accepted), parallel lines.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:46.109Z"
+  },
+  {
+    "templateId": "im4-vector-lines-intersection",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Meeting point, an unknown constant, and skew lines shown by the third component.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:47.109Z"
+  },
+  {
+    "templateId": "im4-vector-lines-closest",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Angle between lines, foot of the perpendicular, shortest distance, reflection.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:48.109Z"
+  },
+  {
+    "templateId": "im4-vectors-lengths",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Vectors between points, ratios on a line, and an unknown from a length.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:49.109Z"
+  },
+  {
+    "templateId": "im4-vectors-angles",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Scalar product, angles, and a parallelogram's exact area.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:50.109Z"
+  },
+  {
+    "templateId": "im4-volumes-x-axis",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Volumes about the x-axis with y squared as a working box; ln and parts at Hard.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:51.109Z"
+  },
+  {
+    "templateId": "im4-volumes-parametric",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty: maths checked by hand, own wording, stress 0 problems over 300 seeds per difficulty, worksheets build. Scanned rendered text for display slips.Parametric volumes with the integrand in t as a working box.",
+    "reviewer": "claude",
+    "at": "2026-12-21T18:48:52.109Z"
   }
 ]
