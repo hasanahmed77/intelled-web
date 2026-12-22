@@ -247,3 +247,86 @@ export const own = (...refs: string[]): LayoutOwn => ({ terms: refs.map((r) => (
 
 /** A dated transaction for a stem: "8 March: bought goods on credit". */
 export const event = (date: string, text: string) => `${day(date, false)}: ${text}`;
+
+/** One entry of a cash book: figures by column (disc, cash, bank). */
+export type CashItem = { label: string; date: string; values: Partial<Record<"disc" | "cash" | "bank", number>>; accept?: string[] };
+
+/**
+ * A cash book with cash and bank columns, and discount columns if `discounts`. `open` is printed (an
+ * overdraft as a negative bank figure); the balances are carried and brought down, a mark for each.
+ */
+export function cashBook(
+  id: string,
+  stem: string,
+  o: { title: string; names?: string[]; discounts: boolean; open: { cash: number; bank: number; date: string }; dr: CashItem[]; cr: CashItem[]; carry: { on: string; next: string } },
+  explanation: string
+): QuestionPart {
+  const columns: LayoutColumn[] = [...(o.discounts ? [{ id: "disc", label: "Discount $" }] : []), { id: "cash", label: "Cash $" }, { id: "bank", label: "Bank $" }];
+  const { cash, bank } = cashBalances(o);
+  const entries: LayoutEntry[] = [];
+  const marks: LayoutMark[] = [];
+  const lines: string[] = [];
+  const name = { disc: "discount", cash: "cash", bank: "bank" };
+  for (const side of ["dr", "cr"] as const) {
+    o[side].forEach((item, i) => {
+      const key = `${side}${i + 1}`;
+      const values = item.values as Record<string, number>;
+      entries.push({ id: key, section: side, label: item.label, date: item.date, values, ...(item.accept ? { accept: item.accept } : {}) });
+      marks.push({ id: `m-${key}`, entries: [key], marks: 1 });
+      lines.push(`B1 ${item.label} ${Object.entries(values).map(([c, v]) => `${figure(v)} (${name[c as keyof typeof name]})`).join(" and ")} on the ${SIDE[side]} side`);
+    });
+  }
+  // the balance c/d goes on the smaller side: credit for money in hand, debit for an overdraft
+  const parts = [
+    { ids: ["cd", "bd"], columns: bank >= 0 ? ["cash", "bank"] : ["cash"], on: "cr" as const, down: "dr" as const },
+    ...(bank < 0 ? [{ ids: ["cdo", "bdo"], columns: ["bank"], on: "dr" as const, down: "cr" as const }] : [])
+  ];
+  const value = (c: string) => Math.abs(c === "cash" ? cash : bank);
+  for (const p of parts) {
+    const [cd] = p.ids;
+    entries.push({
+      id: cd, section: p.on, label: "Balance c/d", date: o.carry.on, values: Object.fromEntries(p.columns.map((c) => [c, value(c)])),
+      own: Object.fromEntries(p.columns.map((c) => [c, { terms: [{ ref: `#${p.down}` }, { ref: `#${p.on}`, times: -1, but: [cd] }] }]))
+    });
+    for (const c of p.columns) {
+      marks.push({ id: `m-${cd}-${c}`, entries: [cd], marks: 1, columns: [c] });
+      lines.push(`B1 Balance c/d ${figure(value(c))} (${c}) on the ${SIDE[p.on]} side (or own figure)`);
+    }
+  }
+  for (const p of parts) {
+    const [cd, bd] = p.ids;
+    entries.push({
+      id: bd, section: `${p.down}2`, label: "Balance b/d", date: o.carry.next, values: Object.fromEntries(p.columns.map((c) => [c, value(c)])),
+      own: Object.fromEntries(p.columns.map((c) => [c, { terms: [{ ref: cd }] }]))
+    });
+  }
+  marks.push({ id: "m-bd", entries: parts.map((p) => p.ids[1]), marks: 1 });
+  lines.push(`B1 both balances brought down${bank < 0 ? ", the overdraft on the credit side" : " on the debit side"} (or own figures)`);
+  marks.push({ id: "dates", entries: entries.map((e) => e.id), marks: 1, on: "dates" });
+  lines.push("B1 every date right");
+  const rows = Math.max(o.dr.length, o.cr.length) + 2;
+  const down = ["cash", "bank"];
+  const opening = (side: "dr" | "cr") => {
+    const given: Record<string, number> = side === "dr" ? { cash: o.open.cash, ...(o.open.bank >= 0 ? { bank: o.open.bank } : {}) } : o.open.bank < 0 ? { bank: -o.open.bank } : {};
+    return Object.keys(given).length ? { lines: [{ id: `open${side}`, label: `${day(o.open.date, false)}  Balance b/d`, given }] } : {};
+  };
+  const form: LayoutForm = {
+    title: o.title,
+    columns,
+    dates: "month",
+    sections: [
+      { id: "dr", side: "debit", ...opening("dr"), rows, total: true },
+      { id: "cr", side: "credit", ...opening("cr"), rows, total: true },
+      { id: "dr2", side: "debit", columns: down, rows: 1 },
+      { id: "cr2", side: "credit", columns: down, rows: 1 }
+    ],
+    ...(o.names?.length ? { names: o.names } : {})
+  };
+  return layoutPart(id, stem, form, entries, marks, lines, explanation);
+}
+
+/** The closing cash and bank balances of a cash book (a negative bank balance is an overdraft). */
+export function cashBalances(o: { open: { cash: number; bank: number }; dr: CashItem[]; cr: CashItem[] }): { cash: number; bank: number } {
+  const col = (items: CashItem[], c: "cash" | "bank") => items.reduce((t, i) => t + (i.values[c] ?? 0), 0);
+  return { cash: cents(o.open.cash + col(o.dr, "cash") - col(o.cr, "cash")), bank: cents(o.open.bank + col(o.dr, "bank") - col(o.cr, "bank")) };
+}

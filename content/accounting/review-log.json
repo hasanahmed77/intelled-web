@@ -138,5 +138,89 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CR3. Direction of both effects checked for each story; hard corrects two opposite errors with method marks. Fixed in review: 'so that the profit is higher' earned the mark.",
     "reviewer": "claude",
     "at": "2026-12-22T19:37:14.367Z"
+  },
+  {
+    "templateId": "ac1-cash-book-writing-up",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CB1. Contra on both sides, discounts, dishonoured cheque and an overdraft at hard. Cash and bank balances earn a mark each on one row; opening balances printed; cash never runs out.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:44:44.941Z"
+  },
+  {
+    "templateId": "ac1-cash-book-reading",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CB2. Meaning of a balance, side and column of each item, posting the discount totals.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:44:45.941Z"
+  },
+  {
+    "templateId": "ac1-petty-cash-book-imprest",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). PC1. Money from staff lowers the amount to restore; hard finds a missing voucher and raises the imprest.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:44:46.941Z"
+  },
+  {
+    "templateId": "ac1-petty-cash-book-writing-up",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). PC2. Total and analysis column needed together; totals, balance and restoring amount with own figures. Fixed in review: 'a taxi fare'.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:44:47.941Z"
+  },
+  {
+    "templateId": "ac1-petty-cash-book-purpose-and-control",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). PC3. Reasons and controls tested with flipped and vague answers; 'it is easier' earns nothing.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:44:48.941Z"
+  },
+  {
+    "templateId": "ac1-the-journal-debit-and-credit",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). JO1. Goods taken by the owner credited to purchases, not sales. Fixed in review: amounts fit each transaction (interest under $100), and the hard stem no longer says every item belongs in the journal.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:44:49.941Z"
+  },
+  {
+    "templateId": "ac1-the-journal-journal-entries",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). JO2. A mark for each row; hard has a three-row entry (part payment or cents in the dollar). Narrative chosen from four.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:44:50.941Z"
+  },
+  {
+    "templateId": "ac1-the-journal-opening-entry",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). JO3. Equity as an own figure; hard is told in sentences, sometimes with an overdraft.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:44:51.941Z"
+  },
+  {
+    "templateId": "ac1-ledger-accounts-which-ledger",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). LA1. The three ledgers in the specification; hard asks where the debited account is kept.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:44:52.941Z"
+  },
+  {
+    "templateId": "ac1-ledger-accounts-double-entry",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). LA2. Fixed in review: buying machinery is offered with purchases as the wrong account. Reasons for a credit balance reject 'owes money' and a bare 'returned goods'.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:44:53.941Z"
+  },
+  {
+    "templateId": "ac1-ledger-accounts-personal-accounts",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). LA3. Customer and supplier versions; net of trade discount, cash discount on the opening balance; dishonoured cheque or interest at hard.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:44:54.941Z"
+  },
+  {
+    "templateId": "ac1-ledger-accounts-income-and-expense-accounts",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). LA4. Closed to the income statement, no balance carried down; goods taken by the owner or given as wages credited at cost.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:44:55.941Z"
   }
 ]

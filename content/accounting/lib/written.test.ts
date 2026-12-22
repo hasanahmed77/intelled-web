@@ -6,7 +6,9 @@ import { DAY_BOOK_PURPOSE } from "./daybooks";
 import { CASH_REASON, TRADE_REASON } from "./documents";
 import { PUBLIC_INTEREST } from "./ethics";
 import { DEFINE_CAP, DEFINE_REV, EXPENDITURE_WHY, WHY_CAPITAL, WHY_REVENUE } from "./expenditure";
+import { IN_CREDIT } from "./ledgers";
 import { PARTNER_ADVANTAGES, PARTNER_DRAWBACKS, READERS, SOLE_ADVANTAGES, SOLE_DRAWBACKS } from "./organisations";
+import { PETTY_CONTROLS, PETTY_WHY } from "./petty";
 import { INCIDENTS, METHODS, SOFT_BAD, SOFT_GOOD } from "./technology";
 
 /**
@@ -22,6 +24,7 @@ const situation = (start: string) => {
   return [...s.points, s.effect];
 };
 const reader = (who: string) => READERS.find((r) => r.who.includes(who))!.points;
+const control = (text: string) => [PETTY_CONTROLS.find((c) => c.ask.includes(text))!.point];
 const incident = (text: string) => [INCIDENTS.find((i) => i.text.includes(text))!.fix];
 
 const CASES: Case[] = [
@@ -226,6 +229,24 @@ const CASES: Case[] = [
     points: [WHY_REVENUE],
     right: [["It keeps the shop in good condition.", ["repair"]], ["It does not add value to the building.", ["repair"]], ["It is a day-to-day running cost.", ["repair"]]],
     wrong: ["It improves the building.", "It adds value to the shop.", "It is cheap.", "It increases the value of the premises.", "It is not a day-to-day running cost."]
+  },
+  {
+    name: "why keep a petty cash book",
+    points: PETTY_WHY,
+    right: [
+      ["It keeps small payments out of the main cash book.", ["cashbook"]], ["It reduces the number of entries in the cash book.", ["cashbook"]], ["A junior member of staff can be responsible for it.", ["delegate"]],
+      ["Only the totals are posted to the ledger.", ["analysis"]], ["It is not practical to write a cheque for small amounts.", ["quick"]]
+    ],
+    wrong: ["It is easier.", "It puts more entries in the cash book.", "To record large payments.", "To record credit purchases.", "To keep cash.", "The owner can spend more."]
+  },
+  { name: "signing a voucher", points: control("signed"), right: [["It shows the payment was authorised.", ["signed"]], ["To prevent fraud.", ["signed"]]], wrong: ["To increase fraud.", "Because it is a rule.", "To show the date.", "The payment was not authorised.", "It makes it official."] },
+  { name: "attaching receipts", points: control("receipts"), right: [["It is proof that the money was spent.", ["receipt"]], ["To prove the amount paid.", ["receipt"]]], wrong: ["To keep the box tidy.", "It is a rule.", "To prove it was not bought.", "So that money can be received."] },
+  { name: "how the imprest helps", points: control("imprest"), right: [["The cash and vouchers should add up to the imprest.", ["imprest"]], ["It limits the amount of cash held.", ["imprest"]]], wrong: ["There is no limit on the cash.", "It is simple.", "It lets staff spend more.", "The money is always spent."] },
+  {
+    name: "a customer's account in credit",
+    points: IN_CREDIT,
+    right: [["The customer overpaid.", ["overpaid"]], ["Goods were returned after the customer had paid.", ["returned"]], ["The customer paid a deposit.", ["advance"]]],
+    wrong: ["The customer owes money.", "The customer has not paid.", "The customer underpaid.", "The customer returned goods.", "The business paid too much.", "The customer bought goods on credit.", "The customer paid late."]
   }
 ];
 
