@@ -635,5 +635,19 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.CC3. Carboxylic acids from nitriles (acid or alkali hydrolysis, salt names), reduction to primary alcohols, reactions as acids; medium alternates the acid reduced for variety.",
     "reviewer": "claude",
     "at": "2026-12-22T13:54:33.501Z"
+  },
+  {
+    "templateId": "ich4-acyl-acyl-esters",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AE1. Acyl chloride products with water, alcohols, ammonia and amines; observations; ester hydrolysis in acid and alkali (why alkali goes to completion).",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:34.501Z"
+  },
+  {
+    "templateId": "ich4-acyl-polyesters",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AE2. Polyester repeat units and monomers (choices, hashed ids), condensation, hydrolysis and biodegradability.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:35.501Z"
   }
 ]
