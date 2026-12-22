@@ -803,5 +803,26 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.ON3. NaNO₂/HCl below 10 °C and why, coupling in alkali (phenoxide), electrophilic substitution, dye colour, the four-step route (order).",
     "reviewer": "claude",
     "at": "2026-12-22T14:10:17.754Z"
+  },
+  {
+    "templateId": "ich5-synth-routes",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.OS1. Grignard formula and dry ether; reagent (CO₂, methanal, ethanal, propanone) for an acid or 1°/2°/3° alcohol with the product named; reagents for a step; overall yield multiplied.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:18.754Z"
+  },
+  {
+    "templateId": "ich5-synth-identifying",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.OS2. Empirical formula from percentages or masses, molecular formula from M⁺ (only chemically possible multiples), tests that separate isomer pairs, every positive test for a compound (iodoform included for CH₃CO–).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:19.754Z"
+  },
+  {
+    "templateId": "ich5-synth-purification",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.OS3. Extraction solvent, recrystallisation steps and reasons (minimum hot solvent, hot filtration, cold wash), melting temperature for purity, 2,4-DNPH derivatives (order of steps).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:20.754Z"
   }
 ]
