@@ -1,0 +1,349 @@
+{
+  "subject": "chemistry",
+  "qualification": "Pearson Edexcel International GCSE (9-1) Chemistry",
+  "code": "4CH1",
+  "note": "Source list only. The files are Pearson's copyrighted material: downloaded into the git-ignored sources/ folder for internal reference, never committed or served. Collected 2026-12-22: May/June 2023 – June 2026 from the Paperlords archive (no Jan sittings in this period; Nov sittings have no resit papers). Examiner reports only for May/June 2023; sample assessments not found at a stable URL.",
+  "files": [
+    {
+      "path": "pearson/specification.pdf",
+      "kind": "specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Chemistry/2017/specification-and-sample-assessments/international-gcse-chemistry-2017-specification.pdf"
+    },
+    {
+      "path": "2026-06/p1_qp.pdf",
+      "series": "2026-06",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/June%202026/IGCSE_CHEMISTRY_2026_June_P1_QP_1789838390220.pdf"
+    },
+    {
+      "path": "2026-06/p1_ms.pdf",
+      "series": "2026-06",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/June%202026/IGCSE_CHEMISTRY_2026_June_P1_MS_1789838389142.pdf"
+    },
+    {
+      "path": "2026-06/p1r_qp.pdf",
+      "series": "2026-06",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/June%202026/IGCSE_CHEMISTRY_2026_June_P1R_QP_1789838391895.pdf"
+    },
+    {
+      "path": "2026-06/p1r_ms.pdf",
+      "series": "2026-06",
+      "paper": "P1R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/June%202026/IGCSE_CHEMISTRY_2026_June_P1R_MS_1789838391064.pdf"
+    },
+    {
+      "path": "2026-06/p2_qp.pdf",
+      "series": "2026-06",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/June%202026/IGCSE_CHEMISTRY_2026_June_P2_QP_1789838393498.pdf"
+    },
+    {
+      "path": "2026-06/p2_ms.pdf",
+      "series": "2026-06",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/June%202026/IGCSE_CHEMISTRY_2026_June_P2_MS_1789838392628.pdf"
+    },
+    {
+      "path": "2026-06/p2r_qp.pdf",
+      "series": "2026-06",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/June%202026/IGCSE_CHEMISTRY_2026_June_P2R_QP_1789838395036.pdf"
+    },
+    {
+      "path": "2026-06/p2r_ms.pdf",
+      "series": "2026-06",
+      "paper": "P2R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/June%202026/IGCSE_CHEMISTRY_2026_June_P2R_MS_1789838394334.pdf"
+    },
+    {
+      "path": "2025-11/p1_qp.pdf",
+      "series": "2025-11",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/Nov%202025/IGCSE_CHEMISTRY_2025_Nov_P1_QP.pdf"
+    },
+    {
+      "path": "2025-11/p1_ms.pdf",
+      "series": "2025-11",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/Nov%202025/IGCSE_CHEMISTRY_2025_Nov_P1_MS.pdf"
+    },
+    {
+      "path": "2025-11/p2_qp.pdf",
+      "series": "2025-11",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/Nov%202025/IGCSE_CHEMISTRY_2025_Nov_P2_QP.pdf"
+    },
+    {
+      "path": "2025-11/p2_ms.pdf",
+      "series": "2025-11",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/Nov%202025/IGCSE_CHEMISTRY_2025_Nov_P2_MS.pdf"
+    },
+    {
+      "path": "2025-05/p1_qp.pdf",
+      "series": "2025-05",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202025/IGCSE_CHEMISTRY_2025_MayJune_P1_QP.pdf"
+    },
+    {
+      "path": "2025-05/p1_ms.pdf",
+      "series": "2025-05",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202025/IGCSE_CHEMISTRY_2025_MayJune_P1_MS.pdf"
+    },
+    {
+      "path": "2025-05/p1r_qp.pdf",
+      "series": "2025-05",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202025/IGCSE_CHEMISTRY_2025_MayJune_P1R_QP.pdf"
+    },
+    {
+      "path": "2025-05/p1r_ms.pdf",
+      "series": "2025-05",
+      "paper": "P1R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202025/IGCSE_CHEMISTRY_2025_MayJune_P1R_MS.pdf"
+    },
+    {
+      "path": "2025-05/p2_qp.pdf",
+      "series": "2025-05",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202025/IGCSE_CHEMISTRY_2025_MayJune_P2_QP.pdf"
+    },
+    {
+      "path": "2025-05/p2_ms.pdf",
+      "series": "2025-05",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202025/IGCSE_CHEMISTRY_2025_MayJune_P2_MS.pdf"
+    },
+    {
+      "path": "2025-05/p2r_qp.pdf",
+      "series": "2025-05",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202025/IGCSE_CHEMISTRY_2025_MayJune_P2R_QP.pdf"
+    },
+    {
+      "path": "2025-05/p2r_ms.pdf",
+      "series": "2025-05",
+      "paper": "P2R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202025/IGCSE_CHEMISTRY_2025_MayJune_P2R_MS.pdf"
+    },
+    {
+      "path": "2024-11/p1_qp.pdf",
+      "series": "2024-11",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/Nov%202024/IGCSE_CHEMISTRY_2024_Nov_P1_QP.pdf"
+    },
+    {
+      "path": "2024-11/p1_ms.pdf",
+      "series": "2024-11",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/Nov%202024/IGCSE_CHEMISTRY_2024_Nov_P1_MS.pdf"
+    },
+    {
+      "path": "2024-11/p2_qp.pdf",
+      "series": "2024-11",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/Nov%202024/IGCSE_CHEMISTRY_2024_Nov_P2_QP_1781196095966.pdf"
+    },
+    {
+      "path": "2024-11/p2_ms.pdf",
+      "series": "2024-11",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/Nov%202024/IGCSE_CHEMISTRY_2024_Nov_P2_MS_1777793506071.pdf"
+    },
+    {
+      "path": "2024-05/p1_qp.pdf",
+      "series": "2024-05",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202024/IGCSE_CHEMISTRY_2024_MayJune_P1_QP.pdf"
+    },
+    {
+      "path": "2024-05/p1_ms.pdf",
+      "series": "2024-05",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202024/IGCSE_CHEMISTRY_2024_MayJune_P1_MS.pdf"
+    },
+    {
+      "path": "2024-05/p1r_qp.pdf",
+      "series": "2024-05",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202024/IGCSE_CHEMISTRY_2024_MayJune_P1R_QP.pdf"
+    },
+    {
+      "path": "2024-05/p1r_ms.pdf",
+      "series": "2024-05",
+      "paper": "P1R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202024/IGCSE_CHEMISTRY_2024_MayJune_P1R_MS.pdf"
+    },
+    {
+      "path": "2024-05/p2_qp.pdf",
+      "series": "2024-05",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202024/IGCSE_CHEMISTRY_2024_MayJune_P2_QP.pdf"
+    },
+    {
+      "path": "2024-05/p2_ms.pdf",
+      "series": "2024-05",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202024/IGCSE_CHEMISTRY_2024_MayJune_P2_MS.pdf"
+    },
+    {
+      "path": "2024-05/p2r_qp.pdf",
+      "series": "2024-05",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202024/IGCSE_CHEMISTRY_2024_MayJune_P2R_QP.pdf"
+    },
+    {
+      "path": "2024-05/p2r_ms.pdf",
+      "series": "2024-05",
+      "paper": "P2R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/MayJune%202024/IGCSE_CHEMISTRY_2024_MayJune_P2R_MS.pdf"
+    },
+    {
+      "path": "2023-11/p1_qp.pdf",
+      "series": "2023-11",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/Nov%202023/IGCSE_CHEMISTRY_2023_Nov_P1_QP.pdf"
+    },
+    {
+      "path": "2023-11/p1_ms.pdf",
+      "series": "2023-11",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/Nov%202023/IGCSE_CHEMISTRY_2023_Nov_P1_MS.pdf"
+    },
+    {
+      "path": "2023-11/p2_qp.pdf",
+      "series": "2023-11",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/Nov%202023/IGCSE_CHEMISTRY_2023_Nov_P2_QP.pdf"
+    },
+    {
+      "path": "2023-11/p2_ms.pdf",
+      "series": "2023-11",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/Nov%202023/IGCSE_CHEMISTRY_2023_Nov_P2_MS.pdf"
+    },
+    {
+      "path": "2023-05/p1_qp.pdf",
+      "series": "2023-05",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/May%202023/IGCSE_CHEMISTRY_2023_May_P1_QP_1777794094642.pdf"
+    },
+    {
+      "path": "2023-05/p1_ms.pdf",
+      "series": "2023-05",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/May%202023/IGCSE_CHEMISTRY_2023_May_P1_MS_1777794088513.pdf"
+    },
+    {
+      "path": "2023-05/p1_er.pdf",
+      "series": "2023-05",
+      "paper": "P1",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/May%202023/IGCSE_CHEMISTRY_2023_May_P1_PEF_1777794091323.pdf"
+    },
+    {
+      "path": "2023-05/p1r_qp.pdf",
+      "series": "2023-05",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/May%202023/IGCSE_CHEMISTRY_2023_May_P1R_QP_1777794100192.pdf"
+    },
+    {
+      "path": "2023-05/p1r_ms.pdf",
+      "series": "2023-05",
+      "paper": "P1R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/May%202023/IGCSE_CHEMISTRY_2023_May_P1R_MS_1777794097470.pdf"
+    },
+    {
+      "path": "2023-05/p1r_er.pdf",
+      "series": "2023-05",
+      "paper": "P1R",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/May%202023/IGCSE_CHEMISTRY_2023_May_P1R_PEF_1777794099054.pdf"
+    },
+    {
+      "path": "2023-05/p2_qp.pdf",
+      "series": "2023-05",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/May%202023/IGCSE_CHEMISTRY_2023_May_P2_QP_1777794103059.pdf"
+    },
+    {
+      "path": "2023-05/p2_ms.pdf",
+      "series": "2023-05",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/May%202023/IGCSE_CHEMISTRY_2023_May_P2_MS_1777794101170.pdf"
+    },
+    {
+      "path": "2023-05/p2_er.pdf",
+      "series": "2023-05",
+      "paper": "P2",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/May%202023/IGCSE_CHEMISTRY_2023_May_P2_PEF_1777794102121.pdf"
+    },
+    {
+      "path": "2023-05/p2r_qp.pdf",
+      "series": "2023-05",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/May%202023/IGCSE_CHEMISTRY_2023_May_P2R_QP_1777794106011.pdf"
+    },
+    {
+      "path": "2023-05/p2r_ms.pdf",
+      "series": "2023-05",
+      "paper": "P2R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/May%202023/IGCSE_CHEMISTRY_2023_May_P2R_MS_1777794104061.pdf"
+    },
+    {
+      "path": "2023-05/p2r_er.pdf",
+      "series": "2023-05",
+      "paper": "P2R",
+      "kind": "er",
+      "url": "https://archive.paperlords.org/library/IGCSE/Chemistry/May%202023/IGCSE_CHEMISTRY_2023_May_P2R_PEF_1777794105099.pdf"
+    }
+  ]
+}

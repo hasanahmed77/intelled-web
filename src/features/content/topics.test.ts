@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import chemistry from "../../../content/chemistry/topics.json";
 import furtherPure from "../../../content/further-pure/topics.json";
 import ialMaths from "../../../content/ial-maths/topics.json";
 import mathsB from "../../../content/maths-b/topics.json";
@@ -63,6 +64,19 @@ describe.each([
     const missing = [...new Set(found)].filter((ref) => !ours.has(ref));
     expect(missing).toEqual([]);
     expect(ours.size).toBe(new Set(found).size);
+  });
+});
+
+describe("chemistry topics.json", () => {
+  it("is valid, with every spec point in one topic and C points only on Paper 2 topics", () => {
+    expect(errorsFor(chemistry)).toEqual([]);
+    const data = subjectTopicsSchema.parse(chemistry);
+    expect(data.sections.map((s) => s.id)).toEqual([1, 2, 3, 4]);
+    for (const topic of data.topics) {
+      const titles = topic.specRefs.map((ref) => data.sections.flatMap((s) => s.points).find((p) => p.ref === ref)!.title);
+      const onlyC = titles.every((t) => (/\(([^)]*)\)$/.exec(t)?.[1] ?? "").split(/,\s*/).every((range) => /C$/.test(range)));
+      if (onlyC) expect(topic.papers, topic.id).toEqual([2]);
+    }
   });
 });
 

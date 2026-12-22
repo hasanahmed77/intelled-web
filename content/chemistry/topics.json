@@ -1,0 +1,567 @@
+{
+  "subject": "chemistry",
+  "name": "Chemistry",
+  "qualification": "O Level",
+  "code": "4CH1",
+  "specification": "Pearson Edexcel International GCSE (9-1) Chemistry (4CH1). Spec points here group Pearson's numbered statements (1.1, 1.5C, …) by sub-topic; statements marked C (bold in the specification) are examined on Paper 2 only.",
+  "worksheetsPerDifficulty": 10,
+  "papers": [
+    {
+      "id": 1,
+      "name": "Paper 1",
+      "durationMinutes": 120,
+      "marks": 110,
+      "questions": "about 10-11",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 2,
+      "name": "Paper 2",
+      "durationMinutes": 75,
+      "marks": 70,
+      "questions": "about 7-8",
+      "questionsPerWorksheet": 4
+    }
+  ],
+  "sections": [
+    {
+      "id": 1,
+      "title": "Principles of chemistry",
+      "points": [
+        {
+          "ref": "1A",
+          "title": "States of matter, diffusion and dilution (1.1–1.4)"
+        },
+        {
+          "ref": "1B",
+          "title": "Solubility and solubility curves (1.5C–1.7C)"
+        },
+        {
+          "ref": "1C",
+          "title": "Elements, compounds and mixtures; separation techniques (1.8–1.10)"
+        },
+        {
+          "ref": "1D",
+          "title": "Chromatography and Rf values (1.11–1.13)"
+        },
+        {
+          "ref": "1E",
+          "title": "Atomic structure, isotopes and relative atomic mass (1.14–1.17)"
+        },
+        {
+          "ref": "1F",
+          "title": "The Periodic Table and electronic configuration (1.18–1.24)"
+        },
+        {
+          "ref": "1G",
+          "title": "Word and balanced equations with state symbols (1.25)"
+        },
+        {
+          "ref": "1H",
+          "title": "Relative formula mass, moles, reacting masses and percentage yield (1.26–1.30)"
+        },
+        {
+          "ref": "1I",
+          "title": "Empirical and molecular formulae; formula of a metal oxide (1.31–1.33, 1.36)"
+        },
+        {
+          "ref": "1J",
+          "title": "Concentration and molar gas volume (1.34C, 1.35C)"
+        },
+        {
+          "ref": "1K",
+          "title": "Ionic bonding (1.37–1.43)"
+        },
+        {
+          "ref": "1L",
+          "title": "Covalent bonding and giant covalent structures (1.44–1.51)"
+        },
+        {
+          "ref": "1M",
+          "title": "Metallic bonding (1.52C–1.54C)"
+        },
+        {
+          "ref": "1N",
+          "title": "Electrolysis (1.55C–1.60C)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Inorganic chemistry",
+      "points": [
+        {
+          "ref": "2A",
+          "title": "Group 1: reactions and trends (2.1–2.3)"
+        },
+        {
+          "ref": "2B",
+          "title": "Group 1 reactivity and electronic configuration (2.4C)"
+        },
+        {
+          "ref": "2C",
+          "title": "Group 7: properties, trends and displacement (2.5–2.7)"
+        },
+        {
+          "ref": "2D",
+          "title": "Group 7 reactivity and electronic configuration (2.8C)"
+        },
+        {
+          "ref": "2E",
+          "title": "Gases in the atmosphere, combustion and carbon dioxide (2.9–2.14)"
+        },
+        {
+          "ref": "2F",
+          "title": "Reactivity series, rusting and redox (2.15–2.21)"
+        },
+        {
+          "ref": "2G",
+          "title": "Extraction and uses of metals; alloys (2.22C–2.27C)"
+        },
+        {
+          "ref": "2H",
+          "title": "Indicators, pH, acids and alkalis (2.28–2.32)"
+        },
+        {
+          "ref": "2I",
+          "title": "Acid–alkali titration (2.33C)"
+        },
+        {
+          "ref": "2J",
+          "title": "Solubility rules, acids and bases, preparing soluble salts (2.34–2.39, 2.42)"
+        },
+        {
+          "ref": "2K",
+          "title": "Preparing salts by titration and precipitation (2.40C, 2.41C, 2.43C)"
+        },
+        {
+          "ref": "2L",
+          "title": "Tests for gases, ions and water (2.44–2.50)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Physical chemistry",
+      "points": [
+        {
+          "ref": "3A",
+          "title": "Exothermic and endothermic reactions, calorimetry and ΔH (3.1–3.4, 3.8)"
+        },
+        {
+          "ref": "3B",
+          "title": "Energy level diagrams and bond energies (3.5C–3.7C)"
+        },
+        {
+          "ref": "3C",
+          "title": "Rates of reaction and catalysts (3.9–3.13, 3.15, 3.16)"
+        },
+        {
+          "ref": "3D",
+          "title": "Reaction profile diagrams (3.14C)"
+        },
+        {
+          "ref": "3E",
+          "title": "Reversible reactions (3.17, 3.18)"
+        },
+        {
+          "ref": "3F",
+          "title": "Dynamic equilibrium and the position of equilibrium (3.19C–3.22C)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Organic chemistry",
+      "points": [
+        {
+          "ref": "4A",
+          "title": "Hydrocarbons, formulae, homologous series, naming and isomers (4.1–4.6)"
+        },
+        {
+          "ref": "4B",
+          "title": "Crude oil, fractions, fuels, combustion and pollution (4.7–4.16)"
+        },
+        {
+          "ref": "4C",
+          "title": "Cracking (4.17, 4.18)"
+        },
+        {
+          "ref": "4D",
+          "title": "Alkanes (4.19–4.22)"
+        },
+        {
+          "ref": "4E",
+          "title": "Alkenes and bromine water (4.23–4.28)"
+        },
+        {
+          "ref": "4F",
+          "title": "Alcohols (4.29C–4.33C)"
+        },
+        {
+          "ref": "4G",
+          "title": "Carboxylic acids (4.34C–4.37C)"
+        },
+        {
+          "ref": "4H",
+          "title": "Esters (4.38C–4.43C)"
+        },
+        {
+          "ref": "4I",
+          "title": "Addition polymers (4.44–4.47)"
+        },
+        {
+          "ref": "4J",
+          "title": "Condensation polymers (4.48C–4.50C)"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "states-of-matter",
+      "label": "States of matter and solubility",
+      "section": 1,
+      "specRefs": [
+        "1A",
+        "1B"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "mixtures-and-separation",
+      "label": "Mixtures, separation and chromatography",
+      "section": 1,
+      "specRefs": [
+        "1C",
+        "1D"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "atomic-structure",
+      "label": "Atomic structure and isotopes",
+      "section": 1,
+      "specRefs": [
+        "1E"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "periodic-table",
+      "label": "The Periodic Table",
+      "section": 1,
+      "specRefs": [
+        "1F"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "equations",
+      "label": "Chemical equations",
+      "section": 1,
+      "specRefs": [
+        "1G"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "moles-and-reacting-masses",
+      "label": "Moles, reacting masses and yield",
+      "section": 1,
+      "specRefs": [
+        "1H"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "empirical-formulae",
+      "label": "Empirical and molecular formulae",
+      "section": 1,
+      "specRefs": [
+        "1I"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "concentration-and-gas-volumes",
+      "label": "Concentration and gas volumes",
+      "section": 1,
+      "specRefs": [
+        "1J"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "ionic-bonding",
+      "label": "Ionic bonding",
+      "section": 1,
+      "specRefs": [
+        "1K"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "covalent-bonding",
+      "label": "Covalent bonding",
+      "section": 1,
+      "specRefs": [
+        "1L"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "metallic-bonding",
+      "label": "Metallic bonding",
+      "section": 1,
+      "specRefs": [
+        "1M"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "electrolysis",
+      "label": "Electrolysis",
+      "section": 1,
+      "specRefs": [
+        "1N"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "group-1",
+      "label": "Group 1: the alkali metals",
+      "section": 2,
+      "specRefs": [
+        "2A",
+        "2B"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "group-7",
+      "label": "Group 7: the halogens",
+      "section": 2,
+      "specRefs": [
+        "2C",
+        "2D"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "gases-in-the-atmosphere",
+      "label": "Gases in the atmosphere",
+      "section": 2,
+      "specRefs": [
+        "2E"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "reactivity-series",
+      "label": "Reactivity series and rusting",
+      "section": 2,
+      "specRefs": [
+        "2F"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "extraction-of-metals",
+      "label": "Extraction and uses of metals",
+      "section": 2,
+      "specRefs": [
+        "2G"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "acids-and-alkalis",
+      "label": "Acids, alkalis and titrations",
+      "section": 2,
+      "specRefs": [
+        "2H",
+        "2I"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "salts",
+      "label": "Acids, bases and preparing salts",
+      "section": 2,
+      "specRefs": [
+        "2J",
+        "2K"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "chemical-tests",
+      "label": "Chemical tests",
+      "section": 2,
+      "specRefs": [
+        "2L"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "energetics",
+      "label": "Energetics",
+      "section": 3,
+      "specRefs": [
+        "3A",
+        "3B"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "rates-of-reaction",
+      "label": "Rates of reaction",
+      "section": 3,
+      "specRefs": [
+        "3C",
+        "3D"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "reversible-reactions",
+      "label": "Reversible reactions and equilibria",
+      "section": 3,
+      "specRefs": [
+        "3E",
+        "3F"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "organic-basics",
+      "label": "Organic formulae, naming and isomers",
+      "section": 4,
+      "specRefs": [
+        "4A"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "crude-oil-and-fuels",
+      "label": "Crude oil, fuels and cracking",
+      "section": 4,
+      "specRefs": [
+        "4B",
+        "4C"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "alkanes-and-alkenes",
+      "label": "Alkanes and alkenes",
+      "section": 4,
+      "specRefs": [
+        "4D",
+        "4E"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "alcohols-acids-and-esters",
+      "label": "Alcohols, carboxylic acids and esters",
+      "section": 4,
+      "specRefs": [
+        "4F",
+        "4G",
+        "4H"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "polymers",
+      "label": "Polymers",
+      "section": 4,
+      "specRefs": [
+        "4I",
+        "4J"
+      ],
+      "papers": [
+        1,
+        2
+      ]
+    }
+  ]
+}
