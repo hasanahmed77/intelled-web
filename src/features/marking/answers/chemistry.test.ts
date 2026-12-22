@@ -95,7 +95,11 @@ describe("chem-formula", () => {
     expect(validateChemistry(formula("CuSO4"))).toEqual([]);
     expect(validateChemistry(formula("Cuso4"))).toEqual(['can\'t read the formula "Cuso4"']);
     expect(validateChemistry(formula("SO42-"))[0]).toMatch(/two ways/);
-    expect(canonicalChemistry(formula("CuSO4"))).toBe("CuSO4");
+    expect(canonicalChemistry(formula("CuSO4"))).toBe("CuSO₄");
+    expect(canonicalChemistry(formula("SO4 2-"))).toBe("SO₄²⁻");
+    expect(canonicalChemistry(formula("CuSO4.5H2O"))).toBe("CuSO₄·5H₂O");
+    expect(canonicalChemistry(formula("Fe+++"))).toBe("Fe⁺⁺⁺");
+    for (const f of ["SO4 2-", "CuSO4.5H2O", "Ca(OH)2", "NH4+", "Fe^3+"]) expect(ok(formula(f), canonicalChemistry(formula(f)) as string), f).toBe(true);
     expect(chemistryItemCount(formula("CuSO4"))).toBeNull();
   });
 });
@@ -184,7 +188,7 @@ describe("chem-equation", () => {
     expect(ok(spec, "N2 + 3H2 <=> 2NH3")).toBe(true);
     expect(checkChemistry(spec, "N2 + 3H2 → 2NH3").regions).toEqual({ formulae: false, balance: true });
     expect(ok({ ...spec, items: ["equation"] }, "N2 + 3H2 → 2NH3")).toBe(false);
-    expect(canonicalChemistry(spec)).toBe("N2 + 3H2 ⇌ 2NH3");
+    expect(canonicalChemistry(spec)).toBe("N₂ + 3H₂ ⇌ 2NH₃");
   });
 
   it("accepts alternative equations", () => {
@@ -201,8 +205,11 @@ describe("chem-equation", () => {
   it("reads the answer key and refuses broken input", () => {
     expect(ok(water, canonicalChemistry(water) as string)).toBe(true);
     expect(canonicalChemistry({ ...water, reactants: [{ formula: "H2", coefficient: 2, state: ["g", "aq"] }, { formula: "O2", state: "g" }] })).toBe(
-      "2H2(g) + O2(g) → 2H2O(l)"
+      "2H₂(g) + O₂(g) → 2H₂O(l)"
     );
+    const half: ChemEquationSpec = { type: "chem-equation", reactants: [{ formula: "Cu^2+" }, { formula: "e-", coefficient: 2 }], products: [{ formula: "Cu" }] };
+    expect(canonicalChemistry(half)).toBe("Cu²⁺ + 2e⁻ → Cu");
+    expect(ok(half, canonicalChemistry(half) as string)).toBe(true);
     expect(reason(water, "")).toBe("empty");
     expect(reason(water, "2H2 + O2")).toBe("unreadable");
     expect(reason(water, "2H2 + O2 → 2H2O → H2O")).toBe("unreadable");

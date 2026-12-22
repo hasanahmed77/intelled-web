@@ -483,14 +483,29 @@ export function checkChemEquation(spec: ChemEquationSpec, raw: string): CheckRes
   return correct ? { correct: true, regions } : { correct: false, reason: "wrong", regions };
 }
 
-/** An equation that marks as correct, written as a student would: "2H2(g) + O2(g) → 2H2O(l)". */
+/** A formula as printed: subscript counts and a superscript charge ("SO4 2-" → "SO₄²⁻", "CuSO4.5H2O" → "CuSO₄·5H₂O"). It reads back the same. */
+export function prettyFormula(value: string): string {
+  const s = normalizeChem(value);
+  const m = /^(.*?)(?:(?:\s|\^\{?)(\d*[+-])\}?|([+-]+))?$/.exec(s)!;
+  const body = m[1]
+    .split(".")
+    .map((piece, i) => {
+      const lead = i > 0 ? (/^\d+/.exec(piece)?.[0] ?? "") : "";
+      return lead + piece.slice(lead.length).replace(/\d/g, (d) => SUB[Number(d)]);
+    })
+    .join("·");
+  const charge = (m[2] ?? m[3] ?? "").replace(/\d/g, (d) => SUP[Number(d)]).replace(/\+/g, "⁺").replace(/-/g, "⁻");
+  return body + charge;
+}
+
+/** An equation that marks as correct, written as a student would: "2H₂(g) + O₂(g) → 2H₂O(l)". */
 export function canonicalChemEquation(spec: ChemEquationSpec): string {
   const side = (terms: ChemTerm[]) =>
     terms
       .map((t) => {
         const c = t.coefficient ?? 1;
         const state = t.state === undefined ? "" : `(${Array.isArray(t.state) ? t.state[0] : t.state})`;
-        return `${c === 1 ? "" : c}${t.formula}${state}`;
+        return `${c === 1 ? "" : c}${/^e-?$/.test(normalizeChem(t.formula)) ? "e⁻" : prettyFormula(t.formula)}${state}`;
       })
       .join(" + ");
   return `${side(spec.reactants)} ${spec.reversible === "required" ? "⇌" : "→"} ${side(spec.products)}`;
@@ -632,7 +647,7 @@ export function checkChemistry(spec: ChemistrySpec, raw: string): CheckResult {
 export function canonicalChemistry(spec: ChemistrySpec): string {
   switch (spec.type) {
     case "chem-formula":
-      return spec.value;
+      return prettyFormula(spec.value);
     case "chem-equation":
       return canonicalChemEquation(spec);
     case "word-equation":
