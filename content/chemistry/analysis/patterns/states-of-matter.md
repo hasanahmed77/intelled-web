@@ -103,4 +103,6 @@ Not found: May 2023 P2; Nov 2023 P2; May 2024 P2R; Nov 2024 P2; May 2025 P2. Mar
 
 `content/chemistry/templates/p<n>/states-of-matter/` (shared logic in `content/chemistry/lib/states-of-matter.ts`): SM1–SM3 on both papers, SM4 on Paper 2. Solubility curves are given as tables of values.
 
+**Diagram questions (C-7, `release: 2`):** `heating-curve` (paper 1); `particle-diagrams` (papers 1 and 2); `solubility-curve` (paper 2).
+
 **Skipped:** plotting a solubility curve (needs graph drawing, M-9).

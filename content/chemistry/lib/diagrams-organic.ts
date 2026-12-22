@@ -29,9 +29,9 @@ const SUB = "₀₁₂₃₄₅₆₇₈₉";
 const pretty = (f: string) => f.replace(/\d/g, (d) => SUB[Number(d)]);
 const one1 = (c: Displayed) => ({ svg: renderDisplayed(c), alt: describeDisplayed(c) });
 /** Lettered structures in up to `most` columns: as many as keep the atoms' symbols a readable size on a phone. */
-const lettered = (list: Displayed[], most = 2) => ({
-  svg: finish([3, 2, 1].filter((n) => n <= most).map((columns) => panels(list.map((d, i) => ({ label: "ABCD"[i], drawing: displayedDrawing(d) })), { columns })).find((d, i, all) => d.width <= 400 || i === all.length - 1)!),
-  alt: list.map((d, i) => `Structure ${"ABCD"[i]}: ${describeDisplayed(d).replace(/^Structure, f/, "f")}`).join(" ")
+const lettered = (list: Displayed[], most = 2, letters = "ABCD") => ({
+  svg: finish([3, 2, 1].filter((n) => n <= most).map((columns) => panels(list.map((d, i) => ({ label: letters[i], drawing: displayedDrawing(d) })), { columns })).find((d, i, all) => d.width <= 400 || i === all.length - 1)!),
+  alt: list.map((d, i) => `Structure ${letters[i]}: ${describeDisplayed(d).replace(/^Structure, f/, "f")}`).join(" ")
 });
 const named = (names: string[]) => names.map(compound);
 
@@ -46,7 +46,7 @@ const molecular = (stem: string, c: Compound): QuestionPart => {
 
 const BASICS = named(["methane", "ethane", "propane", "butane", "pentane", "methylpropane", "ethene", "propene", "but-1-ene", "but-2-ene", "methanol", "ethanol", "propan-1-ol", "ethanoic acid", "propanoic acid"]);
 const SERIES: Array<[Compound["series"], string]> = [["alkane", "alkanes have only single C–C and C–H bonds"], ["alkene", "alkenes have a C=C bond"], ["alcohol", "alcohols have an –OH group on a carbon with no C=O"], ["carboxylic acid", "carboxylic acids have a –COOH group"]];
-/** Structure A, an isomer of it, and two that aren't. */
+/** Structure X, an isomer of it, and two that aren't. X isn't A, so the options' own letters match the drawing. */
 const SETS: Array<[string, string, string, string]> = [
   ["butane", "methylpropane", "propane", "but-1-ene"], ["methylpropane", "butane", "2-methylbutane", "methylpropene"], ["pentane", "2-methylbutane", "butane", "methylpropane"], ["2-methylbutane", "2,2-dimethylpropane", "methylpropane", "but-2-ene"], ["2,2-dimethylpropane", "pentane", "butane", "methylpropene"],
   ["but-1-ene", "but-2-ene", "butane", "propene"], ["but-2-ene", "methylpropene", "methylpropane", "propene"], ["methylpropene", "but-1-ene", "methylpropane", "butane"], ["propan-1-ol", "propan-2-ol", "ethanol", "propanoic acid"], ["propan-2-ol", "propan-1-ol", "ethanol", "propane"]
@@ -69,14 +69,14 @@ export const structureDiagram: Pattern<BasicQ> = {
     const rest = [no1, no2];
     rest.splice(p.at, 0, iso);
     const list = [first, ...rest];
-    const L = "ABCD"[list.indexOf(iso)];
-    const why = Object.fromEntries(rest.filter((c) => c !== iso).map((c) => ["ABCD"[list.indexOf(c)], `${"ABCD"[list.indexOf(c)]} is ${pretty(c.mol)}. An isomer of A must also be ${pretty(first.mol)}.`]));
-    const isomer = letter("Which structure is an isomer of A?", L, ["B", "C", "D"], why, `Isomers have the same molecular formula but different structures. A and ${L} are both ${pretty(first.mol)}.`);
-    const diagram = lettered(list.map((c) => c.d));
+    const L = "XABC"[list.indexOf(iso)];
+    const why = Object.fromEntries(rest.filter((c) => c !== iso).map((c) => ["XABC"[list.indexOf(c)], `${"XABC"[list.indexOf(c)]} is ${pretty(c.mol)}. An isomer of X must also be ${pretty(first.mol)}.`]));
+    const isomer = letter("Which structure is an isomer of X?", L, ["A", "B", "C"], why, `Isomers have the same molecular formula but different structures. X and ${L} are both ${pretty(first.mol)}.`);
+    const diagram = lettered(list.map((c) => c.d), 2, "XABC");
     const stem = "The diagram shows the displayed formulae of four organic compounds.";
-    if (difficulty === "medium") return drawn(stem, diagram, [isomer, p.v ? molecular("Give the molecular formula of structure A.", first) : pickOne("b", "(b)", "Name structure A.", first.name, list.slice(1).map((c, i) => [c.name, `${cap(c.name)} is structure ${"BCD"[i]}.`] as [string, string]), `Structure A is ${first.structural}, which is ${first.name}.`)]);
+    if (difficulty === "medium") return drawn(stem, diagram, [isomer, p.v ? molecular("Give the molecular formula of structure X.", first) : pickOne("b", "(b)", "Name structure X.", first.name, list.slice(1).map((c, i) => [c.name, `${cap(c.name)} is structure ${"ABC"[i]}.`] as [string, string]), `Structure X is ${first.structural}, which is ${first.name}.`)]);
     const target = p.v ? first : no1;
-    const at = "ABCD"[list.indexOf(target)];
+    const at = "XABC"[list.indexOf(target)];
     const Mr = massOf(target.mol), C = atomsIn(target.mol).C * 12;
     const emp = empirical(target.mol);
     return drawn(stem, diagram, [

@@ -79,3 +79,5 @@ Not found: none (every sitting has a question on this topic). Marks are the part
 ## Templates (2026-12-22)
 
 `content/chemistry/templates/p2/alcohols-acids-and-esters/` (shared logic in `content/chemistry/lib/alcohols-acids-and-esters.ts`): AL1–AL3 on Paper 2.
+
+**Diagram questions (C-7, `release: 2`):** `functional-groups` (paper 2).

@@ -289,8 +289,9 @@ export const reactionProfile: Pattern<ProfileQ> = {
   build(p, difficulty): QuestionContent {
     const r = PROFILES[p.r];
     const levels = r.exo ? { reactants: 45, products: 18 } : { reactants: 18, products: 45 };
-    const [without, withCat, change] = p.letters.map((i) => "ABC"[i]);
     const simple = difficulty === "easy";
+    // two arrows are always A and B, so the options' own letters match the drawing
+    const [without, withCat, change] = simple ? (p.letters[0] < p.letters[2] ? ["A", "", "B"] : ["B", "", "A"]) : p.letters.map((i) => "ABC"[i]);
     const e: EnergyDiagram = {
       ...levels, names: { reactants: r.from, products: r.to }, peak: 94, ...(simple ? {} : { peak2: 72 }),
       arrows: [{ from: "reactants", to: "peak", label: without }, ...(simple ? [] : [{ from: "reactants" as const, to: "peak2" as const, label: withCat }]), { from: "reactants", to: "products", label: change }]

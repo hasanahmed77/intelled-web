@@ -45,4 +45,6 @@ Not found: May 2023 P2; May 2024 P2; May 2025 P2; May 2025 P2R; Nov 2025 P2; Jun
 
 `content/chemistry/templates/p2/metallic-bonding/` (shared logic in `content/chemistry/lib/metallic-bonding.ts`): MB1 and a structure-from-data question, Paper 2 only.
 
+**Diagram questions (C-7, `release: 2`):** `metal-lattice` (paper 2).
+
 **Skipped:** drawing a metal lattice (needs drawing, M-9); its features are asked in words.

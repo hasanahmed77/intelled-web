@@ -95,4 +95,6 @@ Not found: Nov 2024 P2; May 2025 P1; May 2025 P2R. Marks are the parts' marks; a
 
 `content/chemistry/templates/p<n>/rates-of-reaction/` (shared logic in `content/chemistry/lib/rates-of-reaction.ts`): RR1–RR3 on both papers; the reaction profile question (3D) only on Paper 2.
 
-**Skipped:** plotting results, drawing curves and tangents (M-18, M-9); readings are given as numbers.
+**Diagram questions (C-7, `release: 2`):** `gas-syringe` (paper 1); `rate-comparison` (papers 1 and 2); `rate-curve` (papers 1 and 2); `reaction-profile` (paper 2).
+
+**Skipped:** plotting results, drawing curves and tangents (M-18, M-9); curves and a drawn tangent are read instead.
