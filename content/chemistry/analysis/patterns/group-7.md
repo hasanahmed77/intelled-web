@@ -79,3 +79,7 @@ Not found: May 2023 P1R; May 2023 P2; Nov 2024 P2; May 2025 P1; May 2025 P2R; No
 |---|---|
 | 2C Group 7: properties, trends and displacement (2.5–2.7) | G71, G72 |
 | 2D Group 7 reactivity and electronic configuration (2.8C) | G73 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/group-7/` (shared logic in `content/chemistry/lib/group-7.ts`): G71–G72 on both papers, G73 on Paper 2.

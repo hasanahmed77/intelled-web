@@ -572,6 +572,8 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Drawing (M-9): dot-and-cross diagrams, displayed formulae and repeat units, energy level diagrams, metallic lattices. Until then these are asked in words, formulae and choices, and noted as skipped in each catalogue.
     - Plotting (M-18): solubility curves and rate graphs; readings are given as numbers until then.
   - Topics with approved templates (Pearson's patterns; what waits for M-21, M-22, M-9 or M-18 is noted per topic):
+    - group-7 ✅ (G71–G72 both papers, G73 Paper 2).
+    - group-1 ✅ (G11–G12 both papers, G13 Paper 2).
     - electrolysis ✅ (EL1–EL3, Paper 2).
     - metallic-bonding ✅ (MB1 and structure from data, Paper 2). Drawing a lattice waits for M-9.
     - covalent-bonding ✅ (CB1–CB3 both papers). Dot-and-cross drawing waits for M-9; pairs counted instead.

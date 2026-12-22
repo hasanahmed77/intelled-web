@@ -95,3 +95,7 @@ Not found: Nov 2023 P1; Nov 2024 P1. Marks are the parts' marks; a question can 
 |---|---|
 | 2A Group 1: reactions and trends (2.1–2.3) | G11, G12 |
 | 2B Group 1 reactivity and electronic configuration (2.4C) | G13 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/group-1/` (shared logic in `content/chemistry/lib/group-1.ts`): G11–G12 on both papers, G13 on Paper 2.

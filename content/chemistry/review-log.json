@@ -600,5 +600,75 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on Paper 2; read samples at every difficulty; written points tested against right and wrong answers; half-equations marked as species then balance. EL2 (C). Half-equations typed with e- (M1 species with electrons on the right side, M2 balanced): easy a metal deposited plus oxidation or reduction (OIL RIG); medium a halogen and a metal; hard oxygen from hydroxide or hydrogen from H+ plus one from the other electrode.",
     "reviewer": "claude",
     "at": "2026-12-22T07:35:11.290Z"
+  },
+  {
+    "templateId": "ch1-group-1-trends-and-predictions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. G12. Reactivity and melting-point trends from data; medium predicts the melting point of rubidium or caesium (any value 0–62 °C); hard adds the hydroxide formula, the gas made or what would be seen.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:41:07.544Z"
+  },
+  {
+    "templateId": "ch1-group-1-water-and-air",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. G11. Tick every observation for Li, Na or K in water (select; 2 marks, wrong ticks cancel) and indicator colour or the word equation; medium: word equation, balanced equation (M1 formulae, M2 balance) and indicator; hard: equation with states for water or air (3 marks) plus rubidium compared or storing under oil.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:41:08.544Z"
+  },
+  {
+    "templateId": "ch2-group-1-reactivity-and-electrons",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. G13 (C, Paper 2). Configuration of an atom (or the 1+ ion, with the atom as a common error) and what happens on reacting; medium: two of the three points for one metal more reactive than another; hard: all three (more shells / further, weaker attraction or more shielding, lost more easily; 'gains electrons' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:41:09.544Z"
+  },
+  {
+    "templateId": "ch2-group-1-trends-and-predictions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. G12. Reactivity and melting-point trends from data; medium predicts the melting point of rubidium or caesium (any value 0–62 °C); hard adds the hydroxide formula, the gas made or what would be seen.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:41:10.544Z"
+  },
+  {
+    "templateId": "ch2-group-1-water-and-air",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. G11. Tick every observation for Li, Na or K in water (select; 2 marks, wrong ticks cancel) and indicator colour or the word equation; medium: word equation, balanced equation (M1 formulae, M2 balance) and indicator; hard: equation with states for water or air (3 marks) plus rubidium compared or storing under oil.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:41:11.544Z"
+  },
+  {
+    "templateId": "ch1-group-7-colours-states-trends",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (including reversed comparisons with a negation). G71. States of Cl, Br, I (tick table) and the colour of one halogen (iodine's purple vapour a distractor); medium adds a trend (melting point, colour or reactivity); hard predicts astatine's or fluorine's state or colour and whether it displaces.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:43:53.030Z"
+  },
+  {
+    "templateId": "ch1-group-7-displacement",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (including reversed comparisons with a negation). G72. Tick reaction / no reaction for four halogen + halide mixtures; medium: what is seen (orange or brown) and the word equation; hard: ionic equation (M1 species, M2 balance), the oxidising agent and why a less reactive halogen doesn't react (reversed comparisons rejected even with 'can't').",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:43:54.030Z"
+  },
+  {
+    "templateId": "ch2-group-7-colours-states-trends",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (including reversed comparisons with a negation). G71. States of Cl, Br, I (tick table) and the colour of one halogen (iodine's purple vapour a distractor); medium adds a trend (melting point, colour or reactivity); hard predicts astatine's or fluorine's state or colour and whether it displaces.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:43:55.030Z"
+  },
+  {
+    "templateId": "ch2-group-7-displacement",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (including reversed comparisons with a negation). G72. Tick reaction / no reaction for four halogen + halide mixtures; medium: what is seen (orange or brown) and the word equation; hard: ionic equation (M1 species, M2 balance), the oxidising agent and why a less reactive halogen doesn't react (reversed comparisons rejected even with 'can't').",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:43:56.030Z"
+  },
+  {
+    "templateId": "ch2-group-7-reactivity-and-electrons",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (including reversed comparisons with a negation). G73 (C, Paper 2). Configuration of a halogen atom or halide ion (atom as a common error) and what happens on reacting; medium: two points for one halogen more reactive than another; hard: all three (more shells / further, weaker attraction or shielding, electron gained less easily; 'loses electrons' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:43:57.030Z"
   }
 ]
