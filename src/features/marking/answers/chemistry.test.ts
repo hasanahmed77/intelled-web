@@ -137,6 +137,10 @@ describe("chem-equation", () => {
     expect(ok(water, "H2(g) + 1/2O2(g) → H2O(l)")).toBe(true);
     expect(ok(water, "H2(g) + 0.5O2(g) → H2O(l)")).toBe(true);
     expect(ok({ ...water, wholeNumbers: true }, "H2(g) + ½O2(g) → H2O(l)")).toBe(false);
+    const formation: ChemEquationSpec = { type: "chem-equation", reactants: [{ formula: "H2", state: "g" }, { formula: "O2", coefficient: 0.5, state: "g" }], products: [{ formula: "H2O", state: "l" }], exactCoefficients: true };
+    expect(validateChemistry(formation)).toEqual([]);
+    expect(ok(formation, "H2(g) + ½O2(g) → H2O(l)")).toBe(true);
+    expect(regions(formation, "2H2(g) + O2(g) → 2H2O(l)")).toEqual({ formulae: true, balance: false, states: true });
     expect(reason(water, "H2(g) + 1/0O2(g) → H2O(l)")).toBe("unreadable");
   });
 
@@ -369,6 +373,8 @@ describe("IAL additions", () => {
     expect(validateChemistry(step)).toEqual([]);
     expect(checkChemistry(step, "CH4 + Cl. → CH3. + HCl").correct).toBe(true);
     expect(checkChemistry(step, "CH4 + Cl → CH3 + HCl").correct).toBe(false);
+    expect(checkChemistry(step, "Cl• + CH4 → •CH3 + HCl").correct).toBe(true);
+    expect(checkChemistry(step, "Cl· + CH4 → ·CH3 + HCl").correct).toBe(true);
   });
 
   it("reads ^ charges inside an equation, and a compact 1− charge in a spec", () => {

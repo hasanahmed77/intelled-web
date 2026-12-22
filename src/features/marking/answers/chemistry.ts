@@ -38,7 +38,7 @@ export type EquationItem = "formulae" | "balance" | "equation" | "states";
 /**
  * A whole equation, typed with →, ->, = or ⇌ (M-21). Marked item by item:
  * formulae (the right species on each side, no extra species), balance (the right ratio, given
- * the right formulae; multiples and fractions allowed unless wholeNumbers), equation (both
+ * the right formulae; multiples and fractions allowed unless wholeNumbers or exactCoefficients), equation (both
  * together, Pearson's "equation correct and balanced") and states (every state symbol right,
  * given the right formulae). Electrons in a half-equation are written e- or e−.
  */
@@ -50,6 +50,8 @@ export type ChemEquationSpec = {
   items?: EquationItem[];
   /** Coefficients must be whole numbers (no ½). */
   wholeNumbers?: boolean;
+  /** Coefficients must be exactly those given: no multiples (an equation for exactly one mole, as in a standard enthalpy definition). */
+  exactCoefficients?: boolean;
   /** "required": ⇌ must be used; "allowed" (default): → or ⇌. */
   reversible?: "required" | "allowed";
   /** Other right equations (a different set of products, an equation written the other way round). */
@@ -300,7 +302,8 @@ function parseTerm(raw: string): TypedTerm | null {
     s = s.slice(co[0].length);
   }
   if (/^e\s*(?:\^\{?-\}?|-)?$/.test(s)) return { coefficient, readings: "electron", state };
-  const readings = readFormula(s);
+  // the equation was normalised, so a raised dot first (•CH3) arrives here as ".CH3"
+  const readings = readFormula(s.replace(/^\.(?=\s*[A-Z])/, "•"));
   return readings.length ? { coefficient, readings, state } : null;
 }
 
@@ -382,7 +385,8 @@ function markAgainst(
   left: TypedSide,
   right: TypedSide,
   target: { reactants: Target; products: Target },
-  wholeNumbers: boolean
+  wholeNumbers: boolean,
+  exactCoefficients: boolean
 ): Marked {
   const l = pairUp(left, target.reactants);
   const r = pairUp(right, target.products);
@@ -391,7 +395,8 @@ function markAgainst(
   const ratio = pairs[0][0].coefficient / pairs[0][1].coefficient;
   const balance =
     pairs.every(([t, g]) => Math.abs(t.coefficient / g.coefficient - ratio) < 1e-9) &&
-    (!wholeNumbers || pairs.every(([t]) => Number.isInteger(t.coefficient)));
+    (!wholeNumbers || pairs.every(([t]) => Number.isInteger(t.coefficient))) &&
+    (!exactCoefficients || Math.abs(ratio - 1) < 1e-9);
   const states = pairs.every(([t, g]) => (g.states === null ? true : t.state !== null && g.states.includes(t.state)));
   return { formulae: true, balance, states };
 }
@@ -474,7 +479,7 @@ export function checkChemEquation(spec: ChemEquationSpec, raw: string): CheckRes
   for (const target of targets) {
     for (const l of lefts) {
       for (const r of rights) {
-        const m = markAgainst(l, r, target, spec.wholeNumbers ?? false);
+        const m = markAgainst(l, r, target, spec.wholeNumbers ?? false, spec.exactCoefficients ?? false);
         if (score(m) > score(best)) best = m;
       }
     }

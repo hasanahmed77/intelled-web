@@ -188,6 +188,7 @@ const chemistrySpecs = [
       products: z.array(chemTerm).min(1),
       items: z.array(z.enum(["formulae", "balance", "equation", "states"])).min(1).optional(),
       wholeNumbers: z.boolean().optional(),
+      exactCoefficients: z.boolean().optional(),
       reversible: z.enum(["required", "allowed"]).optional(),
       alternatives: z.array(z.object({ reactants: z.array(chemTerm).min(1), products: z.array(chemTerm).min(1) }).strict()).optional()
     })
