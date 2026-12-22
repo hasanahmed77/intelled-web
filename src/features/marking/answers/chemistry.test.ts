@@ -242,7 +242,7 @@ describe("chem-equation", () => {
       "the equation item already includes formulae and balance"
     ]);
     expect(validateChemistry({ ...water, items: ["states"], reactants: [{ formula: "H2", coefficient: 2 }, { formula: "O2", state: "g" }] })).toEqual([
-      "marking state symbols needs a state for every species"
+      "marking state symbols needs a state for every species (except electrons)"
     ]);
     expect(
       validateChemistry({ type: "chem-equation", reactants: [{ formula: "Na" }], products: [{ formula: "Na" }] }).length
@@ -387,5 +387,17 @@ describe("IAL additions", () => {
     expect(checkChemistry(fe2, "[Ar] 3d6 4s0").correct).toBe(true);
     expect(checkChemistry(fe2, "[Ar] 3d6").correct).toBe(true);
     expect(checkChemistry(fe2, "[Ar] 3d6 4s2").correct).toBe(false);
+  });
+});
+
+describe("electrons and state symbols", () => {
+  it("needs no state on an electron, and ignores one that is typed", () => {
+    const ie: ChemEquationSpec = { type: "chem-equation", reactants: [{ formula: "Na", state: "g" }], products: [{ formula: "Na+", state: "g" }, { formula: "e-" }], items: ["equation", "states"] };
+    expect(validateChemistry(ie)).toEqual([]);
+    expect(checkChemistry(ie, "Na(g) → Na+(g) + e-").correct).toBe(true);
+    expect(checkChemistry(ie, "Na(g) → Na+(g) + e-(g)").correct).toBe(true);
+    expect(checkChemistry(ie, "Na(s) → Na+(g) + e-").correct).toBe(false);
+    expect(checkChemistry({ ...ie, items: undefined }, "Na(g) → Na+(g) + e-").correct).toBe(true);
+    expect(validateChemistry({ ...ie, reactants: [{ formula: "Na" }] })).toHaveLength(1);
   });
 });

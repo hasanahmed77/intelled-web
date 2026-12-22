@@ -342,14 +342,17 @@ function splitEquation(raw: string): { left: string; right: string; reversible: 
   return { left: parts[0], right: parts[2], reversible: /⇌|⇋|<=>|<->|<-->/.test(parts[1]) };
 }
 
+/** An electron term (e-): it needs no state symbol, and any state typed on it is ignored. */
+const isElectron = (t: ChemTerm) => /^e-?$/.test(normalizeChem(t.formula));
+
 type Target = { terms: Array<{ readings: Formula[] | "electron"; coefficient: number; states: string[] | null }> };
 
 function targetSide(terms: ChemTerm[]): Target {
   return {
     terms: terms.map((t) => ({
-      readings: /^e-?$/.test(normalizeChem(t.formula)) ? "electron" : [t.formula, ...(t.accept ?? [])].map(specFormula),
+      readings: isElectron(t) ? "electron" : [t.formula, ...(t.accept ?? [])].map(specFormula),
       coefficient: t.coefficient ?? 1,
-      states: t.state === undefined ? null : Array.isArray(t.state) ? t.state : [t.state]
+      states: t.state === undefined || isElectron(t) ? null : Array.isArray(t.state) ? t.state : [t.state]
     }))
   };
 }
@@ -395,7 +398,7 @@ function markAgainst(
 
 function defaultItems(spec: ChemEquationSpec): EquationItem[] {
   const all = [...spec.reactants, ...spec.products];
-  return all.every((t) => t.state !== undefined) ? ["formulae", "balance", "states"] : ["formulae", "balance"];
+  return all.every((t) => t.state !== undefined || isElectron(t)) && all.some((t) => !isElectron(t)) ? ["formulae", "balance", "states"] : ["formulae", "balance"];
 }
 
 export function equationItems(spec: ChemEquationSpec): EquationItem[] {
@@ -449,8 +452,8 @@ export function validateChemEquation(spec: ChemEquationSpec): string[] {
   if (items.includes("equation") && (items.includes("formulae") || items.includes("balance"))) {
     problems.push("the equation item already includes formulae and balance");
   }
-  if (equationItems(spec).includes("states") && [...spec.reactants, ...spec.products].some((t) => t.state === undefined)) {
-    problems.push("marking state symbols needs a state for every species");
+  if (equationItems(spec).includes("states") && [...spec.reactants, ...spec.products].some((t) => t.state === undefined && !isElectron(t))) {
+    problems.push("marking state symbols needs a state for every species (except electrons)");
   }
   return problems;
 }
