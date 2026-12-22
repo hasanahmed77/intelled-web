@@ -82,8 +82,13 @@ export function buildTopicWorksheets(options: {
   const seen = new Set<string>(); // no repeats anywhere in the topic
   const worksheets: Worksheet[] = [];
 
+  const releases = [...new Set(usable.map((t) => t.release ?? 1))].sort((a, b) => a - b);
+
   for (const difficulty of DIFFICULTIES) {
-    const pool = usable.filter((t) => t.difficulties.includes(difficulty));
+    const available = usable.filter((t) => t.difficulties.includes(difficulty));
+    // the earliest release with templates at this difficulty fills the worksheets; later ones take over positions
+    const first = releases.find((r) => available.some((t) => (t.release ?? 1) === r));
+    const pool = available.filter((t) => (t.release ?? 1) === first);
     if (pool.length === 0) {
       problems.push(`no ${options.includeDrafts ? "" : "approved "}templates for ${difficulty}`);
       continue;
@@ -93,6 +98,29 @@ export function buildTopicWorksheets(options: {
     const uses = new Map<string, number>();
     const exhausted = new Set<string>();
     let cursor = 0;
+    const built: WorksheetQuestion[][] = [];
+
+    const nextQuestion = (template: Template<unknown>): GeneratedQuestion & { hash: string } | null => {
+      for (let attempt = 0; attempt < ATTEMPTS_PER_SLOT; attempt += 1) {
+        const n = uses.get(template.id) ?? 0;
+        uses.set(template.id, n + 1);
+        let q: GeneratedQuestion;
+        try {
+          q = generateQuestion(template, { seed: seedFrom(`${template.id}|${difficulty}|${n}`), difficulty });
+        } catch (e) {
+          problems.push(e instanceof ContentError ? e.message : `${template.id}: ${(e as Error).message}`);
+          exhausted.add(template.id);
+          return null;
+        }
+        const hash = contentHash(q.content);
+        if (seen.has(hash)) continue;
+        seen.add(hash);
+        return { ...q, hash };
+      }
+      exhausted.add(template.id);
+      problems.push(`${template.id}: ran out of new ${difficulty} questions`);
+      return null;
+    };
 
     for (let number = 1; number <= count; number += 1) {
       const id = worksheetId(topics.subject, paper, topic, difficulty, number);
@@ -103,29 +131,10 @@ export function buildTopicWorksheets(options: {
         cursor += 1;
         if (exhausted.has(template.id)) continue;
 
-        let added = false;
-        for (let attempt = 0; attempt < ATTEMPTS_PER_SLOT && !added; attempt += 1) {
-          const n = uses.get(template.id) ?? 0;
-          uses.set(template.id, n + 1);
-          let q: GeneratedQuestion;
-          try {
-            q = generateQuestion(template, { seed: seedFrom(`${template.id}|${difficulty}|${n}`), difficulty });
-          } catch (e) {
-            problems.push(e instanceof ContentError ? e.message : `${template.id}: ${(e as Error).message}`);
-            exhausted.add(template.id);
-            break;
-          }
-          const hash = contentHash(q.content);
-          if (seen.has(hash)) continue;
-          seen.add(hash);
-          const position = questions.length + 1;
-          questions.push({ ...q, id: `${id}-q${pad(position)}`, position, hash });
-          added = true;
-        }
-        if (!added && !exhausted.has(template.id)) {
-          exhausted.add(template.id);
-          problems.push(`${template.id}: ran out of new ${difficulty} questions`);
-        }
+        const q = nextQuestion(template);
+        if (!q) continue;
+        const position = questions.length + 1;
+        questions.push({ ...q, id: `${id}-q${pad(position)}`, position });
       }
 
       if (questions.length < perWorksheet) {
@@ -134,17 +143,50 @@ export function buildTopicWorksheets(options: {
         );
         break;
       }
+      built.push(questions);
+    }
+
+    // Each later release takes over its fair share of positions, spread over the worksheets. The
+    // question given up is one from the template with the most questions left, so no pattern is squeezed out.
+    for (const release of releases.filter((r) => first !== undefined && r > first)) {
+      const added = available.filter((t) => t.release === release);
+      if (!added.length) continue;
+      const share = added.length / available.filter((t) => (t.release ?? 1) <= release).length;
+      const turn = createRng(seedFrom(`${topics.subject}|${paper}|${topic}|${difficulty}|${release}`)).shuffle(added);
+      const isNew = new Set(added.map((t) => t.id));
+      const left = new Map<string, number>();
+      for (const q of built.flat()) left.set(q.templateId, (left.get(q.templateId) ?? 0) + 1);
+      let taken = 0;
+      built.forEach((questions, w) => {
+        for (const target = Math.round((w + 1) * perWorksheet * share); taken < target; taken += 1) {
+          while (turn.length && exhausted.has(turn[0].id)) turn.shift();
+          const old = questions.filter((q) => !isNew.has(q.templateId)).sort((a, b) => left.get(b.templateId)! - left.get(a.templateId)! || a.position - b.position)[0];
+          if (!turn.length || !old) return;
+          const template = turn.shift()!;
+          turn.push(template);
+          const q = nextQuestion(template);
+          if (!q) {
+            taken -= 1; // try the next template for this position
+            continue;
+          }
+          left.set(old.templateId, left.get(old.templateId)! - 1);
+          questions[old.position - 1] = { ...q, id: old.id, position: old.position };
+        }
+      });
+    }
+
+    built.forEach((questions, i) =>
       worksheets.push({
-        id,
+        id: worksheetId(topics.subject, paper, topic, difficulty, i + 1),
         subject: topics.subject,
         paper,
         topic,
         difficulty,
-        number,
+        number: i + 1,
         marks: questions.reduce((sum, q) => sum + q.marks, 0),
         questions
-      });
-    }
+      })
+    );
   }
   return { worksheets, problems };
 }

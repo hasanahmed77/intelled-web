@@ -106,6 +106,13 @@ export type TemplateMeta = {
   status: "draft" | "approved";
   /** Which past-paper pattern this follows (internal; never shown to students). */
   modelledOn?: string;
+  /**
+   * Which release of its topic a template came with (default 1). Adding a template to release 1
+   * reshuffles every worksheet of the topic, so all its live questions would be replaced. A template
+   * added to a live topic takes the next release: it takes over its share of positions and leaves
+   * every other question exactly as it was. Never change it once published.
+   */
+  release?: number;
 };
 
 // Method syntax (not arrow properties) so any Template<P> can be used as a
@@ -141,7 +148,8 @@ const metaSchema = z.object({
   specRefs: z.array(z.string().regex(/^\d{1,2}[A-Z]$/)).min(1),
   difficulties: z.array(z.enum(["easy", "medium", "hard"])).min(1),
   status: z.enum(["draft", "approved"]),
-  modelledOn: z.string().optional()
+  modelledOn: z.string().optional(),
+  release: z.number().int().positive().optional()
 });
 
 export function defineTemplate<P>(template: Template<P>): Template<P> {

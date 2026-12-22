@@ -53,6 +53,23 @@ describe("buildTopicWorksheets", () => {
     expect(new Set(hashes).size).toBe(hashes.length);
   });
 
+  it("a template from a later release takes over its share and leaves every other question as it was", () => {
+    const later = defineTemplate({ ...second, id: "test-indices-later", release: 2, accept: ({ p, q, k, x }) => p * x + q * (x + k) <= 80, pick: (rng, d) => ({ ...second.pick(rng, d), k: second.pick(rng, d).k + 12 }) });
+    const before = build().worksheets.flatMap((w) => w.questions);
+    const { worksheets, problems } = build([approved, second, later]);
+    expect(problems).toEqual([]);
+    const after = worksheets.flatMap((w) => w.questions);
+    expect(after.map((q) => q.id)).toEqual(before.map((q) => q.id));
+    const changed = after.filter((q, i) => q.hash !== before[i].hash);
+    expect(changed.every((q) => q.templateId === later.id)).toBe(true);
+    // a third of 300, spread over the worksheets, taken evenly from both older templates
+    expect(changed).toHaveLength(99);
+    for (const w of worksheets) expect(w.questions.filter((q) => q.templateId === later.id).length).toBeGreaterThanOrEqual(3);
+    for (const t of [approved, second]) expect(Math.abs(after.filter((q) => q.templateId === t.id).length - 100)).toBeLessThanOrEqual(3);
+    expect(new Set(after.map((q) => q.hash)).size).toBe(after.length);
+    for (const w of worksheets) expect(w.marks).toBe(w.questions.reduce((s, q) => s + q.marks, 0));
+  });
+
   it("mixes templates within a worksheet", () => {
     const first = build().worksheets[0];
     expect(new Set(first.questions.map((q) => q.templateId)).size).toBe(2);
