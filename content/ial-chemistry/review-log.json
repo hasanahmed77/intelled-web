@@ -824,5 +824,19 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.OS3. Extraction solvent, recrystallisation steps and reasons (minimum hot solvent, hot filtration, cold wash), melting temperature for purity, 2,4-DNPH derivatives (order of steps).",
     "reviewer": "claude",
     "at": "2026-12-22T14:10:20.754Z"
+  },
+  {
+    "templateId": "ich3-qual-ion-tests",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TF1. Flame colours and halide precipitates (easy); tests for sulfate, ammonium, carbonate/hydrogencarbonate, why HNO₃ not HCl, cleaning the wire, gas tests (medium); ionic equation for the silver halide with state symbols, the ammonia confirmation and the acid (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:14.640Z"
+  },
+  {
+    "templateId": "ich3-qual-organic-tests",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TF2. Observation for one test on a compound, including no change (easy); every positive result for a compound as a select (tertiary alcohols not oxidised) (medium); the compound that fits three results, distractors explained by their own results (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:15.640Z"
   }
 ]
