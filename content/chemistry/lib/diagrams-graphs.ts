@@ -5,8 +5,8 @@ import { describeScienceGraph, renderScienceGraph, type Curve, type ScienceGraph
 import type { QuestionContent } from "@/features/content/template";
 import { calc, explain, fmt, pickOne, plain, s3, type Pattern } from "./common";
 import { drawn, letter, one, reading } from "./diagrams";
-import { EXO_BONDS } from "./energetics";
-import { COLLISION, FALLS, HOW_CATALYST } from "./rates-of-reaction";
+import { COLLISION, EXO_BONDS } from "./diagrams-points";
+import { FALLS, HOW_CATALYST } from "./rates-of-reaction";
 import { MELT } from "./states-of-matter";
 
 const shown = (g: ScienceGraph) => ({ svg: renderScienceGraph(g), alt: describeScienceGraph(g) });

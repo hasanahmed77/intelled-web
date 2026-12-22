@@ -10,11 +10,8 @@ import { prettyFormula } from "@/features/marking/answers/chemistry";
 import { calc, cap, explain, fmt, pickOne, plain, s3, type Pattern } from "./common";
 import { DISTIL as COLUMN } from "./crude-oil-and-fuels";
 import { count, drawn, letter, one, pickById, reading } from "./diagrams";
-import { HALVES, MOLTEN_WHY, halfSpec, halfText, type Half } from "./electrolysis";
-import { COOL } from "./gases-in-the-atmosphere";
-import { BASELINE, DISTIL } from "./mixtures-and-separation";
-import { COLLISION } from "./rates-of-reaction";
-import { BARRIER } from "./reactivity-series";
+import { HALVES, halfSpec, halfText, type Half } from "./electrolysis";
+import { BARRIER, BASELINE, COLLISION, COOL, DISTIL, MOLTEN_WHY } from "./diagrams-points";
 
 // ---------------------------------------------------------------------------
 // Separation apparatus (Paper 1)

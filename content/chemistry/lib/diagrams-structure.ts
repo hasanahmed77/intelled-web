@@ -157,6 +157,8 @@ const METALS: Array<[string, number]> = [["Li", 1], ["Na", 1], ["K", 1], ["Mg", 
 const NONMETALS: Array<[string, number]> = [["F", 1], ["Cl", 1], ["O", 2], ["S", 2]];
 type IonQ = { m: number; x: number; v: number };
 const pretty = (n: number, sign: "+" | "−") => `${n}${sign}`;
+/** An option id that says the charge: ids are made from words, and a slug would drop the sign. */
+const inWords = (n: number, sign: "+" | "−") => `${n}-${sign === "+" ? "positive" : "negative"}`;
 
 export const ionDiagram: Pattern<IonQ> = {
   pick(rng) {
@@ -190,7 +192,7 @@ export const ionDiagram: Pattern<IonQ> = {
       const [el, n, sign, other] = metal ? [M, lose, "+" as const, "−" as const] : [X, gain, "−" as const, "+" as const];
       const wrongN = n === 1 ? 2 : 1;
       return drawn(`The diagram shows the outer shells of one ${mName} ion and one ${xIon} ion in ${salt}. The charges are missing. Dots are electrons from ${xName} atoms and crosses are electrons from ${mName} atoms. The outer shell of the ${mName} atom is now empty.`, { svg: renderIons(ions), alt: ions.map(describeIon).join(". ") + "." }, [
-        pickById(`What is the charge on the ${metal ? mName : xIon} ion?`, [["i", pretty(n, sign)], ["ii", pretty(n, other), `${metal ? "Losing" : "Gaining"} negative electrons makes the ion ${metal ? "positive" : "negative"}.`], ["iii", pretty(wrongN, sign), `Count the crosses in the ${X} shell, and remember how many outer electrons ${mName} had.`], ["iv", pretty(8, sign), "The full shell has 8 electrons, but the charge comes only from the electrons that moved."]], `${metal ? `Each ${M} atom has lost its ${lose === 1 ? "one outer electron" : "two outer electrons"}` : `The ${X} ion has gained ${plural(gain, "electron")} (${gain === 1 ? "the cross" : "the crosses"})`}, so the charge is ${pretty(n, sign)}.`),
+        pickById(`What is the charge on the ${metal ? mName : xIon} ion?`, [[inWords(n, sign), pretty(n, sign)], [inWords(n, other), pretty(n, other), `${metal ? "Losing" : "Gaining"} negative electrons makes the ion ${metal ? "positive" : "negative"}.`], [inWords(wrongN, sign), pretty(wrongN, sign), `Count the crosses in the ${X} shell, and remember how many outer electrons ${mName} had.`], [inWords(8, sign), pretty(8, sign), "The full shell has 8 electrons, but the charge comes only from the electrons that moved."]], `${metal ? `Each ${M} atom has lost its ${lose === 1 ? "one outer electron" : "two outer electrons"}` : `The ${X} ion has gained ${plural(gain, "electron")} (${gain === 1 ? "the cross" : "the crosses"})`}, so the charge is ${pretty(n, sign)}.`),
         formulaPart
       ]);
     }
