@@ -402,6 +402,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - mains-electricity ✅ (ME1–ME3 both papers). Nothing skipped.
     - circuits ✅ (CI1–CI6 both papers). Skipped: circuit diagrams and symbols (M-19), plotting and sketching I–V graphs (M-18, M-9), drawn graphs (C-6).
     - static-electricity ✅ (ES1–ES6, Physics-only, Paper 2). Skipped: reading bar charts and graphs (C-6).
+    - magnetism ✅ (MG1–MG2 both papers, MG3–MG5 Paper 2). Skipped: drawing field lines (M-9), plotting (M-18).
   - **Engine bug, fixed ✅ 2026-12-21 (4d4c516):** the unit matcher accepted "J/kg" for "J/kg °C", because its case-insensitive pass read "kg" as K × g. Ignoring case now never splits a token into more units than its as-typed reading. Change of state CS3 asks for the SHC unit again.
   - **Engine bug, fixed ✅ 2026-12-15 (4869c11):** `number` answers below about 1e-9 matched any tiny answer. Exact, sf and range checks now compare relative to the size of the number, and the nudge before rounding is relative too. Gases GA5 (particle kinetic energy, about 10⁻²¹ J) went live after the fix.
   - Patterns skipped until M-18, M-19 or C-6 are listed under each topic's "Templates" heading in its catalogue; they are asked once those stories are built, never with a weaker answer type.

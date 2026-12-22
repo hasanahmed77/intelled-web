@@ -75,3 +75,9 @@ Not found: Jan 2023 P2R; May 2023 P1, P2; Nov 2023 P1, P2; May 2024 P1R; Nov 202
 | 6A Units (6.1) | MG4 |
 | 6B Magnets, magnetic materials and field patterns (6.2–6.7) | MG1, MG2 |
 | 6C Magnetic effect of a current: electromagnets and field patterns, force on a moving charge (6.8–6.11P) | MG3, MG4, MG5 |
+
+## Templates (2026-12-22)
+
+`content/physics/templates/p<n>/magnetism/` (shared logic in `content/physics/lib/magnetism.ts`): MG1 and MG2 on both papers; MG3–MG5 are Physics-only (6.9P–6.11P), Paper 2 only.
+
+**Skipped:** drawing field lines and labelling poles (MG2, MG3: M-9), plotting electromagnet results (MG4: M-18).
