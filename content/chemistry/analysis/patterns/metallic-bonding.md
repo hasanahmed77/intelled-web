@@ -40,3 +40,9 @@ Not found: May 2023 P2; May 2024 P2; May 2025 P2; May 2025 P2R; Nov 2025 P2; Jun
 | Spec point | Patterns |
 |---|---|
 | 1M Metallic bonding (1.52C–1.54C) | MB1 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p2/metallic-bonding/` (shared logic in `content/chemistry/lib/metallic-bonding.ts`): MB1 and a structure-from-data question, Paper 2 only.
+
+**Skipped:** drawing a metal lattice (needs drawing, M-9); its features are asked in words.

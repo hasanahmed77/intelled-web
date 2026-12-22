@@ -565,5 +565,19 @@
     "note": "Re-reviewed after writing eval cases: the attraction point now rejects any answer about molecules (an ionic lattice has none). Checks clean.",
     "reviewer": "claude",
     "at": "2026-12-22T07:26:44.000Z"
+  },
+  {
+    "templateId": "ch2-metallic-bonding-metallic-bonding",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on Paper 2; read samples at every difficulty; written points tested against right and wrong answers. MB1 (C). True or false for a metal (B2) and what carries the current; medium: describe metallic bonding (positive ions, delocalised electrons, electrostatic attraction; negative ions and shared electrons rejected) and why it conducts electricity or heat; hard: bonding and malleability (layers slide, attraction still holds; 'bonds break' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:29:32.955Z"
+  },
+  {
+    "templateId": "ch2-metallic-bonding-structure-from-data",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on Paper 2; read samples at every difficulty; written points tested against right and wrong answers. MB2 (C). Four substances' melting points and conductivity: tick giant metallic, giant ionic, simple molecular or giant covalent (B3, 2 for 3, 1 for 2; the ranges don't overlap); medium adds why the metal conducts; hard adds the bonding in the metal.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:29:33.955Z"
   }
 ]
