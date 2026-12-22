@@ -1335,5 +1335,61 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MG5 (Paper 2). Left-hand rule direction for protons, alpha particles, ions and electrons in or out of the page; why the path is circular; effect of a stronger field.",
     "reviewer": "claude",
     "at": "2026-12-22T02:01:42.963Z"
+  },
+  {
+    "templateId": "ph1-waves-describing-waves",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. WV1. Transverse or longitudinal examples, what waves transfer, match the terms; compare the two types (swapped directions rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:07:30.603Z"
+  },
+  {
+    "templateId": "ph1-waves-doppler-effect",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. WV4. Direction from wavefront spacing, pitch ahead or behind; explain the change; hard: roadside listener against the driver (four points).",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:07:31.603Z"
+  },
+  {
+    "templateId": "ph1-waves-reflection-and-refraction",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. WV5. Why the wavelength shortens in shallow water and the new wavelength; hard: test speed ∝ wavelength from data (both outcomes).",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:07:32.603Z"
+  },
+  {
+    "templateId": "ph1-waves-wave-equation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. WV3. v = f λ and f = 1/T: easy with Hz and m or cm; medium λ with kHz, MHz or GHz; hard frequency and period of laser light from nm in standard form.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:07:33.603Z"
+  },
+  {
+    "templateId": "ph2-waves-describing-waves",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. WV1. Transverse or longitudinal examples, what waves transfer, match the terms; compare the two types (swapped directions rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:07:34.603Z"
+  },
+  {
+    "templateId": "ph2-waves-doppler-effect",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. WV4. Direction from wavefront spacing, pitch ahead or behind; explain the change; hard: roadside listener against the driver (four points).",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:07:35.603Z"
+  },
+  {
+    "templateId": "ph2-waves-reflection-and-refraction",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. WV5. Why the wavelength shortens in shallow water and the new wavelength; hard: test speed ∝ wavelength from data (both outcomes).",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:07:36.603Z"
+  },
+  {
+    "templateId": "ph2-waves-wave-equation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. WV3. v = f λ and f = 1/T: easy with Hz and m or cm; medium λ with kHz, MHz or GHz; hard frequency and period of laser light from nm in standard form.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:07:37.603Z"
   }
 ]

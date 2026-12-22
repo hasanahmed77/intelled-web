@@ -74,3 +74,9 @@ Not found: Jan 2023 P2, P2R; May 2023 P2, P2R; Nov 2023 P1, P2; May 2024 all pap
 | 3A Units (3.1) | WV2, WV3 |
 | 3B Properties of waves, v = fλ, f = 1/T and the Doppler effect (3.2–3.8) | WV1, WV2, WV3, WV4 |
 | 3C All waves can be reflected and refracted (3.9) | WV5 |
+
+## Templates (2026-12-22)
+
+`content/physics/templates/p<n>/waves/` (shared logic in `content/physics/lib/waves.ts`): WV1, WV3, WV4, WV5 on both papers.
+
+**Skipped:** measuring amplitude or wavelength on a drawn wave (WV2: C-6), drawing reflected wavefronts (WV5: M-9).
