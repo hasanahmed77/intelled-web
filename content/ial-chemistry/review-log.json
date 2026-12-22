@@ -397,5 +397,19 @@
     "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.GS3. Silver halide colours and why nitric acid is added (easy); ionic precipitation equation with states, solubility in ammonia, and a test detail (medium); astatine predictions and chlorine with cold or hot alkali (molecular or ionic equation accepted) (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T09:49:11.061Z"
+  },
+  {
+    "templateId": "ich2-kinetics-rate-graphs",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.KI1. Rate from a steady volume rise and why the rate falls (easy); rate from given tangent points (volume or concentration) with a change box (medium); how the curve changes for powder, concentration, temperature, more magnesium or more acid, and why (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:49:12.061Z"
+  },
+  {
+    "templateId": "ich2-kinetics-distributions-catalysts",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.KI2. Maxwell–Boltzmann facts (easy); explain the temperature effect (Ea proportion, frequent successful collisions) plus the high-temperature curve or Ea (medium); how a catalyst works (alternative route, lower Ea; 'more energy' rejected) plus a catalysed profile, ΔH or industry (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:49:13.061Z"
   }
 ]
