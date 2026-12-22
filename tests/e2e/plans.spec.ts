@@ -34,6 +34,7 @@ test("a student pays with bKash and the request reaches the admin queue", async 
   await signIn(page, "/billing/manual", FREE_USER);
   await expect(page.locator("main")).toContainText("৳299");
   await expect(page.getByTestId("bkash-number")).toHaveText("01700000000");
+  await expect(page.getByTestId("payment-qr")).toHaveAttribute("src", /bkash-qr-299/);
 
   await page.locator('input[name="payerNumber"]').fill("01811111111");
   await page.locator('input[name="transactionId"]').fill(transactionId);
@@ -73,6 +74,8 @@ test("a promoter's link takes ৳50 off, and approving the payment earns them 20
     await signIn(page, "/billing/manual", FREE_USER);
     await expect(page.getByTestId("code-applied")).toContainText(`${code}: ৳50 off`);
     await expect(page.getByTestId("checkout-price")).toContainText("৳249");
+    // the amount is locked inside each QR, so it must be the ৳249 one
+    await expect(page.getByTestId("payment-qr")).toHaveAttribute("src", /bkash-qr-249/);
 
     await page.locator('input[name="payerNumber"]').fill("01822222222");
     await page.locator('input[name="transactionId"]').fill(transactionId);

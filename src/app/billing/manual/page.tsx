@@ -9,6 +9,7 @@ import { requireUser } from "@/features/auth/server";
 import { isManualBillingEnabled } from "@/features/billing/config";
 import { listActivePlans } from "@/features/billing/data";
 import { fetchPendingManualPayment } from "@/features/billing/manual-payments";
+import { paymentQr } from "@/features/billing/payment-qr";
 import { PLANS_ON_SALE } from "@/features/billing/plan-access";
 import { priceForStudent } from "@/features/billing/promoters";
 import { REFERRAL_COOKIE } from "@/features/billing/referral-code";
@@ -90,6 +91,7 @@ export default async function ManualBillingPage({ searchParams }: { searchParams
     typedCode: params.code,
     linkCode: (await cookies()).get(REFERRAL_COOKIE)?.value
   });
+  const qr = paymentQr(price.priceBdt);
 
   return (
     <ViewportSection center>
@@ -145,17 +147,25 @@ export default async function ManualBillingPage({ searchParams }: { searchParams
               </div>
             </Step>
 
-            <li className="space-y-3">
-              <p className="text-center text-sm text-zinc-400">Or scan this code in the bKash app</p>
-              <Image
-                src="/payments/bkash-qr.jpg"
-                alt="bKash QR code for the number above"
-                width={758}
-                height={874}
-                className="h-auto w-full rounded-xl bg-white"
-                priority
-              />
-            </li>
+            {qr ? (
+              <li className="space-y-3">
+                <div className="space-y-1 text-center">
+                  <p className="font-medium text-zinc-100">Or scan to pay ৳{price.priceBdt}</p>
+                  <p className="text-sm text-zinc-400">
+                    {price.discountBdt > 0 ? "Your discount is already in this QR code." : "The amount is already in this QR code."}
+                  </p>
+                </div>
+                <Image
+                  src={qr.src}
+                  alt={`bKash QR code to pay ৳${price.priceBdt}`}
+                  width={qr.width}
+                  height={qr.height}
+                  className="h-auto w-full rounded-xl bg-white"
+                  priority
+                  data-testid="payment-qr"
+                />
+              </li>
+            ) : null}
 
             <Step n={2} title="Tell us which payment is yours">
               <label className="block space-y-1.5">
