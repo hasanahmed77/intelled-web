@@ -67,3 +67,9 @@ Not found: every Paper 1 and 1R; Jan 2023 P2R; May 2023 P2. **Every Paper 2 exce
 | Spec point | Patterns |
 |---|---|
 | 3F Sound: longitudinal waves, speed of sound, oscilloscope, pitch and loudness (3.23–3.29P) | SO1, SO2, SO3, SO4 |
+
+## Templates (2026-12-22)
+
+`content/physics/templates/p<n>/sound/` (shared logic in `content/physics/lib/sound.ts`): sound waves (3.23) on both papers; SO1–SO4 are Physics-only (3.24P–3.29P), Paper 2 only.
+
+**Skipped:** reading and drawing oscilloscope traces (SO2, SO3: C-6, M-9); the trace is given as squares and a timebase.

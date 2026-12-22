@@ -1391,5 +1391,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. WV3. v = f λ and f = 1/T: easy with Hz and m or cm; medium λ with kHz, MHz or GHz; hard frequency and period of laser light from nm in standard form.",
     "reviewer": "claude",
     "at": "2026-12-22T02:07:37.603Z"
+  },
+  {
+    "templateId": "ph1-sound-sound-waves",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. 3.23. Longitudinal, echoes, vacuum, refraction; echo distance with the halving (sonar, echo sounder, cliff, bat); hard: how particles move.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:13:04.466Z"
+  },
+  {
+    "templateId": "ph2-sound-hearing-range",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. SO1 (Paper 2). 20–20 000 Hz, which sounds can be heard (Hz and kHz), an animal's range as a multiple, ultrasound.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:13:05.466Z"
+  },
+  {
+    "templateId": "ph2-sound-oscilloscope-frequency",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. SO3 (Paper 2). Period from squares, waves and timebase (ms to s), f = 1/T, the microphone's job; hard: the five-point method.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:13:06.466Z"
+  },
+  {
+    "templateId": "ph2-sound-pitch-and-loudness",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. SO2 (Paper 2). Frequency sets pitch, amplitude sets loudness; how the trace changes for one change (phrases for each direction, opposites rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:13:07.466Z"
+  },
+  {
+    "templateId": "ph2-sound-sound-waves",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. 3.23. Longitudinal, echoes, vacuum, refraction; echo distance with the halving (sonar, echo sounder, cliff, bat); hard: how particles move.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:13:08.466Z"
+  },
+  {
+    "templateId": "ph2-sound-speed-of-sound",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. SO4 (Paper 2). Echo timing: mean without the anomaly, speed with twice the distance, evaluation and improvements (any four of five).",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:13:09.466Z"
   }
 ]
