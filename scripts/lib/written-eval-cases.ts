@@ -9,6 +9,19 @@ import { BASELINE, DISTIL, PURE } from "../../content/chemistry/lib/mixtures-and
 import { MELT, RING, SPREAD } from "../../content/chemistry/lib/states-of-matter";
 import { CONDUCT as IONIC_CONDUCT, FORM_ION, HIGH_MP } from "../../content/chemistry/lib/ionic-bonding";
 import { DIAMOND, GRAPHITE, LOW_BP, TREND } from "../../content/chemistry/lib/covalent-bonding";
+import { BONDING as METAL_BONDING, MALLEABLE } from "../../content/chemistry/lib/metallic-bonding";
+import { DOWN as G1_DOWN } from "../../content/chemistry/lib/group-1";
+import { HALOGEN_DOWN } from "../../content/chemistry/lib/group-7";
+import { GREENHOUSE } from "../../content/chemistry/lib/gases-in-the-atmosphere";
+import { SACRIFICIAL } from "../../content/chemistry/lib/reactivity-series";
+import { ABOVE_CARBON, ALLOY } from "../../content/chemistry/lib/extraction-of-metals";
+import { EXCESS } from "../../content/chemistry/lib/salts";
+import { RECOMBINE } from "../../content/chemistry/lib/reversible-reactions";
+import { SERIES } from "../../content/chemistry/lib/organic-basics";
+import { CO_TOXIC, DISTIL as CRUDE_DISTIL, WHY_CRACK } from "../../content/chemistry/lib/crude-oil-and-fuels";
+import { SATURATED } from "../../content/chemistry/lib/alkanes-and-alkenes";
+import { FERMENT_TEMP } from "../../content/chemistry/lib/alcohols-acids-and-esters";
+import { CONDENSE, LANDFILL } from "../../content/chemistry/lib/polymers";
 import { ACROSS as IAL_ACROSS, pairPoints as ialPairPoints, pPoints as ialPPoints, SIP as IAL_SIP } from "../../content/ial-chemistry/lib/electronic";
 import { CHARACTERISTICS as IAL_SERIES } from "../../content/ial-chemistry/lib/organic-intro";
 import { BRITTLE as IAL_BRITTLE, CONDUCT as IAL_CONDUCT } from "../../content/ial-chemistry/lib/ionic";
@@ -156,6 +169,66 @@ CASES.push(
   { question: C3.diamond, points: pts(DIAMOND), met: [], answer: "Diamond has strong forces between its molecules, which makes them difficult to separate." },
   { question: C3.graphite, points: pts(GRAPHITE), met: ["three", "conduct", "layers"], answer: "Each carbon only uses three of its electrons in bonds, so the spare one can travel through the layers and carry charge. The layers only hold on to each other weakly, so they slide off onto the paper." },
   { question: C3.graphite, points: pts(GRAPHITE), met: [], answer: "Graphite contains ions that move to carry the current, and the strong covalent bonds between its layers make it slippery." }
+);
+
+const C4 = {
+  metal: "Describe the structure and bonding in a metal. [3 marks]",
+  malleable: "Explain why metals can be hammered into shape without breaking. [3 marks]",
+  g1: "Explain why reactivity increases down Group 1. [3 marks]",
+  g7: "Explain why reactivity decreases down Group 7. [3 marks]",
+  greenhouse: "Explain how carbon dioxide in the atmosphere can cause global warming. [2 marks]",
+  sacrificial: "Iron is coated with zinc. Explain why the iron does not rust even when the zinc coating is scratched. [2 marks]",
+  aluminium: "Explain why aluminium cannot be extracted by heating its oxide with carbon. [2 marks]",
+  alloy: "Explain why an alloy is harder than the pure metal. [3 marks]",
+  excess: "When making copper(II) sulfate, copper(II) oxide is added to the acid until it is in excess. Explain why. [2 marks]",
+  recombine: "Ammonium chloride is heated at the bottom of a test tube. The solid disappears and a white solid forms near the top. Explain these observations. [3 marks]",
+  series: "Give three features of a homologous series. [3 marks]",
+  distil: "Describe how crude oil is separated into fractions in a fractionating column. [3 marks]",
+  co: "Explain why carbon monoxide is toxic. [2 marks]",
+  crack: "Explain why oil refineries crack long-chain alkanes. [2 marks]",
+  saturated: "Ethane is a saturated hydrocarbon. Explain what saturated means. [2 marks]",
+  ferment: "Fermentation is done at about 30 °C. Explain why the temperature must not be much lower or much higher. [2 marks]",
+  landfill: "Explain why disposing of addition polymers in landfill is a problem. [2 marks]",
+  condense: "Describe how a polyester is formed. [3 marks]"
+};
+
+CASES.push(
+  { question: C4.metal, points: pts(METAL_BONDING), met: ["ions", "electrons", "attraction"], answer: "The atoms have each given up their outer electrons, so there are rows of positively charged particles surrounded by electrons that are free to wander, and the opposite charges pull on each other strongly." },
+  { question: C4.metal, points: pts(METAL_BONDING), met: [], answer: "Metal atoms share pairs of electrons with each other, which makes strong covalent bonds between neighbouring atoms." },
+  { question: C4.malleable, points: pts(MALLEABLE), met: ["layers", "slide", "bonding"], answer: "The particles are stacked in neat sheets that can move past one another when you hit it, and the sea of electrons keeps gluing them together in their new places." },
+  { question: C4.malleable, points: pts(MALLEABLE), met: [], answer: "Metals are soft because their bonds are weak, so the atoms break apart and reform." },
+  { question: C4.g1, points: pts(G1_DOWN), met: ["shells", "attraction", "lose"], answer: "Lower down each atom is bigger with an extra shell, so its outermost electron is held less tightly by the nucleus because of the inner electrons in the way, and it comes off more readily." },
+  { question: C4.g1, points: pts(G1_DOWN), met: [], answer: "Lower down the atoms have more protons, so the nucleus pulls the outer electron harder and it reacts faster." },
+  { question: C4.g7, points: pts(HALOGEN_DOWN), met: ["shells", "attraction", "gain"], answer: "Lower down, the atoms have extra layers of electrons, so the nucleus is a long way from the outside and its pull on a new electron is blocked by the inner electrons, which makes it harder to grab one." },
+  { question: C4.g7, points: pts(HALOGEN_DOWN), met: [], answer: "Further down the atoms lose their outer electrons more easily, so they react less." },
+  { question: C4.greenhouse, points: pts(GREENHOUSE), met: ["absorb", "warmer"], answer: "The Earth's surface gives off infrared and the CO2 molecules soak some of it up instead of letting it escape to space, so the planet heats up." },
+  { question: C4.greenhouse, points: pts(GREENHOUSE), met: [], answer: "Carbon dioxide makes a hole in the ozone layer, which lets more sunlight in." },
+  { question: C4.sacrificial, points: pts(SACRIFICIAL), met: ["more", "instead"], answer: "Zinc is higher up the reactivity series, so it gets oxidised in place of the iron and the iron is left alone." },
+  { question: C4.sacrificial, points: pts(SACRIFICIAL), met: [], answer: "The zinc layer is waterproof so the water can't reach the iron." },
+  { question: C4.aluminium, points: pts(ABOVE_CARBON), met: ["more", "cannot"], answer: "Aluminium sits above carbon in the reactivity series, so carbon is unable to take the oxygen away from aluminium oxide." },
+  { question: C4.aluminium, points: pts(ABOVE_CARBON), met: [], answer: "Aluminium oxide has a very high melting point so the furnace isn't hot enough." },
+  { question: C4.alloy, points: pts(ALLOY), met: ["sizes", "distort", "slide"], answer: "The added element's atoms are a different size from the metal atoms, so the neat rows are messed up and they can't slip past each other so easily." },
+  { question: C4.alloy, points: pts(ALLOY), met: [], answer: "Alloys are harder because the atoms form stronger covalent bonds with each other." },
+  { question: C4.excess, points: pts(EXCESS), met: ["all", "filter"], answer: "So none of the sulfuric acid is left over in the solution, and the extra black powder that doesn't react is easy to filter off." },
+  { question: C4.excess, points: pts(EXCESS), met: [], answer: "To make the reaction go faster and to make more copper sulfate crystals." },
+  { question: C4.recombine, points: pts(RECOMBINE), met: ["split", "cool", "react"], answer: "Heat breaks it down into two gases, ammonia and hydrogen chloride. They rise to where the tube is colder and join back together to make the same white solid." },
+  { question: C4.recombine, points: pts(RECOMBINE), met: [], answer: "The solid melts and boils, then the vapour condenses and freezes at the top." },
+  { question: C4.series, points: pts(SERIES), met: ["general", "ch2", "trend"], answer: "They all fit one formula like CnH2n+2, each one has an extra CH2 compared with the one before, and their boiling points go up steadily as the chain gets longer." },
+  { question: C4.series, points: pts(SERIES), met: [], answer: "They all have the same molecular formula and the same boiling point." },
+  { question: C4.distil, points: pts(CRUDE_DISTIL), met: ["vapour", "gradient", "condense", "top"], answer: "The oil is boiled and the vapour goes into a tower that is hottest at the base and coolest at the top. Each part turns back to liquid at the level matching its boiling point, with the small molecules coming off near the top." },
+  { question: C4.distil, points: pts(CRUDE_DISTIL), met: [], answer: "The crude oil is cracked using a catalyst so it breaks into smaller pieces which are collected." },
+  { question: C4.co, points: pts(CO_TOXIC), met: ["haemoglobin", "oxygen"], answer: "It sticks to the red pigment in red blood cells in place of oxygen, so the blood can't deliver enough oxygen to your organs." },
+  { question: C4.co, points: pts(CO_TOXIC), met: [], answer: "It reacts with the lungs and burns them." },
+  { question: C4.crack, points: pts(WHY_CRACK), met: ["demand", "excess"], answer: "People want far more petrol than distillation gives, but there is too much of the heavy oils that nobody wants, so they are broken up into smaller, more useful molecules." },
+  { question: C4.crack, points: pts(WHY_CRACK), met: [], answer: "To remove the sulfur so the fuel doesn't cause acid rain." },
+  { question: C4.saturated, points: pts(SATURATED), met: ["single", "no-more"], answer: "Every carbon-carbon bond is a single bond, so it already holds as many hydrogen atoms as it can." },
+  { question: C4.saturated, points: pts(SATURATED), met: [], answer: "It is dissolved in as much water as it can hold." },
+  { question: C4.ferment, points: pts(FERMENT_TEMP), met: ["slow", "denature"], answer: "If it is cold the yeast works very sluggishly, but if it gets too warm the enzymes in the yeast change shape and stop working." },
+  { question: C4.ferment, points: pts(FERMENT_TEMP), met: [], answer: "At higher temperatures the ethanol would evaporate and at lower temperatures it would freeze." },
+  { question: C4.landfill, points: pts(LANDFILL), met: ["biodeg", "space"], answer: "Microbes can't break them down, so the plastic sits in the ground for hundreds of years and the sites run out of room." },
+  { question: C4.landfill, points: pts(LANDFILL), met: [], answer: "Plastics are poisonous and kill animals that touch them." },
+  { question: C4.condense, points: pts(CONDENSE), met: ["two", "join", "water"], answer: "A molecule with an acid group at each end and one with an OH at each end react again and again, linking into a long chain through ester groups, and H2O is given off at every link." },
+  { question: C4.condense, points: pts(CONDENSE), met: [], answer: "Lots of alkene molecules open their double bonds and add on to each other, and nothing else is made." }
 );
 
 // IAL Chemistry (Unit 1)

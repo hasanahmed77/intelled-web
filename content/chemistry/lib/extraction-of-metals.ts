@@ -78,7 +78,7 @@ export const ex1: Pattern<EX1> = {
 // ---------------------------------------------------------------------------
 
 export const ALLOY: Point[] = [
-  { id: "sizes", text: "An alloy contains atoms of different sizes", accept: [["different|other|larger|bigger|smaller", "size*|sized|atoms|metal*|element*"], ["different|larger|bigger|smaller", "size*|sized|atoms", "not|cannot|cant|can not|unable|less easily|harder"]], reject: [["same size|compound|not different|arent different|are not different|not of different"]] },
+  { id: "sizes", text: "An alloy contains atoms of different sizes", accept: [["different|larger|bigger|smaller", "size*|sized|atoms|metal*|element*"], ["other metal*|other element*|another metal|another element|added element*|added metal*|added atoms|carbon atoms"], ["different|larger|bigger|smaller", "size*|sized|atoms", "not|cannot|cant|can not|unable|less easily|harder"]], reject: [["same size|compound|not different|arent different|are not different|not of different"]] },
   { id: "distort", text: "which distort (disrupt) the regular layers of metal ions", accept: [["distort*|disrupt*|irregular|not regular|break up|out of line|uneven|disorder*"], ["layers|rows|lattice|structure|arrangement", "not regular|irregular|disrupt*|distort*"], ["distort*|disrupt*|irregular|out of line|uneven|disorder*", "not|cannot|cant|can not|unable|less easily|harder"]] },
   { id: "slide", text: "so the layers cannot slide over each other as easily", accept: [["layers|rows|ions|atoms|planes", "slide|slip|move past|move over", "cannot|cant|can not|harder|less easily|difficult|not|less|prevent*|stop*"]], reject: [["slide more easily|slide easily|slide more"]] }
 ];

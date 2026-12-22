@@ -118,8 +118,8 @@ export const g72: Pattern<G72> = {
 // ---------------------------------------------------------------------------
 
 export const HALOGEN_DOWN: Point[] = [
-  { id: "shells", text: "Down the group the atoms have more shells, so the outer shell is further from the nucleus", accept: [["more shells|more energy levels|larger atom|bigger atom|atoms get bigger|atoms are bigger|larger radius|bigger radius|further|farther|more orbits", "electron*|nucleus|shell*|atom*|radius|outer"]], reject: [["closer to the nucleus|nearer the nucleus|fewer shells|smaller atom"]] },
-  { id: "attraction", text: "so there is weaker attraction for an incoming electron (more shielding)", accept: [["weaker|less|lower|decreas*|reduc*", "attract*|pull|hold|force*"], ["more|increas*|greater", "shield*"]], reject: [["stronger attraction|attraction increases|more attraction|attraction is stronger"]] },
+  { id: "shells", text: "Down the group the atoms have more shells, so the outer shell is further from the nucleus", accept: [["more shells|more energy levels|larger atom|bigger atom|atoms get bigger|atoms are bigger|larger radius|bigger radius|further from|farther from|further away|further out|more orbits", "electron*|nucleus|shell*|atom*|radius|outer"]], reject: [["closer to the nucleus|nearer the nucleus|fewer shells|smaller atom"]] },
+  { id: "attraction", text: "so there is weaker attraction for an incoming electron (more shielding)", accept: [["weaker|less|lower attraction|lower force|decreas*|reduc*", "attract*|pull|hold|force*"], ["more|increas*|greater", "shield*"]], reject: [["stronger attraction|attraction increases|more attraction|attraction is stronger|pulls harder|pull harder|pulls more strongly|pulls it more|stronger pull|more strongly|holds it more tightly|held more tightly"]] },
   { id: "gain", text: "so an electron is gained less easily", accept: [["gain*|gained|accept*|attract* an electron|take in|pick up", "less easily|harder|less readily|more difficult|less likely|not as easily"]], reject: [["lose*|lost|losing|give away|gives away|gain* more easily"]] }
 ];
 
