@@ -113,7 +113,7 @@ const PAIRS: Array<[string, number, number, boolean]> = [
   ["NaCl", -780, -787, false], ["KBr", -679, -689, false], ["AgCl", -770, -905, true], ["AgI", -808, -889, true], ["MgI₂", -1944, -2327, true], ["ZnS", -3420, -3615, true], ["KCl", -702, -711, false], ["LiI", -730, -759, true]
 ];
 const POLAR: Point[] = [
-  { id: "polarise", text: "The cation polarises (distorts) the anion's electron cloud", accept: [["polaris*|distort*", "anion|electron cloud|electron density|electrons|negative ion|iodide|chloride|sulfide|ion"]] },
+  { id: "polarise", text: "The cation polarises (distorts) the anion's electron cloud", accept: [["polaris*|distort*", "anion|electron cloud|electron density|electrons|negative ion|iodide|chloride|sulfide|ion"]], reject: [["anion polari*|anion distort*|anions polari*|anions distort*|iodide polari*|iodide ion polari*|iodide distort*|polari* the cation|distort* the cation|polari* the lithium|distort* the lithium|cations electron cloud|cation s electron cloud|electron cloud of the cation|electron cloud of the lithium|polari* the positive ion|distort* the positive ion"]] },
   { id: "covalent", text: "so the bonding has some covalent character", accept: [["covalent"]], reject: [["no covalent|not covalent|purely ionic|100% ionic|completely ionic"]] }
 ];
 
@@ -170,9 +170,20 @@ const SOL: Array<{ f: string; c: string; a: string; n: number; le: number }> = [
   { f: "CaCl₂", c: "Ca", a: "Cl", n: 2, le: -2258 }, { f: "NaF", c: "Na", a: "F", n: 1, le: -923 }, { f: "CaBr₂", c: "Ca", a: "Br", n: 2, le: -2176 }
 ];
 const HYD_WHY: Point[] = [
-  { id: "density", text: "The smaller (or more highly charged) ion has a higher charge density", accept: [["charge density|charge to size|charge/size|charge-to-size|smaller|higher charge|greater charge|more charge"]] },
-  { id: "attract", text: "so it attracts the water molecules' dipoles more strongly", accept: [["attract*|attraction*|pull*|draw*", "water|h2o|dipole*|oxygen|lone pair*"]], reject: [["hydrogen bond*|covalent bond*|repel*"]] }
+  { id: "density", text: "The smaller (or more highly charged) ion has a higher charge density", accept: [["higher charge density|greater charge density|larger charge density|high charge density|charge density is higher|charge density is greater|charge density is high|higher charge to size|greater charge to size|higher charge/size|charge to size ratio is higher|charge to size ratio is greater|smaller ion|ion is smaller|smaller radius|smaller ionic radius|smaller cation|smaller anion|is smaller|more highly charged|higher charge|greater charge|larger charge|more charge"]] },
+  { id: "attract", text: "so it attracts the water molecules' dipoles more strongly", accept: [["attract*|attraction*|pull*|draw*", "water|h2o|dipole*|oxygen|lone pair*", "more strongly|stronger|strongly|greater|more firmly|more tightly|attract* * more|attract* more|more attract*|pull* * more|more energy"]], reject: [["hydrogen bond*|covalent bond*|repel*"], ["less strongly|weaker|more weakly|less attract*|attract* * less|less firmly"]] }
 ];
+const ION_NAMES: Record<string, string> = { "Li⁺": "lithium", "K⁺": "potassium", "Mg²⁺": "magnesium", "Na⁺": "sodium", "F⁻": "fluoride", "Br⁻": "bromide", "Ca²⁺": "calcium", "Al³⁺": "aluminium" };
+/** The ion with the less exothermic hydration, said to be the smaller or denser one: never the density point. */
+const weakerIon = (ion: string) => {
+  const names = [ion, ION_NAMES[ion], `${ION_NAMES[ion]} ion`, `the ${ION_NAMES[ion]} ion`];
+  return [names.flatMap((n) => [`${n} is smaller`, `${n} ion is smaller`, `${n} has a higher charge density`, `${n} has a greater charge density`, `${n} has the higher charge density`, `${n} has a smaller radius`, `${n} has a higher charge`, `${n} is more highly charged`]).join("|")];
+};
+/** "K+ is smaller, so it attracts water more strongly": the weaker ion said to attract more. */
+const weakerAttracts = (ion: string) => {
+  const names = [ion, ION_NAMES[ion], `${ION_NAMES[ion]} ion`, `the ${ION_NAMES[ion]} ion`];
+  return [names.flatMap((n) => [`${n} attract*`, `${n} ions attract*`, `${n} is smaller so it attract*`, `${n} ion is smaller so it attract*`, `${n} is smaller and attract*`, `${n} has a higher charge density so it attract*`, `${n} attract* * more`, `${n} attract* * * more`]).join("|")];
+};
 const HYD_PAIRS: Array<[string, string]> = [["Li⁺", "K⁺"], ["Mg²⁺", "Na⁺"], ["F⁻", "Br⁻"], ["Mg²⁺", "Ca²⁺"], ["Al³⁺", "Na⁺"], ["Na⁺", "K⁺"]];
 
 type LE3 = { s: number; h: number };
@@ -212,7 +223,7 @@ const le3Raw: Pattern<LE3> = {
     const [big, small] = HYD_PAIRS[p.h];
     return {
       stem: "Enthalpy changes of solution link lattice energies and hydration enthalpies.",
-      parts: [part, explain("b", "(b)", `Explain why the enthalpy change of hydration of ${big} is more exothermic than that of ${small}.`, HYD_WHY, 2, `${big} has a higher charge density, so it attracts the water molecules' dipoles more strongly.`)]
+      parts: [part, explain("b", "(b)", `Explain why the enthalpy change of hydration of ${big} is more exothermic than that of ${small}.`, HYD_WHY.map((pt) => (pt.id === "density" ? { ...pt, reject: [weakerIon(small)] } : { ...pt, reject: [...(pt.reject ?? []), weakerAttracts(small)] })), 2, `${big} has a higher charge density, so it attracts the water molecules' dipoles more strongly.`)]
     };
   }
 };

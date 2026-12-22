@@ -12,6 +12,8 @@ const sg = (v: number, n = 3) => {
 import { pickEquation } from "./equations";
 
 const R = 8.31;
+/** A number with a proper minus sign, as printed. */
+const um = (v: number | string) => String(v).replace(/^-/, "−");
 const tex = (v: number, dp: number) => v.toExponential(dp).replace(/e([-+]\d+)/, (_, e) => ` \\(\\times 10^{${Number(e)}}\\)`);
 const rel = (v: number, r: number): NumberSpec => ({ ...plain(v), accuracy: { kind: "range", min: Math.min(v * (1 - r), v * (1 + r)), max: Math.max(v * (1 - r), v * (1 + r)) } });
 
@@ -101,7 +103,7 @@ export const ma2: Pattern<MA2> = {
         stem: "The Arrhenius equation can be written ln k = −\\(E_a\\)/RT + ln A. [R = 8.31 J K\\(^{-1}\\) mol\\(^{-1}\\)]",
         parts: [
           pickOne("a", "(a)", "A graph of ln k against 1/T is a straight line. What is its gradient?", "minus the activation energy divided by R", [["the activation energy divided by R", "The gradient is negative: ln k falls as 1/T rises."], ["minus the activation energy multiplied by RT", "Compare with y = mx + c, with y = ln k and x = 1/T."], ["ln A", "ln A is the intercept."]], "Comparing with y = mx + c: y = ln k, x = 1/T, gradient m = −Ea/R, intercept ln A."),
-          calc("b", "(b)", `The gradient of a graph of ln k against 1/T is ${g} K. Calculate the activation energy, in kJ mol\\(^{-1}\\). Give your answer to three significant figures.`, { label: "\\(E_a\\) / kJ mol\\(^{-1}\\):", answer: rel(ans, 0.005), errors: perr(ans, [[-ans, "Ea = −gradient × R, which is positive."], [ans * 1000, "Convert J to kJ."]]) }, 2, [`M1 Ea = −(${g}) × 8.31`, `A1 ${sg(ans)} kJ mol⁻¹`], `Ea = −gradient × R = ${-g} × 8.31 = ${fmt(-g * R, 4)} J mol⁻¹ = ${sg(ans)} kJ mol⁻¹.`)
+          calc("b", "(b)", `The gradient of a graph of ln k against 1/T is −${Math.abs(g)} K. Calculate the activation energy, in kJ mol\\(^{-1}\\). Give your answer to three significant figures.`, { label: "\\(E_a\\) / kJ mol\\(^{-1}\\):", answer: rel(ans, 0.005), errors: perr(ans, [[-ans, "Ea = −gradient × R, which is positive."], [ans * 1000, "Convert J to kJ."]]) }, 2, [`M1 Ea = −gradient × R = ${Math.abs(g)} × 8.31`, `A1 ${sg(ans)} kJ mol⁻¹`], `Ea = −gradient × R = ${-g} × 8.31 = ${fmt(-g * R, 4)} J mol⁻¹ = ${sg(ans)} kJ mol⁻¹.`)
         ]
       };
     }
@@ -117,7 +119,7 @@ export const ma2: Pattern<MA2> = {
     if (difficulty === "medium") {
       return {
         stem: `A graph of ln k against 1/T is a straight line passing through (${tex(x1, 3)} K\\(^{-1}\\), ${String(y1).replace("-", "−")}) and (${tex(x2, 3)} K\\(^{-1}\\), ${String(y2).replace("-", "−")}). [R = 8.31 J K\\(^{-1}\\) mol\\(^{-1}\\)]`,
-        parts: [calc("a", "(a)", "Calculate the activation energy, in kJ mol\\(^{-1}\\). Give your answer to three significant figures.", { label: "\\(E_a\\) / kJ mol\\(^{-1}\\):", answer: rel(ans, 0.03), errors: perr(ans, [[-ans, "Ea = −gradient × R: the gradient is negative, so Ea is positive."], [ans * 1000, "Give the answer in kJ mol⁻¹."]]) }, 3, [`M1 gradient = (${y2} − ${y1}) ÷ (${x2} − ${x1}) = ${fmt(grad, 3)} K`, "M1 Ea = −gradient × 8.31", `A1 ${sg(ans)} kJ mol⁻¹`], `Gradient = Δ(ln k) ÷ Δ(1/T) = ${fmt(grad, 3)} K. Ea = −(${fmt(grad, 3)}) × 8.31 = ${sg(ans)} kJ mol⁻¹.`, [{ id: "w", label: "Gradient / K:", answer: rel(grad, 0.03), marks: 1 }])]
+        parts: [calc("a", "(a)", "Calculate the activation energy, in kJ mol\\(^{-1}\\). Give your answer to three significant figures.", { label: "\\(E_a\\) / kJ mol\\(^{-1}\\):", answer: rel(ans, 0.03), errors: perr(ans, [[-ans, "Ea = −gradient × R: the gradient is negative, so Ea is positive."], [ans * 1000, "Give the answer in kJ mol⁻¹."]]) }, 3, [`M1 gradient = (${um(y2)} − (${um(y1)})) ÷ (${x2} − ${x1}) = ${um(fmt(grad, 3))} K`, "M1 Ea = −gradient × 8.31", `A1 ${sg(ans)} kJ mol⁻¹`], `Gradient = Δ(ln k) ÷ Δ(1/T) = ${fmt(grad, 3)} K. Ea = −(${fmt(grad, 3)}) × 8.31 = ${sg(ans)} kJ mol⁻¹.`, [{ id: "w", label: "Gradient / K:", answer: rel(grad, 0.03), marks: 1 }])]
       };
     }
     const k1 = Number((2.0e-4 * (p.f + 1)).toPrecision(2));
@@ -127,7 +129,7 @@ export const ma2: Pattern<MA2> = {
     return {
       stem: `The rate constant of a reaction is ${tex(k1, 1)} at ${T1} K and ${tex(k2, 2)} at ${T2} K (same units). [R = 8.31 J K\\(^{-1}\\) mol\\(^{-1}\\)]`,
       parts: [
-        calc("a", "(a)", "Use ln(\\(k_2/k_1\\)) = (\\(E_a\\)/R)(1/\\(T_1\\) − 1/\\(T_2\\)) to calculate the activation energy, in kJ mol\\(^{-1}\\). Give your answer to three significant figures.", { label: "\\(E_a\\) / kJ mol\\(^{-1}\\):", answer: rel(ea2, 0.02), errors: perr(ea2, [[ea2 * 1000, "Give the answer in kJ mol⁻¹."]]) }, 3, [`M1 ln(k₂/k₁) = ${Math.log(k2 / k1).toFixed(3)}`, `M1 1/T₁ − 1/T₂ = ${(1 / T1 - 1 / T2).toExponential(3)} K⁻¹`, `A1 ${sg(ea2)} kJ mol⁻¹`], `ln(k₂/k₁) = ${Math.log(k2 / k1).toFixed(3)}; 1/T₁ − 1/T₂ = ${(1 / T1 - 1 / T2).toExponential(3)}. Ea = 8.31 × ${Math.log(k2 / k1).toFixed(3)} ÷ ${(1 / T1 - 1 / T2).toExponential(3)} = ${sg(ea2)} kJ mol⁻¹.`, [{ id: "w", label: "ln(\\(k_2/k_1\\)):", answer: rel(Math.log(k2 / k1), 0.01), marks: 1 }]),
+        calc("a", "(a)", "Use ln(\\(k_2/k_1\\)) = (\\(E_a\\)/R)(1/\\(T_1\\) − 1/\\(T_2\\)) to calculate the activation energy, in kJ mol\\(^{-1}\\). Give your answer to three significant figures.", { label: "\\(E_a\\) / kJ mol\\(^{-1}\\):", answer: rel(ea2, 0.02), errors: perr(ea2, [[ea2 * 1000, "Give the answer in kJ mol⁻¹."]]) }, 3, [`M1 ln(k₂/k₁) = ${Math.log(k2 / k1).toFixed(3)}`, `M1 1/T₁ − 1/T₂ = ${(1 / T1 - 1 / T2).toExponential(3).replace(/e([-+]\d+)/, (_, e) => ` × 10^${Number(e)}`).replace("^-", "^−")} K⁻¹`, `A1 ${sg(ea2)} kJ mol⁻¹`], `ln(k₂/k₁) = ${Math.log(k2 / k1).toFixed(3)}; 1/T₁ − 1/T₂ = ${(1 / T1 - 1 / T2).toExponential(3)}. Ea = 8.31 × ${Math.log(k2 / k1).toFixed(3)} ÷ ${(1 / T1 - 1 / T2).toExponential(3)} = ${sg(ea2)} kJ mol⁻¹.`, [{ id: "w", label: "ln(\\(k_2/k_1\\)):", answer: rel(Math.log(k2 / k1), 0.01), marks: 1 }]),
         pickOne("b", "(b)", q, right, wrong, why)
       ]
     };

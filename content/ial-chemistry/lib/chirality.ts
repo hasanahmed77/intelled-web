@@ -58,9 +58,9 @@ export const ch1: Pattern<CH1> = {
 // ---------------------------------------------------------------------------
 
 const ADD: Array<[string, string, string]> = [
-  ["butanone", "sodium tetrahydridoborate(III), NaBH₄", "butan-2-ol"], ["ethanal", "hydrogen cyanide with cyanide ions", "2-hydroxypropanenitrile"],
-  ["propanal", "hydrogen cyanide with cyanide ions", "2-hydroxybutanenitrile"], ["pentan-2-one", "sodium tetrahydridoborate(III), NaBH₄", "pentan-2-ol"],
-  ["butanal", "hydrogen cyanide with cyanide ions", "2-hydroxypentanenitrile"], ["3-methylbutan-2-one", "sodium tetrahydridoborate(III), NaBH₄", "3-methylbutan-2-ol"]
+  ["butanone", "sodium tetrahydridoborate(III), NaBH₄", "butan-2-ol"], ["ethanal", "hydrogen cyanide in the presence of cyanide ions", "2-hydroxypropanenitrile"],
+  ["propanal", "hydrogen cyanide in the presence of cyanide ions", "2-hydroxybutanenitrile"], ["pentan-2-one", "sodium tetrahydridoborate(III), NaBH₄", "pentan-2-ol"],
+  ["butanal", "hydrogen cyanide in the presence of cyanide ions", "2-hydroxypentanenitrile"], ["3-methylbutan-2-one", "sodium tetrahydridoborate(III), NaBH₄", "3-methylbutan-2-ol"]
 ];
 const RACEMIC: Point[] = [
   { id: "planar", text: "The C=O group is planar", accept: [["planar|flat|trigonal planar"]], reject: [["not planar|tetrahedral c=o"]] },
