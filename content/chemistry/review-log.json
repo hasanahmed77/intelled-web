@@ -754,5 +754,19 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (reversed reactivity rejected). RS3. Which tubes rust (tick table) and what rusting needs; medium: needs, rust word equation and how a coating prevents rusting (barrier; 'only water' rejected); hard: tubes and sacrificial protection by zinc or magnesium (more reactive, corrodes instead; 'less reactive' rejected).",
     "reviewer": "claude",
     "at": "2026-12-22T07:52:43.420Z"
+  },
+  {
+    "templateId": "ch2-extraction-of-metals-extraction-methods",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on Paper 2; read samples at every difficulty; written points tested against right and wrong answers (reversed comparisons rejected even with a negation). EX1 (C). Method for a metal (electrolysis, carbon, found uncombined) and what reduction means; medium: method and why carbon can or can't reduce the oxide (2 points; reversed comparisons rejected); hard: balanced reduction equation (M1 formulae, M2 balance) and what is reduced or why aluminium is expensive.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:59:05.583Z"
+  },
+  {
+    "templateId": "ch2-extraction-of-metals-uses-and-alloys",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on Paper 2; read samples at every difficulty; written points tested against right and wrong answers (reversed comparisons rejected even with a negation). EX2 (C). Match metals to uses with reasons (one spare) and a property for a use or what an alloy is (mixture, not compound); medium: property and why an alloy is harder (any two of: different-sized atoms, distorted layers, layers can't slide); hard: all three points.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:59:06.583Z"
   }
 ]

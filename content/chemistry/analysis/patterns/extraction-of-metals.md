@@ -50,3 +50,9 @@ Not found: May 2023 P2; May 2024 P2; May 2024 P2R; May 2025 P2; Nov 2025 P2; Jun
 | Spec point | Patterns |
 |---|---|
 | 2G Extraction and uses of metals; alloys (2.22C–2.27C) | EX1, EX2 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p2/extraction-of-metals/` (shared logic in `content/chemistry/lib/extraction-of-metals.ts`): EX1–EX2, Paper 2 only.
+
+**Skipped:** drawing alloy structures (needs drawing, M-9).

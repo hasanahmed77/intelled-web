@@ -572,6 +572,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Drawing (M-9): dot-and-cross diagrams, displayed formulae and repeat units, energy level diagrams, metallic lattices. Until then these are asked in words, formulae and choices, and noted as skipped in each catalogue.
     - Plotting (M-18): solubility curves and rate graphs; readings are given as numbers until then.
   - Topics with approved templates (Pearson's patterns; what waits for M-21, M-22, M-9 or M-18 is noted per topic):
+    - extraction-of-metals ✅ (EX1–EX2, Paper 2). Drawing alloy structures waits for M-9.
     - reactivity-series ✅ (RS1–RS3 both papers).
     - gases-in-the-atmosphere ✅ (GA1–GA3 both papers).
     - group-7 ✅ (G71–G72 both papers, G73 Paper 2).
