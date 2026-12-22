@@ -77,3 +77,7 @@ Not found: May 2024 P1R; May 2024 P2; May 2025 P1R; May 2025 P2R; Nov 2025 P1; N
 | Spec point | Patterns |
 |---|---|
 | 2L Tests for gases, ions and water (2.44–2.50) | CT1, CT2, CT3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/chemical-tests/` (shared logic in `content/chemistry/lib/chemical-tests.ts`): CT1–CT3 on both papers.

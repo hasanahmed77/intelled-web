@@ -852,5 +852,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written method points tested against full methods and common slips (evaporating to dryness rejected). SA4 (C, Paper 2). Choose titration, precipitation or excess insoluble base for four salts; medium: the precipitation method (mix, filter, wash, dry; 3 of 4); hard: ionic equation with states for a precipitate (3 marks) and the method or why it is washed.",
     "reviewer": "claude",
     "at": "2026-12-22T08:14:25.176Z"
+  },
+  {
+    "templateId": "ch1-chemical-tests-anion-and-water-tests",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; gas-test points tested against right tests and swapped splints and litmus. CT3. Result of a halide, sulfate or carbonate test, plus the test for water, purity of water or why nitric acid is added first; medium: the result and why hydrochloric or sulfuric acid isn't used (or the gas from a carbonate); hard: identify a salt from a flame test and an anion test (insoluble salts left out).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:20:00.839Z"
+  },
+  {
+    "templateId": "ch1-chemical-tests-cation-tests",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; gas-test points tested against right tests and swapped splints and litmus. CT2. Match ions to flame colours (one spare) and the sodium hydroxide result for Cu²⁺, Fe²⁺, Fe³⁺ or NH₄⁺; medium: that result and the flame-test method (wire loop, Bunsen flame); hard: identify the ions from a flame colour and a precipitate.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:20:01.839Z"
+  },
+  {
+    "templateId": "ch1-chemical-tests-gas-tests",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; gas-test points tested against right tests and swapped splints and litmus. CT1. Match four gases to test and result (one spare); medium: describe the test and result for one gas (B1 test, B1 result only with the right test in the same sentence; glowing/lit splints and red/blue litmus kept apart) and which gas gives a result; hard: identify gas P from a result and describe the test for Q.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:20:02.839Z"
+  },
+  {
+    "templateId": "ch2-chemical-tests-anion-and-water-tests",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; gas-test points tested against right tests and swapped splints and litmus. CT3. Result of a halide, sulfate or carbonate test, plus the test for water, purity of water or why nitric acid is added first; medium: the result and why hydrochloric or sulfuric acid isn't used (or the gas from a carbonate); hard: identify a salt from a flame test and an anion test (insoluble salts left out).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:20:03.839Z"
+  },
+  {
+    "templateId": "ch2-chemical-tests-cation-tests",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; gas-test points tested against right tests and swapped splints and litmus. CT2. Match ions to flame colours (one spare) and the sodium hydroxide result for Cu²⁺, Fe²⁺, Fe³⁺ or NH₄⁺; medium: that result and the flame-test method (wire loop, Bunsen flame); hard: identify the ions from a flame colour and a precipitate.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:20:04.839Z"
+  },
+  {
+    "templateId": "ch2-chemical-tests-gas-tests",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; gas-test points tested against right tests and swapped splints and litmus. CT1. Match four gases to test and result (one spare); medium: describe the test and result for one gas (B1 test, B1 result only with the right test in the same sentence; glowing/lit splints and red/blue litmus kept apart) and which gas gives a result; hard: identify gas P from a result and describe the test for Q.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:20:05.839Z"
   }
 ]
