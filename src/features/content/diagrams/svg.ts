@@ -34,7 +34,24 @@ export function text(x: number, y: number, value: string, { size = 14, anchor = 
     italic ? ' font-style="italic"' : "",
     rotate ? ` transform="rotate(${rotate} ${r1(x)} ${r1(y)})"` : ""
   ].join("");
-  return `<text x="${r1(x)}" y="${r1(y + size * 0.35)}" fill="currentColor" stroke="none"${attrs}>${escapeXml(value)}</text>`;
+  return `<text x="${r1(x)}" y="${r1(y + size * 0.35)}" fill="currentColor" stroke="none"${attrs}>${raised(value, size)}</text>`;
+}
+
+/** Superscript and subscript characters as real raised and lowered digits: many fonts draw them too small or not at all. */
+function raised(value: string, size: number): string {
+  const [UP, DOWN] = ["⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "₀₁₂₃₄₅₆₇₈₉"];
+  const runs = value.match(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+|[₀-₉]+|[^⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀-₉]+/g) ?? [];
+  let shift = 0;
+  return runs
+    .map((run) => {
+      const set = UP.includes(run[0]) ? UP : DOWN.includes(run[0]) ? DOWN : null;
+      const to = set === UP ? -r1(size * 0.36) : set === DOWN ? 4 : 0;
+      const dy = r1(to - shift);
+      shift = to;
+      if (!set && !dy) return escapeXml(run);
+      return `<tspan${dy ? ` dy="${dy}"` : ""}${set ? ` font-size="${r1(size * 0.78)}"` : ""}>${set ? [...run].map((ch) => "0123456789+−"[set.indexOf(ch)]).join("") : escapeXml(run)}</tspan>`;
+    })
+    .join("");
 }
 
 /** A formula with its numbers as subscripts ("C6H5"), its first letter centred on the point. */
