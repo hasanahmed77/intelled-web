@@ -68,3 +68,9 @@ Not found: Nov 2023 P2; Nov 2024 P1; May 2025 P2R; Jun 2026 P1; Jun 2026 P2. Mar
 | Spec point | Patterns |
 |---|---|
 | 1E Atomic structure, isotopes and relative atomic mass (1.14–1.17) | AS1, AS2 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/atomic-structure/` (shared logic in `content/chemistry/lib/atomic-structure.ts`): AS1 and AS2 on both papers.
+
+**Skipped:** nothing.

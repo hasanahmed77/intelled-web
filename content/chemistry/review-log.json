@@ -1,0 +1,30 @@
+[
+  {
+    "templateId": "ch1-atomic-structure-isotopes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. AS2. Isotopes defined in terms of protons and neutrons (rejects 'different protons' and 'same neutrons'), why isotopes react the same (electrons), Ar from two isotopes (M1 sum, M2 ÷ 100, A1 to 1 dp, 2 dp or 3 sf, with working boxes for each M mark); hard: three isotopes or the abundance of one isotope from Ar (working boxes for both M marks). Wording kept clear of Pearson's.",
+    "reviewer": "claude",
+    "at": "2026-12-22T03:55:37.575Z"
+  },
+  {
+    "templateId": "ch1-atomic-structure-particles",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. AS1. Counts in an atom from its nuclide symbol (each B1; mass number as neutrons is a common error), relative charge, place or mass of a particle; medium and hard counts in an ion (electrons lost or gained, the wrong direction is a common error) and a true/false table (B2, B1 for 3 of 4).",
+    "reviewer": "claude",
+    "at": "2026-12-22T03:55:38.575Z"
+  },
+  {
+    "templateId": "ch2-atomic-structure-isotopes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. AS2. Isotopes defined in terms of protons and neutrons (rejects 'different protons' and 'same neutrons'), why isotopes react the same (electrons), Ar from two isotopes (M1 sum, M2 ÷ 100, A1 to 1 dp, 2 dp or 3 sf, with working boxes for each M mark); hard: three isotopes or the abundance of one isotope from Ar (working boxes for both M marks). Wording kept clear of Pearson's.",
+    "reviewer": "claude",
+    "at": "2026-12-22T03:55:39.575Z"
+  },
+  {
+    "templateId": "ch2-atomic-structure-particles",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. AS1. Counts in an atom from its nuclide symbol (each B1; mass number as neutrons is a common error), relative charge, place or mass of a particle; medium and hard counts in an ion (electrons lost or gained, the wrong direction is a common error) and a true/false table (B2, B1 for 3 of 4).",
+    "reviewer": "claude",
+    "at": "2026-12-22T03:55:40.575Z"
+  }
+]
