@@ -509,5 +509,19 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.RM2. Ea from the gradient of ln k against 1/T and from two rate constants (method marks for ln ratio and 1/T difference); kinetic stability.",
     "reviewer": "claude",
     "at": "2026-12-22T13:46:22.855Z"
+  },
+  {
+    "templateId": "ich4-entropy-system",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EN1. Sign of ΔS system from states and moles, ΔS system from standard entropies with coefficients, why the sign is expected.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:23.855Z"
+  },
+  {
+    "templateId": "ich4-entropy-feasibility",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EN2. ΔS surroundings = −ΔH/T, ΔS total, feasibility, the temperature where ΔS total = 0, feasible but slow.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:24.855Z"
   }
 ]
