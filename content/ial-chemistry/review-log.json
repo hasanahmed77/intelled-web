@@ -411,5 +411,19 @@
     "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.KI2. Maxwell–Boltzmann facts (easy); explain the temperature effect (Ea proportion, frequent successful collisions) plus the high-temperature curve or Ea (medium); how a catalyst works (alternative route, lower Ea; 'more energy' rejected) plus a catalysed profile, ΔH or industry (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T09:49:13.061Z"
+  },
+  {
+    "templateId": "ich2-equilibria-le-chatelier",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.EI1. Catalyst effect and dynamic equilibrium (easy); temperature shift with the reason as 2 points and the colour change where coloured (medium); pressure shift with the gas-moles reason (including equal moles: no shift) and removing a product (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:49:14.061Z"
+  },
+  {
+    "templateId": "ich2-equilibria-industrial",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.EI2. Why the temperature isn't lower, plus a process detail (easy); pressure and yield, why higher pressure isn't used (cost, safety) (medium); 4-point discussion: yield at low temperature, rate, catalyst, recycling (hard). Haber, Contact and methanol.",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:49:15.061Z"
   }
 ]
