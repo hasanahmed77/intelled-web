@@ -145,5 +145,33 @@
     "note": "Read at least 5 samples per difficulty and recomputed every amount, ratio, yield and atom economy by hand with the IAL Ar values. Formulae are typed answers (M-21 chem-formula, any order of atoms). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.EF4. x in a hydrated salt from the masses of salt and water (easy) or before and after heating (medium), and the number of C=C bonds from the mass of bromine or iodine added, with the iodine number (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T04:47:01.854Z"
+  },
+  {
+    "templateId": "ich1-equations-full-equations",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and balanced every equation by hand (each element and charge). Equations are typed (M-21 chem-equation): B1 equation (species and balance, multiples and fractions allowed), B1 state symbols when asked, as Pearson marks them; water (l) or (g) both accepted. content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.FE1. Two short equations without states (easy); combustion of larger alkanes or alcohols, nitrate and hydrogencarbonate decomposition with states plus one short equation (medium); incomplete combustion to CO or soot and why CO is toxic, or a metal ion's charge from mol of H2 then the equation with states (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:57:33.393Z"
+  },
+  {
+    "templateId": "ich1-equations-ionic-equations",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and balanced every equation by hand (each element and charge). Equations are typed (M-21 chem-equation): B1 equation (species and balance, multiples and fractions allowed), B1 state symbols when asked, as Pearson marks them; water (l) or (g) both accepted. content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.FE2. Ionic equations with state symbols: neutralisation and silver/barium precipitates plus a state-symbol or spectator question (easy); carbonates with H+, metal and halogen displacement, plus what a spectator ion is (medium); hydrogencarbonate, carbonate, hydroxide precipitates and ammonia, plus picking the right ionic equation from four close ones (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:57:34.393Z"
+  },
+  {
+    "templateId": "ich1-equations-moving-ions",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and balanced every equation by hand (each element and charge). Equations are typed (M-21 chem-equation): B1 equation (species and balance, multiples and fractions allowed), B1 state symbols when asked, as Pearson marks them; water (l) or (g) both accepted. content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.FE3. Which electrode a coloured ion moves to (easy), the colour at each electrode for a salt with coloured cation and anion (medium), and describing the experiment (3 written points: damp paper and crystal, d.c. supply, colour moving to the opposite electrode; 'same charge' rejected) (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:57:35.393Z"
+  },
+  {
+    "templateId": "ich1-equations-reaction-types",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and balanced every equation by hand (each element and charge). Equations are typed (M-21 chem-equation): B1 equation (species and balance, multiples and fractions allowed), B1 state symbols when asked, as Pearson marks them; water (l) or (g) both accepted. content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty.FE4. Naming the type of a given reaction (easy), the metal + acid or water reaction that is not a neutralisation (medium), and the formula from two electronic configurations as a typed chem-formula (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:57:36.393Z"
   }
 ]
