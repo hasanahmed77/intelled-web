@@ -85,3 +85,9 @@ Not found: Nov 2024 P2; May 2025 P2R; Jun 2026 P2R. Marks are the parts' marks; 
 | Spec point | Patterns |
 |---|---|
 | 1K Ionic bonding (1.37–1.43) | IB1, IB2, IB3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/ionic-bonding/` (shared logic in `content/chemistry/lib/ionic-bonding.ts`): IB1–IB3 on both papers, on the `chem-formula` and `electron-config` answer types.
+
+**Skipped:** drawing dot-and-cross diagrams (needs drawing, M-9); the ions' configurations and charges are asked instead.

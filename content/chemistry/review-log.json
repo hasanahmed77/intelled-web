@@ -467,5 +467,33 @@
     "note": "Re-reviewed after the written-marking eval: every particle point (melting, gas, solid, diffusion) rejects the 'particles expand / get bigger' misconception, and the melting 'move' point now says the particles themselves move past each other. Checks clean, stress 300 seeds.",
     "reviewer": "claude",
     "at": "2026-12-22T07:16:25.000Z"
+  },
+  {
+    "templateId": "ch1-ionic-bonding-ionic-properties",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. IB3. True or false for four properties (B2); medium: why the melting point is high (giant lattice, strong electrostatic attraction between oppositely charged ions, much energy; intermolecular and covalent rejected); hard: that, why a 2+/2− compound melts higher, and why it conducts only when molten or dissolved (ions fixed, ions free to move; 'electrons move' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:17:40.768Z"
+  },
+  {
+    "templateId": "ch1-ionic-bonding-ions-and-formulae",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. IB1–IB2. The ion an atom forms from its configuration (B1; wrong sign a common error), the formula of an ionic compound from two ions (B1, exact: brackets required; one-to-one and missing brackets are common errors); medium adds an ion's electronic configuration (the atom's configuration a common error), standing in for dot-and-cross diagrams; hard: how a metal atom forms its ion (loses outer electrons, full outer shell, more protons than electrons; sharing or gaining rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:17:41.768Z"
+  },
+  {
+    "templateId": "ch2-ionic-bonding-ionic-properties",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. IB3. True or false for four properties (B2); medium: why the melting point is high (giant lattice, strong electrostatic attraction between oppositely charged ions, much energy; intermolecular and covalent rejected); hard: that, why a 2+/2− compound melts higher, and why it conducts only when molten or dissolved (ions fixed, ions free to move; 'electrons move' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:17:42.768Z"
+  },
+  {
+    "templateId": "ch2-ionic-bonding-ions-and-formulae",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. IB1–IB2. The ion an atom forms from its configuration (B1; wrong sign a common error), the formula of an ionic compound from two ions (B1, exact: brackets required; one-to-one and missing brackets are common errors); medium adds an ion's electronic configuration (the atom's configuration a common error), standing in for dot-and-cross diagrams; hard: how a metal atom forms its ion (loses outer electrons, full outer shell, more protons than electrons; sharing or gaining rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:17:43.768Z"
   }
 ]
