@@ -17,11 +17,11 @@ const MOLECULES: Array<[string, string, number, number, string]> = [
   ["ethene", "C2H4", 6, 0, "a C=C double bond and four C–H bonds"]
 ];
 
-const LOW_BP: Point[] = [
+export const LOW_BP: Point[] = [
   { id: "weak", text: "The forces between the molecules (intermolecular forces) are weak", accept: [["weak|little|small", "intermolecular|between molecules|between the molecules|forces of attraction between"], ["weak", "intermolecular|between molecules|between the molecules", "not|no|little|easily"]], reject: [["not weak|arent weak|are not weak|isnt weak|is not weak|weak covalent|covalent bonds are weak|covalent bonds break|break the covalent|breaking covalent|bonds between atoms are weak|strong intermolecular|intermolecular forces are strong"]] },
   { id: "energy", text: "so little (heat) energy is needed to overcome them", accept: [["little energy|not much energy|less energy|small amount of energy|low energy|easily overcome|easy to overcome|little heat|not much heat|small amount of heat"]], reject: [["lot of energy|lots of energy|much energy is needed|break the covalent|covalent bonds"]] }
 ];
-const TREND: Point[] = [
+export const TREND: Point[] = [
   { id: "bigger", text: "The larger molecules have stronger intermolecular forces (more attraction between molecules)", accept: [["larger|bigger|longer|more atoms|more electrons|heavier|higher mr|higher relative", "stronger|more|greater", "intermolecular|forces|attraction"]], reject: [["stronger covalent|more covalent bonds to break|covalent bonds break|weaker intermolecular"]] },
   { id: "energy", text: "so more (heat) energy is needed to overcome them", accept: [["more energy|more heat|greater energy|lot of energy|lots of energy|higher temperature"]], reject: [["break the covalent|breaking covalent|covalent bonds"]] }
 ];
@@ -117,12 +117,12 @@ export const cb2: Pattern<CB2> = {
 // CB3 · Giant covalent structures: diamond, graphite, C60
 // ---------------------------------------------------------------------------
 
-const DIAMOND: Point[] = [
+export const DIAMOND: Point[] = [
   { id: "four", text: "Each carbon atom is covalently bonded to four other carbon atoms", accept: [["four|4", "carbon*|atoms|bond*|other"]], reject: [["three other|3 other|bonded to three|bonded to 3"]] },
   { id: "giant", text: "in a giant (covalent) structure of strong covalent bonds", accept: [["giant|lattice|network|macromolecul*|many|lots of", "covalent|bond*|structure|atoms"], ["strong", "covalent|bond*"]], reject: [["intermolecular|weak forces|weak bonds|ions|ionic"]] },
   { id: "energy", text: "so a lot of energy is needed to break the bonds", accept: [["lot of energy|lots of energy|much energy|large amount of energy|high temperature|great deal of energy|a lot of heat|lots of heat|more energy"]], reject: [["intermolecular|between molecules|between the molecules|little energy|not much energy|less energy"]] }
 ];
-const GRAPHITE: Point[] = [
+export const GRAPHITE: Point[] = [
   { id: "three", text: "Each carbon atom is bonded to three others, so one electron per atom is delocalised", accept: [["three|3", "bond*|carbon*|other"], ["delocalised|delocalized|free|spare|mobile|moving", "electron*"]], reject: [["free ions|ions move|ions are free|four other|bonded to four|bonded to 4"]] },
   { id: "conduct", text: "The delocalised electrons can move through the structure and carry the current", accept: [["electron*", "move|moving|flow|carry|conduct*|travel*|mobile|free"]], reject: [["ions move|ions carry|ions flow|free ions|electrons cannot move|electrons cant move"]] },
   { id: "layers", text: "The layers are held together only by weak forces, so they can slide over each other (soft, slippery)", accept: [["layers", "slide|slip|move over|rub off|weak|sheets"], ["weak", "forces|attraction|between the layers|between layers"]], reject: [["covalent bonds between the layers|covalent bonds between layers|strong forces between the layers|strong forces between layers|layers are held by covalent|bonds between layers are strong"]] }

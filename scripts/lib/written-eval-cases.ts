@@ -7,6 +7,8 @@ import { COLLISION } from "../../content/chemistry/lib/rates-of-reaction";
 import { LID } from "../../content/chemistry/lib/empirical-formulae";
 import { BASELINE, DISTIL, PURE } from "../../content/chemistry/lib/mixtures-and-separation";
 import { MELT, RING, SPREAD } from "../../content/chemistry/lib/states-of-matter";
+import { CONDUCT as IONIC_CONDUCT, FORM_ION, HIGH_MP } from "../../content/chemistry/lib/ionic-bonding";
+import { DIAMOND, GRAPHITE, LOW_BP, TREND } from "../../content/chemistry/lib/covalent-bonding";
 
 /** An answer and the ids of the points an examiner would award it. */
 export type EvalCase = { question: string; points: WrittenPoint[]; answer: string; met: string[] };
@@ -123,4 +125,31 @@ CASES.push(
   { question: C2.baseline, points: pts(BASELINE), met: [], answer: "Pencil is easier to see and it is above so the paper does not get soggy." },
   { question: C2.lid, points: pts(LID), met: ["oxygen", "escape"], answer: "Opening it lets fresh air reach the magnesium so it can burn, but only opening it slightly means none of the white powder floats away." },
   { question: C2.lid, points: pts(LID), met: [], answer: "To let the oxygen out so the crucible does not explode." }
+);
+
+const C3 = {
+  formIon: "An atom of magnesium (2.8.2) forms an ion with a 2+ charge. Explain how. [3 marks]",
+  highMp: "Sodium chloride melts at 801 °C. Explain why its melting point is high. [3 marks]",
+  conduct: "Explain why solid potassium bromide does not conduct electricity, but molten potassium bromide does. [2 marks]",
+  lowBp: "Explain why methane has a low boiling point. [2 marks]",
+  trend: "Explain why the boiling points of the alkanes increase as the molecules get longer. [2 marks]",
+  diamond: "Explain why diamond has a very high melting point. [3 marks]",
+  graphite: "Explain why graphite conducts electricity and is soft enough to use in pencils. [3 marks]"
+};
+
+CASES.push(
+  { question: C3.formIon, points: pts(FORM_ION), met: ["electrons", "full", "charge"], answer: "It gives away the two electrons on the outside, so what is left is a complete shell like neon, and now there are two more positives than negatives." },
+  { question: C3.formIon, points: pts(FORM_ION), met: [], answer: "It picks up two protons from another atom, which makes it positive." },
+  { question: C3.highMp, points: pts(HIGH_MP), met: ["lattice", "attraction", "energy"], answer: "It is a huge network of plus and minus ions that pull on each other really strongly, so it takes loads of heat to separate them." },
+  { question: C3.highMp, points: pts(HIGH_MP), met: [], answer: "The molecules have strong forces between them, so it is hard to pull the molecules apart." },
+  { question: C3.conduct, points: pts(IONIC_CONDUCT), met: ["solid", "free"], answer: "When it is solid the charged particles are locked in place, but once it melts they can wander about and carry the current." },
+  { question: C3.conduct, points: pts(IONIC_CONDUCT), met: [], answer: "When it melts the electrons are released and they flow through the liquid." },
+  { question: C3.lowBp, points: pts(LOW_BP), met: ["weak", "energy"], answer: "The methane molecules only attract each other very slightly, so a small amount of heat is enough to separate them." },
+  { question: C3.lowBp, points: pts(LOW_BP), met: [], answer: "The bonds between the carbon and hydrogen atoms are weak, so they break easily when it is heated." },
+  { question: C3.trend, points: pts(TREND), met: ["bigger", "energy"], answer: "Longer molecules have more contact with each other so they cling together more, and you need to put in more heat to pull them apart." },
+  { question: C3.trend, points: pts(TREND), met: [], answer: "Longer molecules have more covalent bonds, and all of those have to be broken when it boils." },
+  { question: C3.diamond, points: pts(DIAMOND), met: ["four", "giant", "energy"], answer: "Every carbon is joined to four neighbours by strong covalent bonds all through the crystal, so a huge amount of energy is needed to break them all." },
+  { question: C3.diamond, points: pts(DIAMOND), met: [], answer: "Diamond has strong forces between its molecules, which makes them difficult to separate." },
+  { question: C3.graphite, points: pts(GRAPHITE), met: ["three", "conduct", "layers"], answer: "Each carbon only uses three of its electrons in bonds, so the spare one can travel through the layers and carry charge. The layers only hold on to each other weakly, so they slide off onto the paper." },
+  { question: C3.graphite, points: pts(GRAPHITE), met: [], answer: "Graphite contains ions that move to carry the current, and the strong covalent bonds between its layers make it slippery." }
 );

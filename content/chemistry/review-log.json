@@ -551,5 +551,19 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. CB2. True or false for simple molecular properties (B2); medium: why the boiling point is low; hard: what breaks when an alkane boils and why boiling points rise along the alkanes (larger molecules, stronger intermolecular forces, more energy).",
     "reviewer": "claude",
     "at": "2026-12-22T07:23:58.783Z"
+  },
+  {
+    "templateId": "ch1-ionic-bonding-ionic-properties",
+    "decision": "approved",
+    "note": "Re-reviewed after writing eval cases: the attraction point now rejects any answer about molecules (an ionic lattice has none). Checks clean.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:26:44.000Z"
+  },
+  {
+    "templateId": "ch2-ionic-bonding-ionic-properties",
+    "decision": "approved",
+    "note": "Re-reviewed after writing eval cases: the attraction point now rejects any answer about molecules (an ionic lattice has none). Checks clean.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:26:44.000Z"
   }
 ]

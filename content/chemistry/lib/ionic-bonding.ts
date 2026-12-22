@@ -48,7 +48,7 @@ function shells(z: number): number[] {
   return out;
 }
 
-const FORM_ION: Point[] = [
+export const FORM_ION: Point[] = [
   { id: "electrons", text: "The atom loses the electrons in its outer shell", accept: [["lose*|lost|give* away|give* up|donat*|transfer*|remov*", "electron*"]], reject: [["shares electrons|share electrons|sharing electrons|gains electrons|gain electrons|gains an electron|loses protons|gains protons|lose protons|gain protons"]] },
   { id: "full", text: "leaving a full outer shell (the electronic configuration of a noble gas)", accept: [["full|complete|stable|noble gas|8 electrons|eight electrons", "outer shell|shell|configuration|arrangement|noble gas|octet|electrons"]] },
   { id: "charge", text: "so there are more protons than electrons, giving a positive charge", accept: [["more|fewer|less|greater|unequal|different number", "protons|electrons", "than|charge|positive"]], reject: [["more electrons than protons|fewer protons than electrons|more neutrons|fewer neutrons|loses protons|gains protons"]] }
@@ -126,12 +126,12 @@ export const ib1: Pattern<IB1> = {
 // IB3 · Properties of ionic compounds
 // ---------------------------------------------------------------------------
 
-const HIGH_MP: Point[] = [
+export const HIGH_MP: Point[] = [
   { id: "lattice", text: "Ionic compounds have a giant lattice structure (of ions)", accept: [["giant|lattice|regular arrangement|many ions"]], reject: [["simple molecul*|small molecul*|intermolecular"]] },
-  { id: "attraction", text: "There are strong electrostatic forces of attraction between oppositely charged ions", accept: [["strong|lots of|many", "electrostatic|attraction|attract*|ionic bond*|forces"], ["oppositely charged|opposite charges|positive and negative", "ion*|attract*|force*"]], reject: [["intermolecular forces|weak forces|weak attraction|covalent bonds|between molecules|electrons are shared|shared electrons"]] },
+  { id: "attraction", text: "There are strong electrostatic forces of attraction between oppositely charged ions", accept: [["strong|lots of|many", "electrostatic|attraction|attract*|ionic bond*|forces"], ["oppositely charged|opposite charges|positive and negative", "ion*|attract*|force*"]], reject: [["intermolecular forces|weak forces|weak attraction|covalent bonds|between molecules|electrons are shared|shared electrons"], ["molecul*", "force*|attract*|bond*"]] },
   { id: "energy", text: "so a lot of (heat) energy is needed to overcome them", accept: [["lot of energy|lots of energy|much energy|large amount of energy|more energy|high energy|a lot of heat|lots of heat|high temperature|large amount of heat|great deal of energy|lot of heat"]], reject: [["intermolecular|between molecules|between the molecules|little energy|not much energy|less energy|low energy"]] }
 ];
-const CONDUCT: Point[] = [
+export const CONDUCT: Point[] = [
   { id: "solid", text: "In the solid the ions are held in fixed positions and cannot move", accept: [["solid", "ions", "fixed|cannot move|cant move|can not move|not free|held|not able to move|unable to move|dont move|do not move|locked|vibrate"], ["ions", "fixed|cannot move|cant move|can not move|not free|held in place|not able to move|unable to move|locked|in place"]], reject: [["electrons cannot move|electrons cant move|no free electrons|no delocalised electrons|electrons are fixed|ions can move in the solid|ions are free in the solid"]] },
   { id: "free", text: "When molten or dissolved, the ions are free to move (and carry the charge)", accept: [["ions", "free|move|moving|mobile|flow|carry"], ["molten|melted|dissolved|solution|aqueous|liquid", "ions", "free|move|mobile|flow|carry"], ["solid|fixed|cannot|cant|not", "molten|melted|dissolved|solution|aqueous|liquid", "ions", "free|mobile|flow|carry|move"]], reject: [["cannot move when molten|cant move when molten|not free when molten|molten the ions cannot|molten the ions cant|molten the ions are not|ions cannot move in the molten|electrons are free|electrons move|electrons can move|free electrons|delocalised electrons|electrons flow|electrons carry"]] }
 ];
