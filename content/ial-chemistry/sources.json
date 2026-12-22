@@ -1,0 +1,307 @@
+{
+  "subject": "ial-chemistry",
+  "qualification": "Pearson Edexcel International Advanced Level Chemistry",
+  "code": "YCH11",
+  "note": "Source list only. The files are Pearson's copyrighted material: downloaded into the git-ignored sources/ folder for internal reference, never committed or served. Collected 2026-12-22 from the Paperlords archive: units 1-6 (WCH11-16) for Oct 2025, Jan 2026 and June 2026 (question papers and mark schemes) and Oct 2026 (question papers only; its mark schemes aren't in the archive yet). No recent examiner reports in the archive.",
+  "files": [
+    {
+      "path": "pearson/specification.pdf",
+      "kind": "specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Chemistry/2018/Specification-and-Sample-Assessment/International-A-Level-Chemistry-Spec.pdf"
+    },
+    {
+      "path": "2026-10/u1_qp.pdf",
+      "series": "2026-10",
+      "paper": "U1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202026/IAL_CHEMISTRY_2026_Oct_U1_QP_1795620071998.pdf"
+    },
+    {
+      "path": "2026-10/u2_qp.pdf",
+      "series": "2026-10",
+      "paper": "U2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202026/IAL_CHEMISTRY_2026_Oct_U2_QP_1795620074790.pdf"
+    },
+    {
+      "path": "2026-10/u3_qp.pdf",
+      "series": "2026-10",
+      "paper": "U3",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202026/IAL_CHEMISTRY_2026_Oct_U3_QP_1795620077720.pdf"
+    },
+    {
+      "path": "2026-10/u4_qp.pdf",
+      "series": "2026-10",
+      "paper": "U4",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202026/IAL_CHEMISTRY_2026_Oct_U4_QP_1795620080126.pdf"
+    },
+    {
+      "path": "2026-10/u5_qp.pdf",
+      "series": "2026-10",
+      "paper": "U5",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202026/IAL_CHEMISTRY_2026_Oct_U5_QP_1795620083402.pdf"
+    },
+    {
+      "path": "2026-10/u6_qp.pdf",
+      "series": "2026-10",
+      "paper": "U6",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202026/IAL_CHEMISTRY_2026_Oct_U6_QP_1795620086418.pdf"
+    },
+    {
+      "path": "2026-06/u1_qp.pdf",
+      "series": "2026-06",
+      "paper": "U1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202026/CHEMISTRY_2026_June_U1_QP_1786858130751.pdf"
+    },
+    {
+      "path": "2026-06/u1_ms.pdf",
+      "series": "2026-06",
+      "paper": "U1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202026/IAL_CHEMISTRY_2026_June_U1_MS_1787723390239.pdf"
+    },
+    {
+      "path": "2026-06/u2_qp.pdf",
+      "series": "2026-06",
+      "paper": "U2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202026/CHEMISTRY_2026_June_U2_QP_1786858132139.pdf"
+    },
+    {
+      "path": "2026-06/u2_ms.pdf",
+      "series": "2026-06",
+      "paper": "U2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202026/CHEMISTRY_2026_June_U2_MS_1786858131490.pdf"
+    },
+    {
+      "path": "2026-06/u3_qp.pdf",
+      "series": "2026-06",
+      "paper": "U3",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202026/CHEMISTRY_2026_June_U3_QP_1786858133726.pdf"
+    },
+    {
+      "path": "2026-06/u3_ms.pdf",
+      "series": "2026-06",
+      "paper": "U3",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202026/CHEMISTRY_2026_June_U3_MS_1786858132814.pdf"
+    },
+    {
+      "path": "2026-06/u4_qp.pdf",
+      "series": "2026-06",
+      "paper": "U4",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202026/IAL_CHEMISTRY_2026_June_U4_QP_1787723392816.pdf"
+    },
+    {
+      "path": "2026-06/u4_ms.pdf",
+      "series": "2026-06",
+      "paper": "U4",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202026/CHEMISTRY_2026_June_U4_MS_1786858134444.pdf"
+    },
+    {
+      "path": "2026-06/u5_qp.pdf",
+      "series": "2026-06",
+      "paper": "U5",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202026/IAL_CHEMISTRY_2026_June_U5_QP_1787723393904.pdf"
+    },
+    {
+      "path": "2026-06/u5_ms.pdf",
+      "series": "2026-06",
+      "paper": "U5",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202026/CHEMISTRY_2026_June_U5_MS_1786858135136.pdf"
+    },
+    {
+      "path": "2026-06/u6_qp.pdf",
+      "series": "2026-06",
+      "paper": "U6",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202026/IAL_CHEMISTRY_2026_June_U6_QP_1787723394866.pdf"
+    },
+    {
+      "path": "2026-06/u6_ms.pdf",
+      "series": "2026-06",
+      "paper": "U6",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202026/CHEMISTRY_2026_June_U6_MS_1786858135794.pdf"
+    },
+    {
+      "path": "2026-01/u1_qp.pdf",
+      "series": "2026-01",
+      "paper": "U1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U1_QP.pdf"
+    },
+    {
+      "path": "2026-01/u1_ms.pdf",
+      "series": "2026-01",
+      "paper": "U1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U1_MS.pdf"
+    },
+    {
+      "path": "2026-01/u2_qp.pdf",
+      "series": "2026-01",
+      "paper": "U2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U2_QP.pdf"
+    },
+    {
+      "path": "2026-01/u2_ms.pdf",
+      "series": "2026-01",
+      "paper": "U2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U2_MS.pdf"
+    },
+    {
+      "path": "2026-01/u3_qp.pdf",
+      "series": "2026-01",
+      "paper": "U3",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U3_QP.pdf"
+    },
+    {
+      "path": "2026-01/u3_ms.pdf",
+      "series": "2026-01",
+      "paper": "U3",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U3_MS.pdf"
+    },
+    {
+      "path": "2026-01/u4_qp.pdf",
+      "series": "2026-01",
+      "paper": "U4",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U4_QP.pdf"
+    },
+    {
+      "path": "2026-01/u4_ms.pdf",
+      "series": "2026-01",
+      "paper": "U4",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U4_MS.pdf"
+    },
+    {
+      "path": "2026-01/u5_qp.pdf",
+      "series": "2026-01",
+      "paper": "U5",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U5_QP.pdf"
+    },
+    {
+      "path": "2026-01/u5_ms.pdf",
+      "series": "2026-01",
+      "paper": "U5",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U5_MS.pdf"
+    },
+    {
+      "path": "2026-01/u6_qp.pdf",
+      "series": "2026-01",
+      "paper": "U6",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U6_QP.pdf"
+    },
+    {
+      "path": "2026-01/u6_ms.pdf",
+      "series": "2026-01",
+      "paper": "U6",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U6_MS.pdf"
+    },
+    {
+      "path": "2025-10/u1_qp.pdf",
+      "series": "2025-10",
+      "paper": "U1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U1_QP.pdf"
+    },
+    {
+      "path": "2025-10/u1_ms.pdf",
+      "series": "2025-10",
+      "paper": "U1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U1_MS.pdf"
+    },
+    {
+      "path": "2025-10/u2_qp.pdf",
+      "series": "2025-10",
+      "paper": "U2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U2_QP.pdf"
+    },
+    {
+      "path": "2025-10/u2_ms.pdf",
+      "series": "2025-10",
+      "paper": "U2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U2_MS.pdf"
+    },
+    {
+      "path": "2025-10/u3_qp.pdf",
+      "series": "2025-10",
+      "paper": "U3",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U3_QP.pdf"
+    },
+    {
+      "path": "2025-10/u3_ms.pdf",
+      "series": "2025-10",
+      "paper": "U3",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U3_MS.pdf"
+    },
+    {
+      "path": "2025-10/u4_qp.pdf",
+      "series": "2025-10",
+      "paper": "U4",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U4_QP.pdf"
+    },
+    {
+      "path": "2025-10/u4_ms.pdf",
+      "series": "2025-10",
+      "paper": "U4",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U4_MS.pdf"
+    },
+    {
+      "path": "2025-10/u5_qp.pdf",
+      "series": "2025-10",
+      "paper": "U5",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U5_QP.pdf"
+    },
+    {
+      "path": "2025-10/u5_ms.pdf",
+      "series": "2025-10",
+      "paper": "U5",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U5_MS.pdf"
+    },
+    {
+      "path": "2025-10/u6_qp.pdf",
+      "series": "2025-10",
+      "paper": "U6",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U6_QP.pdf"
+    },
+    {
+      "path": "2025-10/u6_ms.pdf",
+      "series": "2025-10",
+      "paper": "U6",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U6_MS.pdf"
+    }
+  ]
+}

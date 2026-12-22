@@ -1,0 +1,841 @@
+{
+  "subject": "ial-chemistry",
+  "name": "Chemistry",
+  "qualification": "International A Level",
+  "code": "YCH11",
+  "specification": "Pearson Edexcel International Advanced Level in Chemistry (YCH11), Issue 1, first teaching September 2018. Each unit is one paper here: Units 1-6 (WCH11-16); each unit is one section, and spec points group the unit's numbered statements (1.1, 1.2, ...). Units 3 and 6 are practical papers with no numbered statements; their points follow the kinds of question the specification lists.",
+  "sortOrder": 110,
+  "worksheetsPerDifficulty": 10,
+  "papers": [
+    {
+      "id": 1,
+      "short": "U1",
+      "name": "Unit 1: Structure, Bonding and Introduction to Organic Chemistry",
+      "code": "WCH11",
+      "durationMinutes": 90,
+      "marks": 80,
+      "questions": "about 20 multiple-choice then 5-7 structured",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 2,
+      "short": "U2",
+      "name": "Unit 2: Energetics, Group Chemistry, Halogenoalkanes and Alcohols",
+      "code": "WCH12",
+      "durationMinutes": 90,
+      "marks": 80,
+      "questions": "about 20 multiple-choice then 5-7 structured",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 3,
+      "short": "U3",
+      "name": "Unit 3: Practical Skills in Chemistry I",
+      "code": "WCH13",
+      "durationMinutes": 80,
+      "marks": 50,
+      "questions": "about 4-5 structured",
+      "questionsPerWorksheet": 4
+    },
+    {
+      "id": 4,
+      "short": "U4",
+      "name": "Unit 4: Rates, Equilibria and Further Organic Chemistry",
+      "code": "WCH14",
+      "durationMinutes": 105,
+      "marks": 90,
+      "questions": "about 20 multiple-choice then 5-7 structured",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 5,
+      "short": "U5",
+      "name": "Unit 5: Transition Metals and Organic Nitrogen Chemistry",
+      "code": "WCH15",
+      "durationMinutes": 105,
+      "marks": 90,
+      "questions": "about 20 multiple-choice then 5-7 structured",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 6,
+      "short": "U6",
+      "name": "Unit 6: Practical Skills in Chemistry II",
+      "code": "WCH16",
+      "durationMinutes": 80,
+      "marks": 50,
+      "questions": "about 4-5 structured",
+      "questionsPerWorksheet": 4
+    }
+  ],
+  "sections": [
+    {
+      "id": 1,
+      "title": "Unit 1: Structure, Bonding and Introduction to Organic Chemistry",
+      "points": [
+        {
+          "ref": "1A",
+          "title": "Formulae, full and ionic equations with state symbols, test-tube observations (1.1, 1.3, 1.12)"
+        },
+        {
+          "ref": "1B",
+          "title": "The mole, relative masses, concentration, reacting masses and gas volumes, pV = nRT (1.2, 1.4, 1.5, 1.7, 1.8)"
+        },
+        {
+          "ref": "1C",
+          "title": "Empirical and molecular formulae, percentage yield and atom economy, formulae by experiment (1.6, 1.9-1.11)"
+        },
+        {
+          "ref": "1D",
+          "title": "Atomic structure, isotopes and mass spectra (2.1-2.7)"
+        },
+        {
+          "ref": "1E",
+          "title": "Ionisation energies, orbitals, electronic configurations and periodicity (2.8-2.18)"
+        },
+        {
+          "ref": "1F",
+          "title": "Ionic bonding, ionic radii and polarisation (3.1-3.9)"
+        },
+        {
+          "ref": "1G",
+          "title": "Covalent and dative bonding, giant covalent structures, electronegativity and polarity (3.10-3.15)"
+        },
+        {
+          "ref": "1H",
+          "title": "Shapes of molecules and ions by electron-pair repulsion (3.16-3.19)"
+        },
+        {
+          "ref": "1I",
+          "title": "Metallic bonding (3.20-3.22)"
+        },
+        {
+          "ref": "1J",
+          "title": "Hazard and risk, homologous series, IUPAC names, reaction types, structural isomers (4.1-4.11)"
+        },
+        {
+          "ref": "1K",
+          "title": "Alkanes as fuels, pollutants and alternative fuels, combustion and free radical substitution (4.12-4.18)"
+        },
+        {
+          "ref": "1L",
+          "title": "Alkenes: geometric isomerism, addition reactions and mechanisms, polymers (5.1-5.8)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Unit 2: Energetics, Group Chemistry, Halogenoalkanes and Alcohols",
+      "points": [
+        {
+          "ref": "2A",
+          "title": "Enthalpy changes, standard enthalpy definitions and calorimetry (6.1-6.5, 6.7, 6.8)"
+        },
+        {
+          "ref": "2B",
+          "title": "Hess's Law and mean bond enthalpies (6.6, 6.9-6.11)"
+        },
+        {
+          "ref": "2C",
+          "title": "Intermolecular forces, hydrogen bonding and solvents (7.1-7.6)"
+        },
+        {
+          "ref": "2D",
+          "title": "Oxidation numbers, redox, disproportionation and half-equations (8.1-8.10)"
+        },
+        {
+          "ref": "2E",
+          "title": "Groups 1 and 2: trends, reactions, thermal stability, flame tests and tests for ions (8.11-8.19)"
+        },
+        {
+          "ref": "2F",
+          "title": "Acid-base titration calculations and measurement uncertainty (8.20-8.23)"
+        },
+        {
+          "ref": "2G",
+          "title": "Group 7: trends, redox reactions of halogens and halides (8.24-8.28)"
+        },
+        {
+          "ref": "2H",
+          "title": "Collision theory, Maxwell-Boltzmann distribution and catalysts (9.1-9.8)"
+        },
+        {
+          "ref": "2I",
+          "title": "Reversible reactions and the position of equilibrium (9.9-9.11)"
+        },
+        {
+          "ref": "2J",
+          "title": "Organic reaction types and mechanisms, halogenoalkanes (10.1-10.14)"
+        },
+        {
+          "ref": "2K",
+          "title": "Alcohols: reactions, oxidation and preparing a liquid (10.15-10.20)"
+        },
+        {
+          "ref": "2L",
+          "title": "Mass spectra and infrared spectra (10.21-10.23)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Unit 3: Practical Skills in Chemistry I",
+      "points": [
+        {
+          "ref": "3A",
+          "title": "Tests for ions and gases (Units 1 and 2)"
+        },
+        {
+          "ref": "3B",
+          "title": "Tests for organic functional groups (Units 1 and 2)"
+        },
+        {
+          "ref": "3C",
+          "title": "Measurements and data: molar volume, titrations, thermochemistry and kinetics; uncertainty, significant figures and graphs (Units 1 and 2)"
+        },
+        {
+          "ref": "3D",
+          "title": "Preparing inorganic and organic compounds: methods, purification and safety (Units 1 and 2)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Unit 4: Rates, Equilibria and Further Organic Chemistry",
+      "points": [
+        {
+          "ref": "4A",
+          "title": "Rate equations, orders, half-life and rate experiments (11.1-11.6)"
+        },
+        {
+          "ref": "4B",
+          "title": "Rate-determining steps, mechanisms, activation energy and catalysts (11.7-11.13)"
+        },
+        {
+          "ref": "4C",
+          "title": "Entropy, total entropy change and feasibility (12.1-12.11)"
+        },
+        {
+          "ref": "4D",
+          "title": "Lattice energy, Born-Haber cycles, enthalpies of solution and hydration (12.12-12.19)"
+        },
+        {
+          "ref": "4E",
+          "title": "Equilibrium constants Kc and Kp and the effect of conditions (13.1-13.9)"
+        },
+        {
+          "ref": "4F",
+          "title": "Brønsted-Lowry acids, pH, Ka and Kw (14.1-14.14)"
+        },
+        {
+          "ref": "4G",
+          "title": "Titration curves, indicators and buffer solutions (14.15-14.23)"
+        },
+        {
+          "ref": "4H",
+          "title": "Chirality and optical isomerism (15.1-15.5)"
+        },
+        {
+          "ref": "4I",
+          "title": "Aldehydes, ketones and carboxylic acids (15.6-15.12)"
+        },
+        {
+          "ref": "4J",
+          "title": "Acyl chlorides, esters and polyesters (15.13-15.16)"
+        },
+        {
+          "ref": "4K",
+          "title": "Mass spectrometry, NMR spectroscopy and chromatography (15.17-15.23)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Unit 5: Transition Metals and Organic Nitrogen Chemistry",
+      "points": [
+        {
+          "ref": "5A",
+          "title": "Standard electrode potentials, cells, feasibility and fuel cells (16.1-16.14, 16.18, 16.19)"
+        },
+        {
+          "ref": "5B",
+          "title": "Redox titrations and their uncertainty (16.15-16.17)"
+        },
+        {
+          "ref": "5C",
+          "title": "Transition metals: electronic configurations, complexes, colour and shapes (17.1-17.17)"
+        },
+        {
+          "ref": "5D",
+          "title": "Reactions of transition metal ions: vanadium, chromium, precipitation and ligand exchange (17.18-17.25)"
+        },
+        {
+          "ref": "5E",
+          "title": "Transition metals as catalysts (17.26-17.33)"
+        },
+        {
+          "ref": "5F",
+          "title": "Benzene, electrophilic substitution and phenol (18.1-18.6)"
+        },
+        {
+          "ref": "5G",
+          "title": "Amines, amides, amino acids, proteins and polyamides (19.1-19.12)"
+        },
+        {
+          "ref": "5H",
+          "title": "Organic synthesis and techniques (20.1-20.5)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Unit 6: Practical Skills in Chemistry II",
+      "points": [
+        {
+          "ref": "6A",
+          "title": "Tests for ions, gases and organic functional groups (whole specification)"
+        },
+        {
+          "ref": "6B",
+          "title": "Measurements and data: rates, equilibria, titrations and electrochemistry; uncertainty and graphs (whole specification)"
+        },
+        {
+          "ref": "6C",
+          "title": "Preparation and purification of organic and inorganic compounds (whole specification)"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "formulae-and-equations",
+      "label": "Formulae and equations",
+      "section": 1,
+      "specRefs": [
+        "1A"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "moles-and-calculations",
+      "label": "Moles and calculations",
+      "section": 1,
+      "specRefs": [
+        "1B"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "empirical-formulae-and-yield",
+      "label": "Empirical formulae, yield and atom economy",
+      "section": 1,
+      "specRefs": [
+        "1C"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "atomic-structure",
+      "label": "Atomic structure and mass spectra",
+      "section": 1,
+      "specRefs": [
+        "1D"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "electronic-structure",
+      "label": "Ionisation energies and electronic structure",
+      "section": 1,
+      "specRefs": [
+        "1E"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "ionic-bonding",
+      "label": "Ionic bonding",
+      "section": 1,
+      "specRefs": [
+        "1F"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "covalent-and-metallic-bonding",
+      "label": "Covalent and metallic bonding",
+      "section": 1,
+      "specRefs": [
+        "1G",
+        "1I"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "shapes-of-molecules",
+      "label": "Shapes of molecules",
+      "section": 1,
+      "specRefs": [
+        "1H"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "introductory-organic",
+      "label": "Introductory organic chemistry",
+      "section": 1,
+      "specRefs": [
+        "1J"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "alkanes",
+      "label": "Alkanes",
+      "section": 1,
+      "specRefs": [
+        "1K"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "alkenes",
+      "label": "Alkenes",
+      "section": 1,
+      "specRefs": [
+        "1L"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "enthalpy-changes",
+      "label": "Enthalpy changes and calorimetry",
+      "section": 2,
+      "specRefs": [
+        "2A"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "hess-law-and-bond-enthalpies",
+      "label": "Hess's Law and bond enthalpies",
+      "section": 2,
+      "specRefs": [
+        "2B"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "intermolecular-forces",
+      "label": "Intermolecular forces",
+      "section": 2,
+      "specRefs": [
+        "2C"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "redox",
+      "label": "Redox chemistry",
+      "section": 2,
+      "specRefs": [
+        "2D"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "groups-1-and-2",
+      "label": "Groups 1 and 2",
+      "section": 2,
+      "specRefs": [
+        "2E"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "acid-base-titrations",
+      "label": "Acid-base titrations",
+      "section": 2,
+      "specRefs": [
+        "2F"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "group-7",
+      "label": "Group 7",
+      "section": 2,
+      "specRefs": [
+        "2G"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "kinetics-introduction",
+      "label": "Introduction to kinetics",
+      "section": 2,
+      "specRefs": [
+        "2H"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "equilibria-introduction",
+      "label": "Introduction to equilibria",
+      "section": 2,
+      "specRefs": [
+        "2I"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "halogenoalkanes",
+      "label": "Halogenoalkanes",
+      "section": 2,
+      "specRefs": [
+        "2J"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "alcohols",
+      "label": "Alcohols",
+      "section": 2,
+      "specRefs": [
+        "2K"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "mass-spectra-and-ir",
+      "label": "Mass spectra and infrared",
+      "section": 2,
+      "specRefs": [
+        "2L"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "qualitative-tests-i",
+      "label": "Tests for ions, gases and functional groups",
+      "section": 3,
+      "specRefs": [
+        "3A",
+        "3B"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "quantitative-practicals-i",
+      "label": "Measurements, data and uncertainty",
+      "section": 3,
+      "specRefs": [
+        "3C"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "preparations-i",
+      "label": "Preparations and techniques",
+      "section": 3,
+      "specRefs": [
+        "3D"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "rate-equations",
+      "label": "Rate equations",
+      "section": 4,
+      "specRefs": [
+        "4A"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "rate-mechanisms",
+      "label": "Mechanisms and activation energy",
+      "section": 4,
+      "specRefs": [
+        "4B"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "entropy",
+      "label": "Entropy",
+      "section": 4,
+      "specRefs": [
+        "4C"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "lattice-energy",
+      "label": "Lattice energy and Born-Haber cycles",
+      "section": 4,
+      "specRefs": [
+        "4D"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "equilibrium-constants",
+      "label": "Equilibrium constants",
+      "section": 4,
+      "specRefs": [
+        "4E"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "acids-and-ph",
+      "label": "Acids, bases and pH",
+      "section": 4,
+      "specRefs": [
+        "4F"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "titration-curves-and-buffers",
+      "label": "Titration curves and buffers",
+      "section": 4,
+      "specRefs": [
+        "4G"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "chirality",
+      "label": "Chirality",
+      "section": 4,
+      "specRefs": [
+        "4H"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "carbonyls-and-carboxylic-acids",
+      "label": "Carbonyls and carboxylic acids",
+      "section": 4,
+      "specRefs": [
+        "4I"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "acyl-chlorides-and-esters",
+      "label": "Acyl chlorides and esters",
+      "section": 4,
+      "specRefs": [
+        "4J"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "spectroscopy-and-chromatography",
+      "label": "Spectroscopy and chromatography",
+      "section": 4,
+      "specRefs": [
+        "4K"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "electrode-potentials",
+      "label": "Electrode potentials",
+      "section": 5,
+      "specRefs": [
+        "5A"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "redox-titrations",
+      "label": "Redox titrations",
+      "section": 5,
+      "specRefs": [
+        "5B"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "transition-metal-complexes",
+      "label": "Transition metals and complexes",
+      "section": 5,
+      "specRefs": [
+        "5C"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "transition-metal-reactions",
+      "label": "Reactions of transition metal ions",
+      "section": 5,
+      "specRefs": [
+        "5D"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "transition-metal-catalysis",
+      "label": "Transition metal catalysts",
+      "section": 5,
+      "specRefs": [
+        "5E"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "arenes",
+      "label": "Arenes",
+      "section": 5,
+      "specRefs": [
+        "5F"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "organic-nitrogen",
+      "label": "Organic nitrogen compounds",
+      "section": 5,
+      "specRefs": [
+        "5G"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "organic-synthesis",
+      "label": "Organic synthesis",
+      "section": 5,
+      "specRefs": [
+        "5H"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "qualitative-tests-ii",
+      "label": "Tests across the whole course",
+      "section": 6,
+      "specRefs": [
+        "6A"
+      ],
+      "papers": [
+        6
+      ]
+    },
+    {
+      "id": "quantitative-practicals-ii",
+      "label": "Measurements, data and uncertainty (A2)",
+      "section": 6,
+      "specRefs": [
+        "6B"
+      ],
+      "papers": [
+        6
+      ]
+    },
+    {
+      "id": "preparations-ii",
+      "label": "Preparations and techniques (A2)",
+      "section": 6,
+      "specRefs": [
+        "6C"
+      ],
+      "papers": [
+        6
+      ]
+    }
+  ]
+}
