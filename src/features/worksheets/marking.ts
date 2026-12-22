@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { pointStatuses } from "@/features/marking/answers/written";
+import { pointStatuses, pointsToCheck } from "@/features/marking/answers/written";
 import { markQuestion, type PointJudgements } from "@/features/marking/mark";
 import type { AnswerInput } from "@/features/marking/types";
 import { MAX_INPUT_CHARACTERS, MAX_WRITTEN_CHARACTERS } from "@/features/worksheets/limits";
@@ -62,8 +62,8 @@ export function overLongAnswer(questions: KeyedQuestion[], responses: WorksheetR
   });
 }
 
-/** A written box with points the rules left open (unsure or unmatched), for a second opinion. */
-export type UnsureWrittenBox = {
+/** A written box with points for a second opinion. */
+export type WrittenBoxToCheck = {
   questionId: string;
   boxKey: string;
   answer: string;
@@ -71,12 +71,14 @@ export type UnsureWrittenBox = {
 };
 
 /**
- * Every written box with points the rules couldn't decide, those with unsure points first (only so
- * many boxes get a second opinion). A part that already has full marks by the rules is left out.
+ * Every written box with points for a second opinion. Only so many boxes get one, so the boxes that
+ * need it most come first: points the rules were unsure of, then points they didn't match, then
+ * answers where they gave every point and it is only a check.
  */
-export function unsureWrittenBoxes(questions: KeyedQuestion[], responses: WorksheetResponses): UnsureWrittenBox[] {
-  const close: UnsureWrittenBox[] = [];
-  const unmatched: UnsureWrittenBox[] = [];
+export function writtenBoxesToCheck(questions: KeyedQuestion[], responses: WorksheetResponses): WrittenBoxToCheck[] {
+  const unsure: WrittenBoxToCheck[] = [];
+  const unmatched: WrittenBoxToCheck[] = [];
+  const met: WrittenBoxToCheck[] = [];
   for (const question of questions) {
     const own = responsesFor(question, responses);
     for (const part of question.key.parts) {
@@ -85,16 +87,16 @@ export function unsureWrittenBoxes(questions: KeyedQuestion[], responses: Worksh
         const answer = own[boxKey];
         if (box.answer.type !== "written" || typeof answer !== "string") continue;
         const statuses = pointStatuses(box.answer, answer);
-        const met = Object.values(statuses).filter((s) => s === "met").length;
-        if (part.rule.kind === "points" && met >= part.rule.marks) continue;
-        const points = box.answer.points.filter((p) => statuses[p.id] === "unsure" || statuses[p.id] === "unmatched");
+        const points = pointsToCheck(box.answer, statuses, answer);
         if (points.length === 0) continue;
-        const list = points.some((p) => statuses[p.id] === "unsure") ? close : unmatched;
+        const all = Object.values(statuses);
+        const fullMarks = part.rule.kind === "points" && all.filter((s) => s === "met").length >= part.rule.marks;
+        const list = fullMarks ? met : all.includes("unsure") ? unsure : all.includes("unmatched") ? unmatched : met;
         list.push({ questionId: question.id, boxKey, answer, points });
       }
     }
   }
-  return [...close, ...unmatched];
+  return [...unsure, ...unmatched, ...met];
 }
 
 export function markWorksheet(

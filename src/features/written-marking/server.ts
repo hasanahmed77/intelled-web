@@ -1,7 +1,7 @@
 import "server-only";
 
 import { readCachedVerdicts, writeCachedVerdicts } from "@/features/written-marking/data";
-import { judgeUnsureBoxes, type UnsureBox, type WorksheetJudgements } from "@/features/written-marking/judge";
+import { judgeBoxes, type BoxToJudge, type WorksheetJudgements } from "@/features/written-marking/judge";
 import { callLimits, globalBudget, type CallLimit } from "@/features/written-marking/limits";
 import { askSecondOpinion } from "@/features/written-marking/second-opinion";
 import { createSupabaseAdminClient } from "@/shared/supabase/admin";
@@ -42,14 +42,14 @@ async function hitCounter({ key, limit, windowMs }: CallLimit): Promise<boolean>
   return data === true;
 }
 
-/** Second opinions for a submission's unsure written points (see judge.ts). Never throws. */
-export async function judgeWrittenAnswers(user: { id: string; paid: boolean }, boxes: UnsureBox[]): Promise<WorksheetJudgements> {
+/** Second opinions for a submission's written points (see judge.ts). Never throws. */
+export async function judgeWrittenAnswers(user: { id: string; paid: boolean }, boxes: BoxToJudge[]): Promise<WorksheetJudgements> {
   const settings = config();
   const budget = globalBudget(process.env.WRITTEN_AI_DAILY_BUDGET);
   if (!settings || budget === 0 || boxes.length === 0) return {};
   const limits = callLimits(user.id, user.paid, budget);
   try {
-    return await judgeUnsureBoxes(boxes, {
+    return await judgeBoxes(boxes, {
       model: settings.model,
       readCache: readCachedVerdicts,
       writeCache: (rows) => writeCachedVerdicts(rows, settings.model),

@@ -16,8 +16,8 @@ import { mayBeOpposite } from "./opposites";
  * ("a shorter wavelength" for "a longer wavelength", see opposites.ts): that point is unsure.
  *
  * The rules say each point is met, not met, unsure or unmatched (see PointStatus).
- * Unsure and unmatched points are for a second opinion
- * (src/features/written-marking/); this file never asks for one.
+ * Every point except "not met" is for a second opinion (pointsToCheck,
+ * src/features/written-marking/); this file never asks for one.
  */
 
 const NEGATIONS = new Set(["not", "no", "never", "nothing", "none", "cannot", "cant", "dont", "doesnt", "isnt", "arent", "wasnt", "werent", "wont", "without"]);
@@ -138,6 +138,15 @@ export function pointStatus(point: WrittenPoint, text: string): PointStatus {
 
 export function pointStatuses(spec: WrittenSpec, text: string): Record<string, PointStatus> {
   return Object.fromEntries(spec.points.map((p) => [p.id, pointStatus(p, text)]));
+}
+
+/**
+ * The points worth a second opinion: all but those the rules turned down. A point the rules call met
+ * is checked too, because matching words can't tell a right idea from the same words used wrongly.
+ * None for an answer that doesn't read like an attempt (too short, or spam).
+ */
+export function pointsToCheck(spec: WrittenSpec, statuses: Record<string, PointStatus>, text: string): WrittenPoint[] {
+  return looksLikeAnAnswer(sentences(text)) ? spec.points.filter((p) => statuses[p.id] !== "not-met") : [];
 }
 
 export function checkWritten(spec: WrittenSpec, raw: string): CheckResult {

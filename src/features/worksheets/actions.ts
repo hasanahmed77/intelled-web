@@ -15,7 +15,7 @@ import {
   fetchWorksheet,
   insertAttempt
 } from "@/features/worksheets/data";
-import { markWorksheet, overLongAnswer, responsesSchema, unsureWrittenBoxes } from "@/features/worksheets/marking";
+import { markWorksheet, overLongAnswer, responsesSchema, writtenBoxesToCheck } from "@/features/worksheets/marking";
 import { questionText } from "@/features/worksheets/question-text";
 import { attemptPath, worksheetPath } from "@/features/worksheets/paths";
 import { guidedPathBadges, type PathAttempt, type PathWorksheet } from "@/features/worksheets/progression";
@@ -68,13 +68,13 @@ export async function submitWorksheetAction(worksheetId: string, rawResponses: u
     return { ok: false, error: "Some answers couldn't be read. Shorten very long answers and try again." };
   }
 
-  // written answers: the rules decide what they can; unsure points get a second opinion (M-12)
+  // written answers: a second opinion checks every point the rules didn't turn down (M-12, M-25)
   const contentById = new Map(worksheet.questions.map((q) => [q.id, q.content]));
-  const unsure = unsureWrittenBoxes(keys, parsed.data).map((box) => ({
+  const toCheck = writtenBoxesToCheck(keys, parsed.data).map((box) => ({
     ...box,
     question: questionText(contentById.get(box.questionId), box.boxKey.split("/")[0])
   }));
-  const judgements = await judgeWrittenAnswers({ id: user.id, paid }, unsure);
+  const judgements = await judgeWrittenAnswers({ id: user.id, paid }, toCheck);
   const marked = markWorksheet(keys, parsed.data, judgements);
 
   // XP, streak, set badges, challenges and stats are applied by database triggers on insert

@@ -8,7 +8,7 @@
  * One call per answer. Prints verdicts only, never the key. Exits 1 if a wrong answer
  * is given a mark, or if more than 15% of the verdicts are wrong.
  */
-import { pointStatuses } from "@/features/marking/answers/written";
+import { pointStatuses, pointsToCheck } from "@/features/marking/answers/written";
 import { askSecondOpinion } from "@/features/written-marking/second-opinion";
 import { CASES } from "./lib/written-eval-cases";
 import { OPPOSITE_CASES } from "./lib/written-eval-opposites";
@@ -24,10 +24,10 @@ async function main() {
   const rows = await Promise.all(
     [...CASES, ...OPPOSITE_CASES].map(async ({ question, points, answer, met }) => {
       const statuses = pointStatuses({ type: "written", points, modelAnswer: "" }, answer);
-      const open = points.filter((p) => statuses[p.id] === "unsure" || statuses[p.id] === "unmatched");
+      const open = pointsToCheck({ type: "written", points, modelAnswer: "" }, statuses, answer);
       const verdicts = open.length ? await askSecondOpinion({ apiKey, model, timeoutMs: 30_000 }, { question, points: open, answer }) : {};
       return points.map((p) => {
-        const got = statuses[p.id] === "met" || verdicts[p.id]?.met === true;
+        const got = verdicts[p.id]?.met ?? statuses[p.id] === "met";
         return { answer, point: p.text, by: verdicts[p.id] ? "ai" : "rules", got, want: met.includes(p.id) };
       });
     })

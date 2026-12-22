@@ -649,6 +649,12 @@ Production migration run (baseline marked as applied, new migrations pushed), co
   As an A Level student, I want to write a short proof (exhaustion, contradiction, an identity) and have each step Pearson credits checked, so that proof questions are practised in full.
   - Today: structured steps (`expression`, `gaps`, `choice`, `order`). A real proof type needs step-by-step parsing of algebra and logic; scope it before building.
 
+- **M-25 · A second opinion on every written point** · P1 · S (owner, 2026-12-23)
+  As a student, I want a wrong "explain" answer not to earn marks for using the right words, so that I can trust my marks.
+  - The rules give marks for words, so "the nuclear charge decreases" could earn the point for "increases". The second opinion now checks every point the rules didn't turn down, and its verdict wins. A point the rules reject stays rejected, which saves calls.
+  - Limits and costs are unchanged; boxes the rules can't decide are sent before boxes that are only being checked. Without a second opinion the rules' decision stands, so accept rules still have to be tight.
+  - Counters for a submission's boxes are read together, not one after another.
+
 - **M-23 · Equilibrium-constant expressions** · P1 · S
   As an IAL Chemistry student, I want to write Kc, Kp and Ka expressions and have them marked by species and powers, so that every equilibrium and acid question can be asked as Pearson asks it.
   - `k-expression`: `[A]^2[B]/[C]` style for Kc and Ka, `p(A)^2 / (p(B) p(C))` for Kp; any order of factors, × or juxtaposition, powers as ^2 or ²; species read as `chem-formula`s (charges allowed: `[H+][A-]/[HA]`). The spec lists numerator and denominator species with powers; solids and the solvent must not appear in a heterogeneous Kc. Units of K stay with `unit`.

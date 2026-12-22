@@ -4,19 +4,19 @@ import { normalizeWritten } from "@/features/marking/answers/written";
 import type { WrittenPoint } from "@/features/marking/types";
 
 /**
- * The second opinion on written-answer points the marking engine's rules
- * couldn't decide (M-12). This is the only place in the app that talks to
+ * The second opinion on written-answer points, checking every point the marking
+ * engine's rules didn't turn down (M-12, M-25). This is the only place in the app that talks to
  * OpenAI. It sends the question, the mark-scheme points and the student's
  * answer: never who the student is.
  */
 
 export type SecondOpinionConfig = { apiKey: string; model: string; timeoutMs: number };
 
-/** One answer box that has points the rules left open. */
+/** One answer box with points to judge. */
 export type SecondOpinionRequest = {
   /** The question and part as the student saw it. */
   question: string;
-  /** Only the points the rules left open. */
+  /** The points to judge: not those the rules turned down. */
   points: WrittenPoint[];
   answer: string;
 };
@@ -74,8 +74,10 @@ export function requestBody(model: string, request: SecondOpinionRequest) {
   return {
     model,
     store: false,
-    // judging whether an answer makes a point needs little reasoning; "low" cuts the cost per call about 3×
-    reasoning_effort: "low",
+    // judging whether an answer makes a point needs no hidden reasoning: on 1,000 points (2026-12-23)
+    // gpt-6-luna did as well with "none" as with "low", faster and with about a quarter fewer output
+    // tokens. Not every model takes "none", so run marking:eval after changing the model.
+    reasoning_effort: "none",
     // room for a reasoning model's (e.g. gpt-5-mini) hidden reasoning as well as the verdicts
     max_completion_tokens: 4000,
     response_format: RESPONSE_FORMAT,

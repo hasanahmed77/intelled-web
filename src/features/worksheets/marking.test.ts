@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MAX_WRITTEN_CHARACTERS } from "@/features/worksheets/limits";
-import { markWorksheet, overLongAnswer, responsesSchema, unsureWrittenBoxes, type KeyedQuestion } from "@/features/worksheets/marking";
+import { markWorksheet, overLongAnswer, responsesSchema, writtenBoxesToCheck, type KeyedQuestion } from "@/features/worksheets/marking";
 import { questionText } from "@/features/worksheets/question-text";
 
 const questions: KeyedQuestion[] = [
@@ -105,41 +105,47 @@ describe("written answers in a worksheet", () => {
     }
   } as unknown as KeyedQuestion;
 
-  it("lists only the boxes with unsure points, and only those points", () => {
-    expect(unsureWrittenBoxes([...questions, written], { "w-q03": { "a/x": "The particles move faster. This changes the pressure." } })).toEqual([
-      {
-        questionId: "w-q03",
-        boxKey: "a/x",
-        answer: "The particles move faster. This changes the pressure.",
-        points: [written.key.parts[0].boxes[0].answer.type === "written" ? written.key.parts[0].boxes[0].answer.points[1] : null]
-      }
-    ]);
-    expect(unsureWrittenBoxes([written], { "w-q03": { "a/x": "The particles move faster. The pressure increases." } })).toEqual([]);
-    expect(unsureWrittenBoxes([written], {})).toEqual([]);
+  const points = (written.key.parts[0].boxes[0].answer as Extract<KeyedQuestion["key"]["parts"][number]["boxes"][number]["answer"], { type: "written" }>).points;
+
+  it("sends every point the rules didn't turn down, including those they call met", () => {
+    const answer = "The particles move faster. This changes the pressure.";
+    expect(writtenBoxesToCheck([...questions, written], { "w-q03": { "a/x": answer } })).toEqual([{ questionId: "w-q03", boxKey: "a/x", answer, points }]);
+    expect(writtenBoxesToCheck([written], {})).toEqual([]);
   });
 
-  it("includes points a genuine answer makes in other words, after boxes with unsure points", () => {
-    const second = { ...written, id: "w-q04" } as KeyedQuestion;
-    const boxes = unsureWrittenBoxes([written, second], {
-      "w-q03": { "a/x": "It all gets a lot more energetic." },
-      "w-q04": { "a/x": "This changes the pressure inside it." }
+  it("leaves out points the rules turned down, and answers too short or spammy to be an attempt", () => {
+    const rejecting = structuredClone(written) as typeof written;
+    (rejecting.key.parts[0].boxes[0].answer as { points: Array<{ reject?: string[][] }> }).points[0].reject = [["slower"]];
+    expect(writtenBoxesToCheck([rejecting], { "w-q03": { "a/x": "The particles move slower. The pressure increases." } }).map((b) => b.points.map((p) => p.id))).toEqual([["pressure"]]);
+    expect(writtenBoxesToCheck([written], { "w-q03": { "a/x": "pressure increases" } })).toEqual([]);
+    expect(writtenBoxesToCheck([written], { "w-q03": { "a/x": "pressure increases ".repeat(10) } })).toEqual([]);
+  });
+
+  it("puts boxes with unsure points first, then unmatched ones, then those with full marks by the rules", () => {
+    const again = (id: string) => ({ ...written, id }) as KeyedQuestion;
+    const boxes = writtenBoxesToCheck([written, again("w-q04"), again("w-q05")], {
+      "w-q03": { "a/x": "The particles move faster. The pressure increases." },
+      "w-q04": { "a/x": "It all gets a lot more energetic." },
+      "w-q05": { "a/x": "This changes the pressure inside it." }
     });
-    expect(boxes.map((b) => [b.questionId, b.points.map((p) => p.id)])).toEqual([
-      ["w-q04", ["faster", "pressure"]],
-      ["w-q03", ["faster", "pressure"]]
-    ]);
-  });
-
-  it("asks nothing about a part that already has full marks by the rules", () => {
-    const part = written.key.parts[0];
-    const oneMark = { ...written, key: { ...written.key, parts: [{ ...part, rule: { kind: "points", box: "x", marks: 1 } }] } } as KeyedQuestion;
-    expect(unsureWrittenBoxes([oneMark], { "w-q03": { "a/x": "The particles move faster. This changes the pressure." } })).toEqual([]);
+    expect(boxes.map((b) => b.questionId)).toEqual(["w-q05", "w-q04", "w-q03"]);
   });
 
   it("marks with the second opinions it is given", () => {
     const responses = { "w-q03": { "a/x": "The particles move faster. This changes the pressure." } };
     expect(markWorksheet([written], responses).awarded).toBe(1);
     expect(markWorksheet([written], responses, { "w-q03": { "a/x": { pressure: { met: true, quote: "changes the pressure" } } } }).awarded).toBe(2);
+  });
+
+  it("lets a second opinion take away a mark the rules gave, but not add one they turned down", () => {
+    const responses = { "w-q03": { "a/x": "The particles move faster. The pressure increases." } };
+    expect(markWorksheet([written], responses).awarded).toBe(2);
+    const marked = markWorksheet([written], responses, { "w-q03": { "a/x": { faster: { met: false }, pressure: { met: true, quote: "The pressure increases" } } } });
+    expect(marked.awarded).toBe(1);
+    expect(marked.result.questions[0].parts[0].boxes[0].points).toEqual({ faster: { met: false, by: "ai" }, pressure: { met: true, by: "ai", quote: "The pressure increases" } });
+    const rejecting = structuredClone(written) as typeof written;
+    (rejecting.key.parts[0].boxes[0].answer as { points: Array<{ reject?: string[][] }> }).points[0].reject = [["slower"]];
+    expect(markWorksheet([rejecting], { "w-q03": { "a/x": "The particles move slower." } }, { "w-q03": { "a/x": { faster: { met: true, quote: "x" } } } }).awarded).toBe(0);
   });
 
   it("holds boxes other than written answers to the shorter limit", () => {
