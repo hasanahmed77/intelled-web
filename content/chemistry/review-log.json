@@ -68,5 +68,68 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty. CG2. Easy: volume from moles (22.4 is a common error) and moles from cm³. Medium: gas volume from a mass with a 1 : 1 ratio and the mass from a volume. Hard: ratios other than 1 : 1 (2Al : 3H2, 2Na : H2), working boxes for each mole step.",
     "reviewer": "claude",
     "at": "2026-12-22T04:03:01.083Z"
+  },
+  {
+    "templateId": "ch1-energetics-calorimetry",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. EN2. Temperature rise and Q = mcΔT (c = 4.2; 2 sf allowed as Pearson does); medium and hard ΔH in kJ/mol with its sign (working boxes for moles, kJ and energy per mole; positive sign, J not kJ and dividing by mass are common errors); hard adds reasons the value is low.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:13:13.246Z"
+  },
+  {
+    "templateId": "ch1-energetics-exo-and-endothermic",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. EN1. Classify four changes (B2, B1 for 3), exothermic or endothermic from a temperature change, the sign of ΔH; hard: explain exothermic in terms of bond breaking and making (phrase rejects for the reversed statement).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:13:14.246Z"
+  },
+  {
+    "templateId": "ch2-energetics-bond-energies",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. EN3 (Paper 2). Easy: bond breaking takes in energy, products' level on an energy level diagram. Medium and hard: ΔH from bond energies (working boxes for bonds broken and made, sign needed), exothermic or endothermic, products above or below.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:13:15.246Z"
+  },
+  {
+    "templateId": "ch2-energetics-calorimetry",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. EN2. Temperature rise and Q = mcΔT (c = 4.2; 2 sf allowed as Pearson does); medium and hard ΔH in kJ/mol with its sign (working boxes for moles, kJ and energy per mole; positive sign, J not kJ and dividing by mass are common errors); hard adds reasons the value is low.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:13:16.246Z"
+  },
+  {
+    "templateId": "ch2-energetics-exo-and-endothermic",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. EN1. Classify four changes (B2, B1 for 3), exothermic or endothermic from a temperature change, the sign of ΔH; hard: explain exothermic in terms of bond breaking and making (phrase rejects for the reversed statement).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:13:17.246Z"
+  },
+  {
+    "templateId": "ch1-rates-of-reaction-catalysts",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. RR3. Best catalyst from times, what a catalyst is, showing it isn't used up; medium and hard the mean rate and how a catalyst works (alternative pathway, lower activation energy). Paper 2 hard adds the reaction profile (3D): a catalyst lowers the peak, not ΔH.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:13:18.246Z"
+  },
+  {
+    "templateId": "ch1-rates-of-reaction-measuring-rate",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. RR1–RR2. Variables (tick table), mean rate with units, the effect of a change (chip size only for marble chips, acid changes only in acid experiments); medium and hard explain with collision theory (more frequent collisions; activation energy for temperature; the slower direction has its own points and rejects); hard: rate in a later interval and why it falls.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:13:19.246Z"
+  },
+  {
+    "templateId": "ch2-rates-of-reaction-catalysts",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. RR3. Best catalyst from times, what a catalyst is, showing it isn't used up; medium and hard the mean rate and how a catalyst works (alternative pathway, lower activation energy). Paper 2 hard adds the reaction profile (3D): a catalyst lowers the peak, not ΔH.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:13:20.246Z"
+  },
+  {
+    "templateId": "ch2-rates-of-reaction-measuring-rate",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. RR1–RR2. Variables (tick table), mean rate with units, the effect of a change (chip size only for marble chips, acid changes only in acid experiments); medium and hard explain with collision theory (more frequent collisions; activation energy for temperature; the slower direction has its own points and rejects); hard: rate in a later interval and why it falls.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:13:21.246Z"
   }
 ]

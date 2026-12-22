@@ -82,3 +82,9 @@ Not found: May 2023 P2; Nov 2023 P1; Jun 2026 P1R. Marks are the parts' marks; a
 |---|---|
 | 3A Exothermic and endothermic reactions, calorimetry and ΔH (3.1–3.4, 3.8) | EN1, EN2 |
 | 3B Energy level diagrams and bond energies (3.5C–3.7C) | EN3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/energetics/` (shared logic in `content/chemistry/lib/energetics.ts`): EN1 and EN2 on both papers, EN3 on Paper 2.
+
+**Skipped:** drawing energy level diagrams (M-9); the products' level is asked as a choice.

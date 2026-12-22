@@ -90,3 +90,9 @@ Not found: Nov 2024 P2; May 2025 P1; May 2025 P2R. Marks are the parts' marks; a
 |---|---|
 | 3C Rates of reaction and catalysts (3.9–3.13, 3.15, 3.16) | RR1, RR2, RR3 |
 | 3D Reaction profile diagrams (3.14C) | RR3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/rates-of-reaction/` (shared logic in `content/chemistry/lib/rates-of-reaction.ts`): RR1–RR3 on both papers; the reaction profile question (3D) only on Paper 2.
+
+**Skipped:** plotting results, drawing curves and tangents (M-18, M-9); readings are given as numbers.
