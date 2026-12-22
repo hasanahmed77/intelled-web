@@ -106,3 +106,9 @@ Not found: Nov 2025 P2; Jun 2026 P2. Marks are the parts' marks; a question can 
 |---|---|
 | 1C Elements, compounds and mixtures; separation techniques (1.8–1.10) | MS1, MS2 |
 | 1D Chromatography and Rf values (1.11–1.13) | MS3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/mixtures-and-separation/` (shared logic in `content/chemistry/lib/mixtures-and-separation.ts`): MS1–MS3 on both papers. Chromatograms are given as distances.
+
+**Skipped:** reading a drawn chromatogram (needs a diagram).

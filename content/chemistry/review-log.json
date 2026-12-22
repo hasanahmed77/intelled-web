@@ -397,5 +397,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. EF2. Masses of metal and oxygen from crucible readings (B1 each; forgetting the crucible is a common error), the oxide's formula (Mg, Cu, Zn, Sn, Ca); hard: why lift the lid (air in; stop the oxide escaping, with 'oxygen out' rejected) and heat to constant mass (all the metal reacted).",
     "reviewer": "claude",
     "at": "2026-12-22T05:11:28.866Z"
+  },
+  {
+    "templateId": "ch1-mixtures-and-separation-chromatography",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MS3. Rf to 2 dp, ±0.01 (inverted ratio is a common error); medium: identify a dye from Rf values; hard: why pencil, why above the solvent, and what three spots show.",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:17:13.330Z"
+  },
+  {
+    "templateId": "ch1-mixtures-and-separation-elements-compounds-mixtures",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MS1. Tick element, compound or mixture for named substances (easy) or particle descriptions plus what a compound is (medium); hard: which sample is pure from melting data and how melting points show purity (sharp point; impure melts over a range, lower; reversed claims rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:17:14.330Z"
+  },
+  {
+    "templateId": "ch1-mixtures-and-separation-separation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MS2. Match four mixtures to methods with one spare (3 marks, B for 3 or 2); medium: order the rock-salt steps (5 or 6) and why not boil dry; hard: thermometer at the side arm and how fractional distillation separates ethanol and water (any three of four points; 'water boils first' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:17:15.330Z"
+  },
+  {
+    "templateId": "ch2-mixtures-and-separation-chromatography",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MS3. Rf to 2 dp, ±0.01 (inverted ratio is a common error); medium: identify a dye from Rf values; hard: why pencil, why above the solvent, and what three spots show.",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:17:16.330Z"
+  },
+  {
+    "templateId": "ch2-mixtures-and-separation-elements-compounds-mixtures",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MS1. Tick element, compound or mixture for named substances (easy) or particle descriptions plus what a compound is (medium); hard: which sample is pure from melting data and how melting points show purity (sharp point; impure melts over a range, lower; reversed claims rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:17:17.330Z"
+  },
+  {
+    "templateId": "ch2-mixtures-and-separation-separation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MS2. Match four mixtures to methods with one spare (3 marks, B for 3 or 2); medium: order the rock-salt steps (5 or 6) and why not boil dry; hard: thermometer at the side arm and how fractional distillation separates ethanol and water (any three of four points; 'water boils first' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:17:18.330Z"
   }
 ]
