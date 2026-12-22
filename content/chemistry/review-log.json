@@ -495,5 +495,61 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. IB1–IB2. The ion an atom forms from its configuration (B1; wrong sign a common error), the formula of an ionic compound from two ions (B1, exact: brackets required; one-to-one and missing brackets are common errors); medium adds an ion's electronic configuration (the atom's configuration a common error), standing in for dot-and-cross diagrams; hard: how a metal atom forms its ion (loses outer electrons, full outer shell, more protons than electrons; sharing or gaining rejected).",
     "reviewer": "claude",
     "at": "2026-12-22T07:17:43.768Z"
+  },
+  {
+    "templateId": "ch1-ionic-bonding-ionic-properties",
+    "decision": "approved",
+    "note": "Re-reviewed: the 'a lot of energy' point now rejects answers about intermolecular forces (an ionic lattice has none). Checks clean.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:23:51.000Z"
+  },
+  {
+    "templateId": "ch2-ionic-bonding-ionic-properties",
+    "decision": "approved",
+    "note": "Re-reviewed: the 'a lot of energy' point now rejects answers about intermolecular forces (an ionic lattice has none). Checks clean.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:23:51.000Z"
+  },
+  {
+    "templateId": "ch1-covalent-bonding-covalent-molecules",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. CB1. What a covalent bond is (one of four bonding descriptions), shared pairs in a molecule (shared electrons a common error); medium adds the shared and non-bonding pairs a dot-and-cross diagram shows (B1 each), standing in for drawing; hard: those counts and why the substance boils low (weak intermolecular forces, little energy; 'covalent bonds break' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:23:53.783Z"
+  },
+  {
+    "templateId": "ch1-covalent-bonding-giant-covalent",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. CB3. Match diamond, graphite and C60 to uses (one spare) and bonds per carbon or why C60 melts low; medium: explain diamond's high melting point or graphite's conduction and softness (3 points; ions, covalent bonds between layers and intermolecular forces rejected); hard: tick diamond or graphite for four statements and one explanation.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:23:54.783Z"
+  },
+  {
+    "templateId": "ch1-covalent-bonding-simple-molecular",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. CB2. True or false for simple molecular properties (B2); medium: why the boiling point is low; hard: what breaks when an alkane boils and why boiling points rise along the alkanes (larger molecules, stronger intermolecular forces, more energy).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:23:55.783Z"
+  },
+  {
+    "templateId": "ch2-covalent-bonding-covalent-molecules",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. CB1. What a covalent bond is (one of four bonding descriptions), shared pairs in a molecule (shared electrons a common error); medium adds the shared and non-bonding pairs a dot-and-cross diagram shows (B1 each), standing in for drawing; hard: those counts and why the substance boils low (weak intermolecular forces, little energy; 'covalent bonds break' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:23:56.783Z"
+  },
+  {
+    "templateId": "ch2-covalent-bonding-giant-covalent",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. CB3. Match diamond, graphite and C60 to uses (one spare) and bonds per carbon or why C60 melts low; medium: explain diamond's high melting point or graphite's conduction and softness (3 points; ions, covalent bonds between layers and intermolecular forces rejected); hard: tick diamond or graphite for four statements and one explanation.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:23:57.783Z"
+  },
+  {
+    "templateId": "ch2-covalent-bonding-simple-molecular",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. CB2. True or false for simple molecular properties (B2); medium: why the boiling point is low; hard: what breaks when an alkane boils and why boiling points rise along the alkanes (larger molecules, stronger intermolecular forces, more energy).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:23:58.783Z"
   }
 ]

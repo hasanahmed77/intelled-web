@@ -74,3 +74,9 @@ Not found: May 2023 P2; May 2023 P2R; May 2024 P2R; Nov 2024 P2; May 2025 P2; Ma
 | Spec point | Patterns |
 |---|---|
 | 1L Covalent bonding and giant covalent structures (1.44–1.51) | CB1, CB2, CB3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/covalent-bonding/` (shared logic in `content/chemistry/lib/covalent-bonding.ts`): CB1–CB3 on both papers.
+
+**Skipped:** drawing dot-and-cross diagrams (needs drawing, M-9); shared and non-bonding pairs are counted instead.
