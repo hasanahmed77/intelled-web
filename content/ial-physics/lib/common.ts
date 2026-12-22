@@ -68,3 +68,20 @@ function fmtE(n: number): string {
 export function lettered<T extends { label?: string }>(parts: T[]): T[] {
   return parts.map((p, i) => ({ ...p, label: `(${"abcdefgh"[i]})` }));
 }
+
+/**
+ * Phrases that tie a direction to its noun ("drag increases", "more drag", "the drag gets bigger"), joined with | for one
+ * accept or reject group. Use these instead of a noun group plus a direction group, which also matches a direction word
+ * that belongs to another noun in the sentence ("the drag is less at higher speed").
+ */
+export function tied(nouns: string[], direction: "up" | "down"): string {
+  const after =
+    direction === "up"
+      ? ["increases", "increase", "increased", "is increasing", "gets bigger", "gets larger", "gets greater", "becomes bigger", "becomes larger", "becomes greater", "is greater", "is larger", "is bigger", "is higher", "goes up", "rises", "grows", "also increases", "will increase", "must increase", "has to increase", "increasing"]
+      : ["decreases", "decrease", "decreased", "is decreasing", "gets smaller", "gets less", "becomes smaller", "becomes less", "is smaller", "is less", "is lower", "goes down", "falls", "drops", "reduces", "is reduced", "also decreases", "will decrease", "decreasing"];
+  const before = direction === "up" ? ["more", "greater", "larger", "bigger", "higher", "increase in", "increase in the", "increasing"] : ["less", "smaller", "lower", "decrease in", "decrease in the", "reduced", "decreasing"];
+  return nouns.flatMap((n) => [...after.map((a) => `${n} ${a}`), ...before.map((b) => `${b} ${n}`)]).join("|");
+}
+
+/** "a" or "an" for a word. */
+export const an = (word: string) => (/^[aeiou]/i.test(word) ? "an" : "a");

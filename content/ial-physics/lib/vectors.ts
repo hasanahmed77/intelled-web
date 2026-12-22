@@ -1,7 +1,7 @@
 // Vectors and projectiles (pattern catalogue: content/ial-physics/analysis/patterns/vectors-and-projectiles.md). Unit 1, spec 1B.
 // Scale drawings are marked as calculated values in a range; drawing a path needs M-9 (not asked).
 import type { QuestionContent } from "@/features/content/template";
-import { G_ACC, calc, cosd, deg, errors, explain, fmt, lettered, pickOne, pr, qty, sig, sind, type Pattern, type Point } from "./common";
+import { G_ACC, cap, calc, cosd, deg, errors, explain, fmt, lettered, pickOne, pr, qty, sig, sind, type Pattern, type Point } from "./common";
 import { slug } from "./common";
 import type { QuestionPart } from "@/features/content/template";
 import type { SelectSpec } from "@/features/marking/types";
@@ -14,6 +14,12 @@ const MS = ["m s⁻¹", "m/s"];
 
 const VECTORS = ["displacement", "velocity", "acceleration", "force", "momentum", "weight", "impulse", "tension"];
 const SCALARS = ["distance", "speed", "mass", "energy", "power", "time", "work done", "density", "temperature", "kinetic energy"];
+
+/** The points for "explain why <v> is a vector but <sc> is not": each direction word tied to its own quantity. */
+export const vectorPoints = (v: string, sc: string): Point[] => [
+          { id: "dir", text: `${cap(v)} has both magnitude and direction`, accept: [[v.split(" ")[0], "direction"], ["magnitude and direction|size and direction|direction and magnitude|direction and size|direction as well"]], reject: [[`${sc} has direction|${sc} has a direction|${sc} has magnitude and direction|${sc} has both|${sc} has size and direction|${v} has magnitude only|${v} has only|${v} only has|${v} has no direction|${v} does not have|${v} doesn't have|${v} is a scalar|${sc} is a vector`]] },
+          { id: "sc", text: `${cap(sc)} has magnitude only (no direction)`, accept: [[sc.split(" ")[0], "only|no direction|without direction|not have a direction|doesn't have a direction|does not have direction|just magnitude|just size"]], reject: [[`${v} has magnitude only|${v} has only|${v} only has|${v} has no direction|${v} does not have|${v} doesn't have|${sc} has magnitude and direction|${sc} has both|${sc} has direction|${sc} has a direction|${sc} is a vector|${v} is a scalar`]] }
+        ];
 
 type VP1 = { v: number[]; s: number[] };
 
@@ -40,10 +46,7 @@ export const vp1: Pattern<VP1> = {
     const parts: QuestionPart[] = [part];
     if (difficulty !== "easy") {
       parts.push(
-        explain("b", "(b)", `Explain why ${right[0]} is a vector quantity but ${SCALARS[p.s[0]]} is not.`, [
-          { id: "dir", text: `${right[0]} has both magnitude and direction`, accept: [[right[0].split(" ")[0], "direction"], ["magnitude and direction|size and direction|direction and magnitude|direction and size|direction as well"]], reject: [[`${SCALARS[p.s[0]]} has direction|${SCALARS[p.s[0]]} has a direction|${SCALARS[p.s[0]]} has magnitude and direction|${SCALARS[p.s[0]]} has both|${SCALARS[p.s[0]]} has size and direction|${right[0]} has magnitude only|${right[0]} has only|${right[0]} only has|${right[0]} has no direction|${right[0]} does not have|${right[0]} doesn't have|${right[0]} is a scalar|${SCALARS[p.s[0]]} is a vector`]] },
-          { id: "sc", text: `${SCALARS[p.s[0]]} has magnitude only (no direction)`, accept: [[SCALARS[p.s[0]].split(" ")[0], "only|no direction|without direction|not have a direction|doesn't have a direction|does not have direction|just magnitude|just size"]], reject: [[`${right[0]} has magnitude only|${right[0]} has only|${right[0]} only has|${right[0]} has no direction|${right[0]} does not have|${right[0]} doesn't have|${SCALARS[p.s[0]]} has magnitude and direction|${SCALARS[p.s[0]]} has both|${SCALARS[p.s[0]]} has direction|${SCALARS[p.s[0]]} has a direction|${SCALARS[p.s[0]]} is a vector|${right[0]} is a scalar`]] }
-        ], 2, `A vector has magnitude and direction: ${right[0]} acts in a particular direction. ${SCALARS[p.s[0]]} has magnitude only.`)
+        explain("b", "(b)", `Explain why ${right[0]} is a vector quantity but ${SCALARS[p.s[0]]} is not.`, vectorPoints(right[0], SCALARS[p.s[0]]), 2, `A vector has magnitude and direction: ${right[0]} acts in a particular direction. ${cap(SCALARS[p.s[0]])} has magnitude only.`)
       );
     }
     if (difficulty === "hard") {
@@ -92,7 +95,7 @@ export const vp2: Pattern<VP2> = {
     const comp = p.F2 * cosd(p.angle);
     const th = deg(Math.atan2(p.F2 * sind(p.angle), p.F1 + comp));
     const first = calc("a", "(a)", `Calculate the component of the force from ${c.b} in the direction of the force from ${c.a}.`, { label: "Component:", answer: qty(comp, ["N"], { sf: 3 }), errors: errors(Math.abs(comp), ["N"], [[Math.abs(p.F2 * sind(p.angle)), "The component along a direction uses cos of the angle between the force and that direction."]]) }, 2, ["M1 F cos θ", `A1 ${pr(comp, 3)} N`], `Component = ${p.F2} × cos ${p.angle}° = ${fmt(sig(comp, 4))} N${comp < 0 ? " (negative: it acts partly against the first force)" : ""}.`);
-    const res = calc("b", "(b)", "Calculate the magnitude of the resultant force.", { label: "Resultant:", answer: qty(R, ["N"], { sf: 3 }), errors: errors(R, ["N"], [[Math.hypot(p.F1, p.F2), "The forces are not at right angles: resolve them into components, or use the cosine rule."], [p.F1 + p.F2, "Forces at an angle can't be added as numbers."]]) }, 3, ["M1 components of both forces in two perpendicular directions (or cosine rule)", "M1 Pythagoras on the totals", `A1 ${pr(R, 3)} N (accept from a scale drawing within ± 3%)`], `Along the first force: ${p.F1} + ${fmt(sig(comp, 4))} = ${fmt(sig(p.F1 + comp, 4))} N. Across it: ${p.F2} × sin ${p.angle}° = ${fmt(sig(p.F2 * sind(p.angle), 4))} N. R = √(${fmt(sig(p.F1 + comp, 4))}² + ${fmt(sig(p.F2 * sind(p.angle), 4))}²) = ${fmt(sig(R, 4))} N.`);
+    const res = calc("b", "(b)", "Calculate the magnitude of the resultant force.", { label: "Resultant:", answer: qty(R, ["N"], { sf: 3 }), errors: errors(R, ["N"], [[Math.hypot(p.F1, p.F2), "The forces are not at right angles: resolve them into components, or use the cosine rule."], [p.F1 + p.F2, "Forces at an angle can't be added as numbers."]]) }, 3, ["M1 components of both forces in two perpendicular directions (or cosine rule)", "M1 Pythagoras on the totals", `A1 ${pr(R, 3)} N (accept from a scale drawing within ± 3%)`], `Along the first force: ${p.F1} ${comp < 0 ? "−" : "+"} ${fmt(sig(Math.abs(comp), 4))} = ${fmt(sig(p.F1 + comp, 4))} N. Across it: ${p.F2} × sin ${p.angle}° = ${fmt(sig(p.F2 * sind(p.angle), 4))} N. R = √(${fmt(sig(p.F1 + comp, 4))}² + ${fmt(sig(p.F2 * sind(p.angle), 4))}²) = ${fmt(sig(R, 4))} N.`);
     const dir = calc("c", "(c)", `Calculate the angle between the resultant and the force from ${c.a}.`, { label: "Angle (degrees):", answer: qty(th, ["°"], { sf: 2 }) }, 2, ["M1 tan θ = perpendicular total ÷ parallel total (or sine rule)", `A1 ${pr(th, 2)}°`], `tan θ = ${fmt(sig(p.F2 * sind(p.angle), 4))} ÷ ${fmt(sig(p.F1 + comp, 4))}, so θ = ${fmt(sig(th, 3))}°.`);
     return {
       stem: `${c.what} has two horizontal forces on it: ${p.F1} N from ${c.a}, and ${p.F2} N from ${c.b} at an angle of ${p.angle}° to the force from ${c.a}.`,

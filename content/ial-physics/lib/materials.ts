@@ -170,9 +170,12 @@ export const ma3: Pattern<MA3> = {
 // MA4 · Stress–strain and force–extension graphs
 // ---------------------------------------------------------------------------
 
+// a swap anywhere in the answer (elastic said to be permanent, or plastic said to return) fails both points
+const SWAPPED = "elastic deformation is permanent|elastic deformation is when it stays|elastic deformation stays|elastic is permanent|elastic is when it stays|elastic deformation does not return|elastic deformation doesn't return|elastic, it stays|elastic it stays|plastic deformation is when it goes back|plastic deformation is when it returns|plastic deformation goes back|plastic deformation returns|plastic deformation is temporary|plastic is when it goes back|plastic is when it returns|plastic, it returns|plastic it returns|plastic it goes back";
+
 export const ELASTIC_PLASTIC: Point[] = [
-  { id: "elastic", text: "Elastic deformation: the material returns to its original length (shape) when the force is removed", accept: [["elastic", "original|returns|goes back|back to|recovers|springs back|no permanent"]], reject: [["elastic deformation is permanent|elastic, it stays|elastic it stays|elastic deformation stays|elastic deformation does not return|elastic deformation doesn't return|elastic deformation is permanent"]] },
-  { id: "plastic", text: "Plastic deformation: the extension is permanent, so the material stays deformed when the force is removed", accept: [["plastic", "permanent*|doesn't return|does not return|not return|stays|remains|won't return|will not return|can't return|cannot return|deformed"]], reject: [["plastic deformation returns|plastic deformation goes back|plastic, it returns|plastic it returns|plastic deformation is temporary"]] }
+  { id: "elastic", text: "Elastic deformation: the material returns to its original length (shape) when the force is removed", accept: [["elastic", "original|returns|goes back|back to|recovers|springs back|no permanent"]], reject: [[SWAPPED]] },
+  { id: "plastic", text: "Plastic deformation: the extension is permanent, so the material stays deformed when the force is removed", accept: [["plastic", "permanent*|doesn't return|does not return|not return|stays|remains|won't return|will not return|can't return|cannot return|deformed"]], reject: [[SWAPPED]] }
 ];
 
 const POINTS = [

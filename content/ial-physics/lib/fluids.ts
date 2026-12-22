@@ -1,6 +1,6 @@
 // Fluids: density, upthrust, Stokes' law and viscosity (pattern catalogue: content/ial-physics/analysis/patterns/fluids.md). Unit 1, spec 1F.
 import type { QuestionContent } from "@/features/content/template";
-import { G_ACC, calc, errors, explain, fmt, pickOne, plain, pr, qty, sig, type Pattern, type Point } from "./common";
+import { G_ACC, an, calc, errors, explain, fmt, pickOne, plain, pr, qty, sig, tied, type Pattern, type Point } from "./common";
 
 const MS = ["m s⁻¹", "m/s"];
 const DENSITY = ["kg m⁻³", "kg/m^3"];
@@ -67,9 +67,12 @@ export const fl1: Pattern<FL1> = {
 // FL2 · Stokes' law and terminal velocity
 // ---------------------------------------------------------------------------
 
+const DRAG_NOUNS = ["drag", "drag force", "viscous drag", "viscous force", "resistance", "resistive force", "frictional force", "friction"];
+const WEIGHT_GROWS = "weight increases|weight becomes greater|weight gets greater|weight gets bigger|weight becomes bigger|weight grows|weight is increasing|greater and greater|bigger and bigger";
+
 export const TERMINAL: Point[] = [
-  { id: "accelerates", text: "At first the weight is greater than the upthrust plus the drag, so the ball accelerates downwards", accept: [["weight|gravity", "greater|bigger|larger|more|exceeds|>"], ["resultant|net|unbalanced", "down*|accelerat*"]], reject: [["drag is greater than the weight|drag is bigger than the weight|upthrust is greater than the weight|weight is less|weight is smaller"]] },
-  { id: "drag", text: "As the speed increases, the viscous drag increases", accept: [["drag|viscous|friction|resistance", "increas*|greater|bigger|larger|more|rises|grows"]], reject: [["drag decreas*|less drag|drag gets smaller|drag falls|drag stays|drag is constant|constant drag"]] },
+  { id: "accelerates", text: "At first the weight is greater than the upthrust plus the drag, so the ball accelerates downwards", accept: [["weight", "greater than|bigger than|larger than|more than|exceeds", "drag|upthrust|resistance|upward|resistive|other forces"], ["resultant force|net force|unbalanced force", "down*"], ["at first|initially|to begin with|at the start", "accelerat*|speeds up"]], reject: [[`drag is greater than the weight|drag is bigger than the weight|upthrust is greater than the weight|weight is less|weight is smaller|${WEIGHT_GROWS}|${tied(DRAG_NOUNS, "down")}`]] },
+  { id: "drag", text: "As the speed increases, the viscous drag increases", accept: [[tied(DRAG_NOUNS, "up")]], reject: [[`${tied(DRAG_NOUNS, "down")}|drag stays|drag is constant|constant drag|${WEIGHT_GROWS}`]] },
   { id: "balance", text: "until the weight equals the upthrust plus the drag, the resultant force is zero and the speed is constant (terminal velocity)", accept: [["equal*|balance*|same as|= ", "weight|forces|upthrust|drag"], ["resultant|net|unbalanced", "zero|0|no"], ["no resultant|no net|zero resultant|zero net"]], reject: [["drag equals the weight and the upthrust|weight equals the drag and the upthrust is"]] }
 ];
 
@@ -108,7 +111,7 @@ export const fl2: Pattern<FL2> = {
     const vt = (W - U) / (6 * Math.PI * p.eta * r);
     const metal = p.rhoS === 7800 ? "steel" : "aluminium";
     const tv = calc("a", "(a)", "Calculate the terminal velocity of the ball.", { label: "Terminal velocity:", answer: qty(vt, MS, { sf: 2 }), errors: errors(vt, MS, [[W / (6 * Math.PI * p.eta * r), "At terminal velocity the weight is balanced by the drag AND the upthrust."], [(W - U) / (6 * Math.PI * p.eta * 2 * r), "Use the radius, not the diameter."]]) }, 4, ["M1 weight = ρ(sphere)Vg", "M1 upthrust = ρ(liquid)Vg", "M1 W = U + 6πηrv", `A1 ${pr(vt, 2)} m s⁻¹`], `V = 4/3 π × ${fmt(r)}³ = ${fmt(sig(V, 3))} m³. W = ${fmt(sig(W, 3))} N, U = ${fmt(sig(U, 3))} N. v = (W − U) ÷ 6πηr = ${fmt(sig(vt, 3))} m s⁻¹.`);
-    const stem = `A ${metal} ball (density ${p.rhoS} kg m⁻³) of radius ${fmt(p.r)} mm is released in a tall tube of ${o.name} (density ${o.rho} kg m⁻³, viscosity ${fmt(p.eta)} Pa s). g = ${G_ACC} m s⁻².`;
+    const stem = `${an(metal) === "an" ? "An" : "A"} ${metal} ball (density ${p.rhoS} kg m⁻³) of radius ${fmt(p.r)} mm is released in a tall tube of ${o.name} (density ${o.rho} kg m⁻³, viscosity ${fmt(p.eta)} Pa s). g = ${G_ACC} m s⁻².`;
     if (difficulty === "medium") {
       return {
         stem,
@@ -129,9 +132,11 @@ export const fl2: Pattern<FL2> = {
 // FL3 · Falling-ball viscosity (core practical 2)
 // ---------------------------------------------------------------------------
 
+const WRONG_ORDER = "accelerates once it passes|accelerates after it passes|accelerates after the mark|accelerates after passing|accelerates below the mark|terminal velocity near the top|terminal velocity at the top|terminal velocity near the surface|terminal velocity at the surface|terminal velocity straight away|terminal velocity immediately|terminal velocity as soon as it enters";
+
 export const FIRST_MARK: Point[] = [
-  { id: "accel", text: "The ball accelerates at first after it enters the liquid", accept: [["accelerat*|speeds up|speeding up|gaining speed|gains speed|getting faster|not constant|still changing"]], reject: [["decelerat*|slows down|slowing down"]] },
-  { id: "terminal", text: "so the timing starts only once the ball has reached terminal velocity (a constant speed)", accept: [["terminal|constant speed|constant velocity|steady speed|steady velocity|uniform speed|uniform velocity"]], reject: [["before it reaches terminal|before terminal|before reaching terminal"]] }
+  { id: "accel", text: "Near the surface the ball is still accelerating: it speeds up after it enters the liquid", accept: [["accelerat*|speeds up|speeding up|gaining speed|gains speed|getting faster|not constant|still changing", "first|initially|enters|entering|surface|start|begin*|still|top"]], reject: [[`decelerat*|slows down|slowing down|${WRONG_ORDER}`]] },
+  { id: "terminal", text: "so the timing starts only once the ball has reached terminal velocity (a constant speed) by the upper mark", accept: [["terminal|constant speed|constant velocity|steady speed|steady velocity|uniform speed|uniform velocity", "mark*|timing|timed|time|measur*|between|by the|reached|reaches|reach"]], reject: [[`before it reaches terminal|before terminal|before reaching terminal|${WRONG_ORDER}`]] }
 ];
 
 type FL3 = { o: number; eta: number; r: number; d: number; rhoS: number };

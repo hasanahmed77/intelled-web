@@ -1,7 +1,7 @@
 // Kinematics (pattern catalogue: content/ial-physics/analysis/patterns/kinematics.md). Unit 1, spec 1A.
 // Not asked: sketching motion graphs (KN2 sketches: M-9). Graphs are described by their corner points.
 import type { QuestionContent } from "@/features/content/template";
-import { G_ACC, cap, calc, errors, explain, fmt, lettered, pickOne, pr, qty, sig, type Pattern, type Point } from "./common";
+import { G_ACC, cap, calc, tied, errors, explain, fmt, lettered, pickOne, pr, qty, sig, type Pattern, type Point } from "./common";
 
 const MS = ["m s⁻¹", "m/s"];
 const MS2 = ["m s⁻²", "m/s^2"];
@@ -17,7 +17,7 @@ const STARTERS = [
   { who: "A model rocket on a horizontal track", a: [6, 14] },
   { who: "A train", a: [0.4, 1.2] }
 ];
-const BRAKERS = ["A car", "A delivery van", "A cyclist", "A bus", "A skier"];
+const BRAKERS = ["A car", "A delivery van", "A taxi", "A bus", "A motorcycle"];
 const THROWS = ["a ball", "a stone", "a small rock", "a tennis ball"];
 
 type KN1 = { w: number; a: number; t: number; u: number; s: number; h: number; k: number };
@@ -101,7 +101,7 @@ export const kn1: Pattern<KN1> = {
 export const LIFT_GRAPH: Point[] = [
             { id: "grad", text: "The gradient of a displacement–time graph is the velocity", accept: [["gradient|slope", "velocity|speed"]], reject: [["gradient is the acceleration|gradient shows the acceleration|gradient represents the acceleration|gradient gives the acceleration|slope is the acceleration|area under"]] },
             { id: "const", text: "A straight line means the velocity is constant, so the acceleration is zero at first", accept: [["straight|constant gradient|same gradient|steady gradient", "constant|steady|same|uniform", "velocity|speed"], ["acceleration is zero|zero acceleration|no acceleration|not accelerating|acceleration of zero|acceleration is 0|acceleration = 0"]], reject: [["constant acceleration|accelerat* uniformly|acceleration is constant"]] },
-            { id: "dec", text: "The gradient decreases, so the velocity decreases and the lift decelerates", accept: [["velocity|speed", "decreas*|smaller|falls|less|lower|slows|slowing|reduc*"], ["decelerat*|slows down|slowing down|negative acceleration|acceleration is negative"]], reject: [["velocity increases|speed increases|speeds up|speeding up|velocity is increasing|speed is increasing"]] },
+            { id: "dec", text: "The gradient decreases, so the velocity decreases and the lift decelerates", accept: [[tied(["velocity", "speed", "gradient", "slope"], "down")], ["decelerat*|slows down|slowing down|negative acceleration|acceleration is negative"]], reject: [[`${tied(["velocity", "speed"], "up")}|speeds up|speeding up`]] },
             { id: "stop", text: "A horizontal line means the velocity is zero: the lift has stopped", accept: [["horizontal|flat|zero gradient|gradient is zero|gradient of zero", "stop*|stationary|at rest|zero velocity|velocity is zero|not moving|velocity of zero|speed is zero|zero speed"]] }
           ];
 

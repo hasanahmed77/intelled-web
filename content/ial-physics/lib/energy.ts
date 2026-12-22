@@ -1,6 +1,6 @@
 // Work, energy and power (pattern catalogue: content/ial-physics/analysis/patterns/work-energy-and-power.md). Unit 1, spec 1E.
 import type { QuestionContent } from "@/features/content/template";
-import { G_ACC, calc, cosd, errors, explain, fmt, lettered, pickOne, plain, pr, qty, sig, sind, type Pattern, type Point } from "./common";
+import { G_ACC, tied, calc, cosd, errors, explain, fmt, lettered, pickOne, plain, pr, qty, sig, sind, type Pattern, type Point } from "./common";
 
 const MS = ["m s⁻¹", "m/s"];
 const J = ["J"];
@@ -119,8 +119,10 @@ export const we2: Pattern<WE2> = {
 // WE3 · Power and efficiency
 // ---------------------------------------------------------------------------
 
+const AIR_DRAG = ["drag", "drag force", "air resistance", "resistive force", "resistive forces", "resistance", "air resistance force"];
+
 export const DRAG_POWER: Point[] = [
-  { id: "drag", text: "At a higher speed the drag (air resistance) is greater", accept: [["drag|air resistance|resistive|resistance", "increas*|greater|bigger|larger|more|higher"]], reject: [["drag decreas*|air resistance decreas*|less drag|less air resistance|smaller drag|drag is smaller|drag gets smaller|drag stays"]] },
+  { id: "drag", text: "At a higher speed the drag (air resistance) is greater", accept: [[tied(AIR_DRAG, "up")]], reject: [[`${tied(AIR_DRAG, "down")}|drag stays|drag is the same|air resistance stays|air resistance is the same`]] },
   { id: "pfv", text: "and the power needed is force × velocity (P = Fv), so with a larger force and a larger speed the power increases (more than in proportion to speed)", accept: [["P = Fv|P=Fv|P = F v|force × velocity|force x velocity|force times velocity|force multiplied by velocity|force times speed|force × speed|force multiplied by speed"], ["work", "per second|each second|more distance|further|greater distance|more quickly|faster"]], reject: [["power decreas*|less power|power stays|power is the same"]] }
 ];
 

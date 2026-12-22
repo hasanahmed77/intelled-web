@@ -15,7 +15,7 @@ const VEHICLES = [
   { what: "A lorry", m: [3000, 9000], F: [4000, 12000] },
   { what: "A car", m: [900, 1600], F: [2000, 6000] },
   { what: "A motorcycle and rider", m: [250, 400], F: [800, 2500] },
-  { what: "A small boat", m: [400, 1200], F: [600, 2400] }
+  { what: "A small van", m: [1500, 2500], F: [2500, 7000] }
 ];
 
 const FBD: Array<{ scene: string; acts: string[]; not: string[] }> = [
@@ -125,6 +125,13 @@ const BODIES = [
   { a: "A rock in space", b: "a smaller rock moving in the same direction", ma: [200, 900], mb: [50, 200], v: [20, 90] }
 ];
 
+export const PUSH_APART: Point[] = [
+          { id: "third", text: "By Newton's third law the forces on the two objects are equal and opposite", accept: [["third law|third", "equal|same size|same magnitude|opposite"], ["equal and opposite|equal but opposite|same size but opposite|same magnitude but opposite"]] },
+          { id: "time", text: "The two forces act for the same time", accept: [["same time|same length of time|same amount of time|equal time|same duration|equal duration|for the same time"]], reject: [["different times|different time|for longer|for a longer"]] },
+          { id: "second", text: "By Newton's second law (F = Δp/Δt), each object gains an equal and opposite change in momentum", accept: [["change* in momentum|momentum change*|impulse*", "equal and opposite|equal but opposite|same size|same magnitude|opposite"], ["second law|F = Δp/Δt|rate of change of momentum", "momentum"]], reject: [["same direction|in the same direction"]] },
+          { id: "total", text: "The changes in momentum cancel, so the total stays zero", accept: [["cancel*|add to zero|add up to zero|adds to zero|adds up to zero|sum to zero|zero total|still zero|remains zero|stays zero|total is zero|total momentum is zero"]] }
+        ];
+
 type FM3 = { w: number; ma: number; mb: number; u: number; v2: number; k: number };
 
 export const fm3: Pattern<FM3> = {
@@ -176,12 +183,7 @@ export const fm3: Pattern<FM3> = {
       stem: `${people[0]} of mass ${m1} kg and ${people[1]} of mass ${m2} kg are at rest in ${people[2]}. She pushes on it so that she moves away at ${fmt(v1)} m s⁻¹. Ignore any resistive forces.`,
       parts: [
         calc("a", "(a)", "Calculate the speed of the other object just after the push.", { label: "Speed:", answer: qty(v2, MS, { sf: 2 }), errors: errors(v2, MS, [[v1, "The objects have different masses, so they don't move apart at the same speed."], [(m2 * v1) / m1, "Momentum: m₁v₁ = m₂v₂, so v₂ = m₁v₁ ÷ m₂."]]) }, 3, ["M1 total momentum before = 0", "M1 m₁v₁ = m₂v₂", `A1 ${pr(v2, 2)} m s⁻¹`], `Momentum before = 0, so after: ${m1} × ${fmt(v1)} = ${m2} × v, giving v = ${fmt(sig(v2, 3))} m s⁻¹ in the opposite direction.`),
-        explain("b", "(b)", "Explain, using Newton's laws, why the total momentum is still zero after the push.", [
-          { id: "third", text: "By Newton's third law the forces on the two objects are equal and opposite", accept: [["third law|third", "equal|same size|same magnitude|opposite"], ["equal and opposite|equal but opposite|same size but opposite|same magnitude but opposite"]] },
-          { id: "time", text: "The two forces act for the same time", accept: [["same time|same length of time|same amount of time|equal time|same duration|equal duration|for the same time"]], reject: [["different times|different time|for longer|for a longer"]] },
-          { id: "second", text: "By Newton's second law (F = Δp/Δt), each object gains an equal and opposite change in momentum", accept: [["change* in momentum|momentum change*|impulse*", "equal and opposite|equal but opposite|same size|same magnitude|opposite"], ["second law|F = Δp/Δt|rate of change of momentum", "momentum"]], reject: [["same direction|in the same direction"]] },
-          { id: "total", text: "The changes in momentum cancel, so the total stays zero", accept: [["cancel*|add to zero|add up to zero|adds to zero|adds up to zero|sum to zero|zero total|still zero|remains zero|stays zero|total is zero|total momentum is zero"]] }
-        ], 4, "By Newton's third law the force of each object on the other is equal and opposite, and the forces act for the same time. By Newton's second law the change in momentum is force × time, so the changes in momentum are equal and opposite. They add to zero, so the total momentum stays zero.")
+        explain("b", "(b)", "Explain, using Newton's laws, why the total momentum is still zero after the push.", PUSH_APART, 4, "By Newton's third law the force of each object on the other is equal and opposite, and the forces act for the same time. By Newton's second law the change in momentum is force × time, so the changes in momentum are equal and opposite. They add to zero, so the total momentum stays zero.")
       ]
     };
   }

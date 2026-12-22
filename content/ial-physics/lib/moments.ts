@@ -1,9 +1,9 @@
 // Moments and centre of gravity (pattern catalogue: content/ial-physics/analysis/patterns/moments.md). Unit 1, spec 1D.
 import type { QuestionContent } from "@/features/content/template";
-import { calc, cosd, errors, explain, fmt, pickOne, pr, qty, sig, sind, type Pattern, type Point } from "./common";
+import { calc, cosd, errors, explain, fmt, pickOne, pr, qty, sig, sind, tied, type Pattern, type Point } from "./common";
 
 export const PRINCIPLE: Point[] = [
-  { id: "sum", text: "The sum of the clockwise moments equals the sum of the anticlockwise moments", accept: [["clockwise", "anticlockwise|anti-clockwise|counterclockwise|counter-clockwise", "equal*|same|=|balance*"]], reject: [["greater than|more than|bigger than|larger than|less than|smaller than|exceed*"]] },
+  { id: "sum", text: "The sum of the clockwise moments equals the sum of the anticlockwise moments", accept: [["moment*", "clockwise", "anticlockwise|anti-clockwise|counterclockwise|counter-clockwise", "equal*|same|=|balance*"]], reject: [["greater than|more than|bigger than|larger than|less than|smaller than|exceed*"]] },
   { id: "point", text: "about any point, for a body in equilibrium", accept: [["about|around", "point|pivot|axis"], ["equilibrium|at rest|not rotating|doesn't rotate|does not rotate|no resultant"]], reject: [["not in equilibrium|accelerat*|rotating faster|speeding up"]] }
 ];
 
@@ -96,9 +96,13 @@ export const HANGING: Point[] = [
   { id: "turn", text: "so the object turns until its centre of gravity is directly below the support, where the weight has no moment", accept: [["below|beneath|under|vertical line|vertically", "support|pivot|hook|point of suspension|suspension"], ["no moment|zero moment|moment is zero|no turning effect|no resultant moment|line of action"]], reject: [["above the support|above the pivot|above the hook"]] }
 ];
 
+const MOMENT_NOUNS = ["moment", "turning effect", "torque", "clockwise moment", "moment of his weight", "moment of her weight", "moment of their weight", "moment of the person's weight", "moment of the weight", "moment about the foot", "moment about the base", "weight about the foot", "weight about the foot of the ladder", "weight about the base"];
+const WALL_NOUNS = ["wall force", "force from the wall", "wall's force", "reaction from the wall", "wall reaction", "force of the wall", "normal force from the wall", "normal contact force from the wall", "force at the wall", "force the wall exerts", "force exerted by the wall"];
+const NO_CHANGE = "stays the same|stay the same|remains the same|unchanged|doesn't change|does not change|stays constant|remains constant|no change|won't change|will not change";
+
 export const LADDER: Point[] = [
-  { id: "moment", text: "As the person climbs, the moment of the person's weight about the foot of the ladder increases", accept: [["moment|turning effect|torque", "increas*|greater|bigger|larger|more"], ["distance|further|farther|horizontal", "increas*|greater|bigger|larger|more|further|farther"]], reject: [["moment decreas*|moment gets smaller|smaller moment|less moment|moment is less|distance decreas*"]] },
-  { id: "wall", text: "so the force from the wall must increase to give a larger balancing moment", accept: [["wall", "increas*|greater|bigger|larger|more"]], reject: [["wall force decreas*|force from the wall decreas*|wall pushes less|smaller force from the wall|wall force gets smaller|wall force stays"]] }
+  { id: "moment", text: "As the person climbs, the moment of the person's weight about the foot of the ladder increases", accept: [[tied(MOMENT_NOUNS, "up")], ["further from the foot|further from the base|further from the bottom|farther from the foot|farther from the base|horizontal distance increases|distance from the foot increases|distance from the base increases|perpendicular distance increases|larger perpendicular distance|greater perpendicular distance|larger horizontal distance|greater horizontal distance|bigger horizontal distance"]], reject: [[`${NO_CHANGE}|${tied(MOMENT_NOUNS, "down")}|distance decreases`]] },
+  { id: "wall", text: "so the force from the wall must increase to give a larger balancing moment", accept: [[tied(WALL_NOUNS, "up")], ["wall", "push* harder|pushes more|push more|exerts more|exert more|exerts a larger|exerts a greater|exert a larger|exert a greater|provide more|provides more|provides a larger|provide a larger"]], reject: [[`${NO_CHANGE}|${tied(WALL_NOUNS, "down")}|wall pushes less|wall exerts less`]] }
 ];
 
 type MO2 = { L: number; ang: number; W: number; P: number; x: number; k: number };
