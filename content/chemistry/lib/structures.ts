@@ -106,7 +106,11 @@ export const ADDITION: AdditionPolymer[] = [
   { mono: "propene", poly: "poly(propene)", first: ["H", "H"], second: ["CH3", "H"], monoFormula: "C3H6" },
   { mono: "chloroethene", poly: "poly(chloroethene)", first: ["H", "H"], second: ["Cl", "H"], monoFormula: "C2H3Cl" },
   { mono: "tetrafluoroethene", poly: "poly(tetrafluoroethene)", first: ["F", "F"], second: ["F", "F"], monoFormula: "C2F4" },
-  { mono: "styrene", poly: "poly(styrene)", first: ["H", "H"], second: ["C6H5", "H"], monoFormula: "C8H8" }
+  { mono: "styrene", poly: "poly(styrene)", first: ["H", "H"], second: ["C6H5", "H"], monoFormula: "C8H8" },
+  { mono: "bromoethene", poly: "poly(bromoethene)", first: ["H", "H"], second: ["Br", "H"], monoFormula: "C2H3Br" },
+  { mono: "fluoroethene", poly: "poly(fluoroethene)", first: ["H", "H"], second: ["F", "H"], monoFormula: "C2H3F" },
+  { mono: "1,1-dichloroethene", poly: "poly(1,1-dichloroethene)", first: ["H", "H"], second: ["Cl", "Cl"], monoFormula: "C2H2Cl2" },
+  { mono: "but-2-ene", poly: "poly(but-2-ene)", first: ["CH3", "H"], second: ["H", "CH3"], monoFormula: "C4H8" }
 ];
 export const repeatUnit = (p: AdditionPolymer): Displayed => ({ chain: [swap(...p.first), swap(...p.second)], repeat: "n" });
 export const monomer = (p: AdditionPolymer): Displayed => ({ chain: [{ ...swap(...p.first), next: 2 }, swap(...p.second)], left: null, right: null });
