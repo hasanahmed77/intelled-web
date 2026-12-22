@@ -600,5 +600,19 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TC2. How buffers work (written points: large reservoirs of HA and A⁻, ratio hardly changes; 'changes a lot' rejected), buffer pH from moles after partial neutralisation, mass of salt for a target pH.",
     "reviewer": "claude",
     "at": "2026-12-22T13:46:35.855Z"
+  },
+  {
+    "templateId": "ich4-chirality-chiral-centres",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.CH1. Chiral centres counted or identified, number of stereoisomers 2ⁿ, enantiomer definition.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:36.855Z"
+  },
+  {
+    "templateId": "ich4-chirality-optical-activity",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.CH2. Plane-polarised light, racemic mixtures from planar intermediates (SN1, nucleophilic addition) with 2 written points, SN2 inversion.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:37.855Z"
   }
 ]
