@@ -474,5 +474,26 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.IR1/IR2. Absorption present in one compound not another (easy); the IR change on an oxidation and the fingerprint region (medium); ester C=O range and absence of the acid O–H (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T13:46:17.855Z"
+  },
+  {
+    "templateId": "ich4-rates-initial-rates",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.RE1. Orders from initial-rate experiments with the comparison in the mark scheme, rate constant and its units (unit answer type accepts any term order).",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:18.855Z"
+  },
+  {
+    "templateId": "ich4-rates-half-life-graphs",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.RE2. Half-lives and order from concentration–time data; zero-order data stay positive; rate from the gradient.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:19.855Z"
+  },
+  {
+    "templateId": "ich4-rates-methods",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.RE3. Following a reaction (colorimetry, gas volume, quenching), why initial rates are used, continuous vs sampling methods.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:20.855Z"
   }
 ]
