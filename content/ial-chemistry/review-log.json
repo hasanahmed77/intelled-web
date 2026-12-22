@@ -460,5 +460,19 @@
     "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.AC2. Two apparatus/safety questions (easy); reagent for a chloro-, bromo- or iodoalkane and its equation (medium); order the purification steps for 2-chloro-2-methylpropane plus why a step is done (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T09:49:20.061Z"
+  },
+  {
+    "templateId": "ich2-spectra-mass-spectra",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MS1/MS2. Molecular ion and a fragment with its charge (easy); which isomer gives a fragment, then the fragment (medium); molecular formula from combustion masses and M⁺ with method marks for C and H (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:16.855Z"
+  },
+  {
+    "templateId": "ich2-spectra-infrared",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.IR1/IR2. Absorption present in one compound not another (easy); the IR change on an oxidation and the fingerprint region (medium); ester C=O range and absence of the acid O–H (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:17.855Z"
   }
 ]
