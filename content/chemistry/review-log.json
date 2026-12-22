@@ -670,5 +670,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (including reversed comparisons with a negation). G73 (C, Paper 2). Configuration of a halogen atom or halide ion (atom as a common error) and what happens on reacting; medium: two points for one halogen more reactive than another; hard: all three (more shells / further, weaker attraction or shielding, electron gained less easily; 'loses electrons' rejected).",
     "reviewer": "claude",
     "at": "2026-12-22T07:43:57.030Z"
+  },
+  {
+    "templateId": "ch1-gases-in-the-atmosphere-carbon-dioxide-and-climate",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (ozone and acid rain rejected). GA3. Which gas is a greenhouse gas or the main cause of the rise, and what adds or removes CO2; medium: how more CO2 (or methane) warms the Earth (absorbs infrared, temperature rises; ozone and UV rejected); hard adds two effects of climate change (sea level, extreme weather, habitats; acid rain and skin cancer rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:51:00.181Z"
+  },
+  {
+    "templateId": "ch1-gases-in-the-atmosphere-combustion-and-decomposition",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (ozone and acid rain rejected). GA2. Burning Mg, S, H2 or C or heating CuCO3, CaCO3, MgCO3, ZnCO3: product and gas or what is seen; medium: observation and balanced equation (M1 formulae, M2 balance); hard: equation with states (3 marks) and the oxide's character with indicator or the limewater test.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:51:01.181Z"
+  },
+  {
+    "templateId": "ch1-gases-in-the-atmosphere-composition-of-air",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (ozone and acid rain rejected). GA1. Match gases to percentages (one spare) and the most abundant gas; medium: percentage of oxygen from syringe volumes (M1 volume used in its own box, A1 percentage; the gas left as a common error) and why the air is passed many times; hard: the calculation, why it is read cool (expansion, result too low) and what the metal looks like.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:51:02.181Z"
+  },
+  {
+    "templateId": "ch2-gases-in-the-atmosphere-carbon-dioxide-and-climate",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (ozone and acid rain rejected). GA3. Which gas is a greenhouse gas or the main cause of the rise, and what adds or removes CO2; medium: how more CO2 (or methane) warms the Earth (absorbs infrared, temperature rises; ozone and UV rejected); hard adds two effects of climate change (sea level, extreme weather, habitats; acid rain and skin cancer rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:51:03.181Z"
+  },
+  {
+    "templateId": "ch2-gases-in-the-atmosphere-combustion-and-decomposition",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (ozone and acid rain rejected). GA2. Burning Mg, S, H2 or C or heating CuCO3, CaCO3, MgCO3, ZnCO3: product and gas or what is seen; medium: observation and balanced equation (M1 formulae, M2 balance); hard: equation with states (3 marks) and the oxide's character with indicator or the limewater test.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:51:04.181Z"
+  },
+  {
+    "templateId": "ch2-gases-in-the-atmosphere-composition-of-air",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (ozone and acid rain rejected). GA1. Match gases to percentages (one spare) and the most abundant gas; medium: percentage of oxygen from syringe volumes (M1 volume used in its own box, A1 percentage; the gas left as a common error) and why the air is passed many times; hard: the calculation, why it is read cool (expansion, result too low) and what the metal looks like.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:51:05.181Z"
   }
 ]

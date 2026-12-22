@@ -66,3 +66,9 @@ Not found: May 2023 P1; May 2023 P2R; May 2024 P1; May 2024 P1R; May 2024 P2; Ma
 | Spec point | Patterns |
 |---|---|
 | 2E Gases in the atmosphere, combustion and carbon dioxide (2.9–2.14) | GA1, GA2, GA3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/gases-in-the-atmosphere/` (shared logic in `content/chemistry/lib/gases-in-the-atmosphere.ts`): GA1–GA3 on both papers.
+
+**Skipped:** drawing or labelling the gas-syringe apparatus (needs diagrams).
