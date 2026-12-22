@@ -70,3 +70,9 @@ Not found: May 2023 P2; May 2023 P2R; Nov 2023 P1; May 2024 P1R; May 2024 P2; Ma
 |---|---|
 | 4I Addition polymers (4.44–4.47) | PO1, PO2 |
 | 4J Condensation polymers (4.48C–4.50C) | PO3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/polymers/` (shared logic in `content/chemistry/lib/polymers.ts`): PO1 and PO2 on both papers, PO3 on Paper 2.
+
+**Skipped:** drawing repeat units (needs drawing, M-9); repeat units are chosen from options.

@@ -1048,5 +1048,40 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on Paper 2; read samples at every difficulty; ester formulae accept RCOOR', RCO2R', C2H5 forms, either end and the molecular formula; written points tested. AL1 (C). Tick conditions as fermentation or hydration of ethene (B2) and an oxidation question (dichromate colour, product, souring); medium: why about 30 °C (too slow / enzymes denatured) or why air is kept out (oxidised to ethanoic acid); hard: that explanation, oxidation and a word equation (fermentation or hydration).",
     "reviewer": "claude",
     "at": "2026-12-22T09:02:10.404Z"
+  },
+  {
+    "templateId": "ch1-polymers-addition-polymers",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; repeat units written as [ … ]n so they differ from the monomer; disposal and condensation points tested. PO1. Name the polymer of a monomer and the type of polymerisation or what the monomer needs; medium: the monomer from a repeat unit and the repeat unit (the monomer with its double bond as a distractor) or the polymer's name; hard: repeat unit, type and monomer.",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:08:09.380Z"
+  },
+  {
+    "templateId": "ch1-polymers-disposal",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; repeat units written as [ … ]n so they differ from the monomer; disposal and condensation points tested. PO2. True or false about disposal (B2) and why polymers are a landfill problem; medium: explain the landfill problem (not biodegradable, lasts for years) or two problems with burning (toxic gases, carbon dioxide); hard: both explanations and the landfill choice.",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:08:10.380Z"
+  },
+  {
+    "templateId": "ch2-polymers-addition-polymers",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; repeat units written as [ … ]n so they differ from the monomer; disposal and condensation points tested. PO1. Name the polymer of a monomer and the type of polymerisation or what the monomer needs; medium: the monomer from a repeat unit and the repeat unit (the monomer with its double bond as a distractor) or the polymer's name; hard: repeat unit, type and monomer.",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:08:11.380Z"
+  },
+  {
+    "templateId": "ch2-polymers-condensation-polymers",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; repeat units written as [ … ]n so they differ from the monomer; disposal and condensation points tested. PO3 (C, Paper 2). The small molecule lost and a question on condensation against addition, biodegradable polyesters or the monomers; medium: one of those and a tick table, addition or condensation (B2); hard: describe how a polyester forms (two monomers with two groups, ester links, water lost) and one choice.",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:08:12.380Z"
+  },
+  {
+    "templateId": "ch2-polymers-disposal",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; repeat units written as [ … ]n so they differ from the monomer; disposal and condensation points tested. PO2. True or false about disposal (B2) and why polymers are a landfill problem; medium: explain the landfill problem (not biodegradable, lasts for years) or two problems with burning (toxic gases, carbon dioxide); hard: both explanations and the landfill choice.",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:08:13.380Z"
   }
 ]

@@ -572,6 +572,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Drawing (M-9): dot-and-cross diagrams, displayed formulae and repeat units, energy level diagrams, metallic lattices. Until then these are asked in words, formulae and choices, and noted as skipped in each catalogue.
     - Plotting (M-18): solubility curves and rate graphs; readings are given as numbers until then.
   - Topics with approved templates (Pearson's patterns; what waits for M-21, M-22, M-9 or M-18 is noted per topic):
+    - polymers ✅ (PO1–PO2 both papers, PO3 Paper 2). Drawing repeat units waits for M-9.
     - alcohols-acids-and-esters ✅ (AL1–AL3 Paper 2).
     - alkanes-and-alkenes ✅ (AK1–AK2 both papers).
     - crude-oil-and-fuels ✅ (CO1–CO3 both papers).
