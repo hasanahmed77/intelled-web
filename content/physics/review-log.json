@@ -1503,5 +1503,75 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MI3. How a loudspeaker makes sound or a microphone makes a signal (four points), and the effect of frequency or loudness.",
     "reviewer": "claude",
     "at": "2026-12-22T02:20:22.507Z"
+  },
+  {
+    "templateId": "ph1-light-critical-angle",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. LI4. sin c = 1/n: c from n (formula recall), n from a measured c, conditions for TIR; hard: why light stays in a fibre, sharp bends, larger n. Glass or perspex only for blocks and fibres.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:34:05.149Z"
+  },
+  {
+    "templateId": "ph1-light-law-of-reflection",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. LI1. Angle of reflection from the angle of incidence or from the angle with the surface (measuring from the surface is a common error), protractor, the normal, angle between the rays.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:34:06.149Z"
+  },
+  {
+    "templateId": "ph1-light-refraction-practical",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. LI6. Method for measuring i and r with a block (any five of six) and the mean n from three results.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:34:07.149Z"
+  },
+  {
+    "templateId": "ph1-light-refraction",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. LI2. Which way rays bend at each boundary; explain the path through a block (three points); hard: why blue or violet bends more than red (swaps rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:34:08.149Z"
+  },
+  {
+    "templateId": "ph1-light-refractive-index",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. LI3. n = sin i / sin r: n from angles (i/r is a common error), r from n and i, i from n and r, and the speed of light in the material.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:34:09.149Z"
+  },
+  {
+    "templateId": "ph2-light-critical-angle",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. LI4. sin c = 1/n: c from n (formula recall), n from a measured c, conditions for TIR; hard: why light stays in a fibre, sharp bends, larger n. Glass or perspex only for blocks and fibres.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:34:10.149Z"
+  },
+  {
+    "templateId": "ph2-light-law-of-reflection",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. LI1. Angle of reflection from the angle of incidence or from the angle with the surface (measuring from the surface is a common error), protractor, the normal, angle between the rays.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:34:11.149Z"
+  },
+  {
+    "templateId": "ph2-light-refraction-practical",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. LI6. Method for measuring i and r with a block (any five of six) and the mean n from three results.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:34:12.149Z"
+  },
+  {
+    "templateId": "ph2-light-refraction",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. LI2. Which way rays bend at each boundary; explain the path through a block (three points); hard: why blue or violet bends more than red (swaps rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:34:13.149Z"
+  },
+  {
+    "templateId": "ph2-light-refractive-index",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. LI3. n = sin i / sin r: n from angles (i/r is a common error), r from n and i, i from n and r, and the speed of light in the material.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:34:14.149Z"
   }
 ]

@@ -81,6 +81,7 @@ export const FORMULA = {
   wave: { type: "formula", value: "v = f λ", quantities: { v: ["wave speed", "speed"], f: ["frequency"], λ: ["wavelength"] } },
   period: { type: "formula", value: "f = 1/T", quantities: { f: ["frequency"], T: ["time period", "period"] } },
   refraction: { type: "formula", value: "n = sin(i)/sin(r)", quantities: { n: ["refractive index"], i: ["angle of incidence"], r: ["angle of refraction"] } },
+  critical: { type: "formula", value: "n = 1/sin(c)", quantities: { c: ["critical angle"], n: ["refractive index"] } },
   efficiency: {
     type: "formula",
     value: "e = u/t",
@@ -138,6 +139,7 @@ export const FORMULA_WORDS: Record<FormulaName, string> = {
   wave: "wave speed, frequency and wavelength",
   period: "frequency and time period",
   refraction: "refractive index, angle of incidence and angle of refraction",
+  critical: "critical angle and refractive index",
   efficiency: "efficiency, useful energy output and total energy input",
   work: "work done, force and distance moved",
   gpe: "gravitational potential energy, mass, gravitational field strength and height",
@@ -165,6 +167,7 @@ export const FORMULA_LATEX: Record<FormulaName, string> = {
   wave: "\\(v = f \\times \\lambda\\)",
   period: "\\(f = \\frac{1}{T}\\)",
   refraction: "\\(n = \\frac{\\sin i}{\\sin r}\\)",
+  critical: "\\(\\sin c = \\frac{1}{n}\\)",
   efficiency: "\\(\\text{efficiency} = \\frac{\\text{useful energy output}}{\\text{total energy input}}\\) (× 100%)",
   work: "\\(W = F \\times d\\)",
   gpe: "\\(\\text{GPE} = m \\times g \\times h\\)",

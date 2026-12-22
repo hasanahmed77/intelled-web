@@ -405,6 +405,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - magnetism ✅ (MG1–MG2 both papers, MG3–MG5 Paper 2). Skipped: drawing field lines (M-9), plotting (M-18).
     - motor-effect-and-induction ✅ (MI1–MI5 both papers). Skipped: drawing force arrows (M-9), plotting (M-18).
     - waves ✅ (WV1, WV3–WV5 both papers). Skipped: measuring on drawn waves (C-6), drawing wavefronts (M-9).
+    - light ✅ (LI1–LI4, LI6 both papers). Skipped: ray drawing and LI5 (M-9), measuring angles on diagrams (C-6), plotting (M-18).
     - sound ✅ (3.23 both papers; SO1–SO4 Paper 2). Skipped: reading and drawing traces (C-6, M-9).
   - **Engine bug, fixed ✅ 2026-12-21 (4d4c516):** the unit matcher accepted "J/kg" for "J/kg °C", because its case-insensitive pass read "kg" as K × g. Ignoring case now never splits a token into more units than its as-typed reading. Change of state CS3 asks for the SHC unit again.
   - **Engine bug, fixed ✅ 2026-12-15 (4869c11):** `number` answers below about 1e-9 matched any tiny answer. Exact, sf and range checks now compare relative to the size of the number, and the nudge before rounding is relative too. Gases GA5 (particle kinetic energy, about 10⁻²¹ J) went live after the fix.

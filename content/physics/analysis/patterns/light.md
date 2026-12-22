@@ -81,3 +81,9 @@ Not found: every Paper 2 except May 2023 P2; May 2023 P1, P1R; Nov 2023 P1 (beyo
 | Spec point | Patterns |
 |---|---|
 | 3E Light: reflection, refraction, refractive index, critical angle and total internal reflection (3.14–3.22) | LI1, LI2, LI3, LI4, LI5, LI6 |
+
+## Templates (2026-12-22)
+
+`content/physics/templates/p<n>/light/` (shared logic in `content/physics/lib/light.ts`): LI1–LI4 and LI6 on both papers. `sin c = 1/n` added to the recalled formulas in `common.ts`.
+
+**Skipped:** drawing rays and normals and choosing ray diagrams (LI1, LI2, LI5: M-9), measuring angles on a diagram (LI3: C-6), plotting n against wavelength (LI6: M-18).
