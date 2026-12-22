@@ -999,5 +999,33 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; distillation, carbon monoxide, acid rain and cracking points tested, with cracking-in-the-column and 'reacts with the lungs' rejected. CO1. Match fractions to uses (one spare) and what crude oil is; medium: uses and the trends towards bitumen (tick table); hard: describe fractional distillation (heat to vaporise, temperature gradient, condense at different heights, small molecules at the top; 'cracking' rejected) and the trends.",
     "reviewer": "claude",
     "at": "2026-12-22T08:50:30.590Z"
+  },
+  {
+    "templateId": "ch1-alkanes-and-alkenes-alkanes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; equations accept structural formulae (CH3CH2Br, CH2BrCH2Br, CH3CH2OH); bromine-water points tested with 'clear', swapped results and mixed sentences. AK1. Molecular formula of an alkane (the alkene formula as a common error) and the condition or type of reaction with a halogen; medium: plus what saturated means (only single bonds, nothing more can be added); hard: substitution and its balanced equation (structural formulae accepted).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:56:40.811Z"
+  },
+  {
+    "templateId": "ch1-alkanes-and-alkenes-alkenes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; equations accept structural formulae (CH3CH2Br, CH2BrCH2Br, CH3CH2OH); bromine-water points tested with 'clear', swapped results and mixed sentences. AK2. Bromine water with an alkene (orange to colourless; 'clear' rejected) and the functional group or formula; medium: the product of adding bromine, hydrogen or steam; hard: describe the test that tells an alkene from an alkane (B3), the addition equation, and a question on C=C or addition.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:56:41.811Z"
+  },
+  {
+    "templateId": "ch2-alkanes-and-alkenes-alkanes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; equations accept structural formulae (CH3CH2Br, CH2BrCH2Br, CH3CH2OH); bromine-water points tested with 'clear', swapped results and mixed sentences. AK1. Molecular formula of an alkane (the alkene formula as a common error) and the condition or type of reaction with a halogen; medium: plus what saturated means (only single bonds, nothing more can be added); hard: substitution and its balanced equation (structural formulae accepted).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:56:42.811Z"
+  },
+  {
+    "templateId": "ch2-alkanes-and-alkenes-alkenes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; equations accept structural formulae (CH3CH2Br, CH2BrCH2Br, CH3CH2OH); bromine-water points tested with 'clear', swapped results and mixed sentences. AK2. Bromine water with an alkene (orange to colourless; 'clear' rejected) and the functional group or formula; medium: the product of adding bromine, hydrogen or steam; hard: describe the test that tells an alkene from an alkane (B3), the addition equation, and a question on C=C or addition.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:56:43.811Z"
   }
 ]

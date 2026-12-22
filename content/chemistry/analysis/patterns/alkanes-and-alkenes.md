@@ -75,3 +75,7 @@ Not found: Nov 2023 P2; May 2024 P1R; May 2025 P2. Marks are the parts' marks; a
 |---|---|
 | 4D Alkanes (4.19–4.22) | AK1 |
 | 4E Alkenes and bromine water (4.23–4.28) | AK2 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/alkanes-and-alkenes/` (shared logic in `content/chemistry/lib/alkanes-and-alkenes.ts`): AK1 and AK2 on both papers.
