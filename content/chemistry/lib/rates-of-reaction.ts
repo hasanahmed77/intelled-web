@@ -410,7 +410,7 @@ const CATALYSTS = [
   },
 ];
 
-const HOW_CATALYST: Point[] = [
+export const HOW_CATALYST: Point[] = [
   {
     id: "pathway",
     text: "A catalyst provides an alternative reaction pathway",

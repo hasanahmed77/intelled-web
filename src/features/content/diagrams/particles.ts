@@ -11,7 +11,7 @@ export type State = "solid" | "liquid" | "gas";
 const BOX = 104;
 
 /** Irregular but touching positions for a liquid, in particle radii. */
-const LIQUID: Array<[number, number]> = [[1.05, 9.3], [3.15, 9.35], [5.2, 9.1], [7.35, 9.35], [9.35, 9.2], [1.75, 7.35], [4.0, 7.35], [6.35, 7.35], [8.75, 7.25], [1.05, 5.4], [3.1, 5.45], [5.2, 5.6], [7.3, 5.55], [9.3, 5.2]];
+const LIQUID: Array<[number, number]> = [[7.05, 9.35], [3.99, 9.35], [9.0, 8.75], [1.93, 9.35], [2.8, 7.45], [6.16, 7.45], [8.8, 6.65], [4.56, 6.15], [1.21, 6.15], [6.52, 5.45], [8.79, 4.55], [1.98, 4.25], [5.05, 4.05]];
 const GAS: Array<[number, number]> = [[1.6, 1.8], [7.7, 1.4], [4.6, 4.6], [8.5, 6.2], [1.9, 7.9], [6.1, 9.0]];
 
 export function stateDrawing(state: State): Drawing {
@@ -32,7 +32,7 @@ export const describeState = (state: State) => STATE_WORDS[state];
 export type Look = "open" | "filled" | "dotted";
 /** One particle: its atoms in a row (or bent for three, with the first in the middle). */
 export type Particle = Look[];
-const LOOK_WORDS: Record<Look, string> = { open: "white", filled: "black", dotted: "dotted" };
+const LOOK_WORDS: Record<Look, string> = { open: "open", filled: "filled", dotted: "dotted" };
 
 function atomMark(x: number, y: number, r: number, look: Look): string {
   return look === "filled" ? circle(x, y, r, SOLID) : circle(x, y, r, ' stroke-width="1.4"') + (look === "dotted" ? circle(x, y, 2, SOLID) : "");
@@ -82,15 +82,15 @@ function settle(points: Array<{ x: number; y: number; r: number }>) {
   }
 }
 
-/** Rows of circles for a metal; `larger` puts bigger filled atoms at some places, pushing the rows out of line. */
-export function metalDrawing({ larger = false }: { larger?: boolean } = {}): Drawing {
+/** Rows of circles for a metal; `larger` puts bigger filled atoms at some places ("column/row"), pushing the rows out of line. */
+export function metalDrawing({ larger = [] }: { larger?: string[] } = {}): Drawing {
   const r = 11;
-  const big = new Set(larger ? ["1/1", "3/2", "0/3"] : []);
+  const big = new Set(larger);
   const atoms = Array.from({ length: 20 }, (_, i) => {
     const [c, row] = [i % 5, Math.floor(i / 5)];
     return { x: c * (2 * r + 1) + (row % 2 ? r : 0), y: row * (1.76 * r + 1), r: big.has(`${c}/${row}`) ? r + 5 : r };
   });
-  if (larger) settle(atoms);
+  if (big.size) settle(atoms);
   const [x0, y0] = [Math.min(...atoms.map((p) => p.x - p.r)) - 1, Math.min(...atoms.map((p) => p.y - p.r)) - 1];
   return {
     width: Math.max(...atoms.map((p) => p.x + p.r)) - x0 + 1,
@@ -233,10 +233,10 @@ export function giantDrawing(kind: Giant): Drawing {
 
 /** What each structure looks like, without its name or what follows from it. */
 export const GIANT_WORDS: Record<Giant, string> = {
-  diamond: "black balls joined by lines in three dimensions; every inner ball is joined to four others, and there are no layers",
-  graphite: "three flat sheets of black balls joined in hexagons, one above another, each inner ball joined to three others in its sheet; dashed lines run between the sheets",
-  "silicon dioxide": "black balls and smaller white balls in three dimensions; every inner black ball is joined to four white balls, and each white ball sits between two black ones",
-  C60: "black balls joined in hexagons and pentagons that close up into a hollow ball"
+  diamond: "filled balls joined by lines in three dimensions; every inner ball is joined to four others, and there are no layers",
+  graphite: "three flat sheets of filled balls joined in hexagons, one above another, each inner ball joined to three others in its sheet; dashed lines run between the sheets",
+  "silicon dioxide": "filled balls and smaller open balls in three dimensions; every inner filled ball is joined to four open balls, and each open ball sits between two filled ones",
+  C60: "filled balls joined in hexagons and pentagons that close up into a hollow ball"
 };
 
 export const renderParticlePanels = (items: Array<{ label: string; drawing: Drawing }>, columns = 2, under = false) => finish(panels(items, { columns, under }));

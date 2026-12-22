@@ -240,14 +240,14 @@ describe("particles and structures", () => {
       expect(P.describeState(state)).not.toContain(state);
     }
     noOverlap(circles(P.metalDrawing().body));
-    noOverlap(circles(P.metalDrawing({ larger: true }).body));
+    noOverlap(circles(P.metalDrawing({ larger: ["1/1", "3/2", "0/3", "4/0", "2/3"] }).body));
   });
   it("keeps the particles of a mixture apart", () => {
     const box = Array.from({ length: 9 }, () => ["open", "filled", "filled"] as P.Particle);
     const list = circles(P.mixtureDrawing(box).body);
     expect(list).toHaveLength(27);
     list.forEach(([x, y, r], i) => list.forEach(([u, v, s], j) => { if (Math.floor(i / 3) !== Math.floor(j / 3)) expect(Math.hypot(x - u, y - v)).toBeGreaterThan(r + s); }));
-    expect(P.describeMixture([["open"], ["open"], ["filled", "filled"]])).toBe("2 single white circles and 1 group of 2 joined circles (black, black)");
+    expect(P.describeMixture([["open"], ["open"], ["filled", "filled"]])).toBe("2 single open circles and 1 group of 2 joined circles (filled, filled)");
     expect(() => P.mixtureDrawing([...box, ["open"]])).toThrow(/at most 9/);
   });
   it("draws as many free electrons as the metal ions' charges need", () => {

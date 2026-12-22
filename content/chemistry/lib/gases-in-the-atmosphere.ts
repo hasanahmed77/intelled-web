@@ -21,7 +21,7 @@ const equationPart = (id: string, label: string, stem: string, r: Reaction, stat
 // GA1 · Composition of air and the percentage of oxygen
 // ---------------------------------------------------------------------------
 
-const COOL: Point[] = [
+export const COOL: Point[] = [
   { id: "expand", text: "Hot gas has a larger volume (gases expand when heated)", accept: [["gas*|air|it|volume", "expand*|larger|bigger|greater|increase*|more space|higher"], ["expand*|expansion"]], reject: [["contract* when heated|smaller when hot|shrink* when heated"]] },
   { id: "result", text: "so the change in volume (the oxygen used) would seem too small and the percentage too low", accept: [["percentage|result|change|difference|oxygen|reading|value|answer|volume", "too low|too small|lower|smaller|less|inaccurate|wrong|incorrect|not accurate|underestimate*"]], reject: [["too high|too big|higher percentage|more oxygen"]] }
 ];
