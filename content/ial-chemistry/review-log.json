@@ -1,0 +1,37 @@
+[
+  {
+    "templateId": "ich1-moles-avogadro",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and recomputed the chemistry by hand (Ar values from the IAL Periodic Table, L = 6.02e23, 24.0 dm3 at r.t.p., R = 8.31). Wording is our own: 10-word overlaps (data lines, two stems) were reworded during review. content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Units are named in each question with plain number boxes until the unit reader knows mol and dm.MC1. Molar mass and molecules from a mass; atoms in a molecule and the energy per atom from kJ mol-1; ions in a salt (polyatomic ions counted once) and the atom ratio for equal masses of two gases. Method boxes for each amount (M1) as in Pearson's schemes.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:08:09.849Z"
+  },
+  {
+    "templateId": "ich1-moles-concentration",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and recomputed the chemistry by hand (Ar values from the IAL Periodic Table, L = 6.02e23, 24.0 dm3 at r.t.p., R = 8.31). Wording is our own: 10-word overlaps (data lines, two stems) were reworded during review. content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Units are named in each question with plain number boxes until the unit reader knows mol and dm.MC2. mol dm-3 from cm3, mass to make up a solution, g dm-3, ion amounts (medium only uses salts with 2+ ions per unit), and a hydrated salt with the molar mass box (common error: anhydrous Mr).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:08:10.849Z"
+  },
+  {
+    "templateId": "ich1-moles-reacting-masses",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and recomputed the chemistry by hand (Ar values from the IAL Periodic Table, L = 6.02e23, 24.0 dm3 at r.t.p., R = 8.31). Wording is our own: 10-word overlaps (data lines, two stems) were reworded during review. content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Units are named in each question with plain number boxes until the unit reader knows mol and dm.MC3. Reacting masses with mole ratios, gas volume at r.t.p., purity from a collected gas volume (only the named substance gives off gas), and a combustion volume question with liquid water and excess oxygen; half coefficients doubled.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:08:11.849Z"
+  },
+  {
+    "templateId": "ich1-moles-ideal-gas",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and recomputed the chemistry by hand (Ar values from the IAL Periodic Table, L = 6.02e23, 24.0 dm3 at r.t.p., R = 8.31). Wording is our own: 10-word overlaps (data lines, two stems) were reworded during review. content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Units are named in each question with plain number boxes until the unit reader knows mol and dm.MC4. pV = nRT for V in m3 (easy), with kPa, °C and a mass (medium, 4 marks: amount, T, p, answer), and liquid volume via density or T in °C from p, V, n (hard). Temperatures accepted from the rearranged value within 0.5%.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:08:12.849Z"
+  },
+  {
+    "templateId": "ich1-moles-ppm",
+    "decision": "approved",
+    "note": "Read at least 5 samples per difficulty and recomputed the chemistry by hand (Ar values from the IAL Periodic Table, L = 6.02e23, 24.0 dm3 at r.t.p., R = 8.31). Wording is our own: 10-word overlaps (data lines, two stems) were reworded during review. content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Units are named in each question with plain number boxes until the unit reader knows mol and dm.MC5. ppm by volume with m3 to cm3, ppm by mass of fluoride from moles of NaF, and the most molecules allowed under an exposure limit with a yes/no comparison.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:08:13.849Z"
+  }
+]
