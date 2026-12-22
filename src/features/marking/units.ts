@@ -5,6 +5,7 @@
  * A unit is accepted when, with its prefixes taken off, it has the same base units as one
  * of the accepted ones: "g/cm³" matches "kg/m³", but "J" never matches "N m".
  * Chemistry units too: mol (mmol), dm³ (deci prefix), atm (its own unit, never converted to Pa).
+ * IAL Physics: farad F, weber Wb, radian rad (its own unit, so rad s⁻¹ is not s⁻¹) and parsec pc (kpc, Mpc).
  */
 
 const PREFIXES: Record<string, number> = {
@@ -29,6 +30,10 @@ const BASE: Record<string, { si: number; prefix: boolean }> = {
   C: { si: 1, prefix: true },
   Bq: { si: 1, prefix: true },
   T: { si: 1, prefix: true },
+  F: { si: 1, prefix: true },
+  Wb: { si: 1, prefix: true },
+  rad: { si: 1, prefix: true },
+  pc: { si: 3.0857e16, prefix: true },
   Gy: { si: 1, prefix: true },
   Sv: { si: 1, prefix: true },
   eV: { si: 1.602176634e-19, prefix: true },
@@ -55,6 +60,7 @@ const PREFIX_WORDS: Record<string, string> = {
 const UNIT_WORDS: Array<[string, string]> = [
   ["degrees? (?:celsius|centigrade|c)", "°C"],
   ["light[ -]?years?", "ly"],
+  ["parsecs?", "pc"],
   ["electron[ -]?volts?", "eV"],
   ["metres?|meters?", "m"],
   ["grams?|grammes?", "g"],
@@ -71,6 +77,9 @@ const UNIT_WORDS: Array<[string, string]> = [
   ["coulombs?", "C"],
   ["becquerels?", "Bq"],
   ["teslas?", "T"],
+  ["farads?", "F"],
+  ["webers?", "Wb"],
+  ["radians?", "rad"],
   ["grays?", "Gy"],
   ["sieverts?", "Sv"],
   ["litres?|liters?", "l"],

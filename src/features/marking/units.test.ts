@@ -132,6 +132,27 @@ describe("matchUnit", () => {
   });
 });
 
+describe("IAL Physics units", () => {
+  it("reads farads, webers, radians and parsecs with prefixes and words", () => {
+    expect(matchUnit("µF", ["F"])?.factor).toBeCloseTo(1e-6);
+    expect(matchUnit("microfarads", ["F"])?.factor).toBeCloseTo(1e-6);
+    expect(matchUnit("mWb", ["Wb"])?.factor).toBeCloseTo(1e-3);
+    expect(matchUnit("webers", ["Wb"])).not.toBeNull();
+    expect(matchUnit("rad s^-1", ["rad/s"])).not.toBeNull();
+    expect(matchUnit("radians per second", ["rad/s"])).not.toBeNull();
+    expect(matchUnit("Mpc", ["pc"])?.factor).toBeCloseTo(3.0857e22, -18);
+    expect(matchUnit("parsecs", ["pc"])).not.toBeNull();
+  });
+
+  it("keeps them apart from units that share letters", () => {
+    expect(matchUnit("pC", ["C"])?.factor).toBeCloseTo(1e-12);
+    // a parsec asked for: "PC" or "pC" is read ignoring case, as "KJ" is kJ
+    expect(matchUnit("PC", ["pc"])).not.toBeNull();
+    expect(matchUnit("s^-1", ["rad/s"])).toBeNull();
+    expect(matchUnit("F", ["N"])).toBeNull();
+  });
+});
+
 describe("convert", () => {
   it("scales by prefixes", () => {
     expect(convert(25, unitOf("kJ")!, unitOf("J")!)).toBe(25000);
