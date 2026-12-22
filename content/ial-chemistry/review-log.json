@@ -733,5 +733,19 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TM3. Colourless d⁰/d¹⁰ ions, complementary colours both ways, why ions are coloured (3 written points; 'emit' and 'fall back' rejected), why colour changes with ligand, coordination number or oxidation state, ΔE = hf.",
     "reviewer": "claude",
     "at": "2026-12-22T14:10:07.754Z"
+  },
+  {
+    "templateId": "ich5-trx-vanadium-chromium",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TR1. Vanadium and chromium colours, zinc reduction sequence (order), VO²⁺ formula, redox or not (chromate–dichromate is acid–base), mass of zinc from electrons gained (error only where it differs).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:08.754Z"
+  },
+  {
+    "templateId": "ich5-trx-precipitation-ligands",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TR2. Ions from NaOH and NH₃ observations, deprotonation vs ligand exchange, complex formula in excess ammonia (composition match, charge styles accepted), chelation therapy, ammonia as a ligand.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:09.754Z"
   }
 ]
