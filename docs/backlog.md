@@ -403,6 +403,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - circuits ✅ (CI1–CI6 both papers). Skipped: circuit diagrams and symbols (M-19), plotting and sketching I–V graphs (M-18, M-9), drawn graphs (C-6).
     - static-electricity ✅ (ES1–ES6, Physics-only, Paper 2). Skipped: reading bar charts and graphs (C-6).
     - magnetism ✅ (MG1–MG2 both papers, MG3–MG5 Paper 2). Skipped: drawing field lines (M-9), plotting (M-18).
+    - motor-effect-and-induction ✅ (MI1–MI5 both papers). Skipped: drawing force arrows (M-9), plotting (M-18).
     - waves ✅ (WV1, WV3–WV5 both papers). Skipped: measuring on drawn waves (C-6), drawing wavefronts (M-9).
     - sound ✅ (3.23 both papers; SO1–SO4 Paper 2). Skipped: reading and drawing traces (C-6, M-9).
   - **Engine bug, fixed ✅ 2026-12-21 (4d4c516):** the unit matcher accepted "J/kg" for "J/kg °C", because its case-insensitive pass read "kg" as K × g. Ignoring case now never splits a token into more units than its as-typed reading. Change of state CS3 asks for the SHC unit again.

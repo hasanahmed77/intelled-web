@@ -1433,5 +1433,75 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. SO4 (Paper 2). Echo timing: mean without the anomaly, speed with twice the distance, evaluation and improvements (any four of five).",
     "reviewer": "claude",
     "at": "2026-12-22T02:13:09.466Z"
+  },
+  {
+    "templateId": "ph1-motor-effect-and-induction-dc-motor",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MI2. Why the coil turns, effects of changes (drawn from a pool); hard: how the commutator keeps it turning (any five of six), and what happens without one. 'Reverses the magnet' is rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:20:13.507Z"
+  },
+  {
+    "templateId": "ph1-motor-effect-and-induction-force-on-a-wire",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MI1. Left-hand rule direction for any field and current (worked out by vector product, wrong options along the field, the current and the reverse), effects of changes, why there is a force; hard: force from a balance reading in g.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:20:14.507Z"
+  },
+  {
+    "templateId": "ph1-motor-effect-and-induction-generators",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MI5. How a rotating magnet induces a voltage, effects of changes; hard: why the output alternates, its period, a.c. against d.c. (swaps rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:20:15.507Z"
+  },
+  {
+    "templateId": "ph1-motor-effect-and-induction-induction",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MI4. Which actions give a reading (pool), ways to increase the voltage (slower and fewer turns rejected), why there is a reading, the reversed reading.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:20:16.507Z"
+  },
+  {
+    "templateId": "ph1-motor-effect-and-induction-loudspeakers-and-microphones",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MI3. How a loudspeaker makes sound or a microphone makes a signal (four points), and the effect of frequency or loudness.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:20:17.507Z"
+  },
+  {
+    "templateId": "ph2-motor-effect-and-induction-dc-motor",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MI2. Why the coil turns, effects of changes (drawn from a pool); hard: how the commutator keeps it turning (any five of six), and what happens without one. 'Reverses the magnet' is rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:20:18.507Z"
+  },
+  {
+    "templateId": "ph2-motor-effect-and-induction-force-on-a-wire",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MI1. Left-hand rule direction for any field and current (worked out by vector product, wrong options along the field, the current and the reverse), effects of changes, why there is a force; hard: force from a balance reading in g.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:20:19.507Z"
+  },
+  {
+    "templateId": "ph2-motor-effect-and-induction-generators",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MI5. How a rotating magnet induces a voltage, effects of changes; hard: why the output alternates, its period, a.c. against d.c. (swaps rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:20:20.507Z"
+  },
+  {
+    "templateId": "ph2-motor-effect-and-induction-induction",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MI4. Which actions give a reading (pool), ways to increase the voltage (slower and fewer turns rejected), why there is a reading, the reversed reading.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:20:21.507Z"
+  },
+  {
+    "templateId": "ph2-motor-effect-and-induction-loudspeakers-and-microphones",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. MI3. How a loudspeaker makes sound or a microphone makes a signal (four points), and the effect of frequency or loudness.",
+    "reviewer": "claude",
+    "at": "2026-12-22T02:20:22.507Z"
   }
 ]

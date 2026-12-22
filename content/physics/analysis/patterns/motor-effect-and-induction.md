@@ -69,3 +69,9 @@ Not found: Jan 2023 P2, P2R; May 2023 P1R main, P2, P2R; Nov 2023 P2; May 2024 P
 |---|---|
 | 6D The motor effect and the left-hand rule (6.12–6.14) | MI1, MI2, MI3 |
 | 6E Electromagnetic induction and generators (6.15, 6.16) | MI3, MI4, MI5 |
+
+## Templates (2026-12-22)
+
+`content/physics/templates/p<n>/motor-effect-and-induction/` (shared logic in `content/physics/lib/motor-effect-and-induction.ts`): MI1–MI5 on both papers.
+
+**Skipped:** drawing the force arrow (MI1: M-9; the direction is chosen instead) and plotting force against current (M-18).
