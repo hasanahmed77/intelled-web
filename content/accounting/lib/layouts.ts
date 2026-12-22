@@ -25,7 +25,14 @@ type AccountOptions = {
   dr: Item[];
   cr: Item[];
   /** Balance the account: the date it is carried down and brought down. */
-  carry?: { on: string; next: string; cdMarks?: number; bdMarks?: number };
+  carry?: {
+    on: string;
+    next: string;
+    cdMarks?: number;
+    bdMarks?: number;
+    /** Closing balances known from the question (an amount owing, a new provision), by the side they are brought down on. The account is then closed with `close`. */
+    given?: Array<{ amount: number; side: "dr" | "cr"; accept?: string[] }>;
+  };
   /** The entry that closes the account to the income statement, on whichever side is smaller. */
   close?: Omit<Item, "amount"> & { side: "dr" | "cr" };
   /** A date column. "month": the day alone is enough. */
@@ -64,6 +71,8 @@ export function account(id: string, stem: string, o: AccountOptions, explanation
   };
   const dr = [...o.dr];
   const cr = [...o.cr];
+  const known = o.carry?.given ?? [];
+  known.forEach((g, i) => (g.side === "dr" ? cr : dr).push({ id: `cd${i + 1}`, label: "Balance c/d", amount: g.amount, date: o.carry?.on, ...(g.accept ? { accept: g.accept } : {}) }));
   if (o.close) {
     const { side, ...rest } = o.close;
     const other = side === "dr" ? "cr" : "dr";
@@ -72,7 +81,7 @@ export function account(id: string, stem: string, o: AccountOptions, explanation
     // what is already carried down on either side stays in the sum
     (side === "dr" ? dr : cr).push({ ...rest, id: key, amount, own: { terms: [{ ref: `#${other}` }, { ref: `#${side}`, times: -1, but: [key] }] } });
   }
-  if (o.carry) {
+  if (o.carry && !known.length) {
     const { amount, side } = closing(dr, cr);
     if (amount === 0) throw new Error(`${o.title} has no balance to carry down`);
     const small = side === "dr" ? "cr" : "dr";
@@ -80,7 +89,12 @@ export function account(id: string, stem: string, o: AccountOptions, explanation
   }
   dr.forEach((item, i) => add("dr", "dr", item, item.id ?? `d${i + 1}`));
   cr.forEach((item, i) => add("cr", "cr", item, item.id ?? `c${i + 1}`));
-  if (o.carry) {
+  if (known.length && o.carry) {
+    const { next, bdMarks } = o.carry;
+    known.forEach((g, i) => entries.push({ id: `bd${i + 1}`, section: `${g.side}2`, label: "Balance b/d", values: { a: g.amount }, ...(g.accept ? { accept: g.accept } : {}), ...(o.dates ? { date: next } : {}), own: { a: { terms: [{ ref: `cd${i + 1}` }] } } }));
+    marks.push({ id: "m-bd", entries: known.map((_, i) => `bd${i + 1}`), marks: bdMarks ?? 1 });
+    lines.push(`B${bdMarks ?? 1} ${known.map((g) => `Balance b/d ${figure(g.amount)} on the ${SIDE[g.side]} side`).join(" and ")} (or own figure)`);
+  } else if (o.carry) {
     const { amount, side } = closing(o.dr, o.cr);
     add(`${side}2`, side, { label: "Balance b/d", amount, date: o.carry.next, marks: o.carry.bdMarks ?? 1, own: { terms: [{ ref: "cd" }] } }, "bd");
   }

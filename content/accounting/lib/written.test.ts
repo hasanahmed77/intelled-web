@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { pointStatuses } from "@/features/marking/answers/written";
 import type { Point } from "./common";
 import { SITUATIONS } from "./concepts";
+import { ACCRUAL_WHY } from "./accruals";
 import { DAY_BOOK_PURPOSE } from "./daybooks";
+import { REDUCE, WHAT_DEBT, WHAT_PROV, WHY_PROV } from "./debts";
+import { CAUSES, WHY_RB, WHY_SL } from "./depreciation";
 import { CASH_REASON, TRADE_REASON } from "./documents";
 import { PUBLIC_INTEREST } from "./ethics";
 import { DEFINE_CAP, DEFINE_REV, EXPENDITURE_WHY, WHY_CAPITAL, WHY_REVENUE } from "./expenditure";
@@ -247,6 +250,54 @@ const CASES: Case[] = [
     points: IN_CREDIT,
     right: [["The customer overpaid.", ["overpaid"]], ["Goods were returned after the customer had paid.", ["returned"]], ["The customer paid a deposit.", ["advance"]]],
     wrong: ["The customer owes money.", "The customer has not paid.", "The customer underpaid.", "The customer returned goods.", "The business paid too much.", "The customer bought goods on credit.", "The customer paid late."]
+  },
+  {
+    name: "causes of depreciation",
+    points: CAUSES,
+    right: [["Wear and tear.", ["wear"]], ["It becomes obsolete.", ["obsolete"]], ["Passage of time and wear and tear.", ["time", "wear"]], ["New technology makes it out of date.", ["obsolete"]]],
+    wrong: ["It loses value.", "It needs repairs.", "To replace the asset.", "It is depreciated each year.", "It was expensive.", "The price goes up."]
+  },
+  {
+    name: "why reducing balance suits",
+    points: [WHY_RB],
+    right: [["More depreciation is charged in the early years.", ["early"]], ["The charge is higher in the first year when it loses most value.", ["early"]], ["The charge decreases each year.", ["early"]]],
+    wrong: ["The same amount is charged each year.", "Less depreciation is charged in the early years.", "The charge is higher in later years.", "It is easier.", "It loses value.", "More depreciation is charged in later years."]
+  },
+  {
+    name: "why straight line suits",
+    points: [WHY_SL],
+    right: [["The same amount is charged every year.", ["equal"]], ["It is used equally each year.", ["equal"]]],
+    wrong: ["It is easy to calculate.", "More is charged in the early years.", "The amount is not the same each year.", "The charge falls each year.", "A different amount is charged each year."]
+  },
+  {
+    name: "an irrecoverable debt",
+    points: [WHAT_DEBT],
+    right: [["Money owed by a customer who will never pay.", ["lost"]], ["A debt that is written off because the customer cannot pay.", ["lost"]], ["An amount that will not be paid.", ["lost"]]],
+    wrong: ["A debt that may not be paid.", "An estimate of the debts that will not be paid.", "Money the business owes.", "A debt that is paid late.", "Money owed by customers.", "The business cannot pay its supplier."]
+  },
+  {
+    name: "a provision for irrecoverable debts",
+    points: [WHAT_PROV],
+    right: [["An estimate of the debts that customers may not pay.", ["estimate"]], ["An amount for debts that might not be paid.", ["estimate"]]],
+    wrong: ["A debt that will never be paid.", "A debt that has been written off.", "Money put aside in the bank in case customers do not pay.", "Cash set aside because customers may not pay.", "Money owed by customers.", "The customers will definitely not pay the debt."]
+  },
+  {
+    name: "why make a provision",
+    points: WHY_PROV,
+    right: [["So that trade receivables are not overstated.", ["over"]], ["Otherwise profit would be overstated.", ["over"]], ["Because of the prudence concept.", ["prudence"]], ["To match the expected loss to the year of the sale.", ["matching"]]],
+    wrong: ["To save money for bad customers.", "So that profit is higher.", "So that trade receivables are not understated.", "Because customers owe money.", "To make sure that customers pay.", "Otherwise the profit would be understated.", "It is required."]
+  },
+  {
+    name: "reducing the risk",
+    points: REDUCE,
+    right: [["Carry out credit checks.", ["check"]], ["Set credit limits.", ["limit"]], ["Offer cash discounts for prompt payment.", ["discount"]], ["Send reminders.", ["chase"]], ["Refuse to supply more goods to late payers.", ["stop"]]],
+    wrong: ["Increase the credit limit.", "Give a trade discount for bulk orders.", "Write off the debt.", "Make a provision.", "Sell more goods.", "Give customers longer to pay.", "Remove credit limits."]
+  },
+  {
+    name: "why adjust for other receivables and payables",
+    points: ACCRUAL_WHY,
+    right: [["To follow the matching concept.", ["match"]], ["So that expenses are charged in the period they relate to.", ["match"]], ["Otherwise the profit would be overstated.", ["profit"]], ["So that current liabilities are shown correctly.", ["assets"]]],
+    wrong: ["To record expenses when they are paid.", "So that the profit is higher.", "To pay the bills.", "It is important.", "To save money for next year.", "So that suppliers are paid."]
   }
 ];
 

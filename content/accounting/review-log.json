@@ -222,5 +222,82 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). LA4. Closed to the income statement, no balance carried down; goods taken by the owner or given as wages credited at cost.",
     "reviewer": "claude",
     "at": "2026-12-22T19:44:55.941Z"
+  },
+  {
+    "templateId": "ac1-depreciation-causes-and-methods",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). DE1. Causes as points; the method and its reason are asked separately, so a reason for the other method earns nothing. 'It loses value' and 'it is easy' are refused.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:52:04.836Z"
+  },
+  {
+    "templateId": "ac1-depreciation-charge",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). DE2. Charge and carrying value by both methods; hard counts months of ownership. The carrying value follows the student's own charge.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:52:05.836Z"
+  },
+  {
+    "templateId": "ac1-depreciation-provision-account",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). DE3. Provision for depreciation account over one or two years; hard has a sale and a purchase. Own figures for the charge, the balance and the balance brought down.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:52:06.836Z"
+  },
+  {
+    "templateId": "ac1-disposal-of-non-current-assets-profit-or-loss",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). DI1. The amount and its direction are asked separately; hard corrects a draft profit.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:52:07.836Z"
+  },
+  {
+    "templateId": "ac1-disposal-of-non-current-assets-disposal-account",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). DI2. Disposal account closed to the income statement; hard adds the asset account at cost and a replacement.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:52:08.836Z"
+  },
+  {
+    "templateId": "ac1-irrecoverable-debts-debt-or-provision",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). ID1. The two definitions are asked separately so swapped answers earn nothing; 'money put aside' is refused, with or without a negative in the sentence.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:52:09.836Z"
+  },
+  {
+    "templateId": "ac1-irrecoverable-debts-provision",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). ID2. Write-off before the provision; only the change goes to the income statement; the hard percentage, provision and change follow through.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:52:10.836Z"
+  },
+  {
+    "templateId": "ac1-irrecoverable-debts-accounts",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). ID3. Irrecoverable debts and provision accounts; opening and closing receivables give whole amounts at every rate.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:52:11.836Z"
+  },
+  {
+    "templateId": "ac1-other-receivables-and-payables-classify",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). OR1. Expenses and, at medium, income; hard gives the effect of a missing adjustment and why it is made.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:52:12.836Z"
+  },
+  {
+    "templateId": "ac1-other-receivables-and-payables-income-statement-figure",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). OR2. One end, both ends, then yearly payments that cross the year end. Expenses that are never prepaid (wages, electricity) are only ever owed.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:52:13.836Z"
+  },
+  {
+    "templateId": "ac1-other-receivables-and-payables-accounts",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). OR3. Expense and rent receivable accounts; hard keeps a balance on each side. Current names of the balances are accepted.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:52:14.836Z"
   }
 ]
