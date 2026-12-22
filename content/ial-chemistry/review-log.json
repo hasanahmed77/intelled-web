@@ -446,5 +446,19 @@
     "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.HA3. Conditions for elimination plus the base role or competing conditions (easy); number of structurally different alkenes (medium); alkenes counting E/Z, the substitution product's name and the isomerism shown (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T09:49:18.061Z"
+  },
+  {
+    "templateId": "ich2-alcohols-oxidation-tests",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.AC1. Dichromate colour (tertiary stays orange) and classification (easy); product by distillation or reflux, named, and why that technique (medium); a test to tell two compounds apart and an oxidation equation with [O] (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:49:19.061Z"
+  },
+  {
+    "templateId": "ich2-alcohols-halogenation-technique",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.AC2. Two apparatus/safety questions (easy); reagent for a chloro-, bromo- or iodoalkane and its equation (medium); order the purification steps for 2-chloro-2-methylpropane plus why a step is done (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:49:20.061Z"
   }
 ]
