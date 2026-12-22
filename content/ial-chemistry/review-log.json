@@ -201,5 +201,33 @@
     "note": "Read samples at every difficulty and checked each configuration, unpaired-electron count and ionisation energy value by hand (configurations come from one aufbau helper with the Cr and Cu exceptions and ions losing 4s before 3d). Configurations are typed (M-22 electron-config, orbitals; [Ar] core or full, 4s/3d in either order). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Known gap: ionisation equations are marked on species and charges only, state symbols not required, because the engine can't yet skip the electron's state (asked of the 4CH1 session); the stem and mark scheme say so.IE4. Block of an element and what orders the table (easy); ordering four Period 3 elements by melting temperature (Mg and Al never together, 10 °C apart) (medium); Si vs P by structure and bonding (3 written points) and why Na to Al rises (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T05:17:26.543Z"
+  },
+  {
+    "templateId": "ich1-organic-homologous-series",
+    "decision": "approved",
+    "note": "Read samples at every difficulty: checked every IUPAC name against its condensed formula (longest chain, lowest locants, alphabetical order), every isomer count by listing the isomers, and the Mr arithmetic. Names are typed text with accepted spellings from nameVariants (hyphen, comma and space variants, and a space before the parent chain; locants and their order must match). Molecular formulae are chem-formula (composition). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Written points audited for loose phrasings: 'same formula' removed from the general-formula point.IO1. Next member's formula and the series' functional group (easy); next member and two characteristics (written, 2 of 4 points; 'same physical properties' rejected) (medium); formula from the general formula and Mr with an n = method box (M1 A1) and why chemical properties are similar (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:26:48.738Z"
+  },
+  {
+    "templateId": "ich1-organic-iupac-names",
+    "decision": "approved",
+    "note": "Read samples at every difficulty: checked every IUPAC name against its condensed formula (longest chain, lowest locants, alphabetical order), every isomer count by listing the isomers, and the Mr arithmetic. Names are typed text with accepted spellings from nameVariants (hyphen, comma and space variants, and a space before the parent chain; locants and their order must match). Molecular formulae are chem-formula (composition). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Written points audited for loose phrasings: 'same formula' removed from the general-formula point.IO2. Straight-chain and branched names (easy); a branched name and choosing a straight-chain name among locant and stem slips (medium); a chain that bends through a bracketed group, and correcting a student's wrong name (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:26:49.738Z"
+  },
+  {
+    "templateId": "ich1-organic-isomers",
+    "decision": "approved",
+    "note": "Read samples at every difficulty: checked every IUPAC name against its condensed formula (longest chain, lowest locants, alphabetical order), every isomer count by listing the isomers, and the Mr arithmetic. Names are typed text with accepted spellings from nameVariants (hyphen, comma and space variants, and a space before the parent chain; locants and their order must match). Molecular formulae are chem-formula (composition). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Written points audited for loose phrasings: 'same formula' removed from the general-formula point.IO3. Counting structural isomers (C4H10 to C6H14, C3H7Cl) and which pair are isomers (easy); halogenoalkane, alcohol and alkene isomers and the definition (medium); cycloalkane and alkene isomers of C4H8 and C5H10, why a formula can't give a name, and the pair (hard). Drawing isomers waits for M-9/M-24.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:26:50.738Z"
+  },
+  {
+    "templateId": "ich1-organic-hazard-risk",
+    "decision": "approved",
+    "note": "Read samples at every difficulty: checked every IUPAC name against its condensed formula (longest chain, lowest locants, alphabetical order), every isomer count by listing the isomers, and the Mr arithmetic. Names are typed text with accepted spellings from nameVariants (hyphen, comma and space variants, and a space before the parent chain; locants and their order must match). Molecular formulae are chem-formula (composition). content:check 0/0, stress 300 seeds × 3 with 0 problems, build gives 10 worksheets per difficulty. Written points audited for loose phrasings: 'same formula' removed from the general-formula point.IO4. Hazard and risk definitions (easy); one control for a flammable, corrosive or toxic substance (written, 1 mark) and risk (medium); two controls for a toxic gas (fume cupboard, small amounts) and hazard (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:26:51.738Z"
   }
 ]

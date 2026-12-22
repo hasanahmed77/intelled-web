@@ -9,6 +9,10 @@ import { BASELINE, DISTIL, PURE } from "../../content/chemistry/lib/mixtures-and
 import { MELT, RING, SPREAD } from "../../content/chemistry/lib/states-of-matter";
 import { CONDUCT as IONIC_CONDUCT, FORM_ION, HIGH_MP } from "../../content/chemistry/lib/ionic-bonding";
 import { DIAMOND, GRAPHITE, LOW_BP, TREND } from "../../content/chemistry/lib/covalent-bonding";
+import { ACROSS as IAL_ACROSS, pairPoints as ialPairPoints, pPoints as ialPPoints, SIP as IAL_SIP } from "../../content/ial-chemistry/lib/electronic";
+import { CHARACTERISTICS as IAL_SERIES } from "../../content/ial-chemistry/lib/organic-intro";
+import { BRITTLE as IAL_BRITTLE, CONDUCT as IAL_CONDUCT } from "../../content/ial-chemistry/lib/ionic";
+import { METAL as IAL_METAL } from "../../content/ial-chemistry/lib/covalent";
 
 /** An answer and the ids of the points an examiner would award it. */
 export type EvalCase = { question: string; points: WrittenPoint[]; answer: string; met: string[] };
@@ -152,4 +156,35 @@ CASES.push(
   { question: C3.diamond, points: pts(DIAMOND), met: [], answer: "Diamond has strong forces between its molecules, which makes them difficult to separate." },
   { question: C3.graphite, points: pts(GRAPHITE), met: ["three", "conduct", "layers"], answer: "Each carbon only uses three of its electrons in bonds, so the spare one can travel through the layers and carry charge. The layers only hold on to each other weakly, so they slide off onto the paper." },
   { question: C3.graphite, points: pts(GRAPHITE), met: [], answer: "Graphite contains ions that move to carry the current, and the strong covalent bonds between its layers make it slippery." }
+);
+
+// IAL Chemistry (Unit 1)
+const IAL = {
+  across: "First ionisation energies generally increase across Period 3. Explain this increase. [3 marks]",
+  pair: "The first ionisation energy of sulfur is lower than that of phosphorus. Explain why. [3 marks]",
+  sub: "The first ionisation energy of aluminium is lower than that of magnesium. Explain why. [3 marks]",
+  sip: "Explain, in terms of structure and bonding, why silicon melts at a much higher temperature than phosphorus. [3 marks]",
+  series: "Give two characteristics of the members of a homologous series. [2 marks]",
+  conduct: "Explain why sodium chloride conducts electricity when molten but not when solid. [2 marks]",
+  brittle: "Explain why ionic crystals are brittle. [2 marks]",
+  metal: "Describe the bonding in a metal. [3 marks]"
+};
+
+CASES.push(
+  { question: IAL.across, points: pts(IAL_ACROSS), met: ["charge", "shield", "pull"], answer: "Each element has an extra proton so the nucleus is more positive, but the new electron goes into the same shell so the shielding hardly changes. That means the outer electrons are pulled in tighter and are harder to take off." },
+  { question: IAL.across, points: pts(IAL_ACROSS), met: [], answer: "The atoms get heavier across the period, and heavier atoms need more energy to lose an electron." },
+  { question: IAL.pair, points: pts(ialPairPoints(3)), met: ["pair", "repel", "easier"], answer: "In sulfur two electrons have to share one of the 3p boxes. They push against each other, so one of them comes off more easily." },
+  { question: IAL.pair, points: pts(ialPairPoints(3)), met: [], answer: "Sulfur has more electrons than phosphorus, so it needs more energy to remove one." },
+  { question: IAL.sub, points: pts(ialPPoints(3)), met: ["sub", "energy", "easier"], answer: "Aluminium's outer electron sits in the 3p sub-shell which is higher in energy than 3s and is partly shielded by the 3s pair, so it takes less energy to pull off." },
+  { question: IAL.sub, points: pts(ialPPoints(3)), met: [], answer: "Aluminium has one more proton so more energy is needed to remove the outer electron." },
+  { question: IAL.sip, points: pts(IAL_SIP), met: ["giant", "bonds", "weak"], answer: "Silicon is one huge network where every atom is covalently bonded to others, so melting it means breaking loads of strong bonds. Phosphorus is made of small P4 molecules held together only by weak forces between the molecules." },
+  { question: IAL.sip, points: pts(IAL_SIP), met: [], answer: "Phosphorus has strong covalent bonds between its molecules, but silicon is a metal with metallic bonding that is even stronger." },
+  { question: IAL.series, points: pts(IAL_SERIES), met: ["general", "ch2"], answer: "They all fit one general formula, and each one has one more CH2 than the one before." },
+  { question: IAL.series, points: pts(IAL_SERIES), met: [], answer: "They all have the same molecular formula and the same physical properties." },
+  { question: IAL.conduct, points: pts(IAL_CONDUCT), met: ["solid", "molten"], answer: "In the solid the ions are stuck in the lattice and can't go anywhere. When it melts the ions can wander about and carry the current." },
+  { question: IAL.conduct, points: pts(IAL_CONDUCT), met: [], answer: "When molten the electrons are free to move and carry the charge, but in the solid they are fixed." },
+  { question: IAL.brittle, points: pts(IAL_BRITTLE), met: ["shift", "repel"], answer: "If you hit it, a layer slips along so that positive ions end up next to positive ions, and they push each other apart, so the crystal cracks." },
+  { question: IAL.brittle, points: pts(IAL_BRITTLE), met: [], answer: "The ions are held by weak bonds so they move and the crystal breaks." },
+  { question: IAL.metal, points: pts(IAL_METAL), met: ["ions", "deloc", "attract"], answer: "A metal is a lattice of positive metal ions in a sea of delocalised electrons, and the positive ions and the electrons attract each other strongly." },
+  { question: IAL.metal, points: pts(IAL_METAL), met: [], answer: "Metal atoms share pairs of electrons with each other in strong covalent bonds, and there are attractions between oppositely charged ions." }
 );

@@ -28,12 +28,12 @@ const BONDING: Point[] = [
   { id: "attract", text: "Strong electrostatic attraction", accept: [["electrostatic", "attract*|force*|pull*"]] },
   { id: "ions", text: "between oppositely charged ions (in a giant lattice)", accept: [["opposite* charge*|oppositely charged|positive and negative|positive ions and negative|cations and anions|positive and negatively|positively and negatively"]], reject: [["between atoms|between molecules|shared pair*|sharing electron*"]] }
 ];
-const CONDUCT: Point[] = [
-  { id: "solid", text: "In the solid the ions are held in fixed positions and cannot move", accept: [["solid", "fixed|held in place|cannot move|cant move|not free|not mobile|unable to move|vibrate only|locked|held in position*|cannot flow"]] },
+export const CONDUCT: Point[] = [
+  { id: "solid", text: "In the solid the ions are held in fixed positions and cannot move", accept: [["solid", "fixed|held in place|cannot move|cant move|not free|not mobile|unable to move|vibrate only|locked|held in position*|cannot flow"]], reject: [["electron* are fixed|electrons are held|electron* cannot move|electron* cant move|electron* can t move|fixed electron*|electron* are not free|electron* not free|electron* are locked|electrons are free to move|electrons can move|electrons move|electrons flow|electrons carry"]] },
   { id: "molten", text: "When molten (or dissolved) the ions are free to move and carry the charge", accept: [["molten|melted|liquid|melt*|dissolved|solution|aqueous", "ion*", "move|mobile|free|flow|carry"]], reject: [["electron* move*|electron* flow*|electrons carry|free electron*|delocalised electron*|mobile electron*"]] }
 ];
-const BRITTLE: Point[] = [
-  { id: "shift", text: "A force moves layers of ions over each other", accept: [["layer*|row*|plane*|ion*", "slide|shift|move|displace*|dislocat*|forced|slip"]] },
+export const BRITTLE: Point[] = [
+  { id: "shift", text: "A force moves layers of ions over each other", accept: [["layer*|row*|plane*", "slide|shift|move|displace*|dislocat*|forced|slip"]] },
   { id: "repel", text: "so ions with the same charge come next to each other and repel, and the lattice splits", accept: [["like charge*|same charge*|ions of the same charge|similar charge*|same sign|like ions|positive ions next to positive|negative ions next to negative", "repel*|repulsion"]] },
   { id: "metal", text: "In a metal the delocalised electrons still hold the cations together after the layers slide", accept: [["delocalised|delocalized|sea of electron*|free electron*|mobile electron*", "hold|still attract*|attract*|bond*|bind|keep*|remain*|same"]] }
 ];
@@ -195,8 +195,8 @@ const power = (c: Cation) => c.q / (c.r * c.r);
 const formula = (c: Cation, a: { s: string }) => `${c.f.replace(/\s.*|[+-]$/, "")}${a.s}${c.q > 1 ? c.q : ""}`;
 
 const POLAR: Point[] = [
-  { id: "cation", text: "The cation is small and highly charged (a high charge density)", accept: [["small|smaller|high charge|highly charged|charge density|3+|2+|large charge|greater charge|higher charge"]] , reject: [["large cation|big cation|cation is large|cation is big"]] },
-  { id: "anion", text: "so it distorts (polarises) the electron cloud of the large anion", accept: [["distort*|polaris*|polariz*|pull*|attract*", "electron cloud|electron density|electrons|anion|iodide|bromide|chloride|large ion|negative ion"]], reject: [["anion polaris* the cation|anion distort* the cation"]] }
+  { id: "cation", text: "The cation is small and highly charged (a high charge density)", accept: [["small|smaller|high charge|highly charged|charge density|3+|2+|large charge|greater charge|higher charge"]] , reject: [["large cation|big cation|cation is large|cation is big|anion is small|small anion|anion is smaller|anion is highly charged"]] },
+  { id: "anion", text: "so it distorts (polarises) the electron cloud of the large anion", accept: [["distort*|polaris*|polariz*|pull* the electron*|pull* electron*|draw* electron*|attract* the electron*|attract* electron*", "electron cloud|electron density|electrons|anion|iodide|bromide|chloride|large ion|negative ion"]], reject: [["anion polaris* the cation|anion distort* the cation"]] }
 ];
 
 type IB3 = { c: number[]; a: number; b: number };
