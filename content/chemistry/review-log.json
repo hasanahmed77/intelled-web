@@ -334,5 +334,68 @@
     "note": "Re-reviewed after the written-marking eval: the activation-energy points need more (or fewer) collisions with enough energy, and reject 'lowers/raises the activation energy'; the energy and frequency points reject the opposite direction; the catalyst pathway point no longer accepts a lone 'way'. Checks clean, stress 300 seeds.",
     "reviewer": "claude",
     "at": "2026-12-22T04:49:07.000Z"
+  },
+  {
+    "templateId": "ch1-states-of-matter-changes-of-state",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. SM1–SM2. Name the change (boiling and evaporation never offered together), state at a temperature from melting and boiling points (B2), the change as an equation with state symbols (M1 formula, M2 states), particles in a gas or a solid; hard: why a solid melts (energy, forces overcome, particles move past each other; 'bonds break' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:11:20.866Z"
+  },
+  {
+    "templateId": "ch1-states-of-matter-diffusion",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. SM3. What happens to a coloured crystal in water and the dilution factor after repeated tenfold dilutions (easy); explain the spreading (random movement, high to low concentration); hard: where the ring forms with HCl or HBr and why (lower Mr, faster; reversed claims rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:11:21.866Z"
+  },
+  {
+    "templateId": "ch2-states-of-matter-changes-of-state",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. SM1–SM2. Name the change (boiling and evaporation never offered together), state at a temperature from melting and boiling points (B2), the change as an equation with state symbols (M1 formula, M2 states), particles in a gas or a solid; hard: why a solid melts (energy, forces overcome, particles move past each other; 'bonds break' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:11:22.866Z"
+  },
+  {
+    "templateId": "ch2-states-of-matter-diffusion",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. SM3. What happens to a coloured crystal in water and the dilution factor after repeated tenfold dilutions (easy); explain the spreading (random movement, high to low concentration); hard: where the ring forms with HCl or HBr and why (lower Mr, faster; reversed claims rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:11:23.866Z"
+  },
+  {
+    "templateId": "ch2-states-of-matter-solubility",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. SM4 (C, Paper 2). Match solute, solvent, solution and saturated solution; solubility from basin masses (M1 solid, M2 water, A1; dividing by the solution mass is a common error); hard: trend from a table and mass crystallising on cooling, scaled from 100 g of water.",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:11:24.866Z"
+  },
+  {
+    "templateId": "ch1-empirical-formulae-empirical-formula",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. EF1. Empirical formula from masses or percentages (M1 moles of the first element as a working box, M2 with the answer, A1 formula in any atom order; rounding 1.5 or 1.33 is a common error); medium uses three elements; hard adds the molecular formula from Mr (M1 Mr of the empirical formula). Only data whose printed values still give the ratio within 2% is used.",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:11:25.866Z"
+  },
+  {
+    "templateId": "ch1-empirical-formulae-metal-oxide",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. EF2. Masses of metal and oxygen from crucible readings (B1 each; forgetting the crucible is a common error), the oxide's formula (Mg, Cu, Zn, Sn, Ca); hard: why lift the lid (air in; stop the oxide escaping, with 'oxygen out' rejected) and heat to constant mass (all the metal reacted).",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:11:26.866Z"
+  },
+  {
+    "templateId": "ch2-empirical-formulae-empirical-formula",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. EF1. Empirical formula from masses or percentages (M1 moles of the first element as a working box, M2 with the answer, A1 formula in any atom order; rounding 1.5 or 1.33 is a common error); medium uses three elements; hard adds the molecular formula from Mr (M1 Mr of the empirical formula). Only data whose printed values still give the ratio within 2% is used.",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:11:27.866Z"
+  },
+  {
+    "templateId": "ch2-empirical-formulae-metal-oxide",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. EF2. Masses of metal and oxygen from crucible readings (B1 each; forgetting the crucible is a common error), the oxide's formula (Mg, Cu, Zn, Sn, Ca); hard: why lift the lid (air in; stop the oxide escaping, with 'oxygen out' rejected) and heat to constant mass (all the metal reacted).",
+    "reviewer": "claude",
+    "at": "2026-12-22T05:11:28.866Z"
   }
 ]

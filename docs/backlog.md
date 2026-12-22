@@ -572,6 +572,8 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Drawing (M-9): dot-and-cross diagrams, displayed formulae and repeat units, energy level diagrams, metallic lattices. Until then these are asked in words, formulae and choices, and noted as skipped in each catalogue.
     - Plotting (M-18): solubility curves and rate graphs; readings are given as numbers until then.
   - Topics with approved templates (Pearson's patterns; what waits for M-21, M-22, M-9 or M-18 is noted per topic):
+    - states-of-matter ✅ (SM1–SM3 both papers, SM4 Paper 2). Plotting a solubility curve waits for M-9.
+    - empirical-formulae ✅ (EF1–EF2 both papers, on M-21 chem-formula). Nothing skipped.
     - periodic-table ✅ (PT1–PT3 both papers, on the M-22 answer type). Nothing skipped.
     - equations ✅ (CE1–CE3 both papers, on the M-21 answer types). Nothing skipped.
     - energetics ✅ (EN1–EN2 both papers, EN3 Paper 2). Skipped: drawing energy level diagrams (M-9).

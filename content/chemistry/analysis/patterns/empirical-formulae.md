@@ -60,3 +60,9 @@ Not found: May 2023 P1R; Nov 2023 P2; May 2024 P1R; May 2024 P2R; Nov 2024 P2; M
 | Spec point | Patterns |
 |---|---|
 | 1I Empirical and molecular formulae; formula of a metal oxide (1.31–1.33, 1.36) | EF1, EF2 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/empirical-formulae/` (shared logic in `content/chemistry/lib/empirical-formulae.ts`): EF1–EF2 on both papers, on the `chem-formula` answer type (composition match).
+
+**Skipped:** nothing.

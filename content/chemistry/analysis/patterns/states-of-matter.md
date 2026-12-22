@@ -98,3 +98,9 @@ Not found: May 2023 P2; Nov 2023 P2; May 2024 P2R; Nov 2024 P2; May 2025 P2. Mar
 |---|---|
 | 1A States of matter, diffusion and dilution (1.1–1.4) | SM1, SM2, SM3 |
 | 1B Solubility and solubility curves (1.5C–1.7C) | SM4 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/states-of-matter/` (shared logic in `content/chemistry/lib/states-of-matter.ts`): SM1–SM3 on both papers, SM4 on Paper 2. Solubility curves are given as tables of values.
+
+**Skipped:** plotting a solubility curve (needs graph drawing, M-9).
