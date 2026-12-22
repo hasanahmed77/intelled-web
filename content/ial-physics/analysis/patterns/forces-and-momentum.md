@@ -73,3 +73,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 1C Free-body diagrams, ΣF = ma, weight, Newton's third law, momentum and its conservation (8-10, 12-14) | FM1, FM2, FM3 |
+
+## Templates (2026-12-22)
+
+- newtons-second-law (FM1), third-law-pairs (FM2), conservation-of-momentum (FM3). Free-body diagrams are asked as a selection of the forces.

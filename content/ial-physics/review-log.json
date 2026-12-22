@@ -1,0 +1,65 @@
+[
+  {
+    "templateId": "iph1-kinematics-free-fall",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. KN3. Core practical 1: which pair of measurements isn't enough, light-gate v^2 = u^2 + 2as with mm to m, why a stopwatch gives a large uncertainty (reaction time; 'negligible reaction time' rejected), and the length needed for the speed.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:32.596Z"
+  },
+  {
+    "templateId": "iph1-kinematics-motion-graphs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. KN2. v-t graph from corner points: gradient, zero acceleration, area; hard: lift floors and reading a curving s-t graph (gradient is velocity; 'gradient is acceleration' and 'area' rejected, direction words in each point).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:33.596Z"
+  },
+  {
+    "templateId": "iph1-kinematics-suvat",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. KN1. Easy: from rest, v and s; medium: braking, deceleration (sign accepted either way), time and the four-times-as-far stopping idea; hard: thrown up from a cliff, max height, impact speed, total time with signs.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:34.596Z"
+  },
+  {
+    "templateId": "iph1-vectors-and-projectiles-adding-vectors",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. VP2. Perpendicular forces (Pythagoras, angle from north); medium: component F cos theta and the resultant at an angle; hard: obtuse angles, resultant and its direction.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:35.596Z"
+  },
+  {
+    "templateId": "iph1-vectors-and-projectiles-projectiles",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. VP3. Horizontal launch (time, range, why horizontal velocity is constant; 'a horizontal force acts' rejected); medium: components, max height, range; hard: thrown up from a height, time to land by the quadratic, landing speed and angle.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:36.596Z"
+  },
+  {
+    "templateId": "iph1-vectors-and-projectiles-scalars-and-vectors",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. VP1. Select the vectors (a mark off per wrong tick); explain vector vs scalar with the swapped answer (scalar has direction, vector magnitude only) rejected on both points; hard adds which unit is only a vector's.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:37.596Z"
+  },
+  {
+    "templateId": "iph1-forces-and-momentum-conservation-of-momentum",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. FM3. State the principle (total momentum constant, no external force; 'when an external force acts' rejected); collisions that stick, or carry on with a physically possible split, and whether kinetic energy is lost; hard: pushing apart from rest and why total momentum stays zero by Newton's laws ('same direction' and 'for longer' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:38.596Z"
+  },
+  {
+    "templateId": "iph1-forces-and-momentum-newtons-second-law",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. FM1. Resultant force and acceleration, which forces go on a free-body diagram; medium: scales reading in an accelerating lift (sign of a checked both ways); hard: masses over a pulley (acceleration, tension) and the lift.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:39.596Z"
+  },
+  {
+    "templateId": "iph1-forces-and-momentum-third-law-pairs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. FM2. What is always true of a pair, which force pairs with a given one (decoy: equal and opposite on the same object); explain why weight and tension aren't a pair (same object, different types; 'different objects' and 'same type' rejected). Wording changed away from a past paper's.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:40.596Z"
+  }
+]

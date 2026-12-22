@@ -66,3 +66,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 1B Scalars and vectors, resolving and adding vectors, independent horizontal and vertical motion (4-7) | VP1, VP2, VP3 |
+
+## Templates (2026-12-22)
+
+- scalars-and-vectors (VP1), adding-vectors (VP2), projectiles (VP3). Scale drawings are marked as a calculated value.

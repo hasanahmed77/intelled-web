@@ -27,6 +27,9 @@ import { CHARACTERISTICS as IAL_SERIES } from "../../content/ial-chemistry/lib/o
 import { BRITTLE as IAL_BRITTLE, CONDUCT as IAL_CONDUCT } from "../../content/ial-chemistry/lib/ionic";
 import { METAL as IAL_METAL } from "../../content/ial-chemistry/lib/covalent";
 
+import { LIFT_GRAPH as IPH_LIFT, STOPWATCH as IPH_STOPWATCH } from "../../content/ial-physics/lib/kinematics";
+import { NO_HORIZONTAL as IPH_NO_HORIZONTAL } from "../../content/ial-physics/lib/vectors";
+import { CONSERVATION as IPH_CONSERVATION, THIRD_LAW as IPH_THIRD_LAW } from "../../content/ial-physics/lib/forces";
 /** An answer and the ids of the points an examiner would award it. */
 export type EvalCase = { question: string; points: WrittenPoint[]; answer: string; met: string[] };
 
@@ -295,4 +298,27 @@ CASES.push(
   { question: IAL.brittle, points: pts(IAL_BRITTLE), met: [], answer: "The ions are held by weak bonds so they move and the crystal breaks." },
   { question: IAL.metal, points: pts(IAL_METAL), met: ["ions", "deloc", "attract"], answer: "A metal is a lattice of positive metal ions in a sea of delocalised electrons, and the positive ions and the electrons attract each other strongly." },
   { question: IAL.metal, points: pts(IAL_METAL), met: [], answer: "Metal atoms share pairs of electrons with each other in strong covalent bonds, and there are attractions between oppositely charged ions." }
+);
+
+// IAL Physics (Unit 1)
+const IPH = {
+  lift: "A lift's displacement–time graph is a straight line, then curves so that the gradient gets smaller until the line is horizontal. Explain what the graph shows about the velocity and the acceleration. [4 marks]",
+  stopwatch: "A student times an object falling about 1 m with a stopwatch. Explain why there is a large uncertainty in her value of the acceleration. [2 marks]",
+  projectile: "A ball is thrown horizontally. Air resistance is negligible. Explain why the horizontal velocity stays constant. [2 marks]",
+  third: "A climber hangs at rest from a rope. A student says the rope's pull on the climber and the climber's weight are a Newton's third law pair because they are equal and opposite. Explain why the student is wrong. [2 marks]",
+  conservation: "State the principle of conservation of linear momentum. [2 marks]"
+};
+
+CASES.push(
+  { question: IPH.lift, points: pts(IPH_LIFT), met: ["grad", "const", "dec", "stop"], answer: "The slope of a distance-time graph gives the velocity. While the line is straight the lift moves at a steady velocity with no acceleration. As the slope falls the lift slows down, so it is decelerating, and when the line goes flat the lift has stopped." },
+  { question: IPH.lift, points: pts(IPH_LIFT), met: [], answer: "The gradient is the acceleration, so the lift has a constant acceleration and then the acceleration gets less until it is zero." },
+  { question: IPH.lift, points: pts(IPH_LIFT), met: ["grad", "dec"], answer: "The gradient is the velocity, not the acceleration. As the gradient gets smaller the lift slows down, so the acceleration is negative." },
+  { question: IPH.stopwatch, points: pts(IPH_STOPWATCH), met: ["reaction", "random"], answer: "Her reaction time when starting and stopping the watch is large compared with the short time of the fall, so the times she gets vary a lot from one drop to the next." },
+  { question: IPH.stopwatch, points: pts(IPH_STOPWATCH), met: [], answer: "Her reaction time is negligible compared with the fall, so the error comes from the stopwatch having poor resolution." },
+  { question: IPH.projectile, points: pts(IPH_NO_HORIZONTAL), met: ["noforce", "noacc"], answer: "Once it has left the hand nothing pushes it sideways, because the only force is its weight acting downwards, so it has no horizontal acceleration." },
+  { question: IPH.projectile, points: pts(IPH_NO_HORIZONTAL), met: [], answer: "There is a constant horizontal force from the throw, so it keeps accelerating horizontally at a steady rate." },
+  { question: IPH.third, points: pts(IPH_THIRD_LAW), met: ["same", "type"], answer: "Both of these forces act on the climber, whereas the two forces in a third-law pair act on different objects. Also one is gravitational and the other is a contact force (tension)." },
+  { question: IPH.third, points: pts(IPH_THIRD_LAW), met: [], answer: "They act on different objects and they are the same type of force, so they cancel out." },
+  { question: IPH.conservation, points: pts(IPH_CONSERVATION), met: ["total", "external"], answer: "The total momentum before a collision equals the total momentum after it, as long as no external force acts on the objects." },
+  { question: IPH.conservation, points: pts(IPH_CONSERVATION), met: [], answer: "Momentum is conserved when an external force acts on the system." }
 );
