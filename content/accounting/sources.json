@@ -1,0 +1,377 @@
+{
+  "subject": "accounting",
+  "qualification": "Pearson Edexcel International GCSE Accounting",
+  "code": "4AC1",
+  "note": "Source list only. The files are Pearson's copyrighted material: downloaded into the git-ignored sources/ folder for internal reference, never committed or served. Collected 2026-12-23: question papers and mark schemes from the Paperlords archive (June 2023 to June 2026; its archive has no Nov 2024 papers), specification and examiner reports from Pearson (June 2023 to Nov 2025).",
+  "files": [
+    {
+      "path": "pearson/specification.pdf",
+      "kind": "specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Accounting/2017/Specification-and-sample-assessments/ig-accountancy-spec.pdf"
+    },
+    {
+      "path": "2026-06/p1_qp.pdf",
+      "series": "2026-06",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/June%202026/IGCSE_ACCOUNTING_2026_June_P1_QP_1789837738475.pdf"
+    },
+    {
+      "path": "2026-06/p1_ms.pdf",
+      "series": "2026-06",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/June%202026/IGCSE_ACCOUNTING_2026_June_P1_MS_1789837736267.pdf"
+    },
+    {
+      "path": "2026-06/p1r_qp.pdf",
+      "series": "2026-06",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/June%202026/IGCSE_ACCOUNTING_2026_June_P1R_QP_1789837740268.pdf"
+    },
+    {
+      "path": "2026-06/p1r_ms.pdf",
+      "series": "2026-06",
+      "paper": "P1R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/June%202026/IGCSE_ACCOUNTING_2026_June_P1R_MS_1789837739471.pdf"
+    },
+    {
+      "path": "2026-06/p2_qp.pdf",
+      "series": "2026-06",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/June%202026/IGCSE_ACCOUNTING_2026_June_P2_QP_1789837742435.pdf"
+    },
+    {
+      "path": "2026-06/p2_ms.pdf",
+      "series": "2026-06",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/June%202026/IGCSE_ACCOUNTING_2026_June_P2_MS_1789837741136.pdf"
+    },
+    {
+      "path": "2026-06/p2r_qp.pdf",
+      "series": "2026-06",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/June%202026/IGCSE_ACCOUNTING_2026_June_P2R_QP_1789837744046.pdf"
+    },
+    {
+      "path": "2026-06/p2r_ms.pdf",
+      "series": "2026-06",
+      "paper": "P2R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/June%202026/IGCSE_ACCOUNTING_2026_June_P2R_MS_1789837743252.pdf"
+    },
+    {
+      "path": "2025-11/p1_qp.pdf",
+      "series": "2025-11",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/Nov%202025/IGCSE_ACCOUNTING_2025_Nov_P1_QP.pdf"
+    },
+    {
+      "path": "2025-11/p1_ms.pdf",
+      "series": "2025-11",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/Nov%202025/IGCSE_ACCOUNTING_2025_Nov_P1_MS.pdf"
+    },
+    {
+      "path": "2025-11/p1_er.pdf",
+      "series": "2025-11",
+      "paper": "P1",
+      "kind": "er",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Accounting/2017/Exam-materials/4ac1-01-pef-20260122.pdf"
+    },
+    {
+      "path": "2025-11/p2_qp.pdf",
+      "series": "2025-11",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/Nov%202025/IGCSE_ACCOUNTING_2025_Nov_P2_QP.pdf"
+    },
+    {
+      "path": "2025-11/p2_ms.pdf",
+      "series": "2025-11",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/Nov%202025/IGCSE_ACCOUNTING_2025_Nov_P2_MS.pdf"
+    },
+    {
+      "path": "2025-11/p2_er.pdf",
+      "series": "2025-11",
+      "paper": "P2",
+      "kind": "er",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Accounting/2017/Exam-materials/4ac1-02-pef-20260122.pdf"
+    },
+    {
+      "path": "2025-06/p1_qp.pdf",
+      "series": "2025-06",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Accounting/MayJune%202025/P1_QP_1777533401357.pdf"
+    },
+    {
+      "path": "2025-06/p1_ms.pdf",
+      "series": "2025-06",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Accounting/MayJune%202025/P1_MS_1777533398871.pdf"
+    },
+    {
+      "path": "2025-06/p1_er.pdf",
+      "series": "2025-06",
+      "paper": "P1",
+      "kind": "er",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Accounting/2017/Exam-materials/4ac1-01-pef-20250821.pdf"
+    },
+    {
+      "path": "2025-06/p1r_qp.pdf",
+      "series": "2025-06",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Accounting/MayJune%202025/P1R_QP_1777533403013.pdf"
+    },
+    {
+      "path": "2025-06/p1r_ms.pdf",
+      "series": "2025-06",
+      "paper": "P1R",
+      "kind": "ms",
+      "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Accounting/MayJune%202025/P1R_MS_1777533402170.pdf"
+    },
+    {
+      "path": "2025-06/p1r_er.pdf",
+      "series": "2025-06",
+      "paper": "P1R",
+      "kind": "er",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Accounting/2017/Exam-materials/4ac1-01r-pef-20250821.pdf"
+    },
+    {
+      "path": "2025-06/p2_qp.pdf",
+      "series": "2025-06",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Accounting/MayJune%202025/P2_QP_1777533404900.pdf"
+    },
+    {
+      "path": "2025-06/p2_ms.pdf",
+      "series": "2025-06",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Accounting/MayJune%202025/P2_MS_1777533403902.pdf"
+    },
+    {
+      "path": "2025-06/p2_er.pdf",
+      "series": "2025-06",
+      "paper": "P2",
+      "kind": "er",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Accounting/2017/Exam-materials/4ac1-02-pef-20250821.pdf"
+    },
+    {
+      "path": "2025-06/p2r_qp.pdf",
+      "series": "2025-06",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Accounting/MayJune%202025/P2R_QP_1777533407002.pdf"
+    },
+    {
+      "path": "2025-06/p2r_ms.pdf",
+      "series": "2025-06",
+      "paper": "P2R",
+      "kind": "ms",
+      "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Accounting/MayJune%202025/P2R_MS_1777533406095.pdf"
+    },
+    {
+      "path": "2025-06/p2r_er.pdf",
+      "series": "2025-06",
+      "paper": "P2R",
+      "kind": "er",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Accounting/2017/Exam-materials/4ac1-02r-pef-20250821.pdf"
+    },
+    {
+      "path": "2024-11/p1_er.pdf",
+      "series": "2024-11",
+      "paper": "P1",
+      "kind": "er",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Accounting/2017/Exam-materials/4ac1-01-pef-20250123.pdf"
+    },
+    {
+      "path": "2024-11/p2_er.pdf",
+      "series": "2024-11",
+      "paper": "P2",
+      "kind": "er",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Accounting/2017/Exam-materials/4ac1-02-pef-20250123.pdf"
+    },
+    {
+      "path": "2024-06/p1_qp.pdf",
+      "series": "2024-06",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/MayJune%202024/IGCSE_ACCOUNTING_2024_MayJune_P1_QP.pdf"
+    },
+    {
+      "path": "2024-06/p1_ms.pdf",
+      "series": "2024-06",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Accounting/MayJune%202024/P1_MS_1777781572083.pdf"
+    },
+    {
+      "path": "2024-06/p1r_qp.pdf",
+      "series": "2024-06",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/MayJune%202024/IGCSE_ACCOUNTING_2024_MayJune_P1R_QP.pdf"
+    },
+    {
+      "path": "2024-06/p1r_ms.pdf",
+      "series": "2024-06",
+      "paper": "P1R",
+      "kind": "ms",
+      "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Accounting/MayJune%202024/P1R_MS_1777781575064.pdf"
+    },
+    {
+      "path": "2024-06/p2_qp.pdf",
+      "series": "2024-06",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/MayJune%202024/IGCSE_ACCOUNTING_2024_MayJune_P2_QP.pdf"
+    },
+    {
+      "path": "2024-06/p2_ms.pdf",
+      "series": "2024-06",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Accounting/MayJune%202024/P2_MS_1777781576684.pdf"
+    },
+    {
+      "path": "2024-06/p2r_qp.pdf",
+      "series": "2024-06",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/MayJune%202024/IGCSE_ACCOUNTING_2024_MayJune_P2R_QP.pdf"
+    },
+    {
+      "path": "2024-06/p2r_ms.pdf",
+      "series": "2024-06",
+      "paper": "P2R",
+      "kind": "ms",
+      "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IGCSE/Accounting/MayJune%202024/P2R_MS_1777781577498.pdf"
+    },
+    {
+      "path": "2023-11/p1_qp.pdf",
+      "series": "2023-11",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/Nov%202023/IGCSE_ACCOUNTING_2023_Nov_P1_QP_1777789254245.pdf"
+    },
+    {
+      "path": "2023-11/p1_ms.pdf",
+      "series": "2023-11",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/Nov%202023/IGCSE_ACCOUNTING_2023_Nov_P1_MS_1777789251056.pdf"
+    },
+    {
+      "path": "2023-11/p1_er.pdf",
+      "series": "2023-11",
+      "paper": "P1",
+      "kind": "er",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Accounting/2017/Exam-materials/4ac1-01-pef-20240125.pdf"
+    },
+    {
+      "path": "2023-11/p2_qp.pdf",
+      "series": "2023-11",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/Nov%202023/IGCSE_ACCOUNTING_2023_Nov_P2_QP_1777789256950.pdf"
+    },
+    {
+      "path": "2023-11/p2_ms.pdf",
+      "series": "2023-11",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/Nov%202023/IGCSE_ACCOUNTING_2023_Nov_P2_MS_1777789255837.pdf"
+    },
+    {
+      "path": "2023-11/p2_er.pdf",
+      "series": "2023-11",
+      "paper": "P2",
+      "kind": "er",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Accounting/2017/Exam-materials/4ac1-02-pef-20240125.pdf"
+    },
+    {
+      "path": "2023-06/p1_qp.pdf",
+      "series": "2023-06",
+      "paper": "P1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/May%202023/IGCSE_ACCOUNTING_2023_May_P1_QP_1777791594517.pdf"
+    },
+    {
+      "path": "2023-06/p1_ms.pdf",
+      "series": "2023-06",
+      "paper": "P1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/May%202023/IGCSE_ACCOUNTING_2023_May_P1_MS_1777791591703.pdf"
+    },
+    {
+      "path": "2023-06/p1_er.pdf",
+      "series": "2023-06",
+      "paper": "P1",
+      "kind": "er",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Accounting/2017/Exam-materials/4ac1-01-pef-20230824.pdf"
+    },
+    {
+      "path": "2023-06/p1r_qp.pdf",
+      "series": "2023-06",
+      "paper": "P1R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/May%202023/IGCSE_ACCOUNTING_2023_May_P1R_QP_1777791597027.pdf"
+    },
+    {
+      "path": "2023-06/p1r_ms.pdf",
+      "series": "2023-06",
+      "paper": "P1R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/May%202023/IGCSE_ACCOUNTING_2023_May_P1R_MS_1777791596058.pdf"
+    },
+    {
+      "path": "2023-06/p2_qp.pdf",
+      "series": "2023-06",
+      "paper": "P2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/May%202023/IGCSE_ACCOUNTING_2023_May_P2_QP_1777791599902.pdf"
+    },
+    {
+      "path": "2023-06/p2_ms.pdf",
+      "series": "2023-06",
+      "paper": "P2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/May%202023/IGCSE_ACCOUNTING_2023_May_P2_MS_1777791597869.pdf"
+    },
+    {
+      "path": "2023-06/p2_er.pdf",
+      "series": "2023-06",
+      "paper": "P2",
+      "kind": "er",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Accounting/2017/Exam-materials/4ac1-02-pef-20230824.pdf"
+    },
+    {
+      "path": "2023-06/p2r_qp.pdf",
+      "series": "2023-06",
+      "paper": "P2R",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/May%202023/IGCSE_ACCOUNTING_2023_May_P2R_QP_1777791603814.pdf"
+    },
+    {
+      "path": "2023-06/p2r_ms.pdf",
+      "series": "2023-06",
+      "paper": "P2R",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IGCSE/Accounting/May%202023/IGCSE_ACCOUNTING_2023_May_P2R_MS_1777791602496.pdf"
+    }
+  ]
+}
