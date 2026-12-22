@@ -52,3 +52,7 @@ Not found: May 2023 P1; May 2023 P1R; Nov 2023 P1; Nov 2023 P2; May 2024 P1; May
 |---|---|
 | 3E Reversible reactions (3.17, 3.18) | RV1 |
 | 3F Dynamic equilibrium and the position of equilibrium (3.19C–3.22C) | RV2 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/reversible-reactions/` (shared logic in `content/chemistry/lib/reversible-reactions.ts`): RV1 on both papers, RV2 on Paper 2.

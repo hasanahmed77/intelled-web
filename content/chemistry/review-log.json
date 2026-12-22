@@ -894,5 +894,26 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; gas-test points tested against right tests and swapped splints and litmus. CT1. Match four gases to test and result (one spare); medium: describe the test and result for one gas (B1 test, B1 result only with the right test in the same sentence; glowing/lit splints and red/blue litmus kept apart) and which gas gives a result; hard: identify gas P from a result and describe the test for Q.",
     "reviewer": "claude",
     "at": "2026-12-22T08:20:05.839Z"
+  },
+  {
+    "templateId": "ch1-reversible-reactions-reversible-reactions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; equilibrium points tested for every change on each reaction, including reasons phrased through the other direction. RV1. What ⇌ means and an observation (hydrated copper(II) sulfate heated or rehydrated, ammonium chloride heated); medium: the equation with ⇌ required (M1 formulae, M2 balance) and an observation; hard: why ammonium chloride disappears and reappears (decomposes, gases cool, recombine; melting and condensing rejected), the equation and an observation.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:25:07.321Z"
+  },
+  {
+    "templateId": "ch2-reversible-reactions-equilibrium",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; equilibrium points tested for every change on each reaction, including reasons phrased through the other direction. RV2 (C, Paper 2). True or false about dynamic equilibrium and the effect of a change on yield or of a catalyst; medium: effect on yield and the explained shift (direction, then fewer/more moles of gas or endothermic/exothermic direction); hard: two changes explained and the catalyst.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:25:08.321Z"
+  },
+  {
+    "templateId": "ch2-reversible-reactions-reversible-reactions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; equilibrium points tested for every change on each reaction, including reasons phrased through the other direction. RV1. What ⇌ means and an observation (hydrated copper(II) sulfate heated or rehydrated, ammonium chloride heated); medium: the equation with ⇌ required (M1 formulae, M2 balance) and an observation; hard: why ammonium chloride disappears and reappears (decomposes, gases cool, recombine; melting and condensing rejected), the equation and an observation.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:25:09.321Z"
   }
 ]
