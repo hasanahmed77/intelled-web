@@ -25,7 +25,7 @@ const EVIDENCE = [
 const NOT_EVIDENCE = ["all the C–H bonds are the same length", "benzene is a liquid at room temperature", "benzene burns with a smoky flame", "benzene is insoluble in water"];
 const DELOC: Point[] = [
   { id: "expect", text: "A structure with three C=C double bonds would give three times the cyclohexene value", accept: [["three|3|triple", "double bond*|c=c|cyclohexene"]] },
-  { id: "less", text: "The actual value is less exothermic, so benzene is more stable than expected", accept: [["less exothermic|less negative|smaller|lower|less energy released|less heat", "actual|benzene|real|measured|-208|−208|208"], ["more stable|stabilit*|stabilised|lower in energy"]], reject: [["more exothermic|more negative|more bonds"]] },
+  { id: "less", text: "The actual value is less exothermic, so benzene is more stable than expected", accept: [["less exothermic|less negative|smaller|lower|less energy released|less heat", "actual|benzene|real|measured|-208|−208|208"], ["benzene", "more stable|stabilit*|stabilised|lower in energy"]], reject: [["more exothermic|more negative|more bonds"], ["cyclohexene is more stable|cyclohexene is stabilised|kekule structure is more stable|kekulé structure is more stable|benzene is less stable|benzene is unstable|benzene is less stabilised"]] },
   { id: "deloc", text: "because the p electrons are delocalised in a ring above and below the plane", accept: [["delocali*|delocalized|delocalised"]] }
 ];
 
@@ -130,8 +130,8 @@ export const ar2: Pattern<AR2> = {
 
 const PHENOL_WHY: Point[] = [
   { id: "lone", text: "A lone pair on the oxygen is delocalised into the ring", accept: [["lone pair|p orbital|electron pair|electrons on the o|electrons from the o|oxygen*s electrons|electrons from oxygen", "delocali*|ring|overlap*|donat*|into the"]], reject: [["electronegativ*"]] },
-  { id: "dense", text: "so the electron density of the ring increases", accept: [["electron density|electron dense|electron-dense|more electrons|electron rich|electron-rich|richer in electrons"]] },
-  { id: "polarise", text: "so the ring polarises bromine more, and no halogen carrier is needed", accept: [["polari*|induce* a dipole|attract* the electrophile more|more easily attack*|attack* bromine more|no halogen carrier|no catalyst|without a catalyst|without a halogen carrier"]] }
+  { id: "dense", text: "so the electron density of the ring increases", accept: [["electron density increase*|electron density of the ring increase*|electron density in the ring increase*|electron density is increased|electron density is higher|electron density is greater|increase* the electron density|increase* electron density|increase* in electron density|higher electron density|greater electron density|more electron density|more electron dense|more electron-dense|electron rich|electron-rich|more electron rich|richer in electrons|more electrons in the ring|more electrons available|activat*"]] },
+  { id: "polarise", text: "so the ring polarises bromine more, and no halogen carrier is needed", accept: [["polari* bromine more|polari* the bromine more|polari* bromine molecules more|polari* the bromine molecule more|polari* it more|polari* * more|polari* more|more polari*|polari* bromine more easily|polari* * more easily|more easily polari*|polari* bromine enough|polari* bromine strongly|induce* a dipole|attract* the electrophile more|more easily attack*|attack* bromine more|no halogen carrier|no catalyst|without a catalyst|without a halogen carrier|halogen carrier is not needed|halogen carrier isnt needed|catalyst is not needed|catalyst isnt needed|doesnt need a halogen carrier|does not need a halogen carrier|doesnt need a catalyst|does not need a catalyst"]] }
 ];
 
 type AR3 = { q: number; m: number };

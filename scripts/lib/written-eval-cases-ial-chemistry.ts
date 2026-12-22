@@ -33,6 +33,14 @@ import p2_solubility from "../../content/ial-chemistry/templates/p2/intermolecul
 import p2_distributions_catalysts from "../../content/ial-chemistry/templates/p2/kinetics-introduction/distributions-catalysts";
 import p2_disproportionation from "../../content/ial-chemistry/templates/p2/redox/disproportionation";
 
+import p4_optical_activity from "../../content/ial-chemistry/templates/p4/chirality/optical-activity";
+import p4_solution_hydration from "../../content/ial-chemistry/templates/p4/lattice-energy/solution-hydration";
+import p4_theoretical_trends from "../../content/ial-chemistry/templates/p4/lattice-energy/theoretical-trends";
+import p4_buffers from "../../content/ial-chemistry/templates/p4/titration-curves-and-buffers/buffers";
+import p5_benzene_structure from "../../content/ial-chemistry/templates/p5/arenes/benzene-structure";
+import p5_phenol from "../../content/ial-chemistry/templates/p5/arenes/phenol";
+import p5_amino_acids from "../../content/ial-chemistry/templates/p5/organic-nitrogen/amino-acids";
+import p5_colour from "../../content/ial-chemistry/templates/p5/transition-metal-complexes/colour";
 /**
  * IAL Chemistry eval cases. Each takes its question and points live from the template (a fixed seed,
  * difficulty and part), so the cases always test the points students are marked on. Wrong answers
@@ -144,5 +152,36 @@ export const IAL_CHEMISTRY_CASES: Array<{ question: string; points: WrittenPoint
   { ...live(p2_boiling_temperatures, "hard", 7, "a"), met: ["hbond", "stronger", "energy"], answer: "Ethanol molecules form hydrogen bonds with each other. Hydrogen bonds are stronger than the London forces between methoxymethane molecules. So more energy is needed to separate the ethanol molecules." },
   { ...live(p2_solubility, "hard", 1, "a"), met: ["cannot", "water"], answer: "1-bromobutane cannot form hydrogen bonds with water. The hydrogen bonds between water molecules are stronger than its attractions to water, so too much energy is needed to break them." },
   { ...live(p2_distributions_catalysts, "hard", 1, "a"), met: ["route", "more"], answer: "A catalyst provides an alternative route with a lower activation energy. It does not give the molecules more energy. More molecules now have energy at least equal to the activation energy, so there are more successful collisions." },
-  { ...live(p2_distributions_catalysts, "medium", 1, "a"), met: [], answer: "Raising the temperature raises the activation energy, so more energy is needed to react." }
+  { ...live(p2_distributions_catalysts, "medium", 1, "a"), met: [], answer: "Raising the temperature raises the activation energy, so more energy is needed to react." },
+  { ...live(p1_metallic, "hard", 1, "a"), met: [], answer: "Calcium ions are smaller than magnesium ions." },
+  { ...live(p1_metallic, "hard", 1, "a"), met: ["ion", "attract"], answer: "Magnesium ions are smaller than calcium ions, which are larger. So the attraction between the positive ions and the delocalised electrons is stronger and needs more energy to overcome." },
+  { ...live(p1_metallic, "hard", 4, "a"), met: [], answer: "Sodium ions have a larger charge than aluminium ions." },
+  { ...live(p1_periodicity, "hard", 1, "a"), met: [], answer: "Phosphorus has a giant covalent lattice." },
+  { ...live(p1_polarisation, "hard", 1, "b"), met: [], answer: "Al3+ is large and has a low charge density." },
+  { ...live(p1_polarisation, "hard", 1, "b"), met: ["cation", "anion"], answer: "Al3+ is small and highly charged, unlike Na+ which is large. The iodide ion is large, so its electron cloud is easily distorted." },
+  { ...live(p2_industrial, "hard", 1, "a"), met: [], answer: "At a high temperature the rate would be too slow." },
+  { ...live(p2_sulfuric_acid, "hard", 1, "a"), met: [], answer: "Iodide ions are the strongest oxidising agent." },
+  { ...live(p2_trends_displacement, "hard", 1, "a"), met: [], answer: "An iodine atom is smaller than a bromine atom, with fewer shells." },
+  { ...live(p2_trends_displacement, "hard", 1, "a"), met: ["size"], answer: "A bromine atom is smaller than an iodine atom, with fewer shells." },
+  { ...live(p2_flame_tests, "hard", 1, "a"), met: ["excite"], answer: "Heat excites electrons to higher energy levels. Then they fall back to higher energy levels." },
+  { ...live(p2_thermal_stability, "medium", 10, "a"), met: [], answer: "It polarises the calcium ion more." },
+  { ...live(p2_boiling_temperatures, "hard", 7, "a"), met: [], answer: "Methoxymethane molecules form hydrogen bonds with each other." },
+  { ...live(p4_solution_hydration, "hard", 1, "b"), met: [], answer: "K+ is smaller and has a higher charge density. So it attracts the water molecules less strongly." },
+  { ...live(p4_solution_hydration, "hard", 1, "b"), met: [], answer: "The potassium ion is smaller, so it attracts water molecules more strongly." },
+  { ...live(p4_solution_hydration, "hard", 1, "b"), met: ["density", "attract"], answer: "Li+ is smaller than K+, so it has a higher charge density. It attracts the lone pairs on the water molecules more strongly." },
+  { ...live(p4_theoretical_trends, "hard", 1, "a"), met: [], answer: "The iodide ion polarises the lithium ion, distorting its electron cloud." },
+  { ...live(p4_theoretical_trends, "hard", 1, "a"), met: ["polarise", "covalent"], answer: "The small Li+ ion distorts the electron cloud of the large iodide ion. So the bonding has some covalent character, and the ionic model underestimates the lattice energy." },
+  { ...live(p4_buffers, "hard", 5, "a"), met: [], answer: "Added hydrogen ions react with the benzoic acid, and added hydroxide ions react with the benzoate ions." },
+  { ...live(p4_buffers, "hard", 5, "a"), met: ["acid", "base", "ratio"], answer: "Added H+ ions react with the benzoate ions to form benzoic acid. Added OH- ions react with benzoic acid to form benzoate and water. There are large amounts of both, so the ratio [HA]/[A-] hardly changes." },
+  { ...live(p5_benzene_structure, "hard", 1, "b"), met: ["expect"], answer: "Three C=C double bonds would give three times the cyclohexene value. The actual value is more exothermic, so benzene is less stable than expected." },
+  { ...live(p5_benzene_structure, "hard", 1, "b"), met: ["expect"], answer: "Three double bonds would give three times the cyclohexene value. The actual value is less exothermic, so cyclohexene is more stable than expected." },
+  { ...live(p5_benzene_structure, "hard", 1, "b"), met: ["expect", "less", "deloc"], answer: "A Kekulé structure with three C=C bonds would give three times −120 kJ mol⁻¹. The actual value for benzene is less exothermic, so benzene is more stable than expected. This is because its p electrons are delocalised in a ring above and below the plane." },
+  { ...live(p5_phenol, "medium", 1, "a"), met: [], answer: "The electron density of the ring decreases, so the ring polarises bromine less." },
+  { ...live(p5_phenol, "medium", 1, "a"), met: ["lone", "dense", "polarise"], answer: "A lone pair on the oxygen is delocalised into the ring, so the electron density of the ring increases. The ring polarises bromine more, so no halogen carrier is needed, unlike benzene." },
+  { ...live(p5_amino_acids, "medium", 1, "b"), met: ["ionic"], answer: "Amino acids exist as zwitterions, but the attractions between them are weak and need little energy to break." },
+  { ...live(p5_amino_acids, "medium", 1, "b"), met: ["ionic", "strong"], answer: "Valine exists as zwitterions, so there are strong ionic attractions between the molecules, which need a lot of energy to break. No covalent bonds are broken." },
+  { ...live(p5_colour, "medium", 1, "a"), met: ["split"], answer: "The ligands split the d orbitals into two energy levels. Light of the colour we see is absorbed." },
+  { ...live(p5_colour, "medium", 1, "a"), met: ["split", "absorb", "transmit"], answer: "The water ligands split the d orbitals into two levels. An electron absorbs a particular frequency of visible light and is promoted to the higher level. The rest of the light passes through, so we see the complementary colour." },
+  { ...live(p4_optical_activity, "hard", 1, "b"), met: [], answer: "The C=O group is not planar, so the nucleophile attacks from one side only and one enantiomer forms." },
+  { ...live(p4_optical_activity, "hard", 1, "b"), met: ["planar", "sides"], answer: "The C=O group is planar, so the hydride ion attacks equally from either side. A racemic mixture forms, with equal amounts of each enantiomer, so it does not rotate the light." }
 ];

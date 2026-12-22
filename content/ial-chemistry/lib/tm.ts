@@ -109,7 +109,7 @@ const COLOURLESS: Array<[string, string]> = [["Zn²⁺", "3d¹⁰"], ["Sc³⁺",
 const COLOURED = ["Cu²⁺", "Fe³⁺", "V³⁺", "Cr³⁺", "Ni²⁺", "Co²⁺"];
 const WHY: Point[] = [
   { id: "split", text: "The ligands split the d orbitals into two energy levels", accept: [["split*|different energ*|two energy levels|two levels|energy gap|separat*", "d orbital*|d-orbital*|d subshell|d sub-shell|orbitals"]] },
-  { id: "absorb", text: "An electron absorbs visible light of a particular frequency and is promoted to the higher level", accept: [["absorb*", "light|frequenc*|wavelength*|energy|photon*|colour*"]], reject: [["emit*|emission|give* out light|release* light|fall* back"]] },
+  { id: "absorb", text: "An electron absorbs visible light of a particular frequency and is promoted to the higher level", accept: [["absorb*", "light|frequenc*|wavelength*|energy|photon*|colour*"]], reject: [["emit*|emission|give* out light|release* light|fall* back"], ["colour we see is absorbed|colour that we see is absorbed|colour you see is absorbed|absorb* the colour we see|absorb* the colour that we see|absorb* the colour you see|absorb* the colour seen|colour seen is absorbed|absorb* the colour of the solution|absorb* the same colour|colour of the solution is absorbed|colour we see * absorbed|colour that is seen is absorbed"]] },
   { id: "transmit", text: "The remaining frequencies are transmitted (or reflected), giving the complementary colour", accept: [["transmit*|reflect*|pass* through|remaining|rest of|complementary|not absorbed|that are left"]], reject: [["emit*|emission"]] }
 ];
 const WHEEL: Array<[string, string]> = [["blue", "orange"], ["green", "red"], ["violet", "yellow"], ["orange", "blue"], ["red", "green"], ["yellow", "violet"]];
