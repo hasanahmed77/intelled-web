@@ -698,5 +698,19 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EP4. Where fuel is oxidised, electron flow, advantages/disadvantages; half-equations in acid and alkali (H₂/O₂ and methanol); mass of fuel from It/F with electrons per molecule. Reworded to avoid past-paper phrasing.",
     "reviewer": "claude",
     "at": "2026-12-22T14:10:02.754Z"
+  },
+  {
+    "templateId": "ich5-redox-titr-calculations",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.RT1. Iodine–thiosulfate with the overall ratio (iodate 1:6, Cu²⁺ 1:1, dichromate 1:6, H₂O₂ 1:2); manganate(VII) concentration from Fe²⁺/ethanedioate/H₂O₂; % iron in tablets with the ×10 scale-up and method marks. Concentrations shown to 3 sf.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:03.754Z"
+  },
+  {
+    "templateId": "ich5-redox-titr-practical",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.RT2. Starch timing and colour change, acid for manganate(VII) (not HCl; too little gives MnO₂), pale pink end point, standardising KMnO₄; percentage uncertainty of a titre from two readings. Starch question reworded after the copy check.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:04.754Z"
   }
 ]
