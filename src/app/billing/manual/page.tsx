@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import { ViewportSection } from "@/shared/ui/viewport-section";
@@ -9,8 +10,10 @@ import { isManualBillingEnabled } from "@/features/billing/config";
 import { listActivePlans } from "@/features/billing/data";
 import { fetchPendingManualPayment } from "@/features/billing/manual-payments";
 import { PLANS_ON_SALE } from "@/features/billing/plan-access";
+import { priceForStudent } from "@/features/billing/promoters";
+import { REFERRAL_COOKIE } from "@/features/billing/referral-code";
 
-type SearchParams = Promise<{ planId?: string; status?: string; error?: string }>;
+type SearchParams = Promise<{ planId?: string; status?: string; error?: string; code?: string }>;
 
 const field =
   "w-full rounded-xl border border-ink-700 bg-transparent px-4 py-3 text-[15px] text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-accent";
@@ -80,12 +83,27 @@ export default async function ManualBillingPage({ searchParams }: { searchParams
     );
   }
 
+  // a promoter's code: typed here, or remembered from their link
+  const price = await priceForStudent({
+    userId: user.id,
+    priceBdt: plan.price_bdt,
+    typedCode: params.code,
+    linkCode: (await cookies()).get(REFERRAL_COOKIE)?.value
+  });
+
   return (
     <ViewportSection center>
       <div className="w-full max-w-lg space-y-8">
         <header className="space-y-2 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{plan.name}</p>
-          <h1 className="text-5xl font-semibold tracking-tight">৳{plan.price_bdt}</h1>
+          <h1 className="text-5xl font-semibold tracking-tight" data-testid="checkout-price">
+            {price.discountBdt > 0 ? <s className="mr-3 text-3xl font-normal text-zinc-500">৳{plan.price_bdt}</s> : null}৳{price.priceBdt}
+          </h1>
+          {price.discountBdt > 0 ? (
+            <p className="text-sm text-accent" data-testid="code-applied">
+              Code {price.code}: ৳{price.discountBdt} off your first payment
+            </p>
+          ) : null}
           <p className="text-zinc-400">{plan.duration_days} days of every set and the guided path. Nothing renews automatically.</p>
         </header>
 
@@ -95,11 +113,30 @@ export default async function ManualBillingPage({ searchParams }: { searchParams
           </p>
         ) : null}
 
+        {price.discountBdt > 0 ? null : (
+          <form action="/billing/manual" className="space-y-2">
+            <label htmlFor="code" className="block text-sm text-zinc-400">
+              Have a code?
+            </label>
+            <div className="flex gap-3">
+              <input id="code" name="code" defaultValue={params.code} maxLength={20} required className={`${field} uppercase`} />
+              <button className="button shrink-0">Apply</button>
+            </div>
+            {price.problem ? (
+              <p role="alert" className="text-sm text-red-200">
+                {price.problem}
+              </p>
+            ) : null}
+          </form>
+        )}
+
         <form action={submitManualPaymentRequestAction} className="card relative space-y-8 overflow-hidden p-6 sm:p-8">
           <FormPendingBar />
           <input type="hidden" name="planId" value={plan.id} />
+          <input type="hidden" name="code" value={price.code ?? ""} />
+          <input type="hidden" name="shownPriceBdt" value={price.priceBdt} />
           <ol className="space-y-8">
-            <Step n={1} title={`Send ৳${plan.price_bdt} with bKash Send Money to`}>
+            <Step n={1} title={`Send ৳${price.priceBdt} with bKash Send Money to`}>
               <div className="flex items-center justify-between gap-3 rounded-xl border border-ink-700 px-4 py-3">
                 <span className="font-mono text-xl tracking-wide text-white" data-testid="bkash-number">
                   {bkashNumber}

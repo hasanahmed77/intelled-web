@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ViewportSection } from "@/shared/ui/viewport-section";
 import { FormPendingBar, FormPendingBarButton } from "@/shared/ui/form-pending-bar";
 import { refreshBillingPlansAction, refreshPracticeCatalogAction } from "@/features/admin/actions";
@@ -8,6 +9,7 @@ import {
 import { requireAdminUser } from "@/features/auth/server";
 import { listActivePlans } from "@/features/billing/data";
 import { listManualPaymentRequestsForAdmin } from "@/features/billing/manual-payments";
+import { numbersUsedByOthers } from "@/features/billing/promoters";
 
 type SearchParams = Promise<{
   status?: string;
@@ -28,6 +30,7 @@ export default async function AdminPaymentsPage({
 
   const pendingRequests = requests.filter((request) => request.status === "pending");
   const reviewedRequests = requests.filter((request) => request.status !== "pending");
+  const reusedNumbers = await numbersUsedByOthers(pendingRequests.filter((request) => request.discount_bdt > 0));
   const totalPendingAmount = pendingRequests.reduce((sum, request) => sum + request.amount_bdt, 0);
 
   return (
@@ -38,7 +41,10 @@ export default async function AdminPaymentsPage({
           <h1 className="text-4xl font-semibold">bKash payment review</h1>
           <p className="max-w-3xl text-muted">
             Review bKash transactions, approve verified requests, and activate paid access without
-            exposing subscription changes to regular users.
+            exposing subscription changes to regular users.{" "}
+            <Link href="/admin/promoters" className="text-accent hover:underline">
+              Promoters
+            </Link>
           </p>
         </div>
 
@@ -133,6 +139,14 @@ export default async function AdminPaymentsPage({
                         <div className="space-y-1 text-sm text-muted">
                           <p>User: {request.user_email || request.user_id}</p>
                           <p>Amount: ৳{request.amount_bdt}</p>
+                          {request.promoter ? (
+                            <p>
+                              Code: {request.promoter.code} ({request.promoter.name}), ৳{request.discount_bdt} off
+                            </p>
+                          ) : null}
+                          {request.discount_bdt > 0 && reusedNumbers.has(request.payer_number) ? (
+                            <p className="text-red-200">This bKash number has already paid for another account. Check it&rsquo;s a new student.</p>
+                          ) : null}
                           <p>Payer number: {request.payer_number}</p>
                           <p>Transaction ID: {request.transaction_id}</p>
                           <p>Submitted: {new Date(request.submitted_at).toLocaleString()}</p>

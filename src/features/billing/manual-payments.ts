@@ -3,6 +3,7 @@ import "server-only";
 import { createSupabaseAdminClient } from "@/shared/supabase/admin";
 import type { BillingPlan, BillingPlanId } from "@/features/billing/types";
 import { activateManualSubscription, listActivePlans } from "@/features/billing/data";
+import { priceForStudent } from "@/features/billing/promoters";
 import {
   notifyAdminOfManualPayment,
   notifyUserOfManualPaymentReview
@@ -16,6 +17,9 @@ export type ManualPaymentRequest = {
   plan_id: BillingPlanId;
   payment_method: string;
   amount_bdt: number;
+  /** Taken off the price by a promoter's code (first payment only). */
+  discount_bdt: number;
+  promoter: { code: string; name: string } | null;
   payer_number: string;
   transaction_id: string;
   notes: string | null;
@@ -38,6 +42,8 @@ const MANUAL_PAYMENT_SELECT = [
   "plan_id",
   "payment_method",
   "amount_bdt",
+  "discount_bdt",
+  "promoter:promoters(code, name)",
   "payer_number",
   "transaction_id",
   "notes",
@@ -112,6 +118,9 @@ export async function submitManualPaymentRequest(input: {
   payerNumber: string;
   transactionId: string;
   notes?: string;
+  /** The promoter code the checkout page applied, and the price it showed. */
+  code?: string | null;
+  shownPriceBdt: number;
 }) {
   const supabase = createSupabaseAdminClient();
   const plan = await getActivePlanById(input.planId);
@@ -124,13 +133,23 @@ export async function submitManualPaymentRequest(input: {
     throw new Error(PENDING_MESSAGE);
   }
 
+  // the price is worked out again here; the page's figure only has to agree with it
+  const price = await priceForStudent({ userId: input.userId, priceBdt: plan.price_bdt, typedCode: input.code });
+  if (price.priceBdt !== input.shownPriceBdt) {
+    throw new Error(
+      `${price.problem ?? "The price has changed."} The price is now ৳${price.priceBdt}. If you've already sent ৳${input.shownPriceBdt}, email support@intelled.org.`
+    );
+  }
+
   const { data, error } = await supabase
     .from("manual_payment_requests")
     .insert({
       user_id: input.userId,
       plan_id: input.planId,
       payment_method: "bkash_manual",
-      amount_bdt: plan.price_bdt,
+      amount_bdt: price.priceBdt,
+      discount_bdt: price.discountBdt,
+      promoter_id: price.promoterId,
       payer_number: normalizedPayerNumber,
       transaction_id: normalizedTransactionId,
       notes: input.notes?.trim() ? input.notes.trim() : null,
@@ -156,7 +175,7 @@ export async function submitManualPaymentRequest(input: {
 
   await notifyAdminOfManualPayment({
     planName: plan.name,
-    amountBdt: plan.price_bdt,
+    amountBdt: price.priceBdt,
     transactionId: normalizedTransactionId,
     payerNumber: normalizedPayerNumber,
     submittedByEmail: input.userEmail,

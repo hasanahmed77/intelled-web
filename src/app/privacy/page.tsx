@@ -29,11 +29,11 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Payments:</strong> when you pay by bKash, the bKash number you paid from, the transaction ID,
-                the amount and any note you add.
+                the amount, any note you add and any code you used.
               </li>
               <li>
-                <strong>Technical data:</strong> sign-in cookies that keep you logged in, and request counts used to
-                stop abuse.
+                <strong>Technical data:</strong> sign-in cookies that keep you logged in, a cookie that remembers a
+                promoter&rsquo;s code for 30 days if you followed their link, and request counts used to stop abuse.
               </li>
             </ul>
           )

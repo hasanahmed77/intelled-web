@@ -55,6 +55,7 @@ export default function TermsPage() {
                   If we cannot confirm a payment, we will tell you and refund any amount we received. Once your 30 days
                   have started, they are not refundable, except where the law requires a refund.
                 </li>
+                <li>A promoter&rsquo;s code takes money off your first payment only, once per student.</li>
                 <li>We may change prices; a change never affects days you have already paid for.</li>
               </ul>
             </>

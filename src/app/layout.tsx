@@ -4,6 +4,7 @@ import "./globals.css";
 import { NavbarClient } from "@/shared/layout/navbar";
 import { Footer } from "@/shared/layout/footer";
 import { getUser, isAdminEmail } from "@/features/auth/server";
+import { ReferralCapture } from "@/features/billing/components/referral-capture";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://intelled.org";
 
@@ -91,6 +92,7 @@ export default async function RootLayout({
         />
         <div className="flex min-h-screen flex-col bg-grid">
           <div className="relative z-10 flex min-h-screen flex-col">
+            <ReferralCapture />
             <NavbarClient isAdmin={isAdmin} renderedFor={user?.email ?? null} />
             <main className="mx-auto w-full max-w-6xl flex-1 px-6 pb-0 pt-0">
               {children}

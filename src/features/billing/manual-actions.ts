@@ -7,6 +7,7 @@ import { PLANS_ON_SALE } from "@/features/billing/plan-access";
 import { requireAdminUser, requireUser } from "@/features/auth/server";
 import { assertRateLimit } from "@/shared/lib/rate-limit";
 import { isManualBillingEnabled } from "@/features/billing/config";
+import { normalizeReferralCode } from "@/features/billing/referral-code";
 import {
   approveManualPaymentRequest,
   rejectManualPaymentRequest,
@@ -25,7 +26,9 @@ const createManualPaymentSchema = z.object({
     .trim()
     .min(6, "Enter the transaction ID.")
     .max(64, "Transaction ID is too long."),
-  notes: z.string().trim().max(400, "Notes must be 400 characters or fewer.").optional()
+  notes: z.string().trim().max(400, "Notes must be 400 characters or fewer.").optional(),
+  code: z.string().trim().max(40).optional(),
+  shownPriceBdt: z.coerce.number().int().positive()
 });
 
 const reviewManualPaymentSchema = z.object({
@@ -55,13 +58,19 @@ export async function submitManualPaymentRequestAction(formData: FormData) {
     planId: formData.get("planId"),
     payerNumber: formData.get("payerNumber"),
     transactionId: formData.get("transactionId"),
-    notes: formData.get("notes")
+    notes: formData.get("notes"),
+    code: formData.get("code") ?? undefined,
+    shownPriceBdt: formData.get("shownPriceBdt")
   });
+
+  // keep the code the student was using when an error sends them back to the form
+  const usedCode = normalizeReferralCode(String(formData.get("code") ?? ""));
+  const keepCode = usedCode ? `&code=${usedCode}` : "";
 
   if (!parsed.success) {
     const planId = String(formData.get("planId") ?? "");
     const message = encodeURIComponent(parsed.error.issues[0]?.message ?? "Invalid payment request.");
-    redirect(`/billing/manual?planId=${planId}&error=${message}`);
+    redirect(`/billing/manual?planId=${encodeURIComponent(planId)}${keepCode}&error=${message}`);
   }
 
   try {
@@ -71,13 +80,15 @@ export async function submitManualPaymentRequestAction(formData: FormData) {
       planId: parsed.data.planId,
       payerNumber: parsed.data.payerNumber,
       transactionId: parsed.data.transactionId,
-      notes: parsed.data.notes
+      notes: parsed.data.notes,
+      code: parsed.data.code,
+      shownPriceBdt: parsed.data.shownPriceBdt
     });
   } catch (error) {
     const message = encodeURIComponent(
       error instanceof Error ? error.message : "Could not submit payment request."
     );
-    redirect(`/billing/manual?planId=${parsed.data.planId}&error=${message}`);
+    redirect(`/billing/manual?planId=${parsed.data.planId}${keepCode}&error=${message}`);
   }
 
   revalidatePath("/billing/manual");
