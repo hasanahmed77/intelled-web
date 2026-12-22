@@ -139,3 +139,9 @@ Not found: none (every sitting has a question on this topic). Marks are the part
 | Spec point | Patterns |
 |---|---|
 | 1H Relative formula mass, moles, reacting masses and percentage yield (1.26–1.30) | MR1, MR2, MR3, MR4 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/moles-and-reacting-masses/` (shared logic in `content/chemistry/lib/moles-and-reacting-masses.ts`, including `mr()` from Pearson's Ar values): MR1–MR4 on both papers.
+
+**Skipped:** nothing. Avogadro-constant questions are rare (one in 3½ years) and not asked yet.

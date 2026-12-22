@@ -26,5 +26,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers. AS1. Counts in an atom from its nuclide symbol (each B1; mass number as neutrons is a common error), relative charge, place or mass of a particle; medium and hard counts in an ion (electrons lost or gained, the wrong direction is a common error) and a true/false table (B2, B1 for 3 of 4).",
     "reviewer": "claude",
     "at": "2026-12-22T03:55:40.575Z"
+  },
+  {
+    "templateId": "ch1-moles-and-reacting-masses-formula-mass",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty. MR1–MR2. Mr of a simple compound (easy, B1), with brackets (medium) or a hydrate (hard), Ar values given; then moles from a mass or a mass from moles (M1 A1; inverted division is a common error).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:02:56.083Z"
+  },
+  {
+    "templateId": "ch1-moles-and-reacting-masses-reacting-masses",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty. MR3–MR4. Easy: moles from a mass and reasons for a low yield (any two of four). Medium: reacting mass with a 1 : 1 ratio (working box for moles). Hard: a ratio other than 1 : 1 (working boxes for both mole steps; ignoring the ratio and inverting it are common errors), percentage yield (inverted is a common error) and reasons.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:02:57.083Z"
+  },
+  {
+    "templateId": "ch2-moles-and-reacting-masses-formula-mass",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty. MR1–MR2. Mr of a simple compound (easy, B1), with brackets (medium) or a hydrate (hard), Ar values given; then moles from a mass or a mass from moles (M1 A1; inverted division is a common error).",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:02:58.083Z"
+  },
+  {
+    "templateId": "ch2-moles-and-reacting-masses-reacting-masses",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty. MR3–MR4. Easy: moles from a mass and reasons for a low yield (any two of four). Medium: reacting mass with a 1 : 1 ratio (working box for moles). Hard: a ratio other than 1 : 1 (working boxes for both mole steps; ignoring the ratio and inverting it are common errors), percentage yield (inverted is a common error) and reasons.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:02:59.083Z"
+  },
+  {
+    "templateId": "ch2-concentration-and-gas-volumes-concentration",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty. CG1. Easy: mol/dm³ from moles and dm³, moles from cm³ and mol/dm³ (forgetting ÷ 1000 is a common error). Medium: mol/dm³ from a mass and cm³ (working boxes for moles and dm³), then g/dm³. Hard: g/dm³ to mol/dm³ and the mass for a given volume.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:03:00.083Z"
+  },
+  {
+    "templateId": "ch2-concentration-and-gas-volumes-gas-volumes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty. CG2. Easy: volume from moles (22.4 is a common error) and moles from cm³. Medium: gas volume from a mass with a 1 : 1 ratio and the mass from a volume. Hard: ratios other than 1 : 1 (2Al : 3H2, 2Na : H2), working boxes for each mole step.",
+    "reviewer": "claude",
+    "at": "2026-12-22T04:03:01.083Z"
   }
 ]

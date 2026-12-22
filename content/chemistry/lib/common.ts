@@ -1,7 +1,33 @@
 // Shared helpers for Chemistry 4CH1 templates. The general builders (numbers, written answers,
 // choices, tick tables, calculations) are the Physics ones; Chemistry-only data lives here.
+import { fmt } from "../../physics/lib/common";
 export { fmt, sig, exactTo, qty, plain, unitBox, written, choice, CORRECT_ANSWER_NOTE, type Pattern, type Point, type Option } from "../../physics/lib/common";
-export { slug, cap, pickOne, explain, tickOne, matchUp, errors, calc } from "../../physics/lib/parts";
+export { slug, cap, pickOne, explain, tickOne, matchUp, errors } from "../../physics/lib/parts";
+import { calc as physicsCalc } from "../../physics/lib/parts";
+
+/**
+ * A calculation: the final answer earns full marks; each working box earns its method mark on its own.
+ * Method marks with no working box of their own can only come with the right answer, and the mark
+ * scheme says so.
+ */
+export function calc(...args: Parameters<typeof physicsCalc>): ReturnType<typeof physicsCalc> {
+  const part = physicsCalc(...args);
+  const [, , , , marks, , , work = []] = args;
+  const methodLines = part.markScheme.filter((l) => /^M\d/.test(l)).length;
+  if (marks > 1 && methodLines > work.length) {
+    part.markScheme = [
+      ...part.markScheme,
+      work.length ? "The other method marks come with the correct answer (no working box for them)." : "The correct answer scores all the marks; a wrong answer scores none, because the working can't be seen."
+    ];
+  }
+  return part;
+}
+
+/** A value to 3 significant figures as written, keeping trailing zeros (0.0500, 2.00, 1250). */
+export function s3(v: number): string {
+  const r = Number((v * (1 + 1e-12)).toPrecision(3));
+  return Math.abs(r) >= 1000 ? fmt(r) : (v * (1 + 1e-12)).toPrecision(3);
+}
 
 /** Relative atomic masses as printed on Pearson's Periodic Table (to the nearest whole number, Cl 35.5, Cu 63.5). */
 export const AR: Record<string, number> = {

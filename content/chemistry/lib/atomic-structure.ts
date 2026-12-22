@@ -1,7 +1,7 @@
 // Atomic structure and isotopes (pattern catalogue: content/chemistry/analysis/patterns/atomic-structure.md).
 // Spec 1E (1.14–1.17), both papers. Nuclide symbols are inline LaTeX; counts are number boxes.
 import type { QuestionContent, QuestionPart } from "@/features/content/template";
-import { calc, errors, explain, fmt, nuclide, pickOne, plain, sig, tex, tickOne, ELEMENT_NAME, ATOMIC_NUMBER, type Pattern, type Point } from "./common";
+import { calc, s3, errors, explain, fmt, nuclide, pickOne, plain, sig, tex, tickOne, ELEMENT_NAME, ATOMIC_NUMBER, type Pattern, type Point } from "./common";
 
 // ---------------------------------------------------------------------------
 // AS1 · Protons, neutrons and electrons
@@ -137,7 +137,7 @@ export const as2: Pattern<AS2> = {
     const accuracy = [
       { words: "Give your answer to one decimal place.", spec: { ...plain(ar), accuracy: { kind: "dp" as const, dp: 1 } }, shown: ar.toFixed(1) },
       { words: "Give your answer to two decimal places.", spec: { ...plain(ar), accuracy: { kind: "dp" as const, dp: 2 } }, shown: ar.toFixed(2) },
-      { words: "Give your answer to three significant figures.", spec: plain(ar, 3), shown: fmt(sig(ar, 3)) }
+      { words: "Give your answer to three significant figures.", spec: plain(ar, 3), shown: s3(ar) }
     ][p.acc];
     const list = I.masses.map((m, j) => `\\(${nuclide(m, I.sym)}\\): ${fmt(ab[j])}%`).join("; ");
     const sum = I.masses.map((m, j) => `(${m} × ${fmt(ab[j])})`).join(" + ");

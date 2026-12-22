@@ -572,6 +572,8 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Drawing (M-9): dot-and-cross diagrams, displayed formulae and repeat units, energy level diagrams, metallic lattices. Until then these are asked in words, formulae and choices, and noted as skipped in each catalogue.
     - Plotting (M-18): solubility curves and rate graphs; readings are given as numbers until then.
   - Topics with approved templates (Pearson's patterns; what waits for M-21, M-22, M-9 or M-18 is noted per topic):
+    - moles-and-reacting-masses ✅ (MR1–MR4 both papers). Nothing skipped.
+    - concentration-and-gas-volumes ✅ (CG1–CG2, Paper 2). Nothing skipped.
     - atomic-structure ✅ (AS1–AS2 both papers). Nothing skipped.
 - **M-21 · Chemical formulae and equations** · P0 · L
   As a Chemistry student, I want to type a formula or an equation and get Pearson's marks for each part of it, so that I can practise the questions on almost every Chemistry paper.

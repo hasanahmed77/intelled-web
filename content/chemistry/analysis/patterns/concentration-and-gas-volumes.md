@@ -62,3 +62,9 @@ Not found: none (every sitting has a question on this topic). Marks are the part
 | Spec point | Patterns |
 |---|---|
 | 1J Concentration and molar gas volume (1.34C, 1.35C) | CG1, CG2 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p2/concentration-and-gas-volumes/` (shared logic in `content/chemistry/lib/concentration-and-gas-volumes.ts`): CG1 and CG2, Paper 2 only.
+
+**Skipped:** titration calculations are in acids-and-alkalis (AA3).
