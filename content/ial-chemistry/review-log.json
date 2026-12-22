@@ -586,5 +586,19 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AP3. Ka expression (choice), pH from Ka and concentration with the approximations, Ka from pH, pKa.",
     "reviewer": "claude",
     "at": "2026-12-22T13:46:33.855Z"
+  },
+  {
+    "templateId": "ich4-buffers-curves-indicators",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TC1. Equivalence point, indicator choice from the vertical section, pH beyond equivalence with method marks, half-neutralisation pH = pKa.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:34.855Z"
+  },
+  {
+    "templateId": "ich4-buffers-buffers",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TC2. How buffers work (written points: large reservoirs of HA and A⁻, ratio hardly changes; 'changes a lot' rejected), buffer pH from moles after partial neutralisation, mass of salt for a target pH.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:35.855Z"
   }
 ]
