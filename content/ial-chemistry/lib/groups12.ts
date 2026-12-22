@@ -40,7 +40,7 @@ const USES: Array<[string, string, Array<[string, string]>]> = [
   ["test for carbon dioxide (limewater)", "calcium hydroxide", [["barium chloride", "That tests for sulfate ions."], ["magnesium hydroxide", "Mg(OH)₂ is almost insoluble."], ["calcium carbonate", "That is the precipitate formed."]]]
 ];
 const STOPS = (m: string): Point[] => [
-  { id: "insoluble", text: `${m} sulfate forms and it is insoluble`, accept: [["sulfate|baso4|caso4", "insoluble|not soluble|doesn t dissolve|does not dissolve|sparingly soluble|slightly soluble|precipitat*"]] },
+  { id: "insoluble", text: `${m} sulfate forms and it is insoluble`, accept: [["sulfate|baso4|caso4", "insoluble|not soluble|doesnt dissolve|does not dissolve|sparingly soluble|slightly soluble|precipitat*"]] },
   { id: "layer", text: `It forms a layer on the surface of the ${m.toLowerCase()}, which stops the acid reaching the metal`, accept: [["layer|coat*|covers|covering|surface", "metal|barium|calcium|acid|contact|prevent*|stops|block*"]] }
 ];
 

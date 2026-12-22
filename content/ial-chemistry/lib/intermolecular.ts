@@ -168,7 +168,7 @@ const MISCIBLE: Point[] = [
   { id: "oh", text: "through its –OH group (the O–H hydrogen and the O lone pairs)", accept: [["oh group|o-h group|o–h group|-oh|–oh|hydroxyl|hydroxy|o-h bond|o–h bond|lone pair*"]] }
 ];
 const INSOLUBLE: Point[] = [
-  { id: "cannot", text: "The halogenoalkane cannot form hydrogen bonds with water", accept: [["hydrogen bond*|h bond*|h-bond*|hydrogen-bond*|hydrogen bonding", "cannot|can t|cant|unable|no|not|doesn t|does not|don t", "with water|to water|with the water|and water|with h2o|with water molecules"]] },
+  { id: "cannot", text: "The halogenoalkane cannot form hydrogen bonds with water", accept: [["hydrogen bond*|h bond*|h-bond*|hydrogen-bond*|hydrogen bonding", "cannot|cant|unable|no|not|doesnt|does not|dont", "with water|to water|with the water|and water|with h2o|with water molecules"]] },
   { id: "water", text: "The hydrogen bonds between water molecules are stronger than any attractions to the halogenoalkane, so too much energy is needed to break them", accept: [["water", "hydrogen bond*|h bond*|h-bond*|hydrogen-bond*|hydrogen bonding", "strong*|more energy|energy|break|overcome"]] }
 ];
 

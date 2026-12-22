@@ -18,7 +18,7 @@ const EZ_NO: Array<[string, string, string]> = [
   ["2-methylbut-2-ene", "(CH3)2C=CHCH3", "the second carbon has two identical methyl groups"], ["pent-1-ene", "CH2=CHCH2CH2CH3", "the first carbon of the C=C has two hydrogen atoms"], ["ethene", "CH2=CH2", "each carbon of the C=C has two hydrogen atoms"]
 ];
 const WHY_NOT: Point[] = [
-  { id: "rotation", text: "There is restricted rotation about the C=C double bond", accept: [["restricted|limited|cannot rotate|can t rotate|cant rotate|unable to rotate|no rotation|no free rotation|lack of rotation|doesn t rotate|does not rotate|prevent*", "rotat*|c=c|double bond|pi bond"]] },
+  { id: "rotation", text: "There is restricted rotation about the C=C double bond", accept: [["restricted|limited|cannot rotate|cant rotate|unable to rotate|no rotation|no free rotation|lack of rotation|doesnt rotate|does not rotate|prevent*", "rotat*|c=c|double bond|pi bond"]] },
   { id: "same", text: "But one carbon of the C=C has two identical groups attached, so both arrangements are the same molecule", accept: [["same|identical|two h|two hydrogen*|two methyl|two of the same|both h|both hydrogen*|two chlorine*|2 h", "group*|atom*|carbon|attached|bonded|end"]] }
 ];
 // E/Z from priorities: [higher, lower] on each carbon of the C=C.
