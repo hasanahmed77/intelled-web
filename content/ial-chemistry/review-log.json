@@ -320,5 +320,26 @@
     "note": "Read samples at every difficulty; checked electron counts, polarity and boiling data (standard values). Written points probed with right and wrong answers: covalent-bond-breaking and 'bonds within the molecules' answers fail the energy point, 'the other compound has hydrogen bonds' fails the hydrogen-bond point, 'water has hydrogen bonds so it doesn't dissolve' doesn't meet 'cannot hydrogen bond with water'. content:check 0/0, stress 300 seeds × 3 with 0 problems, topic builds with drafts.IF3. Ion–dipole attraction for cations and anions (easy); why an alcohol is miscible (2 points) and why long-chain alcohols are less soluble (medium); why a halogenoalkane is insoluble (2 points), or ethanol as a perfume solvent (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T08:21:10.360Z"
+  },
+  {
+    "templateId": "ich2-redox-oxidation-numbers",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked every oxidation number, electron count and combined equation by hand (the combiner multiplies to a common electron count and cancels H⁺/H₂O; pairs sharing a species are excluded). Typed half-equations accept ⁺/⁻, ^ and spaced charges (probed); signed number boxes accept +7 and 7. Ambiguous VO2+/VO 2+ kept out of typed equations. content:check 0/0, stress 300 seeds × 3 with 0 problems, topic builds with drafts.RC1. Oxidation numbers in two ions or compounds, with feedback for peroxides, hydrides and OF₂ (easy); oxidation number before and after in an equation, 1 mark each, and the oxidising agent with the reducing agent as a trap (medium); an average oxidation number (S₄O₆²⁻ +2.5 etc.) and which reaction is not redox (chromate/dichromate trap) (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:35:19.880Z"
+  },
+  {
+    "templateId": "ich2-redox-disproportionation",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked every oxidation number, electron count and combined equation by hand (the combiner multiplies to a common electron count and cancels H⁺/H₂O; pairs sharing a species are excluded). Typed half-equations accept ⁺/⁻, ^ and spaced charges (probed); signed number boxes accept +7 and 7. Ambiguous VO2+/VO 2+ kept out of typed equations. content:check 0/0, stress 300 seeds × 3 with 0 problems, topic builds with drafts.RC2. Which reaction is disproportionation (easy); M1 ON before, M1 both ONs after, the term as a written point, and whether a product was oxidised or reduced (medium); harder cases (chlorate(V), KClO₃, NO₂, H₂O₂) with conditions for chlorate(V) where relevant (hard). Matches Pearson's M1 M1 M1 structure.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:35:20.880Z"
+  },
+  {
+    "templateId": "ich2-redox-half-equations",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked every oxidation number, electron count and combined equation by hand (the combiner multiplies to a common electron count and cancels H⁺/H₂O; pairs sharing a species are excluded). Typed half-equations accept ⁺/⁻, ^ and spaced charges (probed); signed number boxes accept +7 and 7. Ambiguous VO2+/VO 2+ kept out of typed equations. content:check 0/0, stress 300 seeds × 3 with 0 problems, topic builds with drafts.RC3. n electrons and oxidation or reduction (easy); write two simple half-equations (halogens, metal ions) (medium); write an acid half-equation (MnO₄⁻, Cr₂O₇²⁻, H₂O₂, SO₄²⁻, IO₃⁻, ClO⁻, O₂, NO₃⁻) and combine it with a given oxidation into the overall ionic equation, M1 species A1 balance (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:35:21.880Z"
   }
 ]
