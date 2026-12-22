@@ -908,5 +908,33 @@
     "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TA3. ¹³C and low-resolution ¹H peak counts (easy); peak area ratios (medium); identify from ¹³C/¹H data (compounds with identical data excluded as distractors) and an n+1 splitting (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T14:47:25.640Z"
+  },
+  {
+    "templateId": "ich6-quant-titrations",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MD5. Starch timing and colour change (easy); indicator whose range lies in the vertical section (medium); % copper in brass (1 Cu²⁺ : 1 S₂O₃²⁻, ×10 scale-up) or Ka from half-neutralisation pH (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:26.640Z"
+  },
+  {
+    "templateId": "ich6-quant-rates",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MD6. 1/t in clock reactions, graph shapes and half-lives, quenching, Ea from the gradient (choices, hashed ids) (easy/medium); Ea = −gradient × R with sign and kJ errors (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:27.640Z"
+  },
+  {
+    "templateId": "ich6-quant-heating-gases",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MD7. Observations, fume cupboard, constant mass and oxidising hazard for nitrates (easy); reheating to constant mass and weighing cold (medium); Ar of M from the total gas volume (2.5 mol gas per mol nitrate) and identifying M (hard). Reworded after the copy check.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:28.640Z"
+  },
+  {
+    "templateId": "ich6-quant-cells",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MD8. E°cell from two half-cells (easy); salt bridge (medium); everything needed for an accurate E°cell (select) and the negative electrode losing mass (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:29.640Z"
   }
 ]
