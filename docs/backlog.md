@@ -598,9 +598,24 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Free-form proofs (P2 proof, P4 proof by contradiction, identities): **M-20**. Until then proofs are asked as Pearson's marked steps (the key expression, the cases, the conclusion as a choice), never as a weaker "type the answer".
     - Topics live in production: **P1** all 12 ✅ 2026-12-21 (sketches, IN3 and PC2, asked as values until M-9). **P2** all 11 ✅ 2026-12-22. Skipped: sketches (EL5: M-9), proving the geometric sum formula (GS4: M-20). **P3** all 11, **P4** all 11, **S1** all 6 and **M1** all 7 ✅ 2026-12-22: IAL Mathematics complete (58 topics). Skipped: box plot and speed–time sketches (asked as values until M-9), free-form proofs by contradiction (marked steps until M-20).
     - Engine fixes found on the way: `\le7` with no space (as MathLive writes it) was unreadable; `inequality` takes `aliases` so a range can be written with f(x) (2026-12-21); answers only defined further from 0, such as ln(x − 7), were always marked wrong (2026-12-22).
+  - **IAL Chemistry (`ial-chemistry`, YCH11):** started 2026-12-22 (owner: alongside O Level Chemistry). 48 topics over 6 units (WCH11–16; units 3 and 6 are the practical papers, split into tests, measurements and preparations). Sources: the specification and the four latest sittings per unit (Oct 2025 – Oct 2026; Oct 2026 has no mark schemes yet; the archive has no recent examiner reports). Setup ✅ 2026-12-22 (1f1bf5c). All 48 pattern catalogues written ✅ 2026-12-22. `content:gaps` needs:
+    - **M-21** (`chem-formula`, `chem-equation`): in 30 of the 48 topics (formulae, full, ionic and half-equations, complex ions, fragment ions). Built by the O Level Chemistry session, not wired in yet. Tried for IAL: complex ions, half-equations and ionisation equations read; asked of that session: radicals (Cl•, CH₃•) for free-radical steps, and `^` charges inside an equation (`8H^+`).
+    - **M-22** (`electron-config`, orbitals notation): IAL configurations read, including [Ar] cores and 4s/3d in either order; asked: `4s0` for ions.
+    - **M-23** equilibrium-constant expressions (Kc, Kp, Ka): IAL only.
+    - **M-24** condensed structural formulae for organic products (later): until then products are named (`text` with accepted spellings) or chosen.
+    - Drawing (M-9): dot-and-cross diagrams, displayed and skeletal formulae, curly-arrow mechanisms, 3D complexes, apparatus diagrams, sketches. Until then asked as electron counts, names, `select` of features, `order` of steps and `choice` of diagrams. Plotting (M-18): enthalpy and thermometric graphs, best-fit lines.
+    - IUPAC names use `text` with accepted spellings from a subject lib helper; cell diagrams are asked as `order` of parts or `choice` (two marks a paper, no new type).
 - **M-20 · Proof answers** · P2 · L · later
   As an A Level student, I want to write a short proof (exhaustion, contradiction, an identity) and have each step Pearson credits checked, so that proof questions are practised in full.
   - Today: structured steps (`expression`, `gaps`, `choice`, `order`). A real proof type needs step-by-step parsing of algebra and logic; scope it before building.
+
+- **M-23 · Equilibrium-constant expressions** · P1 · S
+  As an IAL Chemistry student, I want to write Kc, Kp and Ka expressions and have them marked by species and powers, so that every equilibrium and acid question can be asked as Pearson asks it.
+  - `k-expression`: `[A]^2[B]/[C]` style for Kc and Ka, `p(A)^2 / (p(B) p(C))` for Kp; any order of factors, × or juxtaposition, powers as ^2 or ²; species read as `chem-formula`s (charges allowed: `[H+][A-]/[HA]`). The spec lists numerator and denominator species with powers; solids and the solvent must not appear in a heterogeneous Kc. Units of K stay with `unit`.
+  - Test: unit tests ≥ 95% coverage; one template each in equilibrium-constants and acids-and-ph. Agree with the O Level Chemistry session (it owns the chemistry answer module) before building.
+- **M-24 · Condensed structural formulae** · P2 · M · later
+  As an IAL Chemistry student, I want to give an organic product as a condensed formula (CH3CH(OH)CH3, (CH3)2CHOH) and have any correct way of writing that molecule accepted, so that products are asked without listing every spelling.
+  - Parse condensed formulae to a molecular graph and compare graphs (isomers are wrong). Until then templates list accepted condensed forms (`chem-formula` with `accept`), or ask for the name.
 
 ### E16 Content production automation
 
