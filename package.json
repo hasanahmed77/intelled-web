@@ -19,6 +19,7 @@
     "sources:fetch": "node scripts/fetch-sources.mjs",
     "sources:extract": "tsx scripts/extract-sources.ts",
     "lock:refresh": "bash scripts/refresh-lockfile.sh",
+    "marking:eval": "tsx scripts/written-eval.ts",
     "content:check": "tsx scripts/content-check.ts",
     "test:integration": "vitest run --config vitest.integration.config.mts",
     "content:publish": "tsx scripts/content-publish.ts",

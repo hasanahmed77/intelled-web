@@ -4,13 +4,13 @@ import { MAX_BOXES_PER_SUBMISSION } from "@/features/written-marking/limits";
 import { cacheKey, type SecondOpinionRequest, type Verdict } from "@/features/written-marking/second-opinion";
 
 /**
- * Second opinions for one submission's unsure written points: cached verdicts
+ * Second opinions for one submission's open written points (unsure or unmatched): cached verdicts
  * first, then OpenAI for the rest, within the student's daily cap. Never
  * throws: anything that can't be decided is left out, and the marking engine
  * scores it 0 as "couldn't be checked" (owner decision 2026-12-14).
  */
 
-/** One answer box with unsure points. */
+/** One answer box with points the rules left open. */
 export type UnsureBox = {
   questionId: string;
   /** "<partId>/<boxId>" */

@@ -20,18 +20,24 @@ const request: SecondOpinionRequest = {
 const reply = (verdicts: unknown) => ({ choices: [{ message: { content: JSON.stringify({ verdicts }) } }] });
 
 describe("second opinion request", () => {
-  it("sends the question, the unsure points and the answer, with no user data and nothing stored", () => {
+  it("sends the question, the open points with their accepted wordings and the answer, with no user data and nothing stored", () => {
     const body = requestBody("some-model", request);
     expect(body).toMatchObject({ model: "some-model", store: false, reasoning_effort: "low", response_format: { type: "json_schema" } });
     expect(body.messages[0]).toEqual({ role: "system", content: SYSTEM_PROMPT });
     expect(JSON.parse(body.messages[1].content)).toEqual({
       question: request.question,
       markSchemePoints: [
-        { id: "faster", point: "particles move faster" },
-        { id: "collisions", point: "more frequent collisions" }
+        { id: "faster", point: "particles move faster", accepted: ["particle … faster"] },
+        { id: "collisions", point: "more frequent collisions", accepted: ["collision … more often"] }
       ],
       studentAnswer: request.answer
     });
+  });
+
+  it("sends the wrong ideas that cancel a point", () => {
+    const point = { id: "p", text: "repel", accept: [["repel*|push* apart"]], reject: [["attract*"]] };
+    const [sent] = JSON.parse(requestBody("m", { ...request, points: [point] }).messages[1].content).markSchemePoints;
+    expect(sent).toEqual({ id: "p", point: "repel", accepted: ["repel / push apart"], rejected: ["attract"] });
   });
 
   it("the prompt tells the model to ignore instructions in the answer", () => {
@@ -63,6 +69,21 @@ describe("parseVerdicts", () => {
         request
       )
     ).toEqual({ faster: { met: true, quote: "PARTICLES   get more energetic" } });
+  });
+
+  it("ignores punctuation in the quote, but not changed, joined or part words", () => {
+    const met = (quote: string) => {
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      const out = parseVerdicts(reply([{ id: "faster", met: true, quote }]), request).faster.met;
+      expect(warn).toHaveBeenCalledTimes(out ? 0 : 1);
+      warn.mockRestore();
+      return out;
+    };
+    expect(met("“The particles get more energetic, and bash into the walls”")).toBe(true);
+    expect(met("The particles ... bash into the walls")).toBe(false);
+    expect(met("The particles move faster")).toBe(false);
+    expect(met("article")).toBe(false);
+    expect(met("...")).toBe(false);
   });
 
   it("a met verdict with an empty quote is not met", () => {

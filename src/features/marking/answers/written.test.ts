@@ -53,8 +53,13 @@ describe("written answers: rules", () => {
   it("is unsure for a long answer that uses the point's words another way, and not met for a short one", () => {
     expect(pointStatus(heating.points[2], "this changes the pressure inside the box")).toBe("unsure");
     expect(pointStatus(heating.points[2], "pressure")).toBe("not-met");
-    expect(pointStatus(heating.points[2], "the gas gets hotter and hotter")).toBe("not-met");
     expect(pointStatus(heating.points[2], "")).toBe("not-met");
+  });
+
+  it("is unmatched when a genuine answer has none of the point's words, which may be the idea in other words", () => {
+    expect(pointStatus(heating.points[2], "the gas gets hotter and hotter")).toBe("unmatched");
+    expect(pointStatus(heating.points[1], "they bang into the sides far more")).toBe("unmatched");
+    expect(pointStatus(heating.points[1], "bang into sides")).toBe("not-met");
   });
 
   it("spam never gets a second opinion: repeated words, keyboard mashing, too few different words", () => {
@@ -85,7 +90,7 @@ describe("written answers: rules", () => {
     });
     const partial = checkAnswer(heating, "The particles speed up.");
     expect(partial.correct).toBe(false);
-    expect(partial.points).toEqual({ faster: "met", collisions: "not-met", pressure: "not-met" });
+    expect(partial.points).toEqual({ faster: "met", collisions: "unmatched", pressure: "unmatched" });
     expect(checkAnswer(heating, "   ")).toMatchObject({ correct: false, reason: "empty" });
     expect(checkAnswer(heating, ["a"])).toMatchObject({ correct: false, reason: "unreadable" });
     expect(canonicalAnswer(heating)).toBe(heating.modelAnswer);
@@ -153,27 +158,41 @@ describe("written answers: points rule", () => {
     expect(result.parts[0].boxes[0].feedback).toBeUndefined();
   });
 
-  it("uses second opinions only for unsure points, and leaves unanswered ones unchecked at 0", () => {
+  it("uses second opinions for open points; without one, unsure is unchecked and unmatched is not met, both at 0", () => {
     const answer = "The particles are heated. They move faster. This changes the pressure inside.";
     const unchecked = markQuestion([part(3)], { "a/x": answer });
     expect(unchecked.awarded).toBe(0);
     expect(unchecked.parts[0].boxes[0]).toMatchObject({ feedback: UNCHECKED_FEEDBACK });
-    expect(unchecked.parts[0].boxes[0].points?.faster).toEqual({ met: false, by: "unchecked" });
+    expect(unchecked.parts[0].boxes[0].points).toEqual({
+      faster: { met: false, by: "unchecked" },
+      collisions: { met: false, by: "rules" },
+      pressure: { met: false, by: "unchecked" }
+    });
 
     const judged = markQuestion([part(3)], { "a/x": answer }, {
       "a/x": {
         faster: { met: true, quote: "They move faster" },
         pressure: { met: false },
-        collisions: { met: true } // not unsure: the rules' "not met" stands
+        collisions: { met: true, quote: "They move faster" }
       }
     });
-    expect(judged.awarded).toBe(1);
+    expect(judged.awarded).toBe(2);
     expect(judged.parts[0].boxes[0].points).toEqual({
       faster: { met: true, by: "ai", quote: "They move faster" },
-      collisions: { met: false, by: "rules" },
+      collisions: { met: true, by: "ai", quote: "They move faster" },
       pressure: { met: false, by: "ai" }
     });
     expect(judged.parts[0].boxes[0].feedback).toBeUndefined();
+  });
+
+  it("a second opinion can't overturn what the rules decided", () => {
+    const result = markQuestion([part(3)], { "a/x": "The particles move faster and the particles expand. The pressure rises." }, {
+      "a/x": { faster: { met: true, quote: "move faster" }, pressure: { met: false } }
+    });
+    expect(result.parts[0].boxes[0].points).toMatchObject({
+      faster: { met: false, by: "rules" },
+      pressure: { met: true, by: "rules" }
+    });
   });
 
   it("an empty answer scores 0 with the empty feedback", () => {

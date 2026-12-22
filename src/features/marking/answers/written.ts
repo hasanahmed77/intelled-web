@@ -11,8 +11,9 @@ import type { CheckResult, PointStatus, WrittenPoint, WrittenSpec } from "@/feat
  *
  *   accept: [["particle*|molecule*", "move faster|speed up|more kinetic energy"]]
  *
- * The rules say each point is met, not met or unsure. Unsure points are for a
- * second opinion (src/features/written-marking/); this file never asks for one.
+ * The rules say each point is met, not met, unsure or unmatched (see PointStatus).
+ * Unsure and unmatched points are for a second opinion
+ * (src/features/written-marking/); this file never asks for one.
  */
 
 const NEGATIONS = new Set(["not", "no", "never", "nothing", "none", "cannot", "cant", "dont", "doesnt", "isnt", "arent", "wasnt", "werent", "wont", "without"]);
@@ -127,7 +128,7 @@ export function pointStatus(point: WrittenPoint, text: string): PointStatus {
   if (!looksLikeAnAnswer(all)) return "not-met";
   if (best === "negated" || best === "partial") return "unsure";
   const anyConcept = point.accept.some((phrasing) => phrasing.some((c) => all.some((s) => conceptIn(c, s))));
-  return anyConcept ? "unsure" : "not-met";
+  return anyConcept ? "unsure" : "unmatched";
 }
 
 export function pointStatuses(spec: WrittenSpec, text: string): Record<string, PointStatus> {

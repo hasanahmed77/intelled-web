@@ -305,8 +305,12 @@ export type FormulaSpec = {
   alternatives?: string[];
 };
 
-/** What the rules decided about one point; "unsure" points may get a second opinion. */
-export type PointStatus = "met" | "not-met" | "unsure";
+/**
+ * What the rules decided about one point. "unsure" (close to the mark scheme) and "unmatched" (a
+ * genuine answer with none of the mark scheme's words, perhaps the same idea in other words) may
+ * get a second opinion. Without one, "unmatched" is not met and "unsure" couldn't be checked.
+ */
+export type PointStatus = "met" | "not-met" | "unsure" | "unmatched";
 
 export type AnswerSpec =
   | WrittenSpec

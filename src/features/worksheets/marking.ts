@@ -62,7 +62,7 @@ export function overLongAnswer(questions: KeyedQuestion[], responses: WorksheetR
   });
 }
 
-/** A written box whose rules left some points unsure, for a second opinion. */
+/** A written box with points the rules left open (unsure or unmatched), for a second opinion. */
 export type UnsureWrittenBox = {
   questionId: string;
   boxKey: string;
@@ -70,9 +70,13 @@ export type UnsureWrittenBox = {
   points: Extract<KeyedQuestion["key"]["parts"][number]["boxes"][number]["answer"], { type: "written" }>["points"];
 };
 
-/** Every written box in the submission with points the rules couldn't decide. */
+/**
+ * Every written box with points the rules couldn't decide, those with unsure points first (only so
+ * many boxes get a second opinion). A part that already has full marks by the rules is left out.
+ */
 export function unsureWrittenBoxes(questions: KeyedQuestion[], responses: WorksheetResponses): UnsureWrittenBox[] {
-  const out: UnsureWrittenBox[] = [];
+  const close: UnsureWrittenBox[] = [];
+  const unmatched: UnsureWrittenBox[] = [];
   for (const question of questions) {
     const own = responsesFor(question, responses);
     for (const part of question.key.parts) {
@@ -81,12 +85,16 @@ export function unsureWrittenBoxes(questions: KeyedQuestion[], responses: Worksh
         const answer = own[boxKey];
         if (box.answer.type !== "written" || typeof answer !== "string") continue;
         const statuses = pointStatuses(box.answer, answer);
-        const points = box.answer.points.filter((p) => statuses[p.id] === "unsure");
-        if (points.length > 0) out.push({ questionId: question.id, boxKey, answer, points });
+        const met = Object.values(statuses).filter((s) => s === "met").length;
+        if (part.rule.kind === "points" && met >= part.rule.marks) continue;
+        const points = box.answer.points.filter((p) => statuses[p.id] === "unsure" || statuses[p.id] === "unmatched");
+        if (points.length === 0) continue;
+        const list = points.some((p) => statuses[p.id] === "unsure") ? close : unmatched;
+        list.push({ questionId: question.id, boxKey, answer, points });
       }
     }
   }
-  return out;
+  return [...close, ...unmatched];
 }
 
 export function markWorksheet(

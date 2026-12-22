@@ -118,6 +118,24 @@ describe("written answers in a worksheet", () => {
     expect(unsureWrittenBoxes([written], {})).toEqual([]);
   });
 
+  it("includes points a genuine answer makes in other words, after boxes with unsure points", () => {
+    const second = { ...written, id: "w-q04" } as KeyedQuestion;
+    const boxes = unsureWrittenBoxes([written, second], {
+      "w-q03": { "a/x": "It all gets a lot more energetic." },
+      "w-q04": { "a/x": "This changes the pressure inside it." }
+    });
+    expect(boxes.map((b) => [b.questionId, b.points.map((p) => p.id)])).toEqual([
+      ["w-q04", ["faster", "pressure"]],
+      ["w-q03", ["faster", "pressure"]]
+    ]);
+  });
+
+  it("asks nothing about a part that already has full marks by the rules", () => {
+    const part = written.key.parts[0];
+    const oneMark = { ...written, key: { ...written.key, parts: [{ ...part, rule: { kind: "points", box: "x", marks: 1 } }] } } as KeyedQuestion;
+    expect(unsureWrittenBoxes([oneMark], { "w-q03": { "a/x": "The particles move faster. This changes the pressure." } })).toEqual([]);
+  });
+
   it("marks with the second opinions it is given", () => {
     const responses = { "w-q03": { "a/x": "The particles move faster. This changes the pressure." } };
     expect(markWorksheet([written], responses).awarded).toBe(1);
