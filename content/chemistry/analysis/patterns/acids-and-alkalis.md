@@ -85,3 +85,9 @@ Not found: May 2024 P1R; May 2025 P1R; Jun 2026 P1R. Marks are the parts' marks;
 |---|---|
 | 2H Indicators, pH, acids and alkalis (2.28–2.32) | AA1, AA2 |
 | 2I Acid–alkali titration (2.33C) | AA3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/acids-and-alkalis/` (shared logic in `content/chemistry/lib/acids-and-alkalis.ts`): AA1–AA2 on both papers, AA3 on Paper 2.
+
+**Skipped:** reading a burette scale from a diagram (needs diagrams).

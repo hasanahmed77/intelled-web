@@ -768,5 +768,40 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on Paper 2; read samples at every difficulty; written points tested against right and wrong answers (reversed comparisons rejected even with a negation). EX2 (C). Match metals to uses with reasons (one spare) and a property for a use or what an alloy is (mixture, not compound); medium: property and why an alloy is harder (any two of: different-sized atoms, distorted layers, layers can't slide); hard: all three points.",
     "reviewer": "claude",
     "at": "2026-12-22T07:59:06.583Z"
+  },
+  {
+    "templateId": "ch1-acids-and-alkalis-indicators-and-ph",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; titre and mean answers exact to 2 dp with common errors for adding readings and including non-concordant results. AA1. Colour of litmus, phenolphthalein or methyl orange in acid or alkali and acidic/neutral/alkaline from pH (tick table); medium: all three indicators in acid or alkali; hard: universal indicator colour for a pH and which solution has the most hydrogen ions.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:05:40.000Z"
+  },
+  {
+    "templateId": "ch1-acids-and-alkalis-neutralisation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; titre and mean answers exact to 2 dp with common errors for adding readings and including non-concordant results. AA2. Which ion makes a named acid acidic and an alkali alkaline; medium: neutralisation and the word equation (acid, alkali, salt, water); hard: the ionic equation with states (M1 species, M2 states) or the full equation with states (3 marks), and the acidic ion.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:05:41.000Z"
+  },
+  {
+    "templateId": "ch2-acids-and-alkalis-indicators-and-ph",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; titre and mean answers exact to 2 dp with common errors for adding readings and including non-concordant results. AA1. Colour of litmus, phenolphthalein or methyl orange in acid or alkali and acidic/neutral/alkaline from pH (tick table); medium: all three indicators in acid or alkali; hard: universal indicator colour for a pH and which solution has the most hydrogen ions.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:05:42.000Z"
+  },
+  {
+    "templateId": "ch2-acids-and-alkalis-neutralisation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; titre and mean answers exact to 2 dp with common errors for adding readings and including non-concordant results. AA2. Which ion makes a named acid acidic and an alkali alkaline; medium: neutralisation and the word equation (acid, alkali, salt, water); hard: the ionic equation with states (M1 species, M2 states) or the full equation with states (3 marks), and the acidic ion.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:05:43.000Z"
+  },
+  {
+    "templateId": "ch2-acids-and-alkalis-titration",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; titre and mean answers exact to 2 dp with common errors for adding readings and including non-concordant results. AA3 (C, Paper 2). Titre from burette readings (2 dp; adding the readings is a common error) and which apparatus adds the acid; medium: mean of concordant titres (B2; including non-concordant or rough results are common errors) and why a rough titration is done; hard: order the method and why the flask is swirled, stands on a white tile, or why universal indicator isn't used.",
+    "reviewer": "claude",
+    "at": "2026-12-22T08:05:44.000Z"
   }
 ]
