@@ -362,5 +362,19 @@
     "note": "Read samples at every difficulty; checked trends, uses, decomposition products (Group 1 nitrites, Li like Group 2, Na₂CO₃ stable at Bunsen temperature), flame colours and the mass-loss arithmetic (residue computed from real Ar, answer range ±3%). Equations with state symbols use the two-mark equation part (species/balance, states). Past-paper wording overlap reworded. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.G3. Flame colours of two ions (easy); identify a solid from a flame colour and an anion test (medium); how a flame colour forms, 3 points (excite, fall back, light emitted), plus why Mg gives none, why colours differ, or the wire used (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T08:57:49.982Z"
+  },
+  {
+    "templateId": "ich2-titration-calculations",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and redid every calculation by hand (titres rounded to 0.05 cm³, answers computed from the rounded titre). Method boxes follow Pearson's M marks: amount in titre, ratio, × 10 scale-up, back titration subtraction, mass. Common errors with feedback: no dilution factor, ratio missed or inverted, total acid instead of acid reacted, single-reading uncertainty. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AB1. Concentration from a direct 1:1 titration with an amount box (easy); mass of a base made up to 250.0 cm³, 1:2 or 2:1 ratio, three method boxes (medium); back titration of an impure carbonate or oxide in excess HCl to % purity, 5 marks with method boxes (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:08:26.859Z"
+  },
+  {
+    "templateId": "ich2-titration-technique",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and redid every calculation by hand (titres rounded to 0.05 cm³, answers computed from the rounded titre). Method boxes follow Pearson's M marks: amount in titre, ratio, × 10 scale-up, back titration subtraction, mass. Common errors with feedback: no dilution factor, ratio missed or inverted, total acid instead of acid reacted, single-reading uncertainty. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AB2. End-point colour for methyl orange or phenolphthalein in either direction, plus an apparatus/technique question (easy); % uncertainty of a titre (two readings, ±0.10) and of a pipette or flask (medium); precise-not-accurate and accurate-not-precise sets, plus reducing uncertainty or a technique question (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T09:08:27.859Z"
   }
 ]
