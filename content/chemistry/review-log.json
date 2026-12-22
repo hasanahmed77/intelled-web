@@ -712,5 +712,47 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (ozone and acid rain rejected). GA1. Match gases to percentages (one spare) and the most abundant gas; medium: percentage of oxygen from syringe volumes (M1 volume used in its own box, A1 percentage; the gas left as a common error) and why the air is passed many times; hard: the calculation, why it is read cool (expansion, result too low) and what the metal looks like.",
     "reviewer": "claude",
     "at": "2026-12-22T07:51:05.181Z"
+  },
+  {
+    "templateId": "ch1-reactivity-series-displacement-and-redox",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (reversed reactivity rejected). RS2. Tick reaction / no reaction for metal + salt solution and what forms; medium: what is seen and the balanced equation (M1 formulae, M2 balance); hard: ionic equation (M1 species, M2 balance including charge) and what is oxidised or the oxidising agent.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:52:38.420Z"
+  },
+  {
+    "templateId": "ch1-reactivity-series-ordering-metals",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (reversed reactivity rejected). RS1. Order four lettered metals from acid observations (order; 2 marks, 1 for 2 in place) and the gas given off; medium: order from six displacement results (one per pair, enough to fix the order) and which letter is the least reactive metal; hard: order from temperature rises and two fair-test variables.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:52:39.420Z"
+  },
+  {
+    "templateId": "ch1-reactivity-series-rusting",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (reversed reactivity rejected). RS3. Which tubes rust (tick table) and what rusting needs; medium: needs, rust word equation and how a coating prevents rusting (barrier; 'only water' rejected); hard: tubes and sacrificial protection by zinc or magnesium (more reactive, corrodes instead; 'less reactive' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:52:40.420Z"
+  },
+  {
+    "templateId": "ch2-reactivity-series-displacement-and-redox",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (reversed reactivity rejected). RS2. Tick reaction / no reaction for metal + salt solution and what forms; medium: what is seen and the balanced equation (M1 formulae, M2 balance); hard: ionic equation (M1 species, M2 balance including charge) and what is oxidised or the oxidising agent.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:52:41.420Z"
+  },
+  {
+    "templateId": "ch2-reactivity-series-ordering-metals",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (reversed reactivity rejected). RS1. Order four lettered metals from acid observations (order; 2 marks, 1 for 2 in place) and the gas given off; medium: order from six displacement results (one per pair, enough to fix the order) and which letter is the least reactive metal; hard: order from temperature rises and two fair-test variables.",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:52:42.420Z"
+  },
+  {
+    "templateId": "ch2-reactivity-series-rusting",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; written points tested against right and wrong answers (reversed reactivity rejected). RS3. Which tubes rust (tick table) and what rusting needs; medium: needs, rust word equation and how a coating prevents rusting (barrier; 'only water' rejected); hard: tubes and sacrificial protection by zinc or magnesium (more reactive, corrodes instead; 'less reactive' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T07:52:43.420Z"
   }
 ]

@@ -79,3 +79,7 @@ Not found: May 2023 P2; Nov 2023 P1; May 2024 P2R; Nov 2024 P2; May 2025 P2; Jun
 | Spec point | Patterns |
 |---|---|
 | 2F Reactivity series, rusting and redox (2.15–2.21) | RS1, RS2, RS3 |
+
+## Templates (2026-12-22)
+
+`content/chemistry/templates/p<n>/reactivity-series/` (shared logic in `content/chemistry/lib/reactivity-series.ts`): RS1–RS3 on both papers.
