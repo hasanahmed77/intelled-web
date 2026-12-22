@@ -314,3 +314,34 @@ describe("electron-config", () => {
     expect(chemistryItemCount(sodium)).toBeNull();
   });
 });
+
+describe("chemistry answers in the marking engine", async () => {
+  const { checkAnswer, canonicalAnswer, validateSpec } = await import("@/features/marking/check");
+  const { markPart, itemCount, validatePart } = await import("@/features/marking/mark");
+  const { answerSpecSchema } = await import("@/features/marking/schema");
+
+  it("parses, checks and gives a canonical answer for every chemistry type", () => {
+    const specs = [formula("CuSO4"), water, lithiumWater, { type: "electron-config", value: "2.8.1" } as ElectronConfigSpec];
+    for (const spec of specs) {
+      expect(answerSpecSchema.safeParse(spec).success, spec.type).toBe(true);
+      expect(validateSpec(spec), spec.type).toEqual([]);
+      expect(checkAnswer(spec, canonicalAnswer(spec)).correct, spec.type).toBe(true);
+      expect(checkAnswer(spec, ["not", "a string"]).correct).toBe(false);
+    }
+    expect(answerSpecSchema.safeParse({ ...water, reactants: [{ formula: "H2", state: "solid" }] }).success).toBe(false);
+  });
+
+  it("marks an equation item by item under the regions rule (M1 formulae, M2 balancing)", () => {
+    const part = {
+      id: "a",
+      boxes: [{ id: "eq", answer: { ...water, items: ["formulae", "balance"] } as ChemEquationSpec }],
+      rule: { kind: "regions" as const, box: "eq", marks: 2, partial: [{ minCorrect: 1, marks: 1 }] }
+    };
+    expect(validatePart(part)).toEqual([]);
+    expect(itemCount(part.boxes[0].answer)).toBe(2);
+    expect(itemCount(lithiumWater)).toBe(2);
+    expect(markPart(part, { eq: "2H2 + O2 → 2H2O" }).awarded).toBe(2);
+    expect(markPart(part, { eq: "H2 + O2 → H2O" }).awarded).toBe(1);
+    expect(markPart(part, { eq: "H2 + O → H2O" }).awarded).toBe(0);
+  });
+});

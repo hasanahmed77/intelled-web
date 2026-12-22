@@ -1,4 +1,5 @@
 import { canonicalAlgebra, checkEquation, checkExpression } from "@/features/marking/answers/algebra";
+import { canonicalChemistry, checkChemistry, validateChemistry } from "@/features/marking/answers/chemistry";
 import { checkChoice, validateChoice } from "@/features/marking/answers/choice";
 import {
   canonicalOrder,
@@ -137,6 +138,13 @@ export function checkAnswer(spec: AnswerSpec, input: AnswerInput): CheckResult {
       const text = asText(input);
       return text === null ? wrong("unreadable") : checkFormula(spec, text);
     }
+    case "chem-formula":
+    case "chem-equation":
+    case "word-equation":
+    case "electron-config": {
+      const text = asText(input);
+      return text === null ? wrong("unreadable") : checkChemistry(spec, text);
+    }
   }
 }
 
@@ -201,6 +209,11 @@ export function canonicalAnswer(spec: AnswerSpec): AnswerInput {
       return canonicalGaps(spec);
     case "formula":
       return spec.value;
+    case "chem-formula":
+    case "chem-equation":
+    case "word-equation":
+    case "electron-config":
+      return canonicalChemistry(spec);
   }
 }
 
@@ -255,6 +268,12 @@ export function validateSpec(spec: AnswerSpec): string[] {
       break;
     case "formula":
       problems.push(...validateFormula(spec));
+      break;
+    case "chem-formula":
+    case "chem-equation":
+    case "word-equation":
+    case "electron-config":
+      problems.push(...validateChemistry(spec));
       break;
     case "unit":
       if (spec.accept.length === 0) problems.push("unit needs at least one accepted unit");

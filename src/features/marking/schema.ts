@@ -168,7 +168,38 @@ const tableSpecs = [
     .strict()
 ] as const;
 
+const stateSymbol = z.enum(["s", "l", "g", "aq"]);
+const chemTerm = z
+  .object({
+    formula: z.string().min(1),
+    coefficient: z.number().positive().optional(),
+    state: z.union([stateSymbol, z.array(stateSymbol).min(1)]).optional(),
+    accept: z.array(z.string().min(1)).optional()
+  })
+  .strict();
+const chemistrySpecs = [
+  z
+    .object({ type: z.literal("chem-formula"), value: z.string().min(1), match: z.enum(["exact", "composition"]).optional(), accept: z.array(z.string().min(1)).optional() })
+    .strict(),
+  z
+    .object({
+      type: z.literal("chem-equation"),
+      reactants: z.array(chemTerm).min(1),
+      products: z.array(chemTerm).min(1),
+      items: z.array(z.enum(["formulae", "balance", "equation", "states"])).min(1).optional(),
+      wholeNumbers: z.boolean().optional(),
+      reversible: z.enum(["required", "allowed"]).optional(),
+      alternatives: z.array(z.object({ reactants: z.array(chemTerm).min(1), products: z.array(chemTerm).min(1) }).strict()).optional()
+    })
+    .strict(),
+  z
+    .object({ type: z.literal("word-equation"), reactants: z.array(z.array(z.string().min(1)).min(1)).min(1), products: z.array(z.array(z.string().min(1)).min(1)).min(1) })
+    .strict(),
+  z.object({ type: z.literal("electron-config"), value: z.string().min(1), notation: z.enum(["shells", "orbitals"]).optional() }).strict()
+] as const;
+
 export const answerSpecSchema: z.ZodType<AnswerSpec> = z.union([
+  ...chemistrySpecs,
   writtenSpecSchema,
   unitSpec,
   choiceSpec,

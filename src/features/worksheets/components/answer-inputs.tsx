@@ -21,7 +21,11 @@ const PLACEHOLDER: Partial<Record<BoxShape["type"], string>> = {
   set: "e.g. 2, 5, 7",
   text: "Your answer",
   unit: "Unit",
-  formula: "In words or symbols"
+  formula: "In words or symbols",
+  "chem-formula": "Formula: numbers as normal, a charge after a space",
+  "chem-equation": "Use + between substances and -> for the arrow",
+  "word-equation": "Names, with + and ->",
+  "electron-config": "Shells separated by dots"
 };
 
 function TextBox({ id, value, onChange, disabled, placeholder, mono }: InputProps<string> & { placeholder?: string; mono?: boolean }) {

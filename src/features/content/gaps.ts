@@ -11,7 +11,8 @@ export type GapReport = { topics: TopicGaps[]; answerTypeCounts: Record<string, 
 /** Answer types the marking engine has (src/features/marking/types.ts). */
 export const KNOWN_ANSWER_TYPES = [
   "number", "exact", "expression", "equation", "inequality", "set", "tuple", "matrix", "text", "irrational", "venn", "written",
-  "unit", "choice", "tick-table", "select", "match", "order", "gaps", "formula"
+  "unit", "choice", "tick-table", "select", "match", "order", "gaps", "formula",
+  "chem-formula", "chem-equation", "word-equation", "electron-config"
 ];
 
 /**

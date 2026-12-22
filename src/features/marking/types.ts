@@ -312,7 +312,15 @@ export type FormulaSpec = {
  */
 export type PointStatus = "met" | "not-met" | "unsure" | "unmatched";
 
+import type { ChemEquationSpec, ChemFormulaSpec, ElectronConfigSpec, WordEquationSpec } from "@/features/marking/answers/chemistry";
+
+export type { ChemEquationSpec, ChemFormulaSpec, ChemTerm, ElectronConfigSpec, EquationItem, WordEquationSpec } from "@/features/marking/answers/chemistry";
+
 export type AnswerSpec =
+  | ChemFormulaSpec
+  | ChemEquationSpec
+  | WordEquationSpec
+  | ElectronConfigSpec
   | WrittenSpec
   | UnitSpec
   | ChoiceSpec

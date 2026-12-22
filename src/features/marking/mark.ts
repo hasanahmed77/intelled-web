@@ -1,3 +1,4 @@
+import { chemistryItemCount } from "@/features/marking/answers/chemistry";
 import { choiceFeedback } from "@/features/marking/answers/choice";
 import { withUnitFrom } from "@/features/marking/answers/number";
 import { checkAnswer } from "@/features/marking/check";
@@ -140,6 +141,9 @@ export function itemCount(spec: AnswerSpec): number | null {
       return spec.items.length;
     case "gaps":
       return spec.gaps.length;
+    case "chem-equation":
+    case "word-equation":
+      return chemistryItemCount(spec);
     default:
       return null;
   }
