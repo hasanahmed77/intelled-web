@@ -194,6 +194,12 @@ const ANIONS: Array<{ s: string; name: string; r: number }> = [{ s: "F", name: "
 const power = (c: Cation) => c.q / (c.r * c.r);
 const formula = (c: Cation, a: { s: string }) => `${c.f.replace(/\s.*|[+-]$/, "")}${a.s}${c.q > 1 ? c.q : ""}`;
 
+/** "Al3+ is large": the cation named as large (or with a low charge density) never earns the cation point. */
+const bigCation = (c: { f: string; name: string }) => {
+  const sym = c.f.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const names = [sym, c.name, `${c.name} ion`, `the ${c.name} ion`];
+  return [names.flatMap((n) => [`${n} is large`, `${n} is big`, `${n} is a large`, `${n} is a big`, `${n} ion is large`, `${n} has a large radius`, `${n} has a low charge density`, `${n} has a lower charge density`]).join("|")];
+};
 const POLAR: Point[] = [
   { id: "cation", text: "The cation is small and highly charged (a high charge density)", accept: [["small|smaller|high charge|highly charged|charge density|3+|2+|large charge|greater charge|higher charge"]] , reject: [["large cation|big cation|cation is large|cation is big|anion is small|small anion|anion is smaller|anion is highly charged"]] },
   { id: "anion", text: "so it strongly distorts (polarises) the electron cloud of the large anion", accept: [["distort*|polaris*|polariz*|pull* the electron*|pull* electron*|draw* electron*|attract* the electron*|attract* electron*", "electron cloud|electron density|electrons|anion|iodide|bromide|chloride|large ion|negative ion", "strong*|great*|a lot|significant*|highly|very|more|most|considerabl*|easily|high charge density|charge density is high|so much|large extent|great extent"]], reject: [["anion polaris* the cation|anion distort* the cation"]] }
@@ -225,7 +231,7 @@ export const ib3: Pattern<IB3> = {
         stem: `Consider the cations ${cs.map((c) => f(c.f)).join(", ")}.`,
         parts: [
           pickOne("a", "(a)", "Which cation has the greatest polarising power?", i2t({ f: best.f } as Ion), cs.filter((c) => c !== best).map((c) => [i2t({ f: c.f } as Ion), c.q < best.q ? `${i2t({ f: c.f } as Ion)} has a smaller charge.` : c.q === best.q ? `${i2t({ f: c.f } as Ion)} is larger, with the same charge.` : `${i2t({ f: c.f } as Ion)} has a higher charge but is much larger: compare charge densities.`] as [string, string]), `Polarising power depends on charge density: ${i2t({ f: best.f } as Ion)} (charge ${best.q}+, radius ${best.r} pm) has the highest.`),
-          explain("b", "(b)", `Explain why ${i2t({ f: best.f } as Ion)} polarises anions so strongly.`, [{ ...POLAR[0], text: `${i2t({ f: best.f } as Ion)} is small and highly charged (a high charge density)` }, { ...POLAR[1], text: "so it strongly attracts and distorts the electron cloud of an anion" }], 2, `${i2t({ f: best.f } as Ion)} packs its charge into a small ion. Its high charge density pulls the electron cloud of a neighbouring anion towards it, giving the bond some covalent character.`)
+          explain("b", "(b)", `Explain why ${i2t({ f: best.f } as Ion)} polarises anions so strongly.`, [{ ...POLAR[0], text: `${i2t({ f: best.f } as Ion)} is small and highly charged (a high charge density)`, reject: [...(POLAR[0].reject ?? []), bigCation(best)] }, { ...POLAR[1], text: "so it strongly attracts and distorts the electron cloud of an anion" }], 2, `${i2t({ f: best.f } as Ion)} packs its charge into a small ion. Its high charge density pulls the electron cloud of a neighbouring anion towards it, giving the bond some covalent character.`)
         ]
       };
     }
@@ -244,7 +250,7 @@ export const ib3: Pattern<IB3> = {
       stem: "Some ionic compounds have partial covalent character.",
       parts: [
         pickOne("a", "(a)", `Which of these compounds has the most covalent character? ${[right, ...options.map((o) => o[0])].map((x) => f(x)).join(", ")}`, right, options, `${f(right)}: ${i2t({ f: c1.f } as Ion)} has the highest charge density of the cations, and ${big.name} is the larger anion, so its electron cloud is distorted most.`),
-        explain("b", "(b)", `Explain why ${f(right)} has the most covalent character.`, [{ ...POLAR[0], text: `${i2t({ f: c1.f } as Ion)} is small and highly charged (it has the highest charge density)` }, { ...POLAR[1], text: `and the ${big.name} ion is large, so its electron cloud is easily distorted (polarised)`, accept: [[`${big.name}|anion|large`, "distort*|polaris*|polariz*|easily"]] }], 2, `Covalent character comes from the cation distorting the anion's electron cloud. ${i2t({ f: c1.f } as Ion)} has the highest charge density, and the large ${big.name} ion holds its outer electrons least tightly.`)
+        explain("b", "(b)", `Explain why ${f(right)} has the most covalent character.`, [{ ...POLAR[0], text: `${i2t({ f: c1.f } as Ion)} is small and highly charged (it has the highest charge density)`, reject: [...(POLAR[0].reject ?? []), bigCation(c1)] }, { ...POLAR[1], text: `and the ${big.name} ion is large, so its electron cloud is easily distorted (polarised)`, accept: [[`${big.name}|anion|large`, "distort*|polaris*|polariz*|easily"]] }], 2, `Covalent character comes from the cation distorting the anion's electron cloud. ${i2t({ f: c1.f } as Ion)} has the highest charge density, and the large ${big.name} ion holds its outer electrons least tightly.`)
       ].map((x) => ({ ...x }))
     };
   }
