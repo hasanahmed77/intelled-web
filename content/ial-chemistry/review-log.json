@@ -761,5 +761,26 @@
     "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TK2. Autocatalysis by Mn²⁺ (rate profile, definition, anion repulsion, homogeneous); Fe²⁺/Fe³⁺ catalysis steps as equations; E°cell for each step, another couple that could catalyse (E° between the two reactant couples).",
     "reviewer": "claude",
     "at": "2026-12-22T14:10:11.754Z"
+  },
+  {
+    "templateId": "ich5-arenes-benzene-structure",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AR1. Sideways p-orbital overlap, 6 delocalised electrons, evidence against Kekulé (select), isomers or bond lengths, stabilisation from hydrogenation enthalpies (varied data) with a 3-point explanation.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:12.754Z"
+  },
+  {
+    "templateId": "ich5-arenes-substitution",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AR2. Reagents for nitration, halogenation, Friedel–Crafts acylation/alkylation; the electrophile (charges) and its formation equation; mechanism stages (order); yield with 3 sf.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:13.754Z"
+  },
+  {
+    "templateId": "ich5-arenes-phenol",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AR3. 2,4,6-tribromophenol (name, observation, mass); why phenol is more reactive (3 points, electronegativity rejected); phenol as a weak acid, ester with ethanoyl chloride, 3 Br₂; comparison with an alkene.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:14.754Z"
   }
 ]
