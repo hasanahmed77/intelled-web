@@ -1132,5 +1132,159 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty and fixed unrealistic values; written points tested against right and wrong answers. MT4. Equal supports, then how each force changes as the load moves; the swapped answer is rejected.",
     "reviewer": "claude",
     "at": "2026-12-21T18:24:05.090Z"
+  },
+  {
+    "templateId": "ph1-mains-electricity-ac-and-dc",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. ME3. Which sources give a.c. or d.c. and the difference in words; swapped definitions score nothing.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:19.543Z"
+  },
+  {
+    "templateId": "ph1-mains-electricity-electrical-safety",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. ME1. Match safety features to jobs; how a fuse works, earthing or double insulation, choice of fuse; hard: current from power, fuse choice, why another rating is unsuitable. 'The earth wire absorbs the current' is rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:20.543Z"
+  },
+  {
+    "templateId": "ph1-mains-electricity-power-and-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. ME2. P = IV both ways, E = IVt over minutes with a working box, then kJ and minutes to kW and current.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:21.543Z"
+  },
+  {
+    "templateId": "ph2-mains-electricity-ac-and-dc",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. ME3. Which sources give a.c. or d.c. and the difference in words; swapped definitions score nothing.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:22.543Z"
+  },
+  {
+    "templateId": "ph2-mains-electricity-electrical-safety",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. ME1. Match safety features to jobs; how a fuse works, earthing or double insulation, choice of fuse; hard: current from power, fuse choice, why another rating is unsuitable. 'The earth wire absorbs the current' is rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:23.543Z"
+  },
+  {
+    "templateId": "ph2-mains-electricity-power-and-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. ME2. P = IV both ways, E = IVt over minutes with a working box, then kJ and minutes to kW and current.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:24.543Z"
+  },
+  {
+    "templateId": "ph1-circuits-changes-in-a-circuit",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. CI6. Lamps in parallel; an LDR or thermistor in series with a resistor, with calculations and a four-point chain.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:25.543Z"
+  },
+  {
+    "templateId": "ph1-circuits-charge-and-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. CI3. Q = It, definitions of current and voltage, E = QV, battery running time. 'Voltage is the energy' does not score.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:26.543Z"
+  },
+  {
+    "templateId": "ph1-circuits-components",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. CI1, CI4. Match components to descriptions and choose a sensor; hard: a four-point method for current against voltage and a resistance.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:27.543Z"
+  },
+  {
+    "templateId": "ph1-circuits-current-voltage-graphs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. CI5. Match graph shapes to components, resistance from a reading, why a lamp's resistance rises.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:28.543Z"
+  },
+  {
+    "templateId": "ph1-circuits-series-and-parallel",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. CI2. V = IR; series total or parallel branch currents with working boxes; hard: an LED with a series resistor, mA and Ω.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:29.543Z"
+  },
+  {
+    "templateId": "ph2-circuits-changes-in-a-circuit",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. CI6. Lamps in parallel; an LDR or thermistor in series with a resistor, with calculations and a four-point chain.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:30.543Z"
+  },
+  {
+    "templateId": "ph2-circuits-charge-and-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. CI3. Q = It, definitions of current and voltage, E = QV, battery running time. 'Voltage is the energy' does not score.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:31.543Z"
+  },
+  {
+    "templateId": "ph2-circuits-components",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. CI1, CI4. Match components to descriptions and choose a sensor; hard: a four-point method for current against voltage and a resistance.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:32.543Z"
+  },
+  {
+    "templateId": "ph2-circuits-current-voltage-graphs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. CI5. Match graph shapes to components, resistance from a reading, why a lamp's resistance rises.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:33.543Z"
+  },
+  {
+    "templateId": "ph2-circuits-series-and-parallel",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. CI2. V = IR; series total or parallel branch currents with working boxes; hard: an LED with a series resistor, mA and Ω.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:34.543Z"
+  },
+  {
+    "templateId": "ph2-static-electricity-charging-by-friction",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. ES1. Which statement explains the charge; five-gap passage; hard: the electron transfer in words and a discharge current in nC and ms. 'Protons move' and the reversed direction are rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:35.543Z"
+  },
+  {
+    "templateId": "ph2-static-electricity-conductors-and-insulators",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. ES2. Sort materials, why an insulator keeps its charge, why a held metal rod does not.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:36.543Z"
+  },
+  {
+    "templateId": "ph2-static-electricity-discharges",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. ES5. Charge from µA and seconds and why the current stops; hard: a spark's charge (mJ, kV) and current (µs).",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:37.543Z"
+  },
+  {
+    "templateId": "ph2-static-electricity-electrostatics-data",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. ES4. Variables, a mean (with an anomaly to leave out at medium) and why a bar chart is used.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:38.543Z"
+  },
+  {
+    "templateId": "ph2-static-electricity-forces-between-charges",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. ES3. Attract or repel; hard: a four-point test for like charges and equal forces. Magnetic poles are rejected.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:39.543Z"
+  },
+  {
+    "templateId": "ph2-static-electricity-uses-and-dangers",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes; read samples at every difficulty; written points tested against right and wrong answers. ES6. Attraction and repulsion in filters, sprays and copiers; hard: why sparks are dangerous and how earthing helps.",
+    "reviewer": "claude",
+    "at": "2026-12-22T01:56:40.543Z"
   }
 ]

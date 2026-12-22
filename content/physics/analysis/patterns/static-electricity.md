@@ -80,3 +80,9 @@ Not found: every Paper 1 and 1R (Paper 2 only); Nov 2023 P2. **Nearly every Pape
 | Spec point | Patterns |
 |---|---|
 | 2E Electric charge: conductors, insulators and electrostatics (2.22P–2.28P) | ES1, ES2, ES3, ES4, ES5, ES6 |
+
+## Templates (2026-12-22)
+
+`content/physics/templates/p2/static-electricity/` (shared logic in `content/physics/lib/static-electricity.ts`): ES1–ES6. Physics-only content (2.22P–2.28P), so Paper 2 only.
+
+**Skipped until C-6:** reading bar charts and testing d² × F from a graph (ES4).

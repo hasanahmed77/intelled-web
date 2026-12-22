@@ -17,9 +17,9 @@ export function fmt(n: number, sigFigs = 10): string {
   return `${neg ? "-" : ""}${grouped}${dec ? `.${dec}` : ""}`;
 }
 
-/** Rounded to sf significant figures (as a number). */
+/** Rounded to sf significant figures (as a number), halves up like the marking engine (2.55 → 2.6). */
 export function sig(n: number, sf: number): number {
-  return Number(n.toPrecision(sf));
+  return Number((n * (1 + 1e-12)).toPrecision(sf));
 }
 
 /** Whether n is written exactly with at most sf significant figures. */

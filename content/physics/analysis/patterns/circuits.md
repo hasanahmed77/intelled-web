@@ -94,3 +94,9 @@ Not found: every Paper 2 except Jan 2023 P2R. **The biggest Paper 1 topic: one o
 |---|---|
 | 2C Series and parallel circuits; current–voltage graphs, LDRs, thermistors, lamps and LEDs (2.7–2.12) | CI1, CI4, CI5, CI6 |
 | 2D V = IR, charge and current, junctions, E = QV (2.13–2.21) | CI2, CI3 |
+
+## Templates (2026-12-22)
+
+`content/physics/templates/p<n>/circuits/` (shared logic in `content/physics/lib/circuits.ts`): CI1–CI6 on both papers. Circuits and graph shapes are described in words.
+
+**Skipped:** drawing or completing circuit diagrams and picking symbol pictures (CI1: M-19), plotting and sketching I–V graphs (CI5: M-18, M-9), reading drawn graphs (C-6).

@@ -52,3 +52,7 @@ Not found: every Paper 2 and 2R; Jan 2023 P1, P1R; May 2023 P1R; Nov 2023 P1; Ma
 |---|---|
 | 2A Units (2.1) | ME2 |
 | 2B Mains electricity: safety, P = IV, E = IVt, a.c. and d.c. (2.2–2.6) | ME1, ME2, ME3 |
+
+## Templates (2026-12-22)
+
+`content/physics/templates/p<n>/mains-electricity/` (shared logic in `content/physics/lib/mains-electricity.ts`): ME1–ME3 on both papers. Nothing is skipped.
