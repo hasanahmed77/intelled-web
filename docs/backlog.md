@@ -633,6 +633,11 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - **M-24** condensed structural formulae for organic products (later): until then products are named (`text` with accepted spellings) or chosen.
     - Drawing (M-9): dot-and-cross diagrams, displayed and skeletal formulae, curly-arrow mechanisms, 3D complexes, apparatus diagrams, sketches. Until then asked as electron counts, names, `select` of features, `order` of steps and `choice` of diagrams. Plotting (M-18): enthalpy and thermometric graphs, best-fit lines.
     - IUPAC names use `text` with accepted spellings from a subject lib helper; cell diagrams are asked as `order` of parts or `choice` (two marks a paper, no new type).
+  - **IAL Physics (`ial-physics`, YPH11):** started 2026-12-22 (owner: alongside IAL Chemistry). 39 topics over 6 units (WPH11–16; units 3 and 6 are the practical papers, split into measurements, uncertainties, planning and graphs). Sources: the specification, the SAMs and the four latest sittings per unit (Oct 2025 – Oct 2026; Oct 2026 has no mark schemes yet; no recent examiner reports). Setup ✅ 2026-12-22 (acd7429). All 39 pattern catalogues ✅ 2026-12-22 (a139565). `content:gaps` needs:
+    - Units engine: farad, weber, radian (its own unit) and parsec ✅ 2026-12-22 (356fbb2).
+    - Drawing (M-9): motion and SHM sketches, free-body diagrams, field lines, ray paths, H-R axes. Until then `choice` of sketches and `select` of forces. Plotting (M-18) for the Unit 3 and 6 graphs: processed values, gradients and constants are asked instead. Circuit drawing (M-19): `choice` of circuits.
+    - Extended (*) questions: Pearson's indicative-content points are written points (1 mark each); the two linkage marks are not given, so these parts carry the indicative-content marks only.
+    - Topics published locally (newest first):
 - **M-20 · Proof answers** · P2 · L · later
   As an A Level student, I want to write a short proof (exhaustion, contradiction, an identity) and have each step Pearson credits checked, so that proof questions are practised in full.
   - Today: structured steps (`expression`, `gaps`, `choice`, `order`). A real proof type needs step-by-step parsing of algebra and logic; scope it before building.
