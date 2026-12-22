@@ -1,0 +1,696 @@
+{
+  "subject": "ial-physics",
+  "name": "Physics",
+  "qualification": "International A Level",
+  "code": "YPH11",
+  "specification": "Pearson Edexcel International Advanced Level in Physics (YPH11), Issue 3, first teaching September 2018. Each unit is one paper here: Units 1-6 (WPH11-16); each unit is one section, and spec points group the unit's numbered statements (1-171). Units 3 and 6 are practical papers with no numbered statements; their points follow the skills the specification lists for them.",
+  "sortOrder": 120,
+  "worksheetsPerDifficulty": 10,
+  "papers": [
+    {
+      "id": 1,
+      "short": "U1",
+      "name": "Unit 1: Mechanics and Materials",
+      "code": "WPH11",
+      "durationMinutes": 90,
+      "marks": 80,
+      "questions": "about 10 multiple-choice then 8-10 structured",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 2,
+      "short": "U2",
+      "name": "Unit 2: Waves and Electricity",
+      "code": "WPH12",
+      "durationMinutes": 90,
+      "marks": 80,
+      "questions": "about 10 multiple-choice then 8-10 structured",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 3,
+      "short": "U3",
+      "name": "Unit 3: Practical Skills in Physics I",
+      "code": "WPH13",
+      "durationMinutes": 80,
+      "marks": 50,
+      "questions": "about 4 structured",
+      "questionsPerWorksheet": 4
+    },
+    {
+      "id": 4,
+      "short": "U4",
+      "name": "Unit 4: Further Mechanics, Fields and Particles",
+      "code": "WPH14",
+      "durationMinutes": 105,
+      "marks": 90,
+      "questions": "about 10 multiple-choice then 8-10 structured",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 5,
+      "short": "U5",
+      "name": "Unit 5: Thermodynamics, Radiation, Oscillations and Cosmology",
+      "code": "WPH15",
+      "durationMinutes": 105,
+      "marks": 90,
+      "questions": "about 10 multiple-choice then 8-10 structured",
+      "questionsPerWorksheet": 5
+    },
+    {
+      "id": 6,
+      "short": "U6",
+      "name": "Unit 6: Practical Skills in Physics II",
+      "code": "WPH16",
+      "durationMinutes": 80,
+      "marks": 50,
+      "questions": "about 4 structured",
+      "questionsPerWorksheet": 4
+    }
+  ],
+  "sections": [
+    {
+      "id": 1,
+      "title": "Unit 1: Mechanics and Materials",
+      "points": [
+        {
+          "ref": "1A",
+          "title": "Equations of uniformly accelerated motion, displacement-, velocity- and acceleration-time graphs, free fall (1-3, 11)"
+        },
+        {
+          "ref": "1B",
+          "title": "Scalars and vectors, resolving and adding vectors, independent horizontal and vertical motion (4-7)"
+        },
+        {
+          "ref": "1C",
+          "title": "Free-body diagrams, ΣF = ma, weight, Newton's third law, momentum and its conservation (8-10, 12-14)"
+        },
+        {
+          "ref": "1D",
+          "title": "Moment of a force, principle of moments, centre of gravity (15-16)"
+        },
+        {
+          "ref": "1E",
+          "title": "Work done, kinetic and gravitational potential energy, conservation of energy, power and efficiency (17-22)"
+        },
+        {
+          "ref": "1F",
+          "title": "Density, upthrust, laminar and turbulent flow, Stokes' law and terminal velocity, falling-ball viscosity (23-26)"
+        },
+        {
+          "ref": "1G",
+          "title": "Hooke's law, stress, strain and the Young modulus, force-extension and stress-strain graphs, elastic strain energy (27-32)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Unit 2: Waves and Electricity",
+      "points": [
+        {
+          "ref": "2A",
+          "title": "Amplitude, frequency, period, speed and wavelength, v = fλ, longitudinal and transverse waves and their graphs, speed of sound (33-38)"
+        },
+        {
+          "ref": "2B",
+          "title": "Coherence, path and phase difference, interference, stationary waves, waves on strings, intensity (39-44)"
+        },
+        {
+          "ref": "2C",
+          "title": "Refractive index, Snell's law, critical angle and total internal reflection, plane polarisation (45-49)"
+        },
+        {
+          "ref": "2D",
+          "title": "Diffraction and Huygens' construction, diffraction gratings, electron diffraction and the de Broglie wavelength, pulse-echo (50-56)"
+        },
+        {
+          "ref": "2E",
+          "title": "Photon energy E = hf, the photoelectric effect, threshold frequency and work function, electronvolts, energy levels and line spectra (57-63)"
+        },
+        {
+          "ref": "2F",
+          "title": "Current as flow of charge, potential difference, resistance and Ohm's law, Kirchhoff's laws, series and parallel resistors, electrical power, I-V graphs (64-70)"
+        },
+        {
+          "ref": "2G",
+          "title": "Resistivity, I = nqvA and charge carriers, potential along a wire (71-74)"
+        },
+        {
+          "ref": "2H",
+          "title": "Potential dividers with variable resistors, thermistors and LDRs, e.m.f. and internal resistance, resistance changing with temperature and light (75-80)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Unit 3: Practical Skills in Physics I",
+      "points": [
+        {
+          "ref": "3A",
+          "title": "Choosing instruments, resolution and range, Vernier callipers and micrometers, reading instruments, significant figures, repeat readings and anomalies, improving a method (Units 1 and 2)"
+        },
+        {
+          "ref": "3B",
+          "title": "Random and systematic errors, percentage uncertainty from half the resolution or half the range, mean values, comparing with an accepted value (Units 1 and 2)"
+        },
+        {
+          "ref": "3C",
+          "title": "Apparatus, variables and control, measuring technique, safety, how the data will be used (Units 1 and 2)"
+        },
+        {
+          "ref": "3D",
+          "title": "Calculations to the right significant figures, plotting and choosing scales, gradients and intercepts, straight-line relationships, constants from graphs (Units 1 and 2)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Unit 4: Further Mechanics, Fields and Particles",
+      "points": [
+        {
+          "ref": "4A",
+          "title": "Impulse and force-time graphs, momentum in two dimensions, elastic and inelastic collisions, Ek = p²/2m (81-86)"
+        },
+        {
+          "ref": "4B",
+          "title": "Radians, angular velocity, centripetal acceleration and force (87-91)"
+        },
+        {
+          "ref": "4C",
+          "title": "Field strength, Coulomb's law, radial and uniform fields, potential, field lines and equipotentials (92-99)"
+        },
+        {
+          "ref": "4D",
+          "title": "Capacitance, energy stored, charging and discharging, exponential decay and the time constant (100-104)"
+        },
+        {
+          "ref": "4E",
+          "title": "Flux density and flux linkage, forces on charges and currents, electromagnetic induction, Faraday's and Lenz's laws (105-110)"
+        },
+        {
+          "ref": "4F",
+          "title": "Nucleon and proton numbers, alpha scattering, thermionic emission, linacs and cyclotrons, r = p/BQ, detectors, why high energies are needed (111-117)"
+        },
+        {
+          "ref": "4G",
+          "title": "E = c²Δm, MeV and GeV units, relativistic lifetimes, quarks and leptons, antiparticles, conservation laws and particle equations (118-124)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Unit 5: Thermodynamics, Radiation, Oscillations and Cosmology",
+      "points": [
+        {
+          "ref": "5A",
+          "title": "ΔE = mcΔθ and ΔE = LΔm, thermistor calibration, internal energy, absolute zero (125-129)"
+        },
+        {
+          "ref": "5B",
+          "title": "pV = NkT, the gas laws, average kinetic energy of molecules (130-132)"
+        },
+        {
+          "ref": "5C",
+          "title": "Nuclear binding energy, atomic mass units, fission and fusion, conditions for fusion (133-136)"
+        },
+        {
+          "ref": "5D",
+          "title": "Background radiation, alpha, beta and gamma, nuclear equations, gamma absorption, random decay, half-life, activity and the decay constant (137-142)"
+        },
+        {
+          "ref": "5E",
+          "title": "Conditions for SHM, displacement, velocity and acceleration equations and graphs, mass-spring and pendulum periods (143-147, 149)"
+        },
+        {
+          "ref": "5F",
+          "title": "Energy in oscillations, free and forced oscillations, resonance, damping (148, 150-153)"
+        },
+        {
+          "ref": "5G",
+          "title": "Field strength, Newton's law of gravitation, radial fields and potential, comparing with electric fields, orbits (154-160)"
+        },
+        {
+          "ref": "5H",
+          "title": "Black body radiation, Stefan-Boltzmann and Wien's laws, intensity and luminosity, parallax and standard candles, the Hertzsprung-Russell diagram and stellar life cycles (161-168)"
+        },
+        {
+          "ref": "5I",
+          "title": "Doppler effect, redshift, Hubble's law, the age and fate of the universe (169-171)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Unit 6: Practical Skills in Physics II",
+      "points": [
+        {
+          "ref": "6A",
+          "title": "Most appropriate apparatus with details, calibration, measuring technique, control variables, safety, how the data will be used (Units 4 and 5)"
+        },
+        {
+          "ref": "6B",
+          "title": "Improving a method, number and range of readings, significant figures and units in tables, inconsistent readings (Units 4 and 5)"
+        },
+        {
+          "ref": "6C",
+          "title": "Precision, accuracy and sensitivity, percentage uncertainties, compounding uncertainties, comparing with an accepted value (Units 4 and 5)"
+        },
+        {
+          "ref": "6D",
+          "title": "Calculations, plotting, linearising exponential and power-law relationships with logarithms, constants from gradients and intercepts (Units 4 and 5)"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "kinematics",
+      "label": "Kinematics",
+      "section": 1,
+      "specRefs": [
+        "1A"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "vectors-and-projectiles",
+      "label": "Vectors and projectiles",
+      "section": 1,
+      "specRefs": [
+        "1B"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "forces-and-momentum",
+      "label": "Forces, Newton's laws and momentum",
+      "section": 1,
+      "specRefs": [
+        "1C"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "moments",
+      "label": "Moments and centre of gravity",
+      "section": 1,
+      "specRefs": [
+        "1D"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "work-energy-and-power",
+      "label": "Work, energy and power",
+      "section": 1,
+      "specRefs": [
+        "1E"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "fluids",
+      "label": "Density, upthrust and viscosity",
+      "section": 1,
+      "specRefs": [
+        "1F"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "materials",
+      "label": "Materials",
+      "section": 1,
+      "specRefs": [
+        "1G"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "wave-properties",
+      "label": "Wave properties",
+      "section": 2,
+      "specRefs": [
+        "2A"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "superposition-and-stationary-waves",
+      "label": "Superposition and stationary waves",
+      "section": 2,
+      "specRefs": [
+        "2B"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "refraction-and-polarisation",
+      "label": "Refraction and polarisation",
+      "section": 2,
+      "specRefs": [
+        "2C"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "diffraction-and-wave-particle",
+      "label": "Diffraction and matter waves",
+      "section": 2,
+      "specRefs": [
+        "2D"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "photons-and-photoelectric-effect",
+      "label": "Photons and the photoelectric effect",
+      "section": 2,
+      "specRefs": [
+        "2E"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "current-and-resistance",
+      "label": "Current, potential difference and resistance",
+      "section": 2,
+      "specRefs": [
+        "2F"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "resistivity-and-charge-carriers",
+      "label": "Resistivity and charge carriers",
+      "section": 2,
+      "specRefs": [
+        "2G"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "potential-dividers-and-emf",
+      "label": "Potential dividers, e.m.f. and internal resistance",
+      "section": 2,
+      "specRefs": [
+        "2H"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "measurements-and-instruments-i",
+      "label": "Measurements and instruments",
+      "section": 3,
+      "specRefs": [
+        "3A"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "uncertainties-i",
+      "label": "Uncertainties",
+      "section": 3,
+      "specRefs": [
+        "3B"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "planning-i",
+      "label": "Planning experiments",
+      "section": 3,
+      "specRefs": [
+        "3C"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "graphs-and-results-i",
+      "label": "Processing results and graphs",
+      "section": 3,
+      "specRefs": [
+        "3D"
+      ],
+      "papers": [
+        3
+      ]
+    },
+    {
+      "id": "momentum-and-collisions",
+      "label": "Further momentum and collisions",
+      "section": 4,
+      "specRefs": [
+        "4A"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "circular-motion",
+      "label": "Circular motion",
+      "section": 4,
+      "specRefs": [
+        "4B"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "electric-fields",
+      "label": "Electric fields",
+      "section": 4,
+      "specRefs": [
+        "4C"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "capacitors",
+      "label": "Capacitors",
+      "section": 4,
+      "specRefs": [
+        "4D"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "magnetic-fields-and-induction",
+      "label": "Magnetic fields and induction",
+      "section": 4,
+      "specRefs": [
+        "4E"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "nuclear-structure-and-accelerators",
+      "label": "Nuclear structure and particle accelerators",
+      "section": 4,
+      "specRefs": [
+        "4F"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "particle-physics",
+      "label": "Particle physics",
+      "section": 4,
+      "specRefs": [
+        "4G"
+      ],
+      "papers": [
+        4
+      ]
+    },
+    {
+      "id": "thermal-energy",
+      "label": "Specific heat capacity and latent heat",
+      "section": 5,
+      "specRefs": [
+        "5A"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "ideal-gases",
+      "label": "Ideal gases and kinetic theory",
+      "section": 5,
+      "specRefs": [
+        "5B"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "binding-energy-fission-fusion",
+      "label": "Binding energy, fission and fusion",
+      "section": 5,
+      "specRefs": [
+        "5C"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "radioactive-decay",
+      "label": "Radioactive decay",
+      "section": 5,
+      "specRefs": [
+        "5D"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "simple-harmonic-motion",
+      "label": "Simple harmonic motion",
+      "section": 5,
+      "specRefs": [
+        "5E"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "resonance-and-damping",
+      "label": "Resonance and damping",
+      "section": 5,
+      "specRefs": [
+        "5F"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "gravitational-fields",
+      "label": "Gravitational fields",
+      "section": 5,
+      "specRefs": [
+        "5G"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "stars",
+      "label": "Stars and astronomical distances",
+      "section": 5,
+      "specRefs": [
+        "5H"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "cosmology",
+      "label": "Cosmology",
+      "section": 5,
+      "specRefs": [
+        "5I"
+      ],
+      "papers": [
+        5
+      ]
+    },
+    {
+      "id": "planning-ii",
+      "label": "Planning experiments (A2)",
+      "section": 6,
+      "specRefs": [
+        "6A"
+      ],
+      "papers": [
+        6
+      ]
+    },
+    {
+      "id": "measurements-and-instruments-ii",
+      "label": "Implementation and measurements (A2)",
+      "section": 6,
+      "specRefs": [
+        "6B"
+      ],
+      "papers": [
+        6
+      ]
+    },
+    {
+      "id": "uncertainties-ii",
+      "label": "Uncertainties (A2)",
+      "section": 6,
+      "specRefs": [
+        "6C"
+      ],
+      "papers": [
+        6
+      ]
+    },
+    {
+      "id": "graphs-and-results-ii",
+      "label": "Analysis and logarithmic graphs",
+      "section": 6,
+      "specRefs": [
+        "6D"
+      ],
+      "papers": [
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "subject": "ial-physics",
+  "qualification": "Pearson Edexcel International Advanced Level Physics",
+  "code": "YPH11",
+  "note": "Source list only. The files are Pearson's copyrighted material: downloaded into the git-ignored sources/ folder for internal reference, never committed or served. Collected 2026-12-22 from the Paperlords archive: units 1-6 (WPH11-16) for Oct 2025, Jan 2026 and June 2026 (question papers and mark schemes) and Oct 2026 (question papers only; its mark schemes aren't in the archive yet). No recent examiner reports in the archive.",
+  "files": [
+    {
+      "path": "pearson/specification.pdf",
+      "kind": "specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf"
+    },
+    {
+      "path": "pearson/sams.pdf",
+      "kind": "sample-assessments",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/International-AL-Physics-SAMs.pdf"
+    },
+    {
+      "path": "2026-10/u1_qp.pdf",
+      "series": "2026-10",
+      "paper": "U1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202026/IAL_PHYSICS_2026_Oct_U1_QP_1795620109360.pdf"
+    },
+    {
+      "path": "2026-10/u2_qp.pdf",
+      "series": "2026-10",
+      "paper": "U2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202026/IAL_PHYSICS_2026_Oct_U2_QP_1795620111476.pdf"
+    },
+    {
+      "path": "2026-10/u3_qp.pdf",
+      "series": "2026-10",
+      "paper": "U3",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202026/IAL_PHYSICS_2026_Oct_U3_QP_1795620113730.pdf"
+    },
+    {
+      "path": "2026-10/u4_qp.pdf",
+      "series": "2026-10",
+      "paper": "U4",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202026/IAL_PHYSICS_2026_Oct_U4_QP_1795620115846.pdf"
+    },
+    {
+      "path": "2026-10/u5_qp.pdf",
+      "series": "2026-10",
+      "paper": "U5",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202026/IAL_PHYSICS_2026_Oct_U5_QP_1795620117679.pdf"
+    },
+    {
+      "path": "2026-10/u6_qp.pdf",
+      "series": "2026-10",
+      "paper": "U6",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202026/IAL_PHYSICS_2026_Oct_U6_QP_1795620119544.pdf"
+    },
+    {
+      "path": "2026-06/u1_qp.pdf",
+      "series": "2026-06",
+      "paper": "U1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/June%202026/IAL_PHYSICS_2026_June_U1_QP_1787503211433.pdf"
+    },
+    {
+      "path": "2026-06/u1_ms.pdf",
+      "series": "2026-06",
+      "paper": "U1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/June%202026/IAL_PHYSICS_2026_June_U1_MS_1787503209873.pdf"
+    },
+    {
+      "path": "2026-06/u2_qp.pdf",
+      "series": "2026-06",
+      "paper": "U2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/June%202026/IAL_PHYSICS_2026_June_U2_QP_1787503214369.pdf"
+    },
+    {
+      "path": "2026-06/u2_ms.pdf",
+      "series": "2026-06",
+      "paper": "U2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/June%202026/IAL_PHYSICS_2026_June_U2_MS_1787503213562.pdf"
+    },
+    {
+      "path": "2026-06/u3_qp.pdf",
+      "series": "2026-06",
+      "paper": "U3",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/June%202026/IAL_PHYSICS_2026_June_U3_QP_1787503217439.pdf"
+    },
+    {
+      "path": "2026-06/u3_ms.pdf",
+      "series": "2026-06",
+      "paper": "U3",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/June%202026/IAL_PHYSICS_2026_June_U3_MS_1787503216789.pdf"
+    },
+    {
+      "path": "2026-06/u4_qp.pdf",
+      "series": "2026-06",
+      "paper": "U4",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/June%202026/IAL_PHYSICS_2026_June_U4_QP_1787503220075.pdf"
+    },
+    {
+      "path": "2026-06/u4_ms.pdf",
+      "series": "2026-06",
+      "paper": "U4",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/June%202026/IAL_PHYSICS_2026_June_U4_MS_1787503219441.pdf"
+    },
+    {
+      "path": "2026-06/u5_qp.pdf",
+      "series": "2026-06",
+      "paper": "U5",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/June%202026/IAL_PHYSICS_2026_June_U5_QP_1787503223066.pdf"
+    },
+    {
+      "path": "2026-06/u5_ms.pdf",
+      "series": "2026-06",
+      "paper": "U5",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/June%202026/IAL_PHYSICS_2026_June_U5_MS_1787503222239.pdf"
+    },
+    {
+      "path": "2026-06/u6_qp.pdf",
+      "series": "2026-06",
+      "paper": "U6",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/June%202026/IAL_PHYSICS_2026_June_U6_QP_1787503225898.pdf"
+    },
+    {
+      "path": "2026-06/u6_ms.pdf",
+      "series": "2026-06",
+      "paper": "U6",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/June%202026/IAL_PHYSICS_2026_June_U6_MS_1787503225085.pdf"
+    },
+    {
+      "path": "2026-01/u1_qp.pdf",
+      "series": "2026-01",
+      "paper": "U1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Jan%202026/IAL_PHYSICS_2026_Jan_U1_QP.pdf"
+    },
+    {
+      "path": "2026-01/u1_ms.pdf",
+      "series": "2026-01",
+      "paper": "U1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Jan%202026/IAL_PHYSICS_2026_Jan_U1_MS.pdf"
+    },
+    {
+      "path": "2026-01/u2_qp.pdf",
+      "series": "2026-01",
+      "paper": "U2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Jan%202026/IAL_PHYSICS_2026_Jan_U2_QP.pdf"
+    },
+    {
+      "path": "2026-01/u2_ms.pdf",
+      "series": "2026-01",
+      "paper": "U2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Jan%202026/IAL_PHYSICS_2026_Jan_U2_MS.pdf"
+    },
+    {
+      "path": "2026-01/u3_qp.pdf",
+      "series": "2026-01",
+      "paper": "U3",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Jan%202026/IAL_PHYSICS_2026_Jan_U3_QP.pdf"
+    },
+    {
+      "path": "2026-01/u3_ms.pdf",
+      "series": "2026-01",
+      "paper": "U3",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Jan%202026/IAL_PHYSICS_2026_Jan_U3_MS.pdf"
+    },
+    {
+      "path": "2026-01/u4_qp.pdf",
+      "series": "2026-01",
+      "paper": "U4",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Jan%202026/IAL_PHYSICS_2026_Jan_U4_QP.pdf"
+    },
+    {
+      "path": "2026-01/u4_ms.pdf",
+      "series": "2026-01",
+      "paper": "U4",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Jan%202026/IAL_PHYSICS_2026_Jan_U4_MS.pdf"
+    },
+    {
+      "path": "2026-01/u5_qp.pdf",
+      "series": "2026-01",
+      "paper": "U5",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Jan%202026/IAL_PHYSICS_2026_Jan_U5_QP.pdf"
+    },
+    {
+      "path": "2026-01/u5_ms.pdf",
+      "series": "2026-01",
+      "paper": "U5",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Jan%202026/IAL_PHYSICS_2026_Jan_U5_MS.pdf"
+    },
+    {
+      "path": "2026-01/u6_qp.pdf",
+      "series": "2026-01",
+      "paper": "U6",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Jan%202026/IAL_PHYSICS_2026_Jan_U6_QP.pdf"
+    },
+    {
+      "path": "2026-01/u6_ms.pdf",
+      "series": "2026-01",
+      "paper": "U6",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Jan%202026/IAL_PHYSICS_2026_Jan_U6_MS.pdf"
+    },
+    {
+      "path": "2025-10/u1_qp.pdf",
+      "series": "2025-10",
+      "paper": "U1",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202025/IAL_PHYSICS_2025_Oct_U1_QP.pdf"
+    },
+    {
+      "path": "2025-10/u1_ms.pdf",
+      "series": "2025-10",
+      "paper": "U1",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202025/IAL_PHYSICS_2025_Oct_U1_MS.pdf"
+    },
+    {
+      "path": "2025-10/u2_qp.pdf",
+      "series": "2025-10",
+      "paper": "U2",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202025/IAL_PHYSICS_2025_Oct_U2_QP.pdf"
+    },
+    {
+      "path": "2025-10/u2_ms.pdf",
+      "series": "2025-10",
+      "paper": "U2",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202025/IAL_PHYSICS_2025_Oct_U2_MS.pdf"
+    },
+    {
+      "path": "2025-10/u3_qp.pdf",
+      "series": "2025-10",
+      "paper": "U3",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202025/IAL_PHYSICS_2025_Oct_U3_QP.pdf"
+    },
+    {
+      "path": "2025-10/u3_ms.pdf",
+      "series": "2025-10",
+      "paper": "U3",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202025/IAL_PHYSICS_2025_Oct_U3_MS.pdf"
+    },
+    {
+      "path": "2025-10/u4_qp.pdf",
+      "series": "2025-10",
+      "paper": "U4",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202025/IAL_PHYSICS_2025_Oct_U4_QP.pdf"
+    },
+    {
+      "path": "2025-10/u4_ms.pdf",
+      "series": "2025-10",
+      "paper": "U4",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202025/IAL_PHYSICS_2025_Oct_U4_MS.pdf"
+    },
+    {
+      "path": "2025-10/u5_qp.pdf",
+      "series": "2025-10",
+      "paper": "U5",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202025/IAL_PHYSICS_2025_Oct_U5_QP.pdf"
+    },
+    {
+      "path": "2025-10/u5_ms.pdf",
+      "series": "2025-10",
+      "paper": "U5",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202025/IAL_PHYSICS_2025_Oct_U5_MS.pdf"
+    },
+    {
+      "path": "2025-10/u6_qp.pdf",
+      "series": "2025-10",
+      "paper": "U6",
+      "kind": "qp",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202025/IAL_PHYSICS_2025_Oct_U6_QP.pdf"
+    },
+    {
+      "path": "2025-10/u6_ms.pdf",
+      "series": "2025-10",
+      "paper": "U6",
+      "kind": "ms",
+      "url": "https://archive.paperlords.org/library/IAL/Physics/Oct%202025/IAL_PHYSICS_2025_Oct_U6_MS.pdf"
+    }
+  ]
+}
