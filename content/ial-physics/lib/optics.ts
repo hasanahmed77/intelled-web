@@ -35,9 +35,9 @@ export const rp1: Pattern<RP1> = {
       const m = MEDIA[p.m];
       const v = C_LIGHT / m.n;
       return {
-        stem: `The refractive index of ${m.name} is ${m.n}. The speed of light in a vacuum is ${sf(C_LIGHT, 2)} m s⁻¹.`,
+        stem: `The refractive index of ${m.name} is ${m.n}. The speed of light in a vacuum is ${sf(C_LIGHT, 3)} m s⁻¹.`,
         parts: [
-          calc("a", "(a)", `Calculate the speed of light in ${m.name}.`, { label: "Speed:", answer: qty(v, MS, { sf: 2 }), errors: errors(v, MS, [[C_LIGHT * m.n, "n = c/v, so v = c ÷ n: light is slower in the material."]]) }, 2, ["M1 n = c/v", `A1 ${sf(v, 2)} m s⁻¹`], `v = c ÷ n = ${sf(C_LIGHT, 2)} ÷ ${m.n} = ${sf(v, 3)} m s⁻¹.`),
+          calc("a", "(a)", `Calculate the speed of light in ${m.name}.`, { label: "Speed:", answer: qty(v, MS, { sf: 2 }), errors: errors(v, MS, [[C_LIGHT * m.n, "n = c/v, so v = c ÷ n: light is slower in the material."]]) }, 2, ["M1 n = c/v", `A1 ${sf(v, 2)} m s⁻¹`], `v = c ÷ n = ${sf(C_LIGHT, 3)} ÷ ${m.n} = ${sf(v, 3)} m s⁻¹.`),
           pickOne("b", "(b)", `Light passes from air into ${m.name} at an angle to the normal. Which way does it bend?`, "Towards the normal", [["Away from the normal", "Going into a material with a higher refractive index, light slows down and bends towards the normal."], ["It does not bend", "It bends unless it travels along the normal."]], "Into a higher refractive index: slower, so it bends towards the normal.")
         ]
       };
