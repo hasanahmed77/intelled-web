@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import type { QuestionContent } from "@/features/content/template";
+import withAdjustments from "../../content/accounting/templates/p2/income-statement/with-adjustments";
+import { generateQuestion, type QuestionContent } from "@/features/content/template";
+import { canonicalLayout } from "@/features/marking/answers/layout";
 import type { LayoutSpec } from "@/features/marking/types";
 import { fixtureWorksheet } from "./fixtures";
 import { resetSubmitLimit, signIn } from "./helpers";
@@ -71,9 +73,18 @@ const content: QuestionContent = {
 };
 
 const fixture = fixtureWorksheet("e2e-layout", content);
+// a real one: gross profit given, expenses to name, total and profit for the year to work out
+const statement = generateQuestion(withAdjustments, { seed: 3, difficulty: "medium" }).content;
+const statementFixture = fixtureWorksheet("e2e-layout-statement", statement);
 
-test.beforeAll(fixture.setup);
-test.afterAll(fixture.clear);
+test.beforeAll(async () => {
+  await fixture.setup();
+  await statementFixture.setup();
+});
+test.afterAll(async () => {
+  await fixture.clear();
+  await statementFixture.clear();
+});
 
 /** One part is left blank in each test, so the form asks before it submits. */
 async function submitWithBlanks(page: Page) {
@@ -152,4 +163,49 @@ test("a journal by keyboard: Enter moves on and never submits", async ({ page },
   await page.locator('[data-testid="question-1"]').screenshot({ path: info.outputPath("layout-desktop.png") });
   await submitWithBlanks(page);
   await expect(page.getByTestId("question-score")).toHaveText("2/7");
+});
+
+test("an income statement on a phone: a wrong expense followed through, and one entered twice", async ({ page }, info) => {
+  const problems: string[] = [];
+  // the dev overlay's "1 Issue": React's development build wants eval(), which our CSP blocks. Not in production, and not the layout
+  const devOnly = "eval() is not supported in this environment";
+  page.on("console", (m) => (m.type() === "error" && !m.text().startsWith(devOnly) ? problems.push(m.text()) : undefined));
+  page.on("pageerror", (e) => problems.push(String(e)));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await signIn(page);
+  await page.goto(statementFixture.url);
+  const spec = statement.parts[0].boxes[0].answer as LayoutSpec;
+  const right = canonicalLayout(spec);
+  const box = `${statement.parts[0].id}/${statement.parts[0].boxes[0].id}`;
+  const money = (key: string) => Number(right[key].replace(/[,()]/g, ""));
+  // the first expense 100 too low, and the third one entered twice
+  const total = String(money("x.a") - 100 + money("exp.2.a"));
+  const typed: Record<string, string> = {
+    ...right,
+    "exp.0.a": String(money("exp.0.a") - 100),
+    "exp.5.d": right["exp.2.d"],
+    "exp.5.a": right["exp.2.a"],
+    "x.a": total,
+    "n.a": String(money("n.a") + 100 - money("exp.2.a"))
+  };
+  const [first] = Object.keys(typed);
+  await expect(async () => {
+    await cell(page, box, first).fill("");
+    await cell(page, box, first).fill(typed[first]);
+    await page.waitForTimeout(300);
+    await expect(cell(page, box, first)).toHaveValue(typed[first], { timeout: 500 });
+  }).toPass();
+  for (const [key, value] of Object.entries(typed)) await cell(page, box, key).fill(value);
+  await statementFixture.submit(page);
+
+  const available = spec.marks.reduce((sum, m) => sum + m.marks, 0);
+  await expect(page.getByTestId("question-score")).toHaveText(`${available - 2}/${available}`);
+  const result = page.getByTestId("layout-result").first();
+  await expect(result.getByText("This is entered twice, so it can't be marked.")).toHaveCount(2);
+  await expect(result.getByText("own figure")).toHaveCount(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  // tall enough that the sticky header isn't in the picture
+  await page.setViewportSize({ width: 390, height: 4000 });
+  await result.screenshot({ path: info.outputPath("income-statement-phone.png"), style: "nextjs-portal { display: none }" });
+  expect(problems).toEqual([]);
 });
