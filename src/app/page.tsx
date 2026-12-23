@@ -245,17 +245,17 @@ export default function HomePage() {
 
             <div className="card p-4">
               <p className="text-xs uppercase tracking-[0.16em] text-muted">A Level Physics · IAL</p>
-              <p className="mt-2 text-base font-semibold">26 topics</p>
+              <p className="mt-2 text-base font-semibold">39 topics</p>
               <p className="mt-2 text-sm leading-6 text-zinc-300">
-                Units 1 to 4, from mechanics to particle physics.
+                All six units, from mechanics to space.
               </p>
             </div>
 
             <div className="card p-4">
               <p className="text-xs uppercase tracking-[0.16em] text-muted">Coming next</p>
-              <p className="mt-2 text-base font-semibold">A Level Physics and Accounting</p>
+              <p className="mt-2 text-base font-semibold">A Level Accounting</p>
               <p className="mt-2 text-sm leading-6 text-zinc-300">
-                Physics Units 5 and 6, then A Level Accounting.
+                Units 1 and 2: costing, company accounts and more.
               </p>
             </div>
 
