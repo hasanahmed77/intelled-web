@@ -4,6 +4,7 @@ import { DISTINGUISH as BROMINE } from "./alkanes-and-alkenes";
 import { EXO_BONDS as BONDS } from "./energetics";
 import { MOLTEN_WHY as MOLTEN } from "./electrolysis";
 import { COOL as COOLED } from "./gases-in-the-atmosphere";
+import { FORM_ION as LOSE } from "./ionic-bonding";
 import { BASELINE as LINE, DISTIL as DISTILLED } from "./mixtures-and-separation";
 import { COLLISION as COLLIDE } from "./rates-of-reaction";
 import { BARRIER as COATING } from "./reactivity-series";
@@ -28,3 +29,7 @@ export const COOL = refuse(COOLED, { expand: "contract when hot|contract when he
   .map((p) => (p.id === "result" ? { ...p, reject: [["percentage too high|percentage would be too high|percentage is too high|percentage would seem too high|higher percentage|oxygen used would seem too large|oxygen used would be too large|oxygen used would seem too big|oxygen used would be too big|oxygen used would look too big"]] } : p));
 export const DISTINGUISH = refuse(BROMINE, { alkene: "alkane turns it colourless|alkane decolourises it|alkane turns the bromine water colourless|alkane turns bromine water colourless|alkane decolourises the bromine water|alkene stays orange|alkene remains orange|alkene does not change|alkene doesnt change|alkene leaves it orange" });
 export const GAS_PARTICLES = refuse(GAS, { far: "particles are touching|particles touch|are touching|touching in no pattern|close together|closely packed|regular pattern" });
+// only when the metal is what gains: "chlorine gains one electron" in the same sentence is right
+const GAINS = ["the atom", "it", ...["lithium", "sodium", "potassium", "magnesium", "calcium"].flatMap((m) => [m, `${m} atom`])]
+  .flatMap((who) => ["electrons", "an electron", "one electron", "two electrons", "1 electron", "2 electrons", "more electrons"].map((what) => `${who} gains ${what}`)).join("|");
+export const FORM_ION = refuse(LOSE, { electrons: GAINS, full: GAINS });

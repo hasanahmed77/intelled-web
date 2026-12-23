@@ -117,10 +117,12 @@ function syringe(x: number, y: number, reading: number, max: number, length = 13
   const X = (v: number) => (flip ? x + length - v * k : x + v * k);
   const marks: string[] = [];
   const b: string[] = [];
-  for (let v = 0; v <= max; v += max / 20) {
-    const long = Math.abs(v / (max / 5) - Math.round(v / (max / 5))) < 1e-9;
-    marks.push(`M${r1(X(v))} ${y}v${long ? 9 : 5}`);
-    if (Math.abs(v / (max / numbers) - Math.round(v / (max / numbers))) < 1e-9) b.push(text(X(v), y - 9, String(v), small));
+  for (let i = 0; i <= 20; i += 1) {
+    // long marks carry the numbers, with a middle-sized one half way between
+    const v = (i * max) / 20, between = 20 / numbers;
+    const numbered = i % between === 0;
+    marks.push(`M${r1(X(v))} ${y}v${numbered ? 11 : i % between === between / 2 ? 8 : 5}`);
+    if (numbered) b.push(text(X(v), y - 9, String(v), small));
   }
   const p = X(reading);
   const out = flip ? x - 26 : x + length + 26;
@@ -223,7 +225,7 @@ export function copperAndAir(left: number, right: number, labels: Labels<"copper
     labels.copper ? text(167, 12, labels.copper, labels.copper.length <= 2 ? { size: 15, bold: true } : small) + stroke("M167 20V31", THIN) : "",
     tag(labels.syringe, 60, 74, 72, 50)
   ];
-  return { width: 334, height: 98, body: b.join("") };
+  return { width: 334, height: heated ? 98 : labels.syringe ? 84 : 52, body: b.join("") };
 }
 export const describeCopperAndAir = (left: number, right: number, max = 100, heated = true) =>
   `Two gas syringes joined by a ${heated ? "heated " : ""}tube of small pieces. Left syringe: ${syringeWords(left, max, 2)}. Right syringe: ${syringeWords(right, max, 2)}.`;

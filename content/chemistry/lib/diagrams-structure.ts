@@ -11,9 +11,8 @@ import { ATOMIC_NUMBER, ELEMENT_NAME, calc, cap, explain, pickOne, plain, tex, t
 import { DIAMOND, GRAPHITE, LOW_BP } from "./covalent-bonding";
 import { count, drawn, letter, one, pickById, plural } from "./diagrams";
 import { ALLOY } from "./extraction-of-metals";
-import { FORM_ION } from "./ionic-bonding";
 import { MALLEABLE, METAL_CONDUCT } from "./metallic-bonding";
-import { GAS_PARTICLES } from "./diagrams-points";
+import { FORM_ION, GAS_PARTICLES } from "./diagrams-points";
 import { MELT } from "./states-of-matter";
 import { DOT_CROSS } from "./structures";
 

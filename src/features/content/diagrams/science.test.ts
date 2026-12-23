@@ -314,6 +314,12 @@ describe("apparatus", () => {
     expect(A.describeCopperAndAir(75, 5)).toContain("Left syringe: numbered every 50 cm³ with 10 equal divisions between numbers; the front of the plunger is 5 divisions past 50.");
     expect(A.describeNailTubes([{ label: "B", water: true, oil: true, stopper: true }])).toBe("Tube B: an iron nail, half under water with a dark layer floating on top, a stopper.");
     expect(() => A.flaskAndSyringe(46, 100, {})).toThrow(/on the scale/);
+    // the long marks are the numbered ones
+    const long = (body: string) => body.match(/v11(?=M|")/g)?.length;
+    expect(long(A.flaskAndSyringe(45, 100, {}).body)).toBe(6);
+    expect(long(A.copperAndAir(75, 5, {}).body)).toBe(6); // 0, 50 and 100 on each
+    // no empty strip where the flame would be
+    expect(A.copperAndAir(75, 5, {}, 100, false).height).toBeLessThan(60);
     expect(() => A.fractionatingColumn(["a"], "x")).toThrow(/4 to 7/);
   });
 });
