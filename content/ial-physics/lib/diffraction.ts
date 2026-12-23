@@ -92,8 +92,9 @@ export const dw2: Pattern<DW2> = {
 type DW3 = { v: number; V: number };
 
 export const dw3: Pattern<DW3> = {
-  pick(rng) {
-    return { v: rng.int(10, 90) / 10, V: rng.int(10, 60) * 100 };
+  pick(rng, difficulty) {
+    // Hard asks why graphite diffracts them, so its voltages keep λ within a factor of about 3 of the atomic spacing.
+    return { v: rng.int(10, 90) / 10, V: difficulty === "hard" ? rng.int(10, 60) * 10 : rng.int(10, 60) * 100 };
   },
   build(p, difficulty): QuestionContent {
     if (difficulty === "easy") {
@@ -119,7 +120,7 @@ export const dw3: Pattern<DW3> = {
       parts: [
         calcLam,
         pickOne("b", "(b)", "The accelerating voltage is made four times as large. What happens to the de Broglie wavelength?", "It halves.", [["It becomes a quarter.", "λ = h/√(2meV): λ ∝ 1/√V, so ×4 V gives ÷2 λ."], ["It doubles.", "A higher voltage gives a faster electron and a shorter wavelength."]], "λ = h/√(2meV), so λ ∝ 1/√V: four times the voltage halves the wavelength."),
-        pickOne("c", "(c)", "Why can electrons with this energy be diffracted by graphite?", "Their wavelength is similar to the spacing between the atoms in graphite.", [["Their wavelength is much larger than the spacing between the atoms.", `The wavelength (${sf(lam, 2)} m) is about the size of atomic spacings (~10⁻¹⁰ m).`], ["They are attracted by the positive nuclei.", "Diffraction is a wave effect that depends on wavelength compared with the gap size."]], `λ ≈ ${sf(lam, 2)} m, similar to the atomic spacing in graphite, so significant diffraction happens.`)
+        pickOne("c", "(c)", "Why can electrons with this energy be diffracted by graphite?", "Their wavelength is of the same order as the spacing between the atoms in graphite.", [["Their wavelength is much larger than the spacing between the atoms.", `The wavelength (${sf(lam, 2)} m) is about the size of atomic spacings (~10⁻¹⁰ m).`], ["They are attracted by the positive nuclei.", "Diffraction is a wave effect that depends on wavelength compared with the gap size."]], `λ ≈ ${sf(lam, 2)} m, the same order as the atomic spacing in graphite (about 10⁻¹⁰ m), so the atoms diffract the electrons noticeably.`)
       ]
     };
   }
@@ -130,7 +131,7 @@ export const dw3: Pattern<DW3> = {
 // ---------------------------------------------------------------------------
 
 export const PULSE_ECHO: Point[] = [
-  { id: "pulse", text: "A short pulse of ultrasound is sent into the material and part of it reflects from the crack (or the far side)", accept: [["reflect*|echo*|bounce*"]] },
+  { id: "pulse", text: "A short pulse of ultrasound is sent into the material and part of it reflects from the crack (or the far side)", accept: [["pulse|pulses|burst|ultrasound|sound|wave|waves|signal", "sent|send|sends|emit*|transmit*|fired|fire|fires|direct*|produc*|into", "reflect*|echo*|bounce*|crack|far side"]] },
   { id: "time", text: "The time between sending the pulse and receiving the echo is measured", accept: [["time*|timing", "echo*|return*|receiv*|detect*|back|reflect*|sent|sending|emitt*"]] },
   { id: "distance", text: "The depth is speed × time, halved, because the pulse travels to the crack and back", accept: [["halve*|half|divided by 2|divided by two|divide by 2|divide by two|there and back|twice the distance|double the distance|two ways|both ways|to the crack and back"]] }
 ];

@@ -487,5 +487,15 @@ CASES.push(
   { question: IPH3.terminal, points: pts(IPH_TERMINAL_CHECK), met: ["marks", "equal"], answer: "Put marks at two equal distances one after the other and time the case over each. If the times are the same it has reached terminal velocity." },
   { question: IPH3.terminal, points: pts(IPH_TERMINAL_CHECK), met: ["marks"], answer: "Time it over two equal distances, and if the second time is shorter it has reached terminal velocity." },
   { question: IPH3.terminal, points: pts(IPH_TERMINAL_CHECK), met: [], answer: "Measure the distance and the time." },
-  { question: IPH3.terminal, points: pts(IPH_TERMINAL_CHECK), met: [], answer: "Drop it from higher up." }
+  { question: IPH3.terminal, points: pts(IPH_TERMINAL_CHECK), met: [], answer: "Drop it from higher up." },
+  // fixes after the parent's test of Units 1-3: swapped node/antinode, a centre of gravity "turns" without the weight, no pulse sent, negated reject, absolute uncertainty smaller
+  { question: IPH3.terminal, points: pts(IPH_TERMINAL_CHECK), met: ["marks", "equal"], answer: "Put marks at equal gaps and time each gap; if every gap takes the same time it has stopped speeding up." },
+  { question: IPH3.terminal, points: pts(IPH_TERMINAL_CHECK), met: ["marks"], answer: "Mark out two equal distances and time it over both. If it is still speeding up the second time is shorter, so it has reached terminal velocity." },
+  { question: IPH3.reduce, points: pts(IPH_REDUCE), met: [], answer: "The absolute uncertainty gets smaller, so the percentage uncertainty gets smaller." },
+  { question: IPH3.reduce, points: pts(IPH_REDUCE), met: ["same", "smaller"], answer: "The stopwatch uncertainty stays the same. Timing more swings gives a longer total time, so the percentage uncertainty is less." },
+  { question: IPH2.stationary, points: pts(IPH_STATIONARY), met: ["reflect", "opposite"], answer: "The wave reflects at the end so two waves travel in opposite directions and superpose. Nodes are where the two waves are always in phase, and antinodes are where they cancel." },
+  { question: IPH2.stationary, points: pts(IPH_STATIONARY), met: ["reflect", "opposite", "nodes"], answer: "The wave bounces back off the pulley so waves go both ways along the string. At the nodes the two waves always cancel each other out, and at the antinodes they add up." },
+  { question: IPH1.hanging, points: pts(IPH_HANGING), met: [], answer: "The object turns until its centre of gravity is directly above the support." },
+  { question: IPH2.pulse, points: pts(IPH_PULSE_ECHO), met: ["time"], answer: "You measure the time until the echo comes back and multiply the speed by the time." },
+  { question: IPH2.pulse, points: pts(IPH_PULSE_ECHO), met: ["pulse", "time", "distance"], answer: "A short burst of ultrasound is sent into the steel and some reflects off the crack. Time how long until the echo returns, then the depth is speed times time divided by 2." }
 );

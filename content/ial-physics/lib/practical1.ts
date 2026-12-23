@@ -1,8 +1,9 @@
 // Unit 3 (WPH13) practical skills with experiments from Units 1 and 2. The question shapes are in practical.ts.
-import { G_ACC, calc, errors, explain, fmt, pickOne, plain, pr, qty, sig, tied, type Point } from "./common";
+import { G_ACC, calc, errors, explain, fmt, pickOne, plain, pr, qty, sf, sig, tied, type Point } from "./common";
 import { gr1, gr2, gr3, ms1, ms2, ms3, ms4, on, pl1, pl2, un1, un2, un3, type Calc, type Law, type Plan } from "./practical";
 
-const f = (v: number, d: number) => v.toFixed(d);
+const raw = (v: number, d: number) => v.toFixed(d);
+const f = (v: number, d: number) => raw(v, d).replace(/^-/, "−");
 const pctErr = (right: number, list: Array<[number, string]>) => list.filter(([v]) => Math.abs(v - right) > 0.06 * right).map(([v, feedback]) => ({ match: plain(v, 3), feedback }));
 
 // ---------------------------------------------------------------------------
@@ -18,13 +19,13 @@ export const ms1u3 = ms1([
     whyWrongs: [["It makes the pendulum swing more steadily", "Counting more swings doesn't change the motion."], ["It removes the reaction time completely", "Reaction time still affects starting and stopping; it is just a smaller fraction of a longer time."]],
     num: (u) => {
       const n = [10, 20][Math.floor(u.u1 * 2)];
-      const t = Number(f(n * on(u.u2, 1.2, 2.4, 0.01), 2));
+      const t = Number(raw(n * on(u.u2, 1.2, 2.4, 0.01), 2));
       return calc("b", "(b)", `The time for ${n} oscillations is ${f(t, 2)} s. Calculate the period.`, { label: "Period:", answer: qty(t / n, ["s"], { sf: 3 }), errors: errors(t / n, ["s"], [[(2 * t) / n, `There are ${n} complete oscillations, not ${n / 2}.`]]) }, 1, [`B1 ${pr(t / n, 3)} s`], `T = ${f(t, 2)} ÷ ${n} = ${fmt(sig(t / n, 3))} s.`);
     }
   },
   {
     stem: "A student measures the extension of a spring by reading a pointer against a vertical metre rule.",
-    right: "Read the pointer with the eye level with it, using a set square against the rule",
+    right: "Read the pointer at eye level, using a set square against the rule to line it up",
     wrongs: [["Read the pointer from slightly above, looking down the rule", "Viewing at an angle gives a parallax error."], ["Measure the whole spring with a tape measure each time", "A tape measure is no more precise, and the reading still needs to be taken square-on."]],
     why: "It avoids parallax error when reading the scale",
     whyWrongs: [["It removes any zero error in the rule", "A zero error is about the instrument; this is about the viewing angle."], ["It makes the spring stretch evenly", "The technique is about taking the reading, not the spring."]],
@@ -42,9 +43,9 @@ export const ms1u3 = ms1([
     whyWrongs: [["It removes any zero error", "A zero error is systematic: repeating doesn't remove it. Check the zero instead."], ["It makes the wire straighter", "Measuring doesn't change the wire."]],
     num: (u) => {
       const d = on(u.u1, 0.2, 0.6, 0.01);
-      const r = [d, d + 0.01 * (u.u2 < 0.5 ? 1 : 2), d - 0.01].map((x) => Number(f(x, 2)));
+      const r = [d, d + 0.01 * (u.u2 < 0.5 ? 1 : 2), d - 0.01].map((x) => Number(raw(x, 2)));
       const mean = (r[0] + r[1] + r[2]) / 3;
-      return calc("b", "(b)", `The readings are ${r.map((x) => f(x, 2)).join(" mm, ")} mm. Calculate the mean diameter.`, { label: "Mean diameter:", answer: { ...qty(Number(f(mean, 3)), ["mm"]), accuracy: { kind: "range", min: mean - 0.006, max: mean + 0.006 } } }, 1, [`B1 ${f(mean, 3)} mm (accept ${f(mean, 2)} mm)`], `Mean = (${r.map((x) => f(x, 2)).join(" + ")}) ÷ 3 = ${f(mean, 3)} mm.`);
+      return calc("b", "(b)", `The readings are ${r.map((x) => f(x, 2)).join(" mm, ")} mm. Calculate the mean diameter.`, { label: "Mean diameter:", answer: { ...qty(Number(raw(mean, 3)), ["mm"]), accuracy: { kind: "range", min: mean - 0.006, max: mean + 0.006 } } }, 1, [`B1 ${f(mean, 3)} mm (accept ${f(mean, 2)} mm)`], `Mean = (${r.map((x) => f(x, 2)).join(" + ")}) ÷ 3 = ${f(mean, 3)} mm.`);
     }
   },
   {
@@ -104,7 +105,7 @@ export const ms3u3 = ms3([
 ]);
 
 export const ms4u3 = ms4([
-  { setup: "stretching a copper wire until it breaks, to find the Young modulus", hazard: "The wire may snap and whip back", prec: "Wear safety goggles", wrongHaz: [["The wire becomes very hot", "Stretching slowly doesn't heat the wire noticeably."], ["The masses make a loud noise", "That is not a risk to health."]], wrongPrec: [["Use a thicker wire so it doesn't break", "The wire must break or stretch plastically for the experiment; protect the eyes instead."], ["Stand on a stool to see the scale", "That adds a hazard; it doesn't protect against a snapping wire."]], reading: "extension at the largest load", unit: "mm", range: [1.2, 3], dp: 1 },
+  { setup: "loading a long copper wire to find the Young modulus", hazard: "The wire may snap and whip back", prec: "Wear safety goggles", wrongHaz: [["The wire becomes very hot", "Stretching slowly doesn't heat the wire noticeably."], ["The masses make a loud noise", "That is not a risk to health."]], wrongPrec: [["Use a thicker wire so it doesn't break", "The wire must break or stretch plastically for the experiment; protect the eyes instead."], ["Stand on a stool to see the scale", "That adds a hazard; it doesn't protect against a snapping wire."]], reading: "extension at the largest load", unit: "mm", range: [1.2, 3], dp: 1 },
   { setup: "loading a spring with slotted masses", hazard: "The masses may fall onto someone's feet", prec: "Put a box of padding under the masses and keep feet clear", wrongHaz: [["The spring may get hot", "A spring doesn't heat up when loaded."], ["The metre rule may bend", "That isn't a risk to anyone."]], wrongPrec: [["Wear gloves", "Gloves don't protect against falling masses."], ["Use a longer spring", "That doesn't stop masses falling."]], reading: "extension with 300 g", unit: "cm", range: [5, 12], dp: 1 },
   { setup: "using a laser and a diffraction grating", hazard: "The laser beam could damage the eyes", prec: "Never look along the beam, and keep it below eye level", wrongHaz: [["The grating may get hot", "A grating doesn't absorb enough light to heat up."], ["The screen may fall over", "That isn't the main risk."]], wrongPrec: [["Wear ear defenders", "The risk is to the eyes, not hearing."], ["Turn off the room lights and stand close to the beam", "That doesn't protect the eyes; never look into the beam."]], reading: "distance between the two first-order spots", unit: "cm", range: [30, 60], dp: 1 },
   { setup: "investigating how the resistance of a wire depends on its length, with a current of several amps", hazard: "The wire can get hot enough to burn the skin", prec: "Switch off between readings and don't touch the wire while current flows", wrongHaz: [["The wire may give off light", "That is harmless."], ["The meters may break", "That isn't a risk to a person."]], wrongPrec: [["Use a higher current so readings are quicker", "A higher current heats the wire more."], ["Wear safety goggles", "The risk is a burn from touching the hot wire."]], reading: "current", unit: "A", range: [1.5, 3], dp: 2 },
@@ -145,7 +146,7 @@ export const un3u3 = un3([
 
 export const TERMINAL_CHECK: Point[] = [
   { id: "marks", text: "Time the fall over two (or more) equal distances, one after the other", accept: [["two|three|several|equal|successive|consecutive", "distance*|section*|interval*|marks|parts|gaps|lengths"]] },
-  { id: "equal", text: "If the times are the same, the case is falling at a constant (terminal) velocity", accept: [["times are the same|times are equal|same time|same times|equal times|times should be the same|times are constant|times match|takes the same time|take the same time|velocity is constant|speed is constant|constant speed|constant velocity|steady speed|steady velocity|no longer accelerating|not accelerating|stopped accelerating|stops accelerating"]], reject: [[`${tied(["time", "times", "speed", "velocity"], "up")}|${tied(["time", "times", "speed", "velocity"], "down")}|still accelerating|keeps getting faster|speeds up`]] }
+  { id: "equal", text: "If the times are the same, the case is falling at a constant (terminal) velocity", accept: [["times are the same|times are equal|same time|same times|equal times|times should be the same|times are constant|times match|takes the same time|take the same time|velocity is constant|speed is constant|constant speed|constant velocity|steady speed|steady velocity|no longer accelerating|not accelerating|stopped accelerating|stops accelerating|stopped speeding up|stops speeding up|no longer speeding up|not speeding up"]], reject: [[`${tied(["time", "times", "speed", "velocity"], "up")}|${tied(["time", "times", "speed", "velocity"], "down")}|is still accelerating|keeps getting faster|is still speeding up`]] }
 ];
 
 const PLANS: Plan[] = [
@@ -185,7 +186,7 @@ const PLANS: Plan[] = [
       const L = on(u.u1, 1.5, 2.5, 0.01);
       const x = on(u.u2, 0.6, 2.4, 0.01);
       const strain = x / 1000 / L;
-      return calc("c", "(c)", `The wire is ${f(L, 2)} m long and stretches by ${f(x, 2)} mm. Calculate the strain.`, { label: "Strain:", answer: plain(strain, 2), errors: [{ match: plain(x / L, 2), feedback: "Change the extension to metres before dividing." }] }, 1, [`B1 ${sig(strain, 2).toExponential(1)}`], `Strain = ${f(x / 1000, 5)} ÷ ${f(L, 2)} = ${sig(strain, 3).toExponential(2)} (no unit).`);
+      return calc("c", "(c)", `The wire is ${f(L, 2)} m long and stretches by ${f(x, 2)} mm. Calculate the strain.`, { label: "Strain:", answer: plain(strain, 2), errors: [{ match: plain(x / L, 2), feedback: "Change the extension to metres before dividing." }] }, 1, [`B1 ${sf(strain, 2)}`], `Strain = ${f(x / 1000, 5)} ÷ ${f(L, 2)} = ${sf(strain, 3)} (no unit).`);
     }
   },
   {
@@ -197,7 +198,7 @@ const PLANS: Plan[] = [
     num: (u) => {
       const fr = on(u.u1, 1500, 4000, 100);
       const n = 3 + Math.floor(u.u2 * 4);
-      const d = Number(f((n * 340) / fr, 3));
+      const d = Number(raw((n * 340) / fr, 3));
       const v = (d / n) * fr;
       return calc("c", "(c)", `At ${fr} Hz the microphone is moved ${f(d * 100, 1)} cm while the traces come back into phase ${n} times. Calculate the speed of sound.`, { label: "Speed:", answer: qty(v, ["m s⁻¹", "m/s"], { sf: 3 }), errors: errors(v, ["m s⁻¹", "m/s"], [[d * fr, `The distance is ${n} wavelengths: divide by ${n}.`]]) }, 2, ["M1 λ = distance ÷ number of wavelengths", `A1 ${pr(v, 3)} m s⁻¹`], `λ = ${f(d, 3)} ÷ ${n} = ${fmt(sig(d / n, 3))} m. v = fλ = ${fmt(sig(v, 3))} m s⁻¹.`);
     }
@@ -212,7 +213,7 @@ const PLANS: Plan[] = [
       const E = on(u.u1, 1.4, 1.6, 0.01);
       const r = on(u.u2, 0.4, 2.5, 0.1);
       const I = on(u.u3, 0.2, 0.5, 0.01);
-      const V = Number(f(E - I * r, 2));
+      const V = Number(raw(E - I * r, 2));
       return calc("c", "(c)", `With no current the voltmeter reads ${f(E, 2)} V. With a current of ${f(I, 2)} A it reads ${f(V, 2)} V. Calculate the internal resistance.`, { label: "Internal resistance:", answer: qty((E - V) / I, ["Ω", "ohm"], { sf: 2 }), errors: errors((E - V) / I, ["Ω", "ohm"], [[V / I, "r = lost volts ÷ current, and the lost volts are ε − V."]]) }, 2, ["M1 ε = V + Ir", `A1 ${pr((E - V) / I, 2)} Ω`], `Lost volts = ${f(E, 2)} − ${f(V, 2)} = ${f(E - V, 2)} V. r = ${f(E - V, 2)} ÷ ${f(I, 2)} = ${fmt(sig((E - V) / I, 3))} Ω.`);
     }
   }
@@ -228,7 +229,7 @@ export const pl2u3 = pl2([
   { aim: "how the frequency of the first harmonic on a string depends on the tension", ind: "tension", dep: "frequency of the first harmonic", controls: ["vibrating length of the string", "mass per unit length of the string"], other: "colour of the string", indUnit: "N", range: [2, 4, 1] },
   { aim: "how the terminal velocity of a ball bearing in oil depends on its radius", ind: "radius of the ball", dep: "terminal velocity", controls: ["temperature of the oil", "type of oil"], other: "height of the laboratory ceiling", indUnit: "mm", range: [1, 2, 0.5] },
   { aim: "how the angle of refraction in a glass block depends on the angle of incidence", ind: "angle of incidence", dep: "angle of refraction", controls: ["type of glass", "colour (wavelength) of the light"], other: "thickness of the bench", indUnit: "°", range: [10, 20, 5] },
-  { aim: "how the terminal p.d. of a cell depends on the current", ind: "current", dep: "terminal p.d.", controls: ["cell used", "temperature of the cell"], other: "position of the cell on the bench", indUnit: "A", range: [0.1, 0.2, 0.1], circuit: true }
+  { aim: "how the terminal p.d. of a cell depends on the current", ind: "current", dep: "terminal potential difference", controls: ["cell used", "temperature of the cell"], other: "position of the cell on the bench", indUnit: "A", range: [0.1, 0.2, 0.1], circuit: true }
 ]);
 
 // ---------------------------------------------------------------------------
@@ -244,8 +245,8 @@ const CALCS: Calc[] = [
       const L = on(u.u3, 3, 6, 0.01) / 100;
       const V = Math.PI * (D / 2) ** 2 * L;
       const rho = m / V;
-      const vol = calc("a", "(a)", "Calculate the volume of the cylinder in m³.", { label: "Volume:", answer: qty(V, ["m³", "m^3"], { sf: 3 }), errors: errors(V, ["m³", "m^3"], [[Math.PI * D ** 2 * L, "Use the radius, half the diameter."]]) }, 2, ["M1 V = πr²L", `A1 ${V.toExponential(2)} m³`], `V = π × (${f(D / 2, 5)})² × ${f(L, 4)} = ${V.toExponential(3)} m³.`);
-      const den = calc("b", "(b)", "Calculate the density of the metal, to an appropriate number of significant figures.", { label: "Density:", answer: qty(rho, ["kg m⁻³", "kg/m³", "kg/m^3"], { sf: 3 }), errors: errors(rho, ["kg m⁻³", "kg/m³", "kg/m^3"], [[m / (Math.PI * D ** 2 * L), "Use the radius in the volume."], [m * 1000 / V, "Change the mass to kg."]]) }, 2, ["M1 ρ = m/V", `A1 ${pr(rho, 3)} kg m⁻³ (3 s.f., matching the data)`], `ρ = ${f(m, 4)} ÷ ${V.toExponential(3)} = ${fmt(sig(rho, 3))} kg m⁻³.`);
+      const vol = calc("a", "(a)", "Calculate the volume of the cylinder in m³.", { label: "Volume:", answer: qty(V, ["m³", "m^3"], { sf: 3 }), errors: errors(V, ["m³", "m^3"], [[Math.PI * D ** 2 * L, "Use the radius, half the diameter."]]) }, 2, ["M1 V = πr²L", `A1 ${sf(V, 3)} m³`], `V = π × (${f(D / 2, 5)})² × ${f(L, 4)} = ${sf(V, 4)} m³.`);
+      const den = calc("b", "(b)", "Calculate the density of the metal, to an appropriate number of significant figures.", { label: "Density:", answer: qty(rho, ["kg m⁻³", "kg/m³", "kg/m^3"], { sf: 3 }), errors: errors(rho, ["kg m⁻³", "kg/m³", "kg/m^3"], [[m / (Math.PI * D ** 2 * L), "Use the radius in the volume."], [m * 1000 / V, "Change the mass to kg."]]) }, 2, ["M1 ρ = m/V", `A1 ${pr(rho, 3)} kg m⁻³ (3 s.f., matching the data)`], `ρ = ${f(m, 4)} ÷ ${sf(V, 4)} = ${fmt(sig(rho, 3))} kg m⁻³.`);
       return d === "easy" ? [vol] : d === "medium" ? [vol, den] : [vol, den, pickOne("c", "(c)", "Which measurement contributes the largest percentage uncertainty to the density if each is made with a ruler of resolution 1 mm?", "The diameter", [["The mass", "The mass is measured on a balance, not a ruler, and to 0.1 g."], ["The length", "The length is larger than the diameter, so the same 1 mm is a smaller percentage of it; and the diameter is squared."]], "The diameter is the smallest length and it is squared in the volume, doubling its percentage uncertainty.")];
     }
   },
@@ -273,7 +274,7 @@ const CALCS: Calc[] = [
       const A = Math.PI * (D / 2) ** 2;
       const rho = (R * A) / L;
       const res = calc("a", "(a)", "Calculate the resistance of the wire.", { label: "Resistance:", answer: qty(R, ["Ω", "ohm"], { sf: 3 }), errors: errors(R, ["Ω", "ohm"], [[I / V, "R = V/I."]]) }, 1, [`B1 ${pr(R, 3)} Ω`], `R = ${f(V, 2)} ÷ ${f(I, 2)} = ${fmt(sig(R, 3))} Ω.`);
-      const rh = calc("b", "(b)", "Calculate the resistivity of the metal.", { label: "Resistivity:", answer: qty(rho, ["Ω m", "ohm m"], { sf: 3 }), errors: errors(rho, ["Ω m", "ohm m"], [[(R * Math.PI * D ** 2) / L, "Use the radius in A = πr²."]]) }, 2, ["M1 ρ = RA/L with A = πd²/4", `A1 ${rho.toExponential(2)} Ω m`], `A = ${A.toExponential(3)} m². ρ = ${fmt(sig(R, 3))} × ${A.toExponential(3)} ÷ ${f(L, 2)} = ${rho.toExponential(3)} Ω m.`);
+      const rh = calc("b", "(b)", "Calculate the resistivity of the metal.", { label: "Resistivity:", answer: qty(rho, ["Ω m", "ohm m"], { sf: 3 }), errors: errors(rho, ["Ω m", "ohm m"], [[(R * Math.PI * D ** 2) / L, "Use the radius in A = πr²."]]) }, 2, ["M1 ρ = RA/L with A = πd²/4", `A1 ${sf(rho, 3)} Ω m`], `A = ${sf(A, 4)} m². ρ = ${fmt(sig(R, 3))} × ${sf(A, 4)} ÷ ${f(L, 2)} = ${sf(rho, 4)} Ω m.`);
       return d === "easy" ? [res] : d === "medium" ? [res, rh] : [res, rh, pickOne("c", "(c)", "Why does the percentage uncertainty in the diameter count twice in the resistivity?", "The area depends on the diameter squared", [["The diameter is measured twice", "Repeating a measurement doesn't double its uncertainty."], ["The resistance depends on the diameter", "It's the area, πd²/4, that brings in d²."]], "ρ = RA/L and A ∝ d², so the percentage uncertainty in d is doubled.")];
     }
   },

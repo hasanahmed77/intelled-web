@@ -4,7 +4,7 @@ import { C_LIGHT, E_CHARGE, H_PLANCK, calc, errors, explain, fmt, lettered, pick
 
 const J = ["J"];
 const HZ = ["Hz", "s⁻¹"];
-const CONSTS = `h = ${sf(H_PLANCK, 3)} J s; c = ${sf(C_LIGHT, 2)} m s⁻¹; e = ${sf(E_CHARGE, 3)} C.`;
+const CONSTS = `h = ${sf(H_PLANCK, 3)} J s; c = ${sf(C_LIGHT, 3)} m s⁻¹; e = ${sf(E_CHARGE, 3)} C.`;
 
 // ---------------------------------------------------------------------------
 // PH1 · Photon energy and number of photons
@@ -43,7 +43,7 @@ export const ph1: Pattern<PH1> = {
     const P = s.unit === "mW" ? p.P / 1000 : p.P;
     const N = P / E;
     const stem = `${s.name[0].toUpperCase() + s.name.slice(1)} emits light of wavelength ${p.nm} nm with an output power of ${p.P} ${s.unit}. ${CONSTS}`;
-    const ePart = calc("a", "(a)", "Calculate the energy of one photon.", { label: "Energy:", answer: qty(E, J, { sf: 3 }), errors: errors(E, J, [[(H_PLANCK * C_LIGHT) / p.nm, "Change nm to m: × 10⁻⁹."], [H_PLANCK * lam, "E = hc/λ: divide by the wavelength."]]) }, 2, ["M1 E = hc/λ with λ in m", `A1 ${sf(E, 3)} J`], `E = ${sf(H_PLANCK, 3)} × ${sf(C_LIGHT, 2)} ÷ ${sf(lam, 3)} = ${sf(E, 3)} J.`);
+    const ePart = calc("a", "(a)", "Calculate the energy of one photon.", { label: "Energy:", answer: qty(E, J, { sf: 3 }), errors: errors(E, J, [[(H_PLANCK * C_LIGHT) / p.nm, "Change nm to m: × 10⁻⁹."], [H_PLANCK * lam, "E = hc/λ: divide by the wavelength."]]) }, 2, ["M1 E = hc/λ with λ in m", `A1 ${sf(E, 3)} J`], `E = ${sf(H_PLANCK, 3)} × ${sf(C_LIGHT, 3)} ÷ ${sf(lam, 3)} = ${sf(E, 3)} J.`);
     const nPart = calc("b", "(b)", "Calculate the number of photons emitted each second.", { label: "Photons per second:", answer: qty(N, ["s⁻¹"], { sf: 2 }), errors: errors(N, ["s⁻¹"], [[P * E, "Number per second = power ÷ energy per photon."], ...(s.unit === "mW" ? [[p.P / E, "Change mW to W."] as [number, string]] : [])]) }, 2, ["M1 N = P/E", `A1 ${sf(N, 2)} s⁻¹`], `N = ${sf(P, 2)} ÷ ${sf(E, 3)} = ${sf(N, 3)} photons per second.`);
     if (difficulty === "medium") return { stem, parts: [ePart, nPart] };
     // hard: sunlight on a solar panel (intensity × area)
@@ -99,7 +99,7 @@ export const ph2: Pattern<PH2> = {
     if (difficulty === "easy") return { stem, parts: [ek, pickOne("b", "(b)", "The intensity of the light is doubled. What happens to the maximum kinetic energy of the electrons?", "It stays the same.", [["It doubles.", "More intense light means more photons per second, not more energetic photons."], ["It halves.", "The energy per photon is unchanged."]], "Each electron gets the energy of one photon, hf; intensity changes only the number of photons per second.")] };
     if (difficulty === "medium") return { stem, parts: [ek, thr] };
     return {
-      stem: `Light of a single frequency shines on a metal surface. Above a certain frequency electrons are emitted straight away, however dim the light; below it, none are emitted, however bright. ${CONSTS}`,
+      stem: `Light of different frequencies is shone on a metal surface in turn. Above a certain frequency electrons are emitted straight away, however dim the light; below it, none are emitted, however bright. ${CONSTS}`,
       parts: lettered([
         explain("a", "(a)", "Explain these observations using the photon model of light.", PHOTOELECTRIC, 4, "Light arrives as photons, each of energy hf. One photon gives all its energy to one electron. An electron can escape only if hf is at least the work function, so there is a threshold frequency. Below it, a brighter light only means more photons, each still with too little energy, so no electrons are emitted."),
         { ...thr, stem: `The work function of ${M.name} is ${M.phi} eV. Calculate its threshold frequency.` },
