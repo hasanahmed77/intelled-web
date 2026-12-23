@@ -1,6 +1,6 @@
 // Gravitational fields, stars and cosmology (pattern catalogues: content/ial-physics/analysis/patterns/gravitational-fields.md, stars.md, cosmology.md). Unit 5, spec 5G, 5H and 5I.
 import type { QuestionContent } from "@/features/content/template";
-import { C_LIGHT, G_GRAV, SIGMA, WIEN, calc, errors, fmt, lettered, lowerFirst, pickOne, pr, qty, sf, sig, type Pattern } from "./common";
+import { An, C_LIGHT, G_GRAV, SIGMA, WIEN, an, calc, errors, fmt, lettered, lowerFirst, pickOne, pr, qty, sf, sig, type Pattern } from "./common";
 
 const NKG = ["N kg⁻¹", "N/kg", "m s⁻²", "m/s²"];
 const JKG = ["J kg⁻¹", "J/kg"];
@@ -28,17 +28,17 @@ export const gf1: Pattern<GF1> = {
   build(p, difficulty): QuestionContent {
     const B = BODIES[p.k];
     const g = (G_GRAV * B.M) / B.R ** 2;
-    const surface = calc("a", "(a)", `Calculate the gravitational field strength at the surface of ${B.name}.`, { label: "Field strength:", answer: qty(g, NKG, { sf: 3 }), errors: errors(g, NKG, [[(G_GRAV * B.M) / B.R, "Square the radius: g = GM/r²."]]) }, 2, ["M1 g = GM/r²", `A1 ${pr(g, 3)} N kg⁻¹`], `g = ${sf(G_GRAV, 3)} × ${sf(B.M, 3)} ÷ (${sf(B.R, 3)})² = ${fmt(sig(g, 3))} N kg⁻¹.`);
-    if (difficulty === "easy") return { stem: DATA(B), parts: lettered([surface, calc("b", "(b)", `Calculate the weight of a ${p.m} kg lander on the surface.`, { label: "Weight:", answer: qty(p.m * g, ["N"], { sf: 2 }), errors: errors(p.m * g, ["N"], [[p.m * 9.81, `Use g for ${B.name}, not the value for the Earth.`]]) }, 1, [`B1 ${pr(p.m * g, 2)} N`], `W = mg = ${p.m} × ${fmt(sig(g, 3))} = ${fmt(sig(p.m * g, 3))} N.`), pickOne("c", "(c)", "Gravitational field strength is defined as…", "the force per unit mass on a small mass placed in the field", [["the force on any object in the field", "It is force per unit mass (N kg⁻¹)."], ["the energy per unit mass in the field", "That is gravitational potential."]], "g = F/m.")]) };
+    const surface = calc("a", "(a)", `Use these data to find g on the surface of ${B.name}.`, { label: "Field strength:", answer: qty(g, NKG, { sf: 3 }), errors: errors(g, NKG, [[(G_GRAV * B.M) / B.R, "Square the radius: g = GM/r²."]]) }, 2, ["M1 g = GM/r²", `A1 ${pr(g, 3)} N kg⁻¹`], `g = ${sf(G_GRAV, 3)} × ${sf(B.M, 3)} ÷ (${sf(B.R, 3)})² = ${pr(g, 3)} N kg⁻¹.`);
+    if (difficulty === "easy") return { stem: DATA(B), parts: lettered([surface, calc("b", "(b)", `Calculate the weight of ${an(p.m)} ${p.m} kg lander on the surface.`, { label: "Weight:", answer: qty(p.m * g, ["N"], { sf: 2 }), errors: errors(p.m * g, ["N"], [[p.m * 9.81, `Use g for ${B.name}, not the value for the Earth.`]]) }, 1, [`B1 ${pr(p.m * g, 2)} N`], `W = mg = ${p.m} × ${pr(g, 3)} = ${pr(p.m * g, 3)} N.`), pickOne("c", "(c)", "Gravitational field strength is defined as…", "the force per unit mass on a small mass placed in the field", [["the force on any object in the field", "It is force per unit mass (N kg⁻¹)."], ["the energy per unit mass in the field", "That is gravitational potential."]], "g = F/m.")]) };
     const r = B.R + p.h * 1000;
     const F = (G_GRAV * B.M * p.m) / r ** 2;
-    const force = calc("b", "(b)", `A ${p.m} kg satellite orbits ${p.h} km above the surface. Calculate the gravitational force on it.`, { label: "Force:", answer: qty(F, ["N"], { sf: 3 }), errors: errors(F, ["N"], [[(G_GRAV * B.M * p.m) / (p.h * 1000) ** 2, "r is measured from the centre: add the radius."], [(G_GRAV * B.M * p.m) / B.R ** 2, "Use the distance from the centre to the satellite, not the surface."]]) }, 3, ["M1 r = R + h", "M1 F = GMm/r²", `A1 ${pr(F, 3)} N`], `r = ${sf(r, 3)} m. F = ${sf(G_GRAV, 3)} × ${sf(B.M, 3)} × ${p.m} ÷ (${sf(r, 3)})² = ${fmt(sig(F, 3))} N.`);
+    const force = calc("b", "(b)", `${An(p.m)} ${p.m} kg satellite orbits ${fmt(p.h)} km above the surface. Calculate the gravitational force on it.`, { label: "Force:", answer: qty(F, ["N"], { sf: 3 }), errors: errors(F, ["N"], [[(G_GRAV * B.M * p.m) / (p.h * 1000) ** 2, "r is measured from the centre: add the radius."], [(G_GRAV * B.M * p.m) / B.R ** 2, "Use the distance from the centre to the satellite, not the surface."]]) }, 3, ["M1 r = R + h", "M1 F = GMm/r²", `A1 ${pr(F, 3)} N`], `r = ${sf(r, 3)} m. F = ${sf(G_GRAV, 3)} × ${sf(B.M, 3)} × ${p.m} ÷ (${sf(r, 3)})² = ${pr(F, 3)} N.`);
     if (difficulty === "medium") return { stem: DATA(B), parts: lettered([surface, force]) };
     const ratio = p.mr / p.rr ** 2;
     return {
       stem: `A planet has ${p.mr} times the mass of the Earth and ${p.rr} times its radius. g at the Earth's surface = 9.81 N kg⁻¹.`,
       parts: lettered([
-        calc("a", "(a)", "Calculate the gravitational field strength at the planet's surface.", { label: "Field strength:", answer: qty(9.81 * ratio, NKG, { sf: 2 }), errors: errors(9.81 * ratio, NKG, [[(9.81 * p.mr) / p.rr, "g ∝ M/r²: square the radius ratio."]]) }, 2, ["M1 g ∝ M/r²", `A1 ${pr(9.81 * ratio, 2)} N kg⁻¹`], `g = 9.81 × ${p.mr} ÷ ${p.rr}² = ${fmt(sig(9.81 * ratio, 3))} N kg⁻¹.`),
+        calc("a", "(a)", "Calculate the gravitational field strength at the planet's surface.", { label: "Field strength:", answer: qty(9.81 * ratio, NKG, { sf: 2 }), errors: errors(9.81 * ratio, NKG, [[(9.81 * p.mr) / p.rr, "g ∝ M/r²: square the radius ratio."]]) }, 2, ["M1 g ∝ M/r²", `A1 ${pr(9.81 * ratio, 2)} N kg⁻¹`], `g = 9.81 × ${p.mr} ÷ ${p.rr}² = ${pr(9.81 * ratio, 3)} N kg⁻¹.`),
         pickOne("b", "(b)", "A satellite moves from 2R to 4R from the centre of a planet. What happens to the gravitational force on it?", "It becomes a quarter", [["It halves", "F ∝ 1/r²."], ["It doubles", "The force gets weaker further away."]], "Inverse square: twice the distance, a quarter of the force.")
       ])
     };
@@ -59,11 +59,11 @@ export const gf2: Pattern<GF2> = {
     const B = BODIES[p.k];
     const Vs = (-G_GRAV * B.M) / B.R;
     const surf = calc("a", "(a)", `Calculate the gravitational potential at the surface of ${B.name}.`, { label: "Potential:", answer: qty(Vs, JKG, { sf: 3 }), errors: errors(-Vs, JKG, [[(G_GRAV * B.M) / B.R ** 2, "V = −GM/r: not squared."]]) }, 2, ["M1 V = −GM/r", `A1 ${pr(Vs, 3)} J kg⁻¹ (negative)`], `V = −${sf(G_GRAV, 3)} × ${sf(B.M, 3)} ÷ ${sf(B.R, 3)} = ${sf(Vs, 3)} J kg⁻¹.`);
-    if (difficulty === "easy") return { stem: DATA(B), parts: lettered([surf, calc("b", "(b)", `Calculate the gravitational potential energy of a ${p.m} kg probe on the surface.`, { label: "Potential energy:", answer: qty(p.m * Vs, ["J"], { sf: 3 }), errors: errors(p.m * Vs, ["J"], [[-p.m * 9.81 * B.R, "E = mV, with V = −GM/r."]]) }, 1, [`B1 ${sf(p.m * Vs, 3)} J`], `E = mV = ${p.m} × (${sf(Vs, 3)}) = ${sf(p.m * Vs, 3)} J.`), pickOne("c", "(c)", "Why is gravitational potential negative?", "It is zero at infinity, and work must be done to move a mass out to infinity", [["Because gravity pulls downwards", "The sign comes from the zero being at infinity."], ["Because the mass of the planet is negative", "Masses are positive."]], "V = 0 at infinity; anywhere closer, energy is needed to escape, so V < 0.")]) };
+    if (difficulty === "easy") return { stem: DATA(B), parts: lettered([surf, calc("b", "(b)", `Calculate the gravitational potential energy of ${an(p.m)} ${p.m} kg probe on the surface.`, { label: "Potential energy:", answer: qty(p.m * Vs, ["J"], { sf: 3 }), errors: errors(p.m * Vs, ["J"], [[-p.m * 9.81 * B.R, "E = mV, with V = −GM/r."]]) }, 1, [`B1 ${sf(p.m * Vs, 3)} J`], `E = mV = ${p.m} × (${sf(Vs, 3)}) = ${sf(p.m * Vs, 3)} J.`), pickOne("c", "(c)", "Why is gravitational potential negative?", "It is zero at infinity, and work must be done to move a mass out to infinity", [["Because gravity pulls downwards", "The sign comes from the zero being at infinity."], ["Because the mass of the planet is negative", "Masses are positive."]], "V = 0 at infinity; anywhere closer, energy is needed to escape, so V < 0.")]) };
     const r1 = B.R + p.h1 * 1000;
     const r2 = B.R + p.h2 * 1000;
     const dE = G_GRAV * B.M * p.m * (1 / r1 - 1 / r2);
-    const lift = calc("b", "(b)", `A ${p.m} kg satellite is moved from ${p.h1} km to ${p.h2} km above the surface. Calculate the increase in its gravitational potential energy.`, { label: "Energy:", answer: qty(dE, ["J"], { sf: 2 }), errors: errors(dE, ["J"], [[p.m * 9.81 * (p.h2 - p.h1) * 1000, "g isn't constant over these heights: use ΔE = GMm(1/r₁ − 1/r₂)."], [G_GRAV * B.M * p.m * (1 / (p.h1 * 1000) - 1 / (p.h2 * 1000)), "Measure r from the centre of the planet."]]) }, 3, ["M1 r = R + h for both", "M1 ΔE = GMm(1/r₁ − 1/r₂)", `A1 ${sf(dE, 2)} J`], `r₁ = ${sf(r1, 3)} m, r₂ = ${sf(r2, 3)} m. ΔE = GMm(1/r₁ − 1/r₂) = ${sf(dE, 3)} J.`);
+    const lift = calc("b", "(b)", `${An(p.m)} ${p.m} kg satellite is moved from ${fmt(p.h1)} km to ${fmt(p.h2)} km above the surface. Calculate the increase in its gravitational potential energy.`, { label: "Energy:", answer: qty(dE, ["J"], { sf: 2 }), errors: errors(dE, ["J"], [[p.m * 9.81 * (p.h2 - p.h1) * 1000, "g isn't constant over these heights: use ΔE = GMm(1/r₁ − 1/r₂)."], [G_GRAV * B.M * p.m * (1 / (p.h1 * 1000) - 1 / (p.h2 * 1000)), "Measure r from the centre of the planet."]]) }, 3, ["M1 r = R + h for both", "M1 ΔE = GMm(1/r₁ − 1/r₂)", `A1 ${sf(dE, 2)} J`], `r₁ = ${sf(r1, 3)} m, r₂ = ${sf(r2, 3)} m. ΔE = GMm(1/r₁ − 1/r₂) = ${sf(dE, 3)} J.`);
     if (difficulty === "medium") return { stem: DATA(B), parts: lettered([surf, lift]) };
     const vesc = Math.sqrt((2 * G_GRAV * B.M) / B.R);
     return {
@@ -95,7 +95,7 @@ export const gf3: Pattern<GF3> = {
     const stem = `A satellite orbits the Earth ${p.h} km above the surface. ${DATA(B)}`;
     const speed = calc("a", "(a)", "Calculate its orbital speed.", { label: "Speed:", answer: qty(v, MS, { sf: 3 }), errors: errors(v, MS, [[Math.sqrt((G_GRAV * B.M) / (p.h * 1000)), "r is from the centre of the Earth."]]) }, 3, ["M1 GMm/r² = mv²/r", "M1 r = R + h", `A1 ${sf(v, 3)} m s⁻¹`], `v = √(GM/r) = √(${sf(G_GRAV, 3)} × ${sf(B.M, 3)} ÷ ${sf(r, 3)}) = ${sf(v, 3)} m s⁻¹.`);
     if (difficulty === "easy") return { stem, parts: lettered([speed]) };
-    const period = calc("b", "(b)", "Calculate its orbital period in minutes.", { label: "Period (minutes):", answer: qty(T / 60, ["min", "minutes"], { sf: 3 }), errors: errors(T / 60, ["min", "minutes"], [[T, "Change seconds to minutes."]]) }, 2, ["M1 T = 2πr/v", `A1 ${pr(T / 60, 3)} min`], `T = 2π × ${sf(r, 3)} ÷ ${sf(v, 3)} = ${fmt(sig(T, 3))} s = ${fmt(sig(T / 60, 3))} min.`);
+    const period = calc("b", "(b)", "Calculate its orbital period in minutes.", { label: "Period (minutes):", answer: qty(T / 60, ["min", "minutes"], { sf: 3 }), errors: errors(T / 60, ["min", "minutes"], [[T, "Change seconds to minutes."]]) }, 2, ["M1 T = 2πr/v", `A1 ${pr(T / 60, 3)} min`], `T = 2π × ${sf(r, 3)} ÷ ${sf(v, 3)} = ${pr(T, 3)} s = ${pr(T / 60, 3)} min.`);
     if (difficulty === "medium") return { stem, parts: lettered([speed, period]) };
     const Ts = p.T * 60;
     const r3 = Math.cbrt((G_GRAV * B.M * Ts ** 2) / (4 * Math.PI ** 2));
@@ -103,7 +103,7 @@ export const gf3: Pattern<GF3> = {
     return {
       stem: `A satellite orbits the Earth once every ${p.T} minutes. ${DATA(B)}`,
       parts: lettered([
-        calc("a", "(a)", "Calculate its height above the Earth's surface, in km.", { label: "Height (km):", answer: qty(h, ["km"], { sf: 2 }), errors: errors(h, ["km"], [[r3 / 1000, "That is the orbital radius; subtract the Earth's radius."], [(Math.cbrt((G_GRAV * B.M * p.T ** 2) / (4 * Math.PI ** 2)) - B.R) / 1000, "Use the period in seconds."]]) }, 4, ["M1 T in s", "M1 r³ = GMT²/4π²", "M1 h = r − R", `A1 ${pr(h, 2)} km`], `T = ${fmt(Ts)} s. r = ∛(GMT²/4π²) = ${sf(r3, 3)} m. h = r − R = ${fmt(sig(h, 3))} km.`),
+        calc("a", "(a)", "Calculate its height above the Earth's surface, in km.", { label: "Height (km):", answer: qty(h, ["km"], { sf: 2 }), errors: errors(h, ["km"], [[r3 / 1000, "That is the orbital radius; subtract the Earth's radius."], [(Math.cbrt((G_GRAV * B.M * p.T ** 2) / (4 * Math.PI ** 2)) - B.R) / 1000, "Use the period in seconds."]]) }, 4, ["M1 T in s", "M1 r³ = GMT²/4π²", "M1 h = r − R", `A1 ${pr(h, 2)} km`], `T = ${fmt(Ts)} s. r = ∛(GMT²/4π²) = ${sf(r3, 3)} m. h = r − R = ${pr(h, 3)} km.`),
         pickOne("b", "(b)", "Astronauts in an orbiting space station feel weightless. Why?", "They and the station are falling together with the same acceleration, so there is no contact force", [["There is no gravity in orbit", "g at that height is still most of its surface value."], ["They are too far from the Earth to be attracted", "Gravity keeps them in orbit."]], "Everything in the station is in free fall together, so nothing pushes on the astronauts.")
       ])
     };
@@ -184,7 +184,7 @@ export const st2: Pattern<ST2> = {
   },
   build(p, difficulty): QuestionContent {
     const dpc = 1 / p.p;
-    const par = calc("a", "(a)", `A star has a parallax angle of ${fmt(p.p)} arcseconds. Calculate its distance in parsecs.`, { label: "Distance:", answer: qty(dpc, ["pc"], { sf: 2 }), errors: errors(dpc, ["pc"], [[p.p, "d (pc) = 1 ÷ p (arcseconds)."]]) }, 1, [`B1 ${pr(dpc, 2)} pc`], `d = 1 ÷ ${fmt(p.p)} = ${fmt(sig(dpc, 3))} pc.`);
+    const par = calc("a", "(a)", `A star has a parallax angle of ${fmt(p.p)} arcseconds. Calculate its distance in parsecs.`, { label: "Distance:", answer: qty(dpc, ["pc"], { sf: 2 }), errors: errors(dpc, ["pc"], [[p.p, "d (pc) = 1 ÷ p (arcseconds)."]]) }, 1, [`B1 ${pr(dpc, 2)} pc`], `d = 1 ÷ ${fmt(p.p)} = ${pr(dpc, 3)} pc.`);
     const Lsun = 3.83e26;
     const L = p.L * Lsun;
     const I = p.I * 1e-10;
@@ -259,10 +259,10 @@ export const co1: Pattern<CO1> = {
     const obs = sig(Lx.lam * (1 + p.z), 4);
     const z = (obs - Lx.lam) / Lx.lam;
     const stem = `The ${Lx.name} line has a wavelength of ${fmt(Lx.lam)} nm in the laboratory. In the spectrum of a galaxy it is observed at ${fmt(obs)} nm.`;
-    const zPart = calc("a", "(a)", "Calculate the redshift z of the galaxy.", { label: "Redshift:", answer: { type: "number", value: Number(z.toPrecision(10)), accuracy: { kind: "sf", sf: 2 } }, errors: [] }, 2, ["M1 z = Δλ/λ", `A1 ${pr(z, 2)}`], `z = (${fmt(obs)} − ${fmt(Lx.lam)}) ÷ ${fmt(Lx.lam)} = ${fmt(sig(z, 3))}.`);
+    const zPart = calc("a", "(a)", "Calculate the redshift z of the galaxy.", { label: "Redshift:", answer: { type: "number", value: Number(z.toPrecision(10)), accuracy: { kind: "sf", sf: 2 } }, errors: [] }, 2, ["M1 z = Δλ/λ", `A1 ${pr(z, 2)}`], `z = (${fmt(obs)} − ${fmt(Lx.lam)}) ÷ ${fmt(Lx.lam)} = ${pr(z, 3)}.`);
     if (difficulty === "easy") return { stem, parts: lettered([zPart, pickOne("b", "(b)", "What does a redshift show about the galaxy?", "It is moving away from us", [["It is moving towards us", "That would give a blueshift (shorter wavelengths)."], ["It is a red star", "Redshift is a shift of all the lines, not a colour."]], "Longer observed wavelengths mean the source is receding.")]) };
     const v = z * C_LIGHT;
-    const vPart = calc("b", "(b)", `Calculate the speed at which the galaxy is moving away. c = ${sf(C_LIGHT, 3)} m s⁻¹.`, { label: "Speed:", answer: qty(v, MS, { sf: 2 }), errors: errors(v, MS, [[C_LIGHT / z, "v = zc."]]) }, 2, ["M1 v = zc", `A1 ${sf(v, 2)} m s⁻¹`], `v = ${fmt(sig(z, 3))} × ${sf(C_LIGHT, 3)} = ${sf(v, 3)} m s⁻¹.`);
+    const vPart = calc("b", "(b)", `Calculate the speed at which the galaxy is moving away. c = ${sf(C_LIGHT, 3)} m s⁻¹.`, { label: "Speed:", answer: qty(v, MS, { sf: 2 }), errors: errors(v, MS, [[C_LIGHT / z, "v = zc."]]) }, 2, ["M1 v = zc", `A1 ${sf(v, 2)} m s⁻¹`], `v = ${pr(z, 4)} × ${sf(C_LIGHT, 3)} = ${sf(v, 3)} m s⁻¹.`);
     if (difficulty === "medium") return { stem, parts: lettered([zPart, vPart]) };
     // radar speed camera
     const f = p.f * 1e9;
@@ -271,7 +271,7 @@ export const co1: Pattern<CO1> = {
     return {
       stem: `A radar speed camera sends microwaves of frequency ${p.f} GHz at a car approaching at ${vcar} m s⁻¹. The reflected waves are Doppler shifted twice (once on reaching the car, once on reflection). c = ${sf(C_LIGHT, 3)} m s⁻¹.`,
       parts: lettered([
-        calc("a", "(a)", "Calculate the change in frequency of the reflected waves (Δf = 2vf/c).", { label: "Frequency change:", answer: qty(df, ["Hz"], { sf: 2 }), errors: errors(df, ["Hz"], [[(vcar * f) / C_LIGHT, "The shift happens twice: include the factor 2."]]) }, 2, ["M1 Δf = 2vf/c", `A1 ${pr(df, 2)} Hz`], `Δf = 2 × ${vcar} × ${sf(f, 2)} ÷ ${sf(C_LIGHT, 3)} = ${fmt(sig(df, 3))} Hz.`),
+        calc("a", "(a)", "Calculate the change in frequency of the reflected waves (Δf = 2vf/c).", { label: "Frequency change:", answer: qty(df, ["Hz"], { sf: 2 }), errors: errors(df, ["Hz"], [[(vcar * f) / C_LIGHT, "The shift happens twice: include the factor 2."]]) }, 2, ["M1 Δf = 2vf/c", `A1 ${pr(df, 2)} Hz`], `Δf = 2 × ${vcar} × ${sf(f, 2)} ÷ ${sf(C_LIGHT, 3)} = ${pr(df, 3)} Hz.`),
         pickOne("b", "(b)", "Is the reflected frequency higher or lower than the transmitted frequency?", "Higher, because the car is approaching", [["Lower, because the car is approaching", "An approaching reflector shortens the wavelength: higher frequency."], ["The same, because microwaves travel at c", "The speed is c, but the frequency is shifted."]], "Approaching source/reflector: frequency increases.")
       ])
     };

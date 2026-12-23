@@ -57,7 +57,7 @@ export const sh2: Pattern<SH2> = {
         return {
           stem: `A simple pendulum has a length of ${fmt(L)} m. g = ${G_ACC} m s⁻².`,
           parts: lettered([
-            calc("a", "(a)", "Calculate its period.", { label: "Period:", answer: qty(Tp, ["s"], { sf: 2 }), errors: errors(Tp, ["s"], [[2 * Math.PI * Math.sqrt(p.L / G_ACC), "Use the length in metres."], [2 * Math.PI * (L / G_ACC), "Take the square root."]]) }, 2, ["M1 T = 2π√(l/g)", `A1 ${pr(Tp, 2)} s`], `T = 2π√(${fmt(L)} ÷ ${G_ACC}) = ${fmt(sig(Tp, 3))} s.`),
+            calc("a", "(a)", "Calculate its period.", { label: "Period:", answer: qty(Tp, ["s"], { sf: 2 }), errors: errors(Tp, ["s"], [[2 * Math.PI * Math.sqrt(p.L / G_ACC), "Use the length in metres."], [2 * Math.PI * (L / G_ACC), "Take the square root."]]) }, 2, ["M1 T = 2π√(l/g)", `A1 ${pr(Tp, 2)} s`], `T = 2π√(${fmt(L)} ÷ ${G_ACC}) = ${pr(Tp, 3)} s.`),
             pickOne("b", "(b)", "The mass of the bob is doubled. What happens to the period?", "It stays the same", [["It doubles", "T = 2π√(l/g) doesn't include the mass."], ["It increases by √2", "That would be true for a mass on a spring, not a pendulum."]], "A pendulum's period depends only on l and g.")
           ])
         };
@@ -65,7 +65,7 @@ export const sh2: Pattern<SH2> = {
       return {
         stem: `A mass of ${p.m} g hangs on a spring of stiffness ${p.k} N m⁻¹ and oscillates.`,
         parts: lettered([
-          calc("a", "(a)", "Calculate the period of the oscillation.", { label: "Period:", answer: qty(T, ["s"], { sf: 2 }), errors: errors(T, ["s"], [[2 * Math.PI * Math.sqrt(p.m / p.k), "Use the mass in kg."], [2 * Math.PI * Math.sqrt(p.k / m), "T = 2π√(m/k), mass on top."]]) }, 2, ["M1 T = 2π√(m/k)", `A1 ${pr(T, 2)} s`], `T = 2π√(${m} ÷ ${p.k}) = ${fmt(sig(T, 3))} s.`),
+          calc("a", "(a)", "Calculate the period of the oscillation.", { label: "Period:", answer: qty(T, ["s"], { sf: 2 }), errors: errors(T, ["s"], [[2 * Math.PI * Math.sqrt(p.m / p.k), "Use the mass in kg."], [2 * Math.PI * Math.sqrt(p.k / m), "T = 2π√(m/k), mass on top."]]) }, 2, ["M1 T = 2π√(m/k)", `A1 ${pr(T, 2)} s`], `T = 2π√(${m} ÷ ${p.k}) = ${pr(T, 3)} s.`),
           pickOne("b", "(b)", "The amplitude of the oscillation is doubled. What happens to the period?", "It stays the same", [["It doubles", "For SHM the period doesn't depend on amplitude."], ["It halves", "A bigger amplitude means faster motion, but the same period."]], "SHM is isochronous: the period doesn't depend on the amplitude.")
         ])
       };
@@ -74,15 +74,15 @@ export const sh2: Pattern<SH2> = {
     const A = p.A / 100;
     const vmax = w * A;
     const stem = `A mass of ${p.m} g on a spring of stiffness ${p.k} N m⁻¹ oscillates with an amplitude of ${p.A} cm.`;
-    const v = calc("a", "(a)", "Calculate the maximum speed of the mass.", { label: "Maximum speed:", answer: qty(vmax, MS, { sf: 2 }), errors: errors(vmax, MS, [[w * p.A, "Use the amplitude in metres."], [A / T, "v_max = ωA with ω = 2π/T."]]) }, 3, ["M1 ω = √(k/m) or 2π/T", "M1 v_max = ωA", `A1 ${pr(vmax, 2)} m s⁻¹`], `ω = √(${p.k} ÷ ${m}) = ${fmt(sig(w, 3))} rad s⁻¹. v_max = ${fmt(sig(w, 3))} × ${fmt(A)} = ${fmt(sig(vmax, 3))} m s⁻¹.`);
-    if (difficulty === "medium") return { stem, parts: lettered([v, calc("b", "(b)", "Calculate the maximum kinetic energy of the mass.", { label: "Kinetic energy:", answer: qty(0.5 * m * vmax ** 2, ["J"], { sf: 2 }), errors: errors(0.5 * m * vmax ** 2, ["J"], [[0.5 * p.m * vmax ** 2, "Use the mass in kg."]]) }, 1, [`B1 ${pr(0.5 * m * vmax ** 2, 2)} J`], `½ × ${m} × ${fmt(sig(vmax, 3))}² = ${fmt(sig(0.5 * m * vmax ** 2, 3))} J.`)]) };
+    const v = calc("a", "(a)", "Calculate the maximum speed of the mass.", { label: "Maximum speed:", answer: qty(vmax, MS, { sf: 2 }), errors: errors(vmax, MS, [[w * p.A, "Use the amplitude in metres."], [A / T, "v_max = ωA with ω = 2π/T."]]) }, 3, ["M1 ω = √(k/m) or 2π/T", "M1 v_max = ωA", `A1 ${pr(vmax, 2)} m s⁻¹`], `ω = √(${p.k} ÷ ${m}) = ${pr(w, 3)} rad s⁻¹. v_max = ${pr(w, 3)} × ${fmt(A)} = ${pr(vmax, 3)} m s⁻¹.`);
+    if (difficulty === "medium") return { stem, parts: lettered([v, calc("b", "(b)", "Calculate the maximum kinetic energy of the mass.", { label: "Kinetic energy:", answer: qty(0.5 * m * vmax ** 2, ["J"], { sf: 2 }), errors: errors(0.5 * m * vmax ** 2, ["J"], [[0.5 * p.m * vmax ** 2, "Use the mass in kg."]]) }, 1, [`B1 ${pr(0.5 * m * vmax ** 2, 2)} J`], `½ × ${m} × ${pr(vmax, 4)}² = ${pr(0.5 * m * vmax ** 2, 3)} J.`)]) };
     // hard: unknown mass from frequency
     const f = p.f;
     const mu = p.k / (2 * Math.PI * f) ** 2;
     return {
       stem: `An unknown mass on a spring of stiffness ${p.k} N m⁻¹ oscillates at ${fmt(f)} Hz.`,
       parts: lettered([
-        calc("a", "(a)", "Calculate the unknown mass.", { label: "Mass:", answer: qty(mu, ["kg"], { sf: 2 }), errors: errors(mu, ["kg"], [[p.k / f ** 2, "ω = 2πf: m = k/ω²."], [p.k / (2 * Math.PI * f), "Square ω."]]) }, 3, ["M1 T = 1/f", "M1 m = k/(2πf)²", `A1 ${pr(mu, 2)} kg`], `ω = 2π × ${fmt(f)} = ${fmt(sig(2 * Math.PI * f, 3))} rad s⁻¹. m = k/ω² = ${fmt(sig(mu, 3))} kg.`),
+        calc("a", "(a)", "Calculate the unknown mass.", { label: "Mass:", answer: qty(mu, ["kg"], { sf: 2 }), errors: errors(mu, ["kg"], [[p.k / f ** 2, "ω = 2πf: m = k/ω²."], [p.k / (2 * Math.PI * f), "Square ω."]]) }, 3, ["M1 T = 1/f", "M1 m = k/(2πf)²", `A1 ${pr(mu, 2)} kg`], `ω = 2π × ${fmt(f)} = ${pr(2 * Math.PI * f, 3)} rad s⁻¹. m = k/ω² = ${pr(mu, 3)} kg.`),
         pickOne("b", "(b)", "A second, identical mass is added. What happens to the frequency?", "It falls to 1/√2 of its value", [["It halves", "f ∝ 1/√m, so doubling m divides f by √2."], ["It doubles", "More mass means slower oscillations."]], "f = (1/2π)√(k/m): doubling m multiplies f by 1/√2.")
       ])
     };
@@ -104,8 +104,8 @@ const MATCHES = [
 
 export const RESONANCE: Point[] = [
   { id: "match", text: "The driving frequency equals the natural frequency of the structure", accept: [[MATCHES]], reject: [["different from the natural frequency|far from the natural frequency|not equal to the natural frequency|natural frequency is higher|natural frequency is lower|natural frequency was higher|natural frequency was lower|higher than the natural frequency|lower than the natural frequency"]] },
-  { id: "energy", text: "So energy is transferred to the bridge most efficiently, and the amplitude builds up to a maximum (resonance)", accept: [[`${tied(AMP_NOUNS, "up")}|large amplitude|maximum amplitude|very large amplitude|biggest amplitude|amplitude builds|amplitude grows|builds up|maximum energy transfer|energy transfer is maximum|transfers energy efficiently|most efficient energy transfer|resonat*|resonance`]], reject: [[`${tied(AMP_NOUNS, "down")}|amplitude falls|amplitude is small|small amplitude`]] },
-  { id: "damage", text: "The large oscillations can strain the structure beyond its limit and damage it", accept: [["damage*|collapse*|break*|fail*|crack*|strain*|unsafe|dangerous|stress*"]] }
+  { id: "energy", text: "So energy is transferred to the structure most efficiently, and the amplitude builds up to a maximum (resonance)", accept: [[`${tied(AMP_NOUNS, "up")}|large amplitude|maximum amplitude|very large amplitude|biggest amplitude|amplitude builds|amplitude grows|builds up|maximum energy transfer|energy transfer is maximum|transfers energy efficiently|most efficient energy transfer|resonat*|resonance`]], reject: [[`${tied(AMP_NOUNS, "down")}|amplitude falls|amplitude is small|small amplitude`]] },
+  { id: "driven", text: "The crowd, wind or motor pushes on the structure regularly: a periodic driving force, so it makes forced oscillations", accept: [["periodic|regular|regularly|repeated|repeatedly|in step|in time|rhythm*|steady rate|at a steady rate|every cycle|each cycle|over and over", "force|forces|push|pushes|pushed|pushing|driving|drives|drove|kick*|impulse*"], ["forced oscillation*|forced vibration*|driving force|forced to oscillate|forced to vibrate"]], reject: [["no driving force|not forced|free oscillation*|oscillates freely|natural oscillation*"]] }
 ];
 
 type RS1 = { k: number; f: number };
@@ -127,7 +127,7 @@ export const rs1: Pattern<RS1> = {
     ];
     return {
       stem: SCENES[p.k],
-      parts: lettered([explain("a", "(a)", "Explain why this happened.", RESONANCE, 3, "The driving frequency equalled the natural frequency of the structure. So energy was transferred to it most efficiently, and the amplitude built up to a maximum: resonance. The large oscillations could strain the structure beyond its limit and damage it."), define, pickOne("c", "(c)", `The structure's natural frequency is ${fmt(p.f)} Hz. At which driving frequency is its amplitude largest?`, `${fmt(p.f)} Hz`, [[`${fmt(2 * p.f)} Hz`, "The largest amplitude is at the natural frequency."], [`${fmt(p.f / 2)} Hz`, "The largest amplitude is at the natural frequency."]], `Resonance at ${fmt(p.f)} Hz.`)])
+      parts: lettered([explain("a", "(a)", "Explain why this happened.", RESONANCE, 3, "The crowd, wind or motor pushed on the structure regularly: a periodic driving force, so it made forced oscillations. The driving frequency equalled the natural frequency of the structure, so energy was transferred to it most efficiently and the amplitude built up to a maximum: resonance."), define, pickOne("c", "(c)", `The structure's natural frequency is ${fmt(p.f)} Hz. At which driving frequency is its amplitude largest?`, `${fmt(p.f)} Hz`, [[`${fmt(2 * p.f)} Hz`, "The largest amplitude is at the natural frequency."], [`${fmt(p.f / 2)} Hz`, "The largest amplitude is at the natural frequency."]], `Resonance at ${fmt(p.f)} Hz.`)])
     };
   }
 };
@@ -145,7 +145,7 @@ export const rs2: Pattern<RS2> = {
   build(p, difficulty): QuestionContent {
     const what = pickOne("a", "(a)", "What does damping do to an oscillation?", "It transfers energy away, so the amplitude decreases", [["It increases the frequency", "Damping mainly reduces amplitude; any change in frequency is small."], ["It adds energy, so the amplitude stays constant", "That would be a driving force, not damping."]], "Damping: resistive forces transfer energy to the surroundings, so the amplitude falls.");
     const why = pickOne("b", "(b)", ["A pendulum's swing gets smaller and smaller. Why?", "A mass bouncing on a spring in air gradually stops. Why?", "A guitar string's note dies away. Why?", "A car's suspension stops bouncing after a bump. Why?"][p.k], "Resistive forces do work against the motion, transferring energy to the surroundings as heat", [["The natural frequency falls to zero", "The frequency stays about the same; the energy drains away."], ["Energy is destroyed by friction", "Energy isn't destroyed: it is transferred to the surroundings."]], "Work done against air resistance or friction transfers energy out of the oscillator, so the amplitude falls.");
-    const energy = calc("b", "(b)", `A damped pendulum's amplitude falls from ${p.a1} cm to ${p.a2} cm. The energy of an oscillator is proportional to the amplitude squared. What percentage of its energy is left?`, { label: "Energy left (%):", answer: plain((100 * p.a2 ** 2) / p.a1 ** 2, 2), errors: [{ match: plain((100 * p.a2) / p.a1, 2), feedback: "Square the amplitude ratio: E ∝ A²." }] }, 2, ["M1 E ∝ A²", `A1 ${pr((100 * p.a2 ** 2) / p.a1 ** 2, 2)}%`], `(${p.a2}/${p.a1})² × 100 = ${fmt(sig((100 * p.a2 ** 2) / p.a1 ** 2, 3))}%.`);
+    const energy = calc("b", "(b)", `A damped pendulum's amplitude falls from ${p.a1} cm to ${p.a2} cm. The energy of an oscillator is proportional to the amplitude squared. What percentage of its energy is left?`, { label: "Energy left (%):", answer: plain((100 * p.a2 ** 2) / p.a1 ** 2, 2), errors: [{ match: plain((100 * p.a2) / p.a1, 2), feedback: "Square the amplitude ratio: E ∝ A²." }] }, 2, ["M1 E ∝ A²", `A1 ${pr((100 * p.a2 ** 2) / p.a1 ** 2, 2)}%`], `(${p.a2}/${p.a1})² × 100 = ${pr((100 * p.a2 ** 2) / p.a1 ** 2, 3)}%.`);
     if (difficulty === "easy") return { stem: "Real oscillations are damped.", parts: lettered([why, energy]) };
     if (difficulty === "medium") return { stem: "Real oscillations are damped.", parts: lettered([what, why]) };
     return {

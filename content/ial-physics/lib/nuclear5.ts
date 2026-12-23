@@ -1,6 +1,6 @@
 // Binding energy, fission and fusion; radioactive decay (pattern catalogues: content/ial-physics/analysis/patterns/binding-energy-fission-fusion.md, radioactive-decay.md). Unit 5, spec 5C and 5D.
 import type { QuestionContent } from "@/features/content/template";
-import { C_LIGHT, E_CHARGE, U_KG, calc, cap, errors, explain, fmt, lettered, pickOne, plain, pr, qty, sf, sig, tied, type Pattern, type Point } from "./common";
+import { An, C_LIGHT, E_CHARGE, U_KG, calc, cap, errors, explain, fmt, lettered, pickOne, plain, pr, qty, sf, sig, tied, type Pattern, type Point } from "./common";
 
 const MEV = ["MeV"];
 const M_PROTON_U = 1.00728;
@@ -38,14 +38,14 @@ export const be1: Pattern<BE1> = {
     const N = X.A - X.Z;
     const defect = X.Z * M_PROTON_U + N * M_NEUTRON_U - X.m;
     const conv = calc("a", "(a)", `Convert a mass of ${fmt(p.u)} u to kilograms. 1 u = ${sf(U_KG, 3)} kg.`, { label: "Mass:", answer: qty(p.u * U_KG, ["kg"], { sf: 3 }), errors: errors(p.u * U_KG, ["kg"], [[p.u / U_KG, "Multiply by the mass of 1 u."]]) }, 1, [`B1 ${sf(p.u * U_KG, 3)} kg`], `${fmt(p.u)} × ${sf(U_KG, 3)} = ${sf(p.u * U_KG, 3)} kg.`);
-    const md = calc("b", "(b)", `A ${X.name} nucleus (${X.Z} protons, ${N} neutrons) has a mass of ${X.m} u. Proton mass = ${M_PROTON_U} u; neutron mass = ${M_NEUTRON_U} u. Calculate its mass defect in u.`, { label: "Mass defect (u):", answer: plain(defect, 3), errors: [{ match: plain(X.A * M_PROTON_U - X.m, 3), feedback: "Use the right numbers of protons and neutrons." }] }, 2, ["M1 total mass of separate nucleons − nuclear mass", `A1 ${pr(defect, 3)} u`], `${X.Z} × ${M_PROTON_U} + ${N} × ${M_NEUTRON_U} − ${X.m} = ${fmt(sig(defect, 3))} u.`);
+    const md = calc("b", "(b)", `${An(X.name)} ${X.name} nucleus (${X.Z} protons, ${N} neutrons) has a mass of ${X.m} u. Proton mass = ${M_PROTON_U} u; neutron mass = ${M_NEUTRON_U} u. Calculate its mass defect in u.`, { label: "Mass defect (u):", answer: plain(defect, 3), errors: [{ match: plain(X.A * M_PROTON_U - X.m, 3), feedback: "Use the right numbers of protons and neutrons." }] }, 2, ["M1 total mass of separate nucleons − nuclear mass", `A1 ${pr(defect, 3)} u`], `${X.Z} × ${M_PROTON_U} + ${N} × ${M_NEUTRON_U} − ${X.m} = ${pr(defect, 3)} u.`);
     if (difficulty === "easy") return { stem: "Nuclear masses are often given in atomic mass units (u).", parts: lettered([conv, pickOne("b", "(b)", "What is the mass defect of a nucleus?", "The difference between the total mass of its separate nucleons and the mass of the nucleus", [["The mass lost when the nucleus decays", "The mass defect is about forming the nucleus from its nucleons."], ["The mass of the electrons", "Electrons aren't part of the nucleus."]], "Mass defect = (mass of separate protons and neutrons) − (mass of the nucleus).")]) };
     const BE = defect * U_MEV;
     const per = BE / X.A;
     if (difficulty === "medium") {
       return {
         stem: "1 u is equivalent to 931.5 MeV.",
-        parts: lettered([conv, md, calc("c", "(c)", "Calculate the binding energy per nucleon in MeV.", { label: "Binding energy per nucleon:", answer: qty(per, MEV, { sf: 3 }), errors: errors(per, MEV, [[BE, "Divide by the number of nucleons."], [BE / X.Z, "Divide by the nucleon number, not the proton number."]]) }, 2, ["M1 BE = Δm × 931.5", `A1 ${pr(per, 3)} MeV`], `BE = ${fmt(sig(defect, 4))} × 931.5 = ${fmt(sig(BE, 4))} MeV; per nucleon ${fmt(sig(per, 3))} MeV.`)])
+        parts: lettered([conv, md, calc("c", "(c)", "Calculate the binding energy per nucleon in MeV.", { label: "Binding energy per nucleon:", answer: qty(per, MEV, { sf: 3 }), errors: errors(per, MEV, [[BE, "Divide by the number of nucleons."], [BE / X.Z, "Divide by the nucleon number, not the proton number."]]) }, 2, ["M1 BE = Δm × 931.5", `A1 ${pr(per, 3)} MeV`], `BE = ${pr(defect, 4)} × 931.5 = ${pr(BE, 4)} MeV; per nucleon ${pr(per, 3)} MeV.`)])
       };
     }
     const F = FISSIONS[p.f];
@@ -55,10 +55,10 @@ export const be1: Pattern<BE1> = {
     const nNuc = p.g / 1000 / (F.fm * U_KG);
     const Etot = nNuc * EJ;
     return {
-      stem: `In the reaction ${F.eq}, the total mass before is ${fmt(sig(F.before, 7))} u and the total mass after is ${fmt(sig(F.after, 7))} u. 1 u is equivalent to 931.5 MeV; e = ${sf(E_CHARGE, 3)} C.`,
+      stem: `In the reaction ${F.eq}, the total mass before is ${pr(F.before, 7)} u and the total mass after is ${pr(F.after, 7)} u. 1 u is equivalent to 931.5 MeV; e = ${sf(E_CHARGE, 3)} C.`,
       parts: lettered([
-        calc("a", "(a)", "Calculate the energy released, in MeV.", { label: "Energy:", answer: qty(E, MEV, { sf: 3 }), errors: errors(E, MEV, [[dm * U_KG * C_LIGHT ** 2, "Give the answer in MeV: 1 u = 931.5 MeV."]]) }, 2, ["M1 Δm = before − after", `A1 ${pr(E, 3)} MeV`], `Δm = ${fmt(sig(dm, 4))} u; E = ${fmt(sig(dm, 4))} × 931.5 = ${fmt(sig(E, 3))} MeV.`),
-        calc("b", "(b)", "Convert this energy to joules.", { label: "Energy:", answer: qty(EJ, ["J"], { sf: 3 }), errors: errors(EJ, ["J"], [[E * E_CHARGE, "1 MeV = 10⁶ eV."]]) }, 1, [`B1 ${sf(EJ, 3)} J`], `${fmt(sig(E, 3))} × 10⁶ × ${sf(E_CHARGE, 3)} = ${sf(EJ, 3)} J.`),
+        calc("a", "(a)", "Calculate the energy released, in MeV.", { label: "Energy:", answer: qty(E, MEV, { sf: 3 }), errors: errors(E, MEV, [[dm * U_KG * C_LIGHT ** 2, "Give the answer in MeV: 1 u = 931.5 MeV."]]) }, 2, ["M1 Δm = before − after", `A1 ${pr(E, 3)} MeV`], `Δm = ${pr(dm, 4)} u; E = ${pr(dm, 4)} × 931.5 = ${pr(E, 3)} MeV.`),
+        calc("b", "(b)", "Convert this energy to joules.", { label: "Energy:", answer: qty(EJ, ["J"], { sf: 3 }), errors: errors(EJ, ["J"], [[E * E_CHARGE, "1 MeV = 10⁶ eV."]]) }, 1, [`B1 ${sf(EJ, 3)} J`], `${pr(E, 3)} × 10⁶ × ${sf(E_CHARGE, 3)} = ${sf(EJ, 3)} J.`),
         calc("c", "(c)", `Estimate the energy released if ${fmt(p.g)} g of the first reactant${F.fuel} reacts this way. 1 u = ${sf(U_KG, 3)} kg.`, { label: "Energy:", answer: qty(Etot, ["J"], { sf: 2 }), errors: errors(Etot, ["J"], [[Etot * 1000, "Change grams to kg."]]) }, 2, ["M1 number of nuclei = mass ÷ mass of one nucleus", `A1 ${sf(Etot, 2)} J`], `Nuclei = ${fmt(p.g / 1000)} ÷ (${F.fm} × ${sf(U_KG, 3)}) = ${sf(nNuc, 3)}. Energy = ${sf(nNuc, 3)} × ${sf(EJ, 3)} = ${sf(Etot, 3)} J.`),
         pickOne("d", "(d)", "Why is energy released?", "The products have a greater binding energy per nucleon, so their total mass is less", [["The products have a smaller binding energy per nucleon", "Energy is released when the binding energy per nucleon increases."], ["Mass is created in the reaction", "Mass decreases; the missing mass is released as energy."]], "The products are more tightly bound (higher binding energy per nucleon), so mass is lost and released as energy (E = mc²).")
       ])
@@ -74,8 +74,8 @@ const HOT_NOUNS = ["temperature", "speed", "speeds", "kinetic energy", "kinetic 
 
 export const FUSION: Point[] = [
   { id: "repel", text: "Nuclei are positively charged, so they repel each other (electrostatic repulsion)", accept: [["repel*|repulsion|push apart|push each other away|coulomb"], ["positive*|charged|like charges|same charge"]], reject: [["attract each other|nuclei attract|nuclei are negative|opposite charges"]] },
-  { id: "hot", text: "A very high temperature gives the nuclei enough kinetic energy to get close enough for the strong force to act", accept: [[`${tied(HOT_NOUNS, "up")}|very high temperature|high temperature|extremely high temperature|very hot|extremely hot|millions of kelvin|millions of degrees|high kinetic energy|enough kinetic energy|very fast|high speed|high speeds|move fast|moving fast|move very fast`]], reject: [[`${tied(HOT_NOUNS, "down")}|low temperature|cold|slow`]] },
-  { id: "dense", text: "A high density (pressure) makes collisions between nuclei frequent enough", accept: [["high density|very dense|dense|high pressure|very high pressure|large density|great density|densely|squeezed together|packed"], ["collid*|collision*|frequent*|often|enough|close"]], reject: [["low density|low pressure"]] }
+  { id: "hot", text: "A very high temperature gives the nuclei enough kinetic energy to get close enough for the strong force to act", accept: [[`${tied(HOT_NOUNS, "up")}|very high temperature|high temperature|extremely high temperature|very hot|extremely hot|millions of kelvin|millions of degrees`, "kinetic energy|energy|fast|faster|speed|speeds|velocity|velocities|close|closer|overcome|repulsion|repel*|within range"], ["high kinetic energy|enough kinetic energy|very fast|fast enough|high speed|high speeds|move fast|moving fast|move very fast", "close|closer|overcome|repulsion|repel*|within range|fuse|join"]], reject: [[`${tied(HOT_NOUNS, "down")}|low temperature|cold|slow`]] },
+  { id: "dense", text: "A high density (pressure) makes collisions between nuclei frequent enough", accept: [["high density|very dense|dense|high pressure|very high pressure|large density|great density|densely|squeezed together|packed", "collid*|collision*|frequent*|often|more likely"]], reject: [["low density|low pressure"]] }
 ];
 
 type BE2 = { k: number };
@@ -197,7 +197,7 @@ export const rd3: Pattern<RD3> = {
     const S = SAMPLES[p.k];
     const lam = Math.LN2 / S.s;
     const decay = calc("a", "(a)", `${cap(S.name)} has a half-life of ${fmt(S.half)} ${S.unit}. Calculate its decay constant in s⁻¹.`, { label: "Decay constant:", answer: qty(lam, ["s⁻¹", "s^-1"], { sf: 2 }), errors: errors(lam, ["s⁻¹", "s^-1"], [[Math.LN2 / S.half, `Change the half-life to seconds first.`], [1 / S.s, "λ = ln 2 ÷ t½."]]) }, 2, ["M1 λ = ln 2/t½ with t½ in s", `A1 ${sf(lam, 2)} s⁻¹`], `t½ = ${sf(S.s, 3)} s. λ = 0.693 ÷ ${sf(S.s, 3)} = ${sf(lam, 3)} s⁻¹.`);
-    const left = calc("c", "(c)", `What percentage of the ${S.name} nuclei is left after ${fmt(p.n * S.half)} ${S.unit}?`, { label: "Percentage left (%):", answer: plain(100 / 2 ** p.n, 3), errors: p.n === 1 ? [] : [{ match: plain(100 - 100 / 2 ** p.n, 3), feedback: "That is the percentage that has decayed." }] }, 1, [`B1 ${fmt(100 / 2 ** p.n)}%`], `${fmt(p.n * S.half)} ${S.unit} is ${p.n} half-li${p.n === 1 ? "fe" : "ves"}: (½)^${p.n} = ${fmt(100 / 2 ** p.n)}%.`);
+    const left = calc("c", "(c)", `What percentage of the ${S.name} nuclei is left after ${fmt(p.n * S.half)} ${S.unit}?`, { label: "Percentage left (%):", answer: plain(100 / 2 ** p.n, 3), errors: p.n === 1 ? [] : [{ match: plain(100 - 100 / 2 ** p.n, 3), feedback: "That is the percentage that has decayed." }] }, 1, [`B1 ${fmt(100 / 2 ** p.n)}%`], `${fmt(p.n * S.half)} ${S.unit} is ${p.n} half-li${p.n === 1 ? "fe" : "ves"}: \\((\\tfrac{1}{2})^{${p.n}}\\) × 100% = ${fmt(100 / 2 ** p.n)}%.`);
     if (difficulty === "easy") return { stem: "Radioactive decay is random, but a large sample has a definite half-life.", parts: lettered([decay, left, pickOne("b", "(b)", "What does it mean to say radioactive decay is random?", "It is impossible to predict which nucleus will decay next, or when", [["Nuclei decay at a rate that changes randomly with temperature", "Decay isn't affected by temperature."], ["Each nucleus decays after exactly one half-life", "Half-life is a statistical average for a large number of nuclei."]], "Random: we can't predict when a particular nucleus will decay, only the probability per second (λ).")]) };
     const N = p.N * 1e18;
     const A = lam * N;
@@ -209,7 +209,7 @@ export const rd3: Pattern<RD3> = {
     return {
       stem: `The activity of a sample of ${S.name} (half-life ${fmt(S.half)} ${S.unit}) has fallen to ${p.ratio}% of its value when the sample was made.`,
       parts: lettered([
-        calc("a", "(a)", `Calculate how long ago the sample was made, in ${S.unit}.`, { label: `Time (${S.unit}):`, answer: plain(t, 2), errors: [{ match: plain((-Math.log10(r) / Math.LN2) * S.half, 2), feedback: "Use natural logs: A = A₀e^(−λt)." }] }, 3, ["M1 A/A₀ = e^(−λt)", "M1 t = −ln(A/A₀)/λ", `A1 ${pr(t, 2)} ${S.unit}`], `λ = ln 2 ÷ ${fmt(S.half)} = ${fmt(sig(Math.LN2 / S.half, 3))} per ${S.unit.replace(/s$/, "")}. t = −ln ${fmt(r)} ÷ λ = ${fmt(sig(t, 3))} ${S.unit}.`),
+        calc("a", "(a)", `Calculate how long ago the sample was made, in ${S.unit}.`, { label: `Time (${S.unit}):`, answer: plain(t, 2), errors: [{ match: plain((-Math.log10(r) / Math.LN2) * S.half, 2), feedback: "Use natural logs: A = \\(A_0 e^{-\\lambda t}\\)." }] }, 3, ["M1 A/A₀ = \\(e^{-\\lambda t}\\)", "M1 t = −ln(A/A₀)/λ", `A1 ${pr(t, 2)} ${S.unit}`], `λ = ln 2 ÷ ${fmt(S.half)} = ${pr(Math.LN2 / S.half, 3)} per ${S.unit.replace(/s$/, "")}. t = −ln ${fmt(r)} ÷ λ = ${pr(t, 3)} ${S.unit}.`),
         pickOne("b", "(b)", "Why is activity proportional to the number of undecayed nuclei?", "Each nucleus has the same probability of decaying per second (λ), so A = λN", [["Because the nuclei decay one after another in order", "Decay is random, not in order."], ["Because older nuclei are more likely to decay", "The probability of decay doesn't depend on age."]], "A = λN: a fixed probability per nucleus per second.")
       ])
     };

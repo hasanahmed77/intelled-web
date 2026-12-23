@@ -1,6 +1,6 @@
 // Electric fields and capacitors (pattern catalogues: content/ial-physics/analysis/patterns/electric-fields.md, capacitors.md). Unit 4, spec 4C and 4D.
 import type { QuestionContent } from "@/features/content/template";
-import { E_CHARGE, K_COULOMB, M_E, calc, errors, fmt, lettered, pickOne, pr, qty, sf, sig, type Pattern } from "./common";
+import { An, E_CHARGE, K_COULOMB, M_E, an, calc, errors, fmt, lettered, pickOne, pr, qty, sf, sig, type Pattern } from "./common";
 
 const NC = ["N C⁻¹", "V m⁻¹", "N/C", "V/m"];
 const CONSTS = `k = ${sf(K_COULOMB, 3)} N m² C⁻²; e = ${sf(E_CHARGE, 3)} C.`;
@@ -197,19 +197,19 @@ export const ca2: Pattern<CA2> = {
     const C = p.C * 1e-6;
     const R = p.R * 1000;
     const RC = R * C;
-    const stem = `A ${p.C} μF capacitor is charged to ${p.V} V and then discharged through a ${p.R} kΩ resistor.`;
+    const stem = `${An(p.C)} ${p.C} μF capacitor is charged to ${p.V} V and then discharged through ${an(p.R)} ${p.R} kΩ resistor.`;
     const tc = calc("a", "(a)", "Calculate the time constant.", { label: "Time constant:", answer: qty(RC, ["s"], { sf: 2 }), errors: errors(RC, ["s"], [[p.R * p.C, "Change kΩ and μF to Ω and F."]]) }, 1, [`B1 ${pr(RC, 2)} s`], `RC = ${fmt(R)} × ${sf(C, 3)} = ${fmt(sig(RC, 3))} s.`);
     if (difficulty === "easy") return { stem, parts: lettered([tc, pickOne("b", "(b)", "What fraction of the starting charge is left after one time constant?", "About 37% (1/e)", [["Half", "That takes ln 2 × RC, about 0.69 RC."], ["None", "The charge falls exponentially: it never quite reaches zero."]], "After t = RC, Q = Q₀e⁻¹ ≈ 0.37 Q₀.")]) };
     const t = sig((p.t / 10) * RC, 2);
     const V = p.V * Math.exp(-t / RC);
-    const after = calc("b", "(b)", `Calculate the p.d. across the capacitor ${fmt(t)} s after the discharge starts.`, { label: "p.d.:", answer: qty(V, ["V"], { sf: 2 }), errors: errors(V, ["V"], [[p.V * (1 - Math.exp(-t / RC)), "For a discharge V = V₀e^(−t/RC)."], [p.V * Math.pow(10, -t / RC), "Use e, not 10, as the base."]]) }, 2, ["M1 V = V₀e^(−t/RC)", `A1 ${pr(V, 2)} V`], `V = ${p.V} × e^(−${fmt(t)}/${fmt(sig(RC, 3))}) = ${fmt(sig(V, 3))} V.`);
+    const after = calc("b", "(b)", `Calculate the p.d. across the capacitor ${fmt(t)} s after the discharge starts.`, { label: "p.d.:", answer: qty(V, ["V"], { sf: 2 }), errors: errors(V, ["V"], [[p.V * (1 - Math.exp(-t / RC)), "For a discharge V = \\(V_0 e^{-t/RC}\\)."], [p.V * Math.pow(10, -t / RC), "Use e, not 10, as the base."]]) }, 2, ["M1 V = \\(V_0 e^{-t/RC}\\)", `A1 ${pr(V, 2)} V`], `V = ${p.V} × \\(e^{-${fmt(t)}/${fmt(sig(RC, 3))}}\\) = ${fmt(sig(V, 3))} V.`);
     if (difficulty === "medium") return { stem, parts: lettered([tc, after]) };
     const T = -RC * Math.log(p.frac / 100);
     return {
       stem,
       parts: lettered([
         tc,
-        calc("b", "(b)", `Calculate the time for the p.d. to fall to ${p.frac}% of its starting value.`, { label: "Time:", answer: qty(T, ["s"], { sf: 2 }), errors: errors(T, ["s"], [[-RC * Math.log10(p.frac / 100), "Use natural logs (ln)."], [RC * (1 - p.frac / 100), "Use t = −RC ln(V/V₀)."]]) }, 3, ["M1 V/V₀ = e^(−t/RC)", "M1 t = −RC ln(V/V₀)", `A1 ${pr(T, 2)} s`], `${p.frac / 100} = e^(−t/RC), so t = −${fmt(sig(RC, 3))} × ln ${p.frac / 100} = ${fmt(sig(T, 3))} s.`),
+        calc("b", "(b)", `Calculate the time for the p.d. to fall to ${p.frac}% of its starting value.`, { label: "Time:", answer: qty(T, ["s"], { sf: 2 }), errors: errors(T, ["s"], [[-RC * Math.log10(p.frac / 100), "Use natural logs (ln)."], [RC * (1 - p.frac / 100), "Use t = −RC ln(V/V₀)."]]) }, 3, ["M1 V/V₀ = \\(e^{-t/RC}\\)", "M1 t = −RC ln(V/V₀)", `A1 ${pr(T, 2)} s`], `${p.frac / 100} = \\(e^{-t/RC}\\), so t = −${fmt(sig(RC, 3))} × ln ${p.frac / 100} = ${fmt(sig(T, 3))} s.`),
         pickOne("c", "(c)", "A graph of ln V against t is plotted for the discharge. What is its gradient?", "−1/RC", [["−RC", "ln V = ln V₀ − t/RC: the gradient is −1/RC."], ["V₀", "ln V₀ is the intercept."]], "ln V = ln V₀ − t/RC, a straight line of gradient −1/RC.")
       ])
     };

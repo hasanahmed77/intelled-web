@@ -1,6 +1,6 @@
 // Resistivity, drift velocity and potential along a wire (pattern catalogue: content/ial-physics/analysis/patterns/resistivity-and-charge-carriers.md). Unit 2, spec 2G.
 import type { QuestionContent } from "@/features/content/template";
-import { E_CHARGE, an, calc, errors, explain, fmt, lettered, pickOne, pr, qty, sf, sig, tied, type Pattern, type Point } from "./common";
+import { An, E_CHARGE, an, calc, errors, explain, fmt, lettered, pickOne, pr, qty, sf, sig, tied, type Pattern, type Point } from "./common";
 
 const OHM = ["Ω", "ohm"];
 const OHM_M = ["Ω m", "ohm m"];
@@ -29,7 +29,7 @@ export const rc1: Pattern<RC1> = {
       const A = Math.PI * ((p.d * 1e-3) / 2) ** 2;
       const R = (M.rho * p.L) / A;
       return {
-        stem: `A ${M.name} wire is ${fmt(p.L)} m long and has a diameter of ${fmt(p.d)} mm. The resistivity of ${M.name} is ${sf(M.rho, 2)} Ω m.`,
+        stem: `${An(M.name)} ${M.name} wire is ${fmt(p.L)} m long and has a diameter of ${fmt(p.d)} mm. The resistivity of ${M.name} is ${sf(M.rho, 2)} Ω m.`,
         parts: [
           calc("a", "(a)", "Calculate the cross-sectional area of the wire in m².", { label: "Area:", answer: qty(A, ["m²", "m^2"], { sf: 3 }), errors: errors(A, ["m²", "m^2"], [[Math.PI * (p.d * 1e-3) ** 2, "Use the radius, which is half the diameter."], [Math.PI * (p.d / 2) ** 2, "Change mm to m before squaring."]]) }, 2, ["M1 A = πr² with r = d/2 in m", `A1 ${sf(A, 3)} m²`], `r = ${fmt(p.d / 2)} mm = ${sf((p.d / 2) * 1e-3, 3)} m. A = π × (${sf((p.d / 2) * 1e-3, 3)})² = ${sf(A, 3)} m².`),
           calc("b", "(b)", "Calculate the resistance of the wire.", { label: "Resistance:", answer: qty(R, OHM, { sf: 2 }), errors: errors(R, OHM, [[(M.rho * p.L) / (Math.PI * (p.d * 1e-3) ** 2), "Use the radius in A = πr², not the diameter."], [(M.rho * A) / p.L, "R = ρL/A."]]) }, 2, ["M1 R = ρL/A", `A1 ${pr(R, 2)} Ω`], `R = ${sf(M.rho, 2)} × ${fmt(p.L)} ÷ ${sf(A, 3)} = ${fmt(sig(R, 3))} Ω.`)

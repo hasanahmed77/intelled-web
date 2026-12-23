@@ -1,6 +1,6 @@
 // Thermal energy and ideal gases (pattern catalogues: content/ial-physics/analysis/patterns/thermal-energy.md, ideal-gases.md). Unit 5, spec 5A and 5B.
 import type { QuestionContent } from "@/features/content/template";
-import { K_BOLTZMANN, calc, errors, explain, fmt, lettered, pickOne, plain, pr, qty, sf, sig, tied, type Pattern, type Point } from "./common";
+import { An, K_BOLTZMANN, an, calc, errors, explain, fmt, lettered, pickOne, plain, pr, qty, sf, sig, tied, type Pattern, type Point } from "./common";
 
 const J = ["J"];
 const JKG = ["J kg⁻¹", "J/kg"];
@@ -33,7 +33,7 @@ export const te1: Pattern<TE1> = {
       return {
         stem: `${fmt(p.m)} g of ${L.name} is heated from 20 °C to ${20 + p.dT} °C. Specific heat capacity of ${L.name} = ${fmt(L.c)} J kg⁻¹ K⁻¹.`,
         parts: lettered([
-          calc("a", "(a)", "Calculate the energy transferred to the liquid.", { label: "Energy:", answer: qty(E, J, { sf: 2 }), errors: errors(E, J, [[p.m * L.c * p.dT, "Change grams to kg."], [m * L.c * (20 + p.dT), "Use the temperature change, not the final temperature."]]) }, 2, ["M1 ΔE = mcΔθ", `A1 ${pr(E, 2)} J`], `ΔE = ${m} × ${fmt(L.c)} × ${p.dT} = ${fmt(sig(E, 3))} J.`),
+          calc("a", "(a)", "Calculate the energy transferred to the liquid.", { label: "Energy:", answer: qty(E, J, { sf: 2 }), errors: errors(E, J, [[p.m * L.c * p.dT, "Change grams to kg."], [m * L.c * (20 + p.dT), "Use the temperature change, not the final temperature."]]) }, 2, ["M1 ΔE = mcΔθ", `A1 ${pr(E, 2)} J`], `ΔE = ${m} × ${fmt(L.c)} × ${p.dT} = ${pr(E, 3)} J.`),
           pickOne("b", "(b)", "Why is the temperature change the same in kelvin and in degrees Celsius?", "One kelvin is the same size as one degree Celsius", [["The two scales start at the same point", "0 K is −273 °C: the starting points differ, but the steps are the same size."], ["Water boils at 100 on both scales", "Water boils at 373 K."]], "The scales have the same size of degree, so a change of 1 K is a change of 1 °C.")
         ])
       };
@@ -44,8 +44,8 @@ export const te1: Pattern<TE1> = {
       return {
         stem: `An immersion heater warms ${p.V} cm³ of ${L.name} (density ${L.rho} kg m⁻³, specific heat capacity ${fmt(L.c)} J kg⁻¹ K⁻¹) by ${p.dT} K.`,
         parts: lettered([
-          calc("a", "(a)", "Calculate the mass of the liquid.", { label: "Mass:", answer: qty(m, ["kg"], { sf: 2 }), errors: errors(m, ["kg"], [[p.V * L.rho, "Change cm³ to m³ (× 10⁻⁶)."], [p.V / 1e6 / L.rho, "m = ρV."]]) }, 1, [`B1 ${pr(m, 2)} kg`], `m = ρV = ${L.rho} × ${sf(p.V / 1e6, 2)} = ${fmt(sig(m, 3))} kg.`),
-          calc("b", "(b)", "Calculate the energy needed.", { label: "Energy:", answer: qty(E, J, { sf: 2 }), errors: errors(E, J, [[p.V * L.c * p.dT, "Use the mass, not the volume."]]) }, 2, ["M1 ΔE = mcΔθ", `A1 ${pr(E, 2)} J`], `ΔE = ${fmt(sig(m, 3))} × ${fmt(L.c)} × ${p.dT} = ${fmt(sig(E, 3))} J.`)
+          calc("a", "(a)", "Calculate the mass of the liquid.", { label: "Mass:", answer: qty(m, ["kg"], { sf: 2 }), errors: errors(m, ["kg"], [[p.V * L.rho, "Change cm³ to m³ (× 10⁻⁶)."], [p.V / 1e6 / L.rho, "m = ρV."]]) }, 1, [`B1 ${pr(m, 2)} kg`], `m = ρV = ${L.rho} × ${sf(p.V / 1e6, 2)} = ${pr(m, 3)} kg.`),
+          calc("b", "(b)", "Calculate the energy needed.", { label: "Energy:", answer: qty(E, J, { sf: 2 }), errors: errors(E, J, [[p.V * L.c * p.dT, "Use the mass, not the volume."]]) }, 2, ["M1 ΔE = mcΔθ", `A1 ${pr(E, 2)} J`], `ΔE = ${pr(m, 4)} × ${fmt(L.c)} × ${p.dT} = ${pr(E, 3)} J.`)
         ])
       };
     }
@@ -57,8 +57,8 @@ export const te1: Pattern<TE1> = {
     return {
       stem: `In a cooling system, ${fmt(flowKg)} kg of ${L.name} flows through a hot engine every second and leaves ${p.dT} K hotter than it entered. Specific heat capacity of ${L.name} = ${fmt(L.c)} J kg⁻¹ K⁻¹.`,
       parts: lettered([
-        calc("a", "(a)", "Calculate the rate at which the liquid removes energy from the engine.", { label: "Power:", answer: qty(P, ["W"], { sf: 2 }), errors: errors(P, ["W"], [[L.c * p.dT, "Multiply by the mass flowing each second."]]) }, 2, ["M1 P = (Δm/Δt) c Δθ", `A1 ${pr(P, 2)} W`], `P = ${fmt(flowKg)} × ${fmt(L.c)} × ${p.dT} = ${fmt(sig(P, 3))} W.`),
-        calc("b", "(b)", `The same mass of ${L2.name} (${fmt(L2.c)} J kg⁻¹ K⁻¹) flows instead, removing the same power. Calculate its temperature rise.`, { label: "Temperature rise:", answer: qty(dT2, ["K", "°C"], { sf: 2 }), errors: errors(dT2, ["K", "°C"], [[(L2.c * p.dT) / L.c, "Δθ = P ÷ ((Δm/Δt) c): a smaller c means a bigger rise."]]) }, 2, ["M1 Δθ ∝ 1/c", `A1 ${pr(dT2, 2)} K`], `Δθ = ${fmt(sig(P, 3))} ÷ (${fmt(flowKg)} × ${fmt(L2.c)}) = ${fmt(sig(dT2, 3))} K.`)
+        calc("a", "(a)", "Calculate the rate at which the liquid removes energy from the engine.", { label: "Power:", answer: qty(P, ["W"], { sf: 2 }), errors: errors(P, ["W"], [[L.c * p.dT, "Multiply by the mass flowing each second."]]) }, 2, ["M1 P = (Δm/Δt) c Δθ", `A1 ${pr(P, 2)} W`], `P = ${fmt(flowKg)} × ${fmt(L.c)} × ${p.dT} = ${pr(P, 3)} W.`),
+        calc("b", "(b)", `The same mass of ${L2.name} (${fmt(L2.c)} J kg⁻¹ K⁻¹) flows instead, removing the same power. Calculate its temperature rise.`, { label: "Temperature rise:", answer: qty(dT2, ["K", "°C"], { sf: 2 }), errors: errors(dT2, ["K", "°C"], [[(L2.c * p.dT) / L.c, "Δθ = P ÷ ((Δm/Δt) c): a smaller c means a bigger rise."]]) }, 2, ["M1 Δθ ∝ 1/c", `A1 ${pr(dT2, 2)} K`], `Δθ = ${pr(P, 3)} ÷ (${fmt(flowKg)} × ${fmt(L2.c)}) = ${pr(dT2, 3)} K.`)
       ])
     };
   }
@@ -85,7 +85,7 @@ export const te2: Pattern<TE2> = {
       return {
         stem: `Specific latent heat of fusion of ice = ${sf(Lf, 3)} J kg⁻¹; specific latent heat of vaporisation of water = ${sf(Lv, 3)} J kg⁻¹.`,
         parts: lettered([
-          calc("a", "(a)", `Calculate the energy needed to ${what}.`, { label: "Energy:", answer: qty(E, J, { sf: 2 }), errors: errors(E, J, [[p.m * L, "Change grams to kg."], [m * (p.k === 0 ? Lv : Lf), "Use the latent heat for this change of state."]]) }, 2, ["M1 ΔE = LΔm", `A1 ${pr(E, 2)} J`], `ΔE = ${m} × ${sf(L, 3)} = ${fmt(sig(E, 3))} J.`),
+          calc("a", "(a)", `Calculate the energy needed to ${what}.`, { label: "Energy:", answer: qty(E, J, { sf: 2 }), errors: errors(E, J, [[p.m * L, "Change grams to kg."], [m * (p.k === 0 ? Lv : Lf), "Use the latent heat for this change of state."]]) }, 2, ["M1 ΔE = LΔm", `A1 ${pr(E, 2)} J`], `ΔE = ${m} × ${sf(L, 3)} = ${pr(E, 3)} J.`),
           pickOne("b", "(b)", "Why does the temperature stay constant while the substance changes state?", "The energy breaks bonds between molecules (raising their potential energy), not their kinetic energy", [["The energy is lost to the surroundings", "The energy goes into the substance, but into potential energy."], ["The molecules stop moving while the bonds break", "The molecules keep their kinetic energy; it just doesn't rise."]], "During a change of state the energy increases the molecules' potential energy, not their mean kinetic energy, so the temperature is constant.")
         ])
       };
@@ -99,7 +99,7 @@ export const te2: Pattern<TE2> = {
       return {
         stem: `${fmt(p.m)} g of ice at −${dT} °C is warmed to 0 °C and then melted. Specific heat capacity of ice = 2100 J kg⁻¹ K⁻¹; specific latent heat of fusion of ice = ${sf(Lf, 3)} J kg⁻¹.`,
         parts: lettered([
-          calc("a", "(a)", "Calculate the total energy needed.", { label: "Energy:", answer: qty(E1 + E2, J, { sf: 2 }), errors: errors(E1 + E2, J, [[E2, "Add the energy to warm the ice to 0 °C first."], [E1, "Add the energy to melt the ice."]]) }, 3, ["M1 mcΔθ", "M1 mL", `A1 ${pr(E1 + E2, 2)} J`], `Warming: ${m} × 2100 × ${dT} = ${fmt(sig(E1, 3))} J. Melting: ${m} × ${sf(Lf, 3)} = ${fmt(sig(E2, 3))} J. Total ${fmt(sig(E1 + E2, 3))} J.`)
+          calc("a", "(a)", "Calculate the total energy needed.", { label: "Energy:", answer: qty(E1 + E2, J, { sf: 2 }), errors: errors(E1 + E2, J, [[E2, "Add the energy to warm the ice to 0 °C first."], [E1, "Add the energy to melt the ice."]]) }, 3, ["M1 mcΔθ", "M1 mL", `A1 ${pr(E1 + E2, 2)} J`], `Warming: ${m} × 2100 × ${dT} = ${pr(E1, 3)} J. Melting: ${m} × ${sf(Lf, 3)} = ${pr(E2, 3)} J. Total ${pr(E1 + E2, 3)} J.`)
         ])
       };
     }
@@ -108,9 +108,9 @@ export const te2: Pattern<TE2> = {
     const dm = (p.me - p.mc) / 1000;
     const L = E / dm;
     return {
-      stem: `To find the specific latent heat of fusion of ice, a ${p.P} W heater is placed in a funnel of crushed ice for ${p.t} s; ${p.me} g of water drips out. An identical funnel of ice with no heater (a control) drips ${p.mc} g in the same time.`,
+      stem: `To find the specific latent heat of fusion of ice, ${an(p.P)} ${p.P} W heater is placed in a funnel of crushed ice for ${p.t} s; ${p.me} g of water drips out. An identical funnel of ice with no heater (a control) drips ${p.mc} g in the same time.`,
       parts: lettered([
-        calc("a", "(a)", "Calculate the specific latent heat of fusion from these results.", { label: "Latent heat:", answer: qty(L, JKG, { sf: 2 }), errors: errors(L, JKG, [[E / (p.me / 1000), "Subtract the control: only the extra melting is due to the heater."], [E / (p.me - p.mc), "Change grams to kg."]]) }, 3, ["M1 E = Pt", "M1 Δm = heater − control", `A1 ${pr(L, 2)} J kg⁻¹`], `E = ${p.P} × ${p.t} = ${fmt(E)} J. Mass melted by the heater = ${p.me} − ${p.mc} = ${p.me - p.mc} g. L = ${fmt(E)} ÷ ${fmt(dm)} = ${fmt(sig(L, 3))} J kg⁻¹.`),
+        calc("a", "(a)", "Calculate the specific latent heat of fusion from these results.", { label: "Latent heat:", answer: qty(L, JKG, { sf: 2 }), errors: errors(L, JKG, [[E / (p.me / 1000), "Subtract the control: only the extra melting is due to the heater."], [E / (p.me - p.mc), "Change grams to kg."]]) }, 3, ["M1 E = Pt", "M1 Δm = heater − control", `A1 ${pr(L, 2)} J kg⁻¹`], `E = ${p.P} × ${p.t} = ${fmt(E)} J. Mass melted by the heater = ${p.me} − ${p.mc} = ${p.me - p.mc} g. L = ${fmt(E)} ÷ ${fmt(dm)} = ${pr(L, 3)} J kg⁻¹.`),
         pickOne("b", "(b)", "Why is the control funnel used?", "To find how much ice melts from the room's energy, so it can be subtracted", [["To check the heater's power", "The control has no heater."], ["To keep the ice at 0 °C", "Both funnels are at 0 °C; the control measures melting not caused by the heater."]], "Some ice melts anyway from the surroundings; the control measures that, so only the heater's melting is used."),
         pickOne("c", "(c)", "Why is the value found likely to be higher than the true value?", "Some of the heater's energy is lost to the surroundings rather than melting ice", [["The control funnel melts too much ice", "That is already subtracted."], ["The heater gives out more energy than its power rating", "Energy losses, not extra energy, are the usual problem."]], "Not all the heater's energy melts ice, so the energy used in the calculation is too large and L comes out high.")
       ])
@@ -175,10 +175,10 @@ export const ig1: Pattern<IG1> = {
       const N = n * N_A;
       const Pn = (N * K_BOLTZMANN * T) / V;
       return {
-        stem: `A ${fmt(V)} m³ container holds ${p.mass} g of oxygen (molar mass 0.032 kg mol⁻¹) at ${p.T} °C. k = ${sf(K_BOLTZMANN, 3)} J K⁻¹; Avogadro constant = ${sf(N_A, 3)} mol⁻¹.`,
+        stem: `${An(fmt(V))} ${fmt(V)} m³ container holds ${p.mass} g of oxygen (molar mass 0.032 kg mol⁻¹) at ${p.T} °C. k = ${sf(K_BOLTZMANN, 3)} J K⁻¹; Avogadro constant = ${sf(N_A, 3)} mol⁻¹.`,
         parts: lettered([
-          calc("a", "(a)", "Calculate the number of molecules.", { label: "Number of molecules:", answer: plain(N, 2) }, 2, ["M1 n = m/M", `A1 ${sf(N, 2)}`], `n = ${p.mass / 1000} ÷ 0.032 = ${fmt(sig(n, 3))} mol; N = n × N_A = ${sf(N, 3)}.`),
-          calc("b", "(b)", "Calculate the pressure of the gas.", { label: "Pressure:", answer: qty(Pn, ["Pa"], { sf: 2 }), errors: errors(Pn, ["Pa"], [[(N * K_BOLTZMANN * p.T) / V, "Use the temperature in kelvin."]]) }, 2, ["M1 p = NkT/V", `A1 ${pr(Pn, 2)} Pa`], `p = ${sf(N, 3)} × ${sf(K_BOLTZMANN, 3)} × ${T} ÷ ${fmt(V)} = ${fmt(sig(Pn, 3))} Pa.`)
+          calc("a", "(a)", "Calculate the number of molecules.", { label: "Number of molecules:", answer: plain(N, 2) }, 2, ["M1 n = m/M", `A1 ${sf(N, 2)}`], `n = ${p.mass / 1000} ÷ 0.032 = ${pr(n, 3)} mol; N = n × N_A = ${sf(N, 3)}.`),
+          calc("b", "(b)", "Calculate the pressure of the gas.", { label: "Pressure:", answer: qty(Pn, ["Pa"], { sf: 2 }), errors: errors(Pn, ["Pa"], [[(N * K_BOLTZMANN * p.T) / V, "Use the temperature in kelvin."]]) }, 2, ["M1 p = NkT/V", `A1 ${pr(Pn, 2)} Pa`], `p = ${sf(N, 4)} × ${sf(K_BOLTZMANN, 3)} × ${T} ÷ ${fmt(V)} = ${pr(Pn, 3)} Pa.`)
         ])
       };
     }
@@ -190,8 +190,8 @@ export const ig1: Pattern<IG1> = {
     return {
       stem: `An aerosol can contains gas at ${p.p} kPa at ${p.T} °C. The can bursts above ${fmt(limit / 1000)} kPa. It is left near a heater and reaches ${p.T2} °C. The volume of the can stays the same.`,
       parts: lettered([
-        calc("a", "(a)", "Calculate the pressure of the gas at the higher temperature.", { label: "Pressure:", answer: qty(P2 / 1000, ["kPa"], { sf: 2 }), errors: errors(P2 / 1000, ["kPa"], [[(P * p.T2) / p.T / 1000, "Use kelvin: p/T is constant only for absolute temperature."]]) }, 3, ["M1 p₁/T₁ = p₂/T₂", "M1 temperatures in K", `A1 ${pr(P2 / 1000, 2)} kPa`], `p₂ = ${p.p} × ${T2} ÷ ${T} = ${fmt(sig(P2 / 1000, 3))} kPa.`),
-        pickOne("b", "(b)", "Does the can burst?", safe ? "No: the pressure stays below the bursting pressure" : "Yes: the pressure goes above the bursting pressure", [[safe ? "Yes: the pressure goes above the bursting pressure" : "No: the pressure stays below the bursting pressure", `Compare ${fmt(sig(P2 / 1000, 3))} kPa with ${fmt(limit / 1000)} kPa.`]], `${fmt(sig(P2 / 1000, 3))} kPa ${safe ? "<" : ">"} ${fmt(limit / 1000)} kPa.`),
+        calc("a", "(a)", "Calculate the pressure of the gas at the higher temperature.", { label: "Pressure:", answer: qty(P2 / 1000, ["kPa"], { sf: 2 }), errors: errors(P2 / 1000, ["kPa"], [[(P * p.T2) / p.T / 1000, "Use kelvin: p/T is constant only for absolute temperature."]]) }, 3, ["M1 p₁/T₁ = p₂/T₂", "M1 temperatures in K", `A1 ${pr(P2 / 1000, 2)} kPa`], `p₂ = ${p.p} × ${T2} ÷ ${T} = ${pr(P2 / 1000, 3)} kPa.`),
+        pickOne("b", "(b)", "Does the can burst?", safe ? "No: the pressure stays below the bursting pressure" : "Yes: the pressure goes above the bursting pressure", [[safe ? "Yes: the pressure goes above the bursting pressure" : "No: the pressure stays below the bursting pressure", `Compare ${pr(P2 / 1000, 3)} kPa with ${fmt(limit / 1000)} kPa.`]], `${pr(P2 / 1000, 3)} kPa ${safe ? "<" : ">"} ${fmt(limit / 1000)} kPa.`),
         pickOne("c", "(c)", "A graph of p against 1/V is plotted for a gas at constant temperature. What shape is it?", "A straight line through the origin", [["A curve that levels off", "p ∝ 1/V, so p against 1/V is a straight line."], ["A straight line with a negative gradient", "p rises as 1/V rises."]], "Boyle's law: p ∝ 1/V, a straight line through the origin.")
       ])
     };
@@ -203,9 +203,9 @@ export const ig1: Pattern<IG1> = {
 // ---------------------------------------------------------------------------
 
 export const PRESSURE: Point[] = [
-  { id: "momentum", text: "Each molecule that hits the wall changes momentum, so the wall exerts a force on it (and it on the wall)", accept: [["momentum", "chang*|reverse*|rebound*|bounce*"], ["collid*|collision*|hit*|bounce*|strike*", "wall*|container|sides|surface", "force"]], reject: [["molecules collide with each other to make the pressure|pressure is caused by molecules colliding with each other|collisions between molecules cause the pressure"]] },
+  { id: "momentum", text: "Each molecule that hits the wall changes momentum, so the wall exerts a force on it (and it on the wall)", accept: [["momentum", "chang*|reverse*|rebound*|bounce*"], ["collid*|collision*|hit*|strike*", "wall*|container|sides|surface", "rebound*|bounce back|bounces back|bounce off|bounces off|reverse*|change direction|changes direction|changing direction", "force"]], reject: [["molecules collide with each other to make the pressure|pressure is caused by molecules colliding with each other|collisions between molecules cause the pressure"]] },
   { id: "speed", text: "At a higher temperature the molecules move faster, so each collision has a bigger change of momentum", accept: [[`${tied(["speed", "speeds", "kinetic energy", "velocity", "average speed", "mean speed"], "up")}|move faster|moving faster|faster molecules|molecules are faster|go faster|travel faster|more kinetic energy`]], reject: [[`${tied(["speed", "speeds", "kinetic energy", "velocity"], "down")}|move slower|move more slowly|molecules expand|molecules get bigger|molecules get larger`]] },
-  { id: "rate", text: "And they hit the walls more often, so the force per unit area (the pressure) is larger", accept: [["more often|more frequent*|more frequently|more collisions|collide more|hit more|greater rate|higher rate|faster rate|more per second|frequency of collisions increases|rate of collisions increases|collision rate increases|increased rate"]], reject: [["fewer collisions|less often|less frequent*|collide less|lower rate"]] }
+  { id: "rate", text: "And they hit the walls more often, so the force per unit area (the pressure) is larger", accept: [["more often|more frequent*|more frequently|more collisions|more times every second|more times per second|more times a second|more times each second|more times in a second|collide more|hit more|greater rate|higher rate|faster rate|more per second|frequency of collisions increases|rate of collisions increases|collision rate increases|increased rate"]], reject: [["fewer collisions|less often|less frequent*|collide less|lower rate"]] }
 ];
 
 type IG2 = { T: number; k: number };
@@ -235,7 +235,7 @@ export const ig2: Pattern<IG2 & { j: number }> = {
     const lighter = A.M < B.M ? A : B;
     const heavier = lighter === A ? B : A;
     const ratio = Math.sqrt(heavier.M / lighter.M);
-    const compare = pickOne("b", "(b)", `A mixture of ${A.name} and ${B.name} is at a single temperature. Which molecules have the higher rms speed?`, `The ${lighter.name} molecules`, [[`The ${heavier.name} molecules`, "Both have the same mean kinetic energy, so the lighter molecules must move faster."], ["Neither: they have the same rms speed", "Same mean kinetic energy, different masses: different speeds."]], `Same T, so the same ½m⟨c²⟩: the lighter ${lighter.name} molecules are faster, by √(${heavier.M}/${lighter.M}) = ${fmt(sig(ratio, 3))} times.`);
+    const compare = pickOne("b", "(b)", `A mixture of ${A.name} and ${B.name} is at a single temperature. Which molecules have the higher rms speed?`, `The ${lighter.name} molecules`, [[`The ${heavier.name} molecules`, "Both have the same mean kinetic energy, so the lighter molecules must move faster."], ["Neither: they have the same rms speed", "Same mean kinetic energy, different masses: different speeds."]], `Same T, so the same ½m⟨c²⟩: the lighter ${lighter.name} molecules are faster, by √(${heavier.M}/${lighter.M}) = ${pr(ratio, 3)} times.`);
     if (difficulty === "medium") return { stem: "In an ideal gas, the mean kinetic energy of the molecules depends only on the temperature.", parts: lettered([ke, compare]) };
     return {
       stem: "A sealed container of gas is heated. Its volume does not change.",
