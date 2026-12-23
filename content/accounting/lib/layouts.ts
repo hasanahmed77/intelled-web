@@ -132,6 +132,9 @@ export function account(id: string, stem: string, o: AccountOptions, explanation
   return layoutPart(id, stem, form, entries, marks, lines, explanation);
 }
 
+/** Said wherever a total adds up a section the student fills in. */
+const NOT_BELONGING = "An own figure can't include an item that does not belong.";
+
 function layoutPart(id: string, stem: string, form: LayoutForm, entries: LayoutEntry[], marks: LayoutMark[], markScheme: string[], explanation: string): QuestionPart {
   return {
     id,
@@ -139,7 +142,7 @@ function layoutPart(id: string, stem: string, form: LayoutForm, entries: LayoutE
     stem,
     boxes: [{ id: "l", answer: { type: "layout", form, entries, marks } }],
     rule: { kind: "layout", box: "l", marks: marks.reduce((t, m) => t + m.marks, 0) },
-    markScheme,
+    markScheme: entries.some((e) => Object.values(e.own ?? {}).some((o) => o.terms.some((t) => t.ref.startsWith("#")))) ? [...markScheme, NOT_BELONGING] : markScheme,
     explanation
   };
 }

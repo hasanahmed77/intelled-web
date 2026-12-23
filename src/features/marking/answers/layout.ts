@@ -159,15 +159,41 @@ function contribution(row: Row, entry: LayoutEntry | undefined, column: string):
   return entry && !entry.signed ? Math.abs(amount) : amount;
 }
 
-/** `joined`: rows read as part of an earlier one, by key. */
-type Student = { spec: LayoutSpec; rows: Row[]; matched: Matched; joined: Map<string, string> };
+/**
+ * `joined`: rows read as part of an earlier one, by key. `left`: amounts own figures leave out
+ * ("<row>.<column>"), those of rows that don't belong.
+ */
+type Student = { spec: LayoutSpec; rows: Row[]; matched: Matched; joined: Map<string, string>; left: Set<string> };
+
+const amountKey = (row: Row, column: string) => `${row.key}.${column}`;
+
+/**
+ * The amounts of rows that don't belong in their section, such as drawings among the expenses. A row that
+ * has already cost an entry its mark isn't one of them, so totals may follow it: an entry of this layout on
+ * the wrong side or in the wrong section, under an old name or none, on both sides, or given twice.
+ */
+function strayAmounts(spec: LayoutSpec, rows: Row[], matched: Matched): Set<string> {
+  const sideOf = (id: string) => spec.form.sections.find((s) => s.id === id)?.side;
+  const paidFor = (row: Row) =>
+    spec.entries.some((e) => {
+      const missing = !matched.rowFor.has(e.id);
+      if (!row.details) return missing && e.section === row.section;
+      const named = labelMatches(row.details, e.label, e.accept);
+      if (missing) return named || labelMatches(currentTerm(row.details) ?? "", e.label, e.accept);
+      if (!named) return false;
+      if (e.section === row.section) return true;
+      const [here, there] = [sideOf(row.section), sideOf(e.section)];
+      return here !== undefined && there !== undefined && here !== there && figuresRight(e, row);
+    });
+  return new Set(rows.filter((r) => !matched.entryFor.has(r.key) && !paidFor(r)).flatMap((r) => Object.keys(r.amounts).map((c) => amountKey(r, c))));
+}
 
 function sectionTotal(student: Student, id: string, column: string, but: string[]): number | null {
   const { spec, rows, matched } = student;
   const section = spec.form.sections.find((s) => s.id === id);
   let total = 0;
   for (const line of section?.lines ?? []) total += line.given?.[column] ?? 0;
-  const own = rows.filter((r) => r.section === id && !but.includes(matched.entryFor.get(r.key)?.id ?? ""));
+  const own = rows.filter((r) => r.section === id && !student.left.has(amountKey(r, column)) && !but.includes(matched.entryFor.get(r.key)?.id ?? ""));
   for (const row of own) {
     if (row.amounts[column] === null) return null; // unreadable
     total += contribution(row, matched.entryFor.get(row.key), column);
@@ -207,7 +233,8 @@ function joinRows(spec: LayoutSpec, rows: Row[]): { rows: Row[]; joined: Map<str
 
 function readStudent(spec: LayoutSpec, input: Record<string, string>): Student {
   const { rows, joined } = joinRows(spec, readRows(spec.form, input));
-  return { spec, rows, matched: matchRows(spec, rows), joined };
+  const matched = matchRows(spec, rows);
+  return { spec, rows, matched, joined, left: strayAmounts(spec, rows, matched) };
 }
 
 const isNamed = (input: AnswerInput | undefined): input is Record<string, string> => typeof input === "object" && !Array.isArray(input);
@@ -251,8 +278,8 @@ function ownValue(own: LayoutOwn, column: string, student: Student, ctx: Context
 /** Whole-number sums follow exactly; a percentage may be rounded either way. */
 const ownTolerance = (own: LayoutOwn | undefined) => (own?.terms.every((t) => Number.isInteger(t.times ?? 1)) ? TOLERANCE : 1);
 
-/** `cells`: each column's figure on its own. */
-type EntryState = { details: boolean; figure: boolean; own: boolean; date: boolean; bothSides: boolean; repeated: boolean; conflict: Set<string>; cells: Record<string, "right" | "own" | "wrong"> };
+/** `cells`: each column's figure on its own. `includesExtra`: the own figure adds in a row that doesn't belong. */
+type EntryState = { details: boolean; figure: boolean; own: boolean; date: boolean; bothSides: boolean; repeated: boolean; conflict: Set<string>; includesExtra: boolean; cells: Record<string, "right" | "own" | "wrong"> };
 
 const total = (marks: LayoutMark[]) => marks.reduce((sum, m) => sum + m.marks, 0);
 export const layoutMarks = (spec: LayoutSpec): number => total(spec.marks);
@@ -268,39 +295,59 @@ export function checkLayout(spec: LayoutSpec, input: Record<string, string>, ctx
   const sideOf = (section: string) => spec.form.sections.find((s) => s.id === section)?.side;
   const extras = rows.filter((r) => !matched.entryFor.has(r.key));
 
+  // An own figure that adds in a row that doesn't belong earns nothing. That row is then paid for, so later
+  // totals may follow it: one mistake costs one mark. Only a total that carries a mark can pay.
+  const charged = new Set<string>();
+  const carriesMark = (id: string, column: string) => spec.marks.some((m) => m.entries.includes(id) && (m.on ?? "figures") === "figures" && (!m.columns || m.columns.includes(column)));
+
   const state = new Map<string, EntryState>();
   for (const entry of spec.entries) {
     const row = matched.rowFor.get(entry.id);
     if (!row) {
-      state.set(entry.id, { details: false, figure: false, own: false, date: false, bothSides: false, repeated: false, conflict: new Set(), cells: {} });
+      state.set(entry.id, { details: false, figure: false, own: false, date: false, bothSides: false, repeated: false, conflict: new Set(), includesExtra: false, cells: {} });
       continue;
     }
     const details = row.line !== undefined || labelMatches(row.details, entry.label, entry.accept);
     const figure = figuresRight(entry, row);
-    const own =
-      !figure &&
+    const allowed: Student = { ...student, left: new Set([...student.left].filter((k) => !charged.has(k))) };
+    const everything: Student = { ...student, left: new Set() };
+    const follows = (from: Student) =>
       entry.own !== undefined &&
       figuresRight(
         entry,
         row,
         (c) => {
           const rule = entry.own?.[c];
-          return rule ? ownValue(rule, c, student, ctx) : entry.values[c];
+          return rule ? ownValue(rule, c, from, ctx) : entry.values[c];
         },
         Math.max(...Object.values(entry.own).map(ownTolerance)),
         equalOwn
       );
+    const cellFollows = (c: string, given: number, from: Student) => {
+      const rule = entry.own?.[c];
+      const value = rule ? ownValue(rule, c, from, ctx) : null;
+      return value !== null && equalOwn(entry, given, value, ownTolerance(rule));
+    };
+    const own = !figure && (follows(student) || follows(allowed));
     const stray = Object.entries(row.amounts).some(([c, given]) => !(c in entry.values) && given !== 0);
     const cells = Object.fromEntries(
       Object.keys(entry.values).map((c) => {
         const given = row.amounts[c];
         if (stray || given === undefined || given === null) return [c, "wrong" as const];
         if (equalFigure(entry, given, entry.values[c])) return [c, "right" as const];
-        const rule = entry.own?.[c];
-        const value = rule ? ownValue(rule, c, student, ctx) : null;
-        return [c, value !== null && equalOwn(entry, given, value, ownTolerance(rule)) ? ("own" as const) : ("wrong" as const)];
+        return [c, cellFollows(c, given, student) || cellFollows(c, given, allowed) ? ("own" as const) : ("wrong" as const)];
       })
     );
+    let includesExtra = false;
+    for (const c of Object.keys(entry.values)) {
+      const given = row.amounts[c];
+      if (cells[c] !== "wrong" || stray || typeof given !== "number" || !cellFollows(c, given, everything)) continue;
+      includesExtra = true;
+      if (!details || !carriesMark(entry.id, c)) continue;
+      for (const term of entry.own?.[c]?.terms ?? []) {
+        for (const r of rows) if (term.ref === `#${r.section}`) charged.add(amountKey(r, term.column ?? c));
+      }
+    }
     // the same item on the debit and the credit side: neither is an answer
     const side = sideOf(entry.section);
     const bothSides =
@@ -309,7 +356,7 @@ export function checkLayout(spec: LayoutSpec, input: Record<string, string>, ctx
     // the same item twice on one side: the account now holds a figure that isn't there, so it isn't an answer either
     const repeated = extras.some((x) => x.section === entry.section && labelMatches(x.details, entry.label, entry.accept) && sameAmounts(x, row));
     const date = entry.date === undefined || dateMatches(row.date, entry.date, dayAlone);
-    state.set(entry.id, { details, figure, own, date, bothSides, repeated, conflict: new Set(), cells });
+    state.set(entry.id, { details, figure, own, date, bothSides, repeated, conflict: new Set(), includesExtra, cells });
   }
   const guesses = markConflicts(spec, extras, matched, state);
 
@@ -351,7 +398,7 @@ export function checkLayout(spec: LayoutSpec, input: Record<string, string>, ctx
   );
   const score = Object.values(marks).reduce((a, b) => a + b, 0);
   const detail = { regions, score, layout: { rows: results, marks } };
-  // a stray row costs nothing, but the layout isn't right while it's there; words alone (a journal narrative) are fine
+  // a stray row that isn't added in costs nothing, but the layout isn't right while it's there; words alone (a journal narrative) are fine
   const clean = rows.every((row) => results[row.key].ok || (!matched.entryFor.has(row.key) && Object.keys(row.amounts).length === 0));
   return score === layoutMarks(spec) && clean ? { correct: true, ...detail } : { correct: false, reason: "wrong", ...detail };
 }
@@ -395,7 +442,7 @@ function judgeRow(entry: LayoutEntry, row: Row, s: EntryState): LayoutRowResult 
     if (current && labelMatches(current, entry.label, entry.accept)) return { ok: false, ...about, note: { kind: "old-term", term: current } };
     return { ok: false, ...about, note: { kind: !row.details ? "no-details" : isPaymentMethod(row.details) ? "method" : "details" } };
   }
-  if (!s.figure && !s.own) return { ok: false, ...about, note: { kind: amountNote(entry, row) } };
+  if (!s.figure && !s.own) return { ok: false, ...about, note: { kind: s.includesExtra ? "includes-extra" : amountNote(entry, row) } };
   const date: { note?: LayoutNote } = s.date ? {} : { note: { kind: "date" } };
   return { ok: true, ...about, ...(s.own ? { own: true as const } : {}), ...date };
 }
@@ -453,6 +500,8 @@ export function layoutNoteText(note: LayoutNote): string {
       return "This is entered twice, so it can't be marked.";
     case "conflict":
       return "Two different amounts are given for this, so it can't be marked.";
+    case "includes-extra":
+      return "This adds in an item that doesn't belong here.";
     case "wrong-side":
       return "This belongs on the other side.";
     case "wrong-place":

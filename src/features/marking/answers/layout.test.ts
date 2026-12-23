@@ -93,10 +93,24 @@ describe("a ledger account", () => {
     expect(r.rows["cr.1"]).toEqual({ ok: false, entry: "buy", note: { kind: "amount" } });
   });
 
-  it("counts a stray row in the own balance", () => {
+  it("doesn't follow a row that doesn't belong into the balance, then follows that balance down", () => {
     const r = mark(account, { ...right, "dr.4.d": "Carriage", "dr.4.a": "50", "dr.3.a": "1050", "cr2.0.a": "1050" });
-    expect(r.marks).toMatchObject({ m4: 1, m5: 1 });
+    expect(r.marks).toEqual({ m1: 1, m2: 1, m3: 1, m4: 0, m5: 1, m6: 1 }); // one mistake, one mark
     expect(r.rows["dr.4"].note).toEqual({ kind: "extra" });
+    expect(r.rows["dr.3"].note).toEqual({ kind: "includes-extra" });
+  });
+
+  it("follows a row that has already cost a mark", () => {
+    // the purchase on the debit side: 900 − 100 − 855 − 45 − 1200
+    const { "cr.1.t": t, "cr.1.d": d, "cr.1.a": a, ...rest } = right;
+    const wrongSide = mark(account, { ...rest, "dr.4.t": t, "dr.4.d": d, "dr.4.a": a, "cr.2.d": "Goods", "dr.3.a": "" });
+    expect(wrongSide.rows["dr.4"].note).toEqual({ kind: "wrong-side" });
+    const bigger = { ...account, entries: account.entries.map((e) => (e.id === "open" ? { ...e, values: { a: 2900 } } : e.id === "cd" || e.id === "bd" ? { ...e, values: { a: 3100 } } : e)) };
+    const moved = { ...rest, "cr.0.a": "2900", "dr.4.t": t, "dr.4.d": d, "dr.4.a": a, "dr.3.a": "700", "cr2.0.a": "700" };
+    expect(mark(bigger, moved).marks).toMatchObject({ m1: 0, m4: 1, m5: 1 });
+    // an entry with no details, and one entered twice
+    expect(mark(account, { ...right, "cr.1.d": "", "cr.1.a": "1300", "dr.3.a": "1200", "cr2.0.a": "1200" }).marks).toMatchObject({ m1: 0, m4: 1, m5: 1 });
+    expect(mark(account, { ...right, "dr.4.d": "Returns outwards", "dr.4.a": "100", "dr.3.a": "1000", "cr2.0.a": "1000" }).marks).toMatchObject({ m2: 0, m4: 1, m5: 1 });
   });
 
   it("gives no own figure when the balance doesn't follow", () => {
@@ -258,6 +272,32 @@ describe("a statement", () => {
   it("gives fewer marks for an own figure than the right one", () => {
     const r = mark(statement, { ...goodStatement, "rev.a": "1100", "gp.a": "700", "pfy.a": "300" });
     expect(r.marks).toMatchObject({ m1: 0, m2: 1, m6: 1 });
+  });
+
+  it("gives nothing for a profit that takes off an item that doesn't belong", () => {
+    const drawings = { ...goodStatement, "exp.3.d": "Drawings", "exp.3.a": "60" };
+    const r = mark(statement, { ...drawings, "pfy.a": "140" });
+    expect(r).toMatchObject({ score: 6, correct: false, marks: { m6: 0 } });
+    expect(r.rows.pfy.note).toEqual({ kind: "includes-extra" });
+    // written, but not taken off: the row is shown as not belonging
+    const unused = mark(statement, drawings);
+    expect(unused).toMatchObject({ score: 7, correct: false });
+    expect(unused.rows["exp.3"].note).toEqual({ kind: "extra" });
+    // left out of the student's own profit too
+    expect(mark(statement, { ...drawings, "exp.0.a": "300", "pfy.a": "150" }).marks.m6).toBe(1);
+  });
+
+  it("charges an item that doesn't belong to one total, and only to one with a mark", () => {
+    const end = statement.form.sections[2];
+    const withTotal = (marked: boolean): LayoutSpec => ({
+      ...statement,
+      form: { ...statement.form, sections: [...statement.form.sections.slice(0, 2), { ...end, lines: [{ id: "te", label: "Total expenses" }, ...(end.lines ?? [])] }] },
+      entries: [...statement.entries.slice(0, -1), { id: "te", section: "end", label: "Total expenses", values: { a: 400 }, own: { a: { terms: [{ ref: "#exp" }] } } }, statement.entries[5]],
+      marks: marked ? [...statement.marks, { id: "m7", entries: ["te"], marks: 1 }] : statement.marks
+    });
+    const drawings = { ...goodStatement, "exp.3.d": "Drawings", "exp.3.a": "60", "te.a": "460", "pfy.a": "140" };
+    expect(mark(withTotal(true), drawings).marks).toMatchObject({ m7: 0, m6: 1 });
+    expect(mark(withTotal(false), drawings).marks).toMatchObject({ m6: 0 });
   });
 
   it("takes expenses in brackets, but not a loss for a profit", () => {
@@ -523,7 +563,7 @@ describe("validating a layout", () => {
   it("has words for every note", () => {
     const kinds: LayoutNote[] = [
       { kind: "old-term", term: "Inventory" },
-      ...(["details", "no-details", "method", "amount", "no-amount", "unreadable", "column", "sign", "date", "both-sides", "repeated", "conflict", "wrong-side", "wrong-place", "extra"] as const).map((kind) => ({ kind }))
+      ...(["details", "no-details", "method", "amount", "no-amount", "unreadable", "column", "sign", "date", "both-sides", "repeated", "conflict", "includes-extra", "wrong-side", "wrong-place", "extra"] as const).map((kind) => ({ kind }))
     ];
     expect(new Set(kinds.map(layoutNoteText)).size).toBe(kinds.length);
   });
