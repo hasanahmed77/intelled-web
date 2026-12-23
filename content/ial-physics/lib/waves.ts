@@ -1,7 +1,7 @@
 // Wave properties (pattern catalogue: content/ial-physics/analysis/patterns/wave-properties.md). Unit 2, spec 2A.
 // Traces and wave graphs are described in words (divisions, peaks); sketching a wave needs M-9.
 import type { QuestionContent } from "@/features/content/template";
-import { calc, errors, explain, fmt, lettered, pickOne, pr, qty, sig, tied, type Pattern, type Point } from "./common";
+import { calc, cap, errors, explain, fmt, lettered, pickOne, pr, qty, sig, tied, type Pattern, type Point } from "./common";
 
 const MS = ["m s⁻¹", "m/s"];
 const HZ = ["Hz", "s⁻¹"];
@@ -79,7 +79,7 @@ export const wp2: Pattern<WP2> = {
   },
   build(p, difficulty): QuestionContent {
     const trans = ["light", "a wave on a guitar string", "microwaves", "a ripple on a pond"][p.k];
-    const which = pickOne("a", "(a)", "Which of these is a transverse wave?", trans, [["sound in air", "Sound is longitudinal: the air particles oscillate along the direction of travel."], ["an ultrasound pulse in water", "Ultrasound is sound: longitudinal."], ["a compression pulse along a slinky", "Pushing a slinky along its length makes a longitudinal wave."]], `${trans[0].toUpperCase() + trans.slice(1)} is transverse: its oscillations are perpendicular to the direction of travel.`);
+    const which = pickOne("a", "(a)", "Which of these is a transverse wave?", trans, [["sound in air", "Sound is longitudinal: the air particles oscillate along the direction of travel."], ["an ultrasound pulse in water", "Ultrasound is sound: longitudinal."], ["a compression pulse along a slinky", "Pushing a slinky along its length makes a longitudinal wave."]], `${cap(trans)} ${trans === "microwaves" ? "are" : "is"} transverse: ${trans === "microwaves" ? "their" : "its"} oscillations are perpendicular to the direction of travel.`);
     const polar = pickOne("b", "(b)", "Which kind of wave can be polarised?", "Transverse waves only", [["Longitudinal waves only", "Longitudinal oscillations are already along the direction of travel; there is no plane to select."], ["Both transverse and longitudinal waves", "Only transverse waves have oscillations in different planes that can be filtered."]], "Polarisation restricts oscillations to one plane, which only makes sense for transverse waves.");
     if (difficulty === "easy") return { stem: "Waves are either transverse or longitudinal.", parts: [which, polar] };
     const diff = explain("b", "(b)", "Describe the difference between a longitudinal wave and a transverse wave.", LONG_TRANS, 2, "In a longitudinal wave the particles oscillate parallel to the direction in which the wave transfers energy. In a transverse wave the oscillations are perpendicular to that direction.");

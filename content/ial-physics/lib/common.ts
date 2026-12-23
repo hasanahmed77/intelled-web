@@ -1,7 +1,19 @@
 // Shared helpers for IAL Physics (YPH11) templates. The general part builders (numbers with units,
 // written answers, choices, tick tables, calculations) are the O Level Physics ones; IAL data lives here.
 export { sig, exactTo, qty, plain, unitBox, written, choice, CORRECT_ANSWER_NOTE, type Pattern, type Point, type Option } from "../../physics/lib/common";
-export { slug, cap, pickOne, explain, tickOne, matchUp, calc } from "../../physics/lib/parts";
+export { slug, pickOne, explain, tickOne, matchUp, calc } from "../../physics/lib/parts";
+
+/** The text starts with an ordinary word: two or more letters, not an abbreviation or a function name (ln, log, sin…). */
+const ORDINARY = /^[A-Za-z][a-z]+(?![a-z.²³⁻₀-₉\/])/;
+const FUNCTIONS = /^(ln|log|sin|cos|tan|exp)\b/i;
+/** Capital first letter, unless the text starts with a symbol (h, t², ρ/A, ln V, p.d.): those keep their case. */
+export function cap(t: string): string {
+  return ORDINARY.test(t) && !FUNCTIONS.test(t) ? t[0].toUpperCase() + t.slice(1) : t;
+}
+/** Small first letter, unless the text starts with a symbol or an acronym (H, T², ρ/A, GM tube): those keep their case. */
+export function lowerFirst(t: string): string {
+  return ORDINARY.test(t) && !FUNCTIONS.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
+}
 import { errors as physicsErrors } from "../../physics/lib/parts";
 import { fmt as physicsFmt, sig as physicsSig } from "../../physics/lib/common";
 

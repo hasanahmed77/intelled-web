@@ -1,6 +1,6 @@
 // Gravitational fields, stars and cosmology (pattern catalogues: content/ial-physics/analysis/patterns/gravitational-fields.md, stars.md, cosmology.md). Unit 5, spec 5G, 5H and 5I.
 import type { QuestionContent } from "@/features/content/template";
-import { C_LIGHT, G_GRAV, SIGMA, WIEN, calc, errors, fmt, lettered, pickOne, pr, qty, sf, sig, type Pattern } from "./common";
+import { C_LIGHT, G_GRAV, SIGMA, WIEN, calc, errors, fmt, lettered, lowerFirst, pickOne, pr, qty, sf, sig, type Pattern } from "./common";
 
 const NKG = ["N kg⁻¹", "N/kg", "m s⁻²", "m/s²"];
 const JKG = ["J kg⁻¹", "J/kg"];
@@ -221,7 +221,7 @@ export const st3: Pattern<ST3> = {
   },
   build(p, difficulty): QuestionContent {
     const R = REGIONS[p.k];
-    const region = pickOne("a", "(a)", `On a Hertzsprung–Russell diagram, which stars are found here: ${R[0].toLowerCase()}?`, R[1], R[2], `${R[0]}: ${R[1].toLowerCase()}.`);
+    const region = pickOne("a", "(a)", `On a Hertzsprung–Russell diagram, which stars are found here: ${lowerFirst(R[0])}?`, R[1], R[2], `${R[0]}: ${lowerFirst(R[1])}.`);
     const axes = pickOne("b", "(b)", "Which way does surface temperature increase on the horizontal axis of an H–R diagram?", "From right to left", [["From left to right", "By convention, hotter stars are on the left."], ["From bottom to top", "Luminosity is on the vertical axis."]], "The temperature axis runs backwards: hot on the left, cool on the right (logarithmic).");
     if (difficulty === "easy") return { stem: "The Hertzsprung–Russell diagram plots luminosity against surface temperature.", parts: lettered([region, axes]) };
     const old = pickOne("c", "(c)", "In a star cluster, the main sequence stops at a point and there are many red giants. What does this show?", "The cluster is old: the most massive stars have already left the main sequence", [["The cluster is young: its stars are still forming", "A young cluster has stars all along the main sequence."], ["All the stars have the same mass", "The stars in a cluster have a range of masses."]], "Massive stars leave the main sequence first, so a turn-off point shows the cluster's age.");

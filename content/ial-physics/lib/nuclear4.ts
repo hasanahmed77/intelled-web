@@ -1,6 +1,6 @@
 // Nuclear structure, alpha scattering and accelerators (pattern catalogue: content/ial-physics/analysis/patterns/nuclear-structure-and-accelerators.md). Unit 4, spec 4F.
 import type { QuestionContent } from "@/features/content/template";
-import { E_CHARGE, H_PLANCK, U_KG, calc, cap, errors, explain, fmt, lettered, pickOne, plain, pr, qty, sf, sig, tied, type Pattern, type Point } from "./common";
+import { E_CHARGE, H_PLANCK, U_KG, calc, cap, errors, explain, fmt, lettered, lowerFirst, pickOne, plain, pr, qty, sf, sig, tied, type Pattern, type Point } from "./common";
 
 // ---------------------------------------------------------------------------
 // NA1 · Nucleon and proton numbers
@@ -64,7 +64,7 @@ export const na2: Pattern<NA2> = {
       ["A very small number bounced back from the foil", "The mass and positive charge are concentrated in a tiny nucleus", [["Most of the atom is empty space", "That comes from the particles that went straight through."], ["The atom has no overall charge", "Alpha scattering tells us about the nucleus, not the overall charge."]]]
     ][p.k] as [string, string, Array<[string, string]>];
     const which = pickOne("a", "(a)", "Which observation shows that the nucleus is very small and dense?", "A very small number of alpha particles bounced back from the foil", [["Most alpha particles passed straight through", "That shows the atom is mostly empty space."], ["A few alpha particles were deflected through small angles", "That shows the nucleus is charged."]], "Only a tiny, massive, positive nucleus could turn a fast alpha particle back, and rarely, because it is so small.");
-    const link = pickOne("b", "(b)", `Observation: ${obs[0].toLowerCase()}. What does it show?`, obs[1], obs[2], `${obs[0]}: ${obs[1].toLowerCase()}.`);
+    const link = pickOne("b", "(b)", `Observation: ${lowerFirst(obs[0])}. What does it show?`, obs[1], obs[2], `${obs[0]}: ${lowerFirst(obs[1])}.`);
     if (difficulty === "easy") return { stem: "In Rutherford's experiment, alpha particles were fired at a thin gold foil.", parts: lettered([which]) };
     if (difficulty === "medium") return { stem: "In Rutherford's experiment, alpha particles were fired at a thin gold foil.", parts: lettered([which, link]) };
     const N = 2000 + p.n * 500;

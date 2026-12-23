@@ -4,7 +4,7 @@
 // Pattern catalogues: content/ial-physics/analysis/patterns/{measurements-and-instruments,uncertainties,planning,graphs-and-results}-i(i).md.
 import type { QuestionContent, QuestionPart } from "@/features/content/template";
 import type { NumberSpec, SelectSpec } from "@/features/marking/types";
-import { calc, cap, errors, explain, fmt, lettered, pickOne, plain, pr, qty, sig, slug, tied, type Pattern, type Point } from "./common";
+import { calc, cap, errors, explain, fmt, lettered, lowerFirst, pickOne, plain, pr, qty, sig, slug, tied, type Pattern, type Point } from "./common";
 
 export type U = { u1: number; u2: number; u3: number; u4: number };
 const uu = (rng: { next(): number }): U => ({ u1: rng.next(), u2: rng.next(), u3: rng.next(), u4: rng.next() });
@@ -15,7 +15,6 @@ const dp = (v: number, places: number): NumberSpec => ({ ...plain(Number(v.toFix
 const dpq = (v: number, places: number, units: string[]): NumberSpec => ({ ...qty(Number(v.toFixed(places)), units), accuracy: { kind: "range", min: v - 0.6 * 10 ** -places, max: v + 0.6 * 10 ** -places } });
 const raw = (v: number, places: number) => v.toFixed(places);
 const f = (v: number, places: number) => raw(v, places).replace(/^-/, "−");
-const lowerFirst = (t: string) => t[0].toLowerCase() + t.slice(1);
 /** A percentage: a plain number (the label says %). */
 const pctSpec = (v: number, sfig = 2) => plain(v, sfig);
 /** Wrong percentages, leaving out any within 6% of the right one. */
@@ -42,17 +41,17 @@ export function ms1(TECH: Technique[]): Pattern<U & { k: number; j: number }> {
     },
     build(p, difficulty): QuestionContent {
       const T = TECH[p.k];
-      const tech = pickOne("a", "(a)", "Which technique gives the most accurate measurement?", T.right, T.wrongs, `${T.right}: ${T.why[0].toLowerCase() + T.why.slice(1)}`);
+      const tech = pickOne("a", "(a)", "Which technique gives the most accurate measurement?", T.right, T.wrongs, `${T.right}: ${lowerFirst(T.why)}`);
       const why = pickOne("b", "(b)", `The student decides to ${lowerFirst(T.right)}. Why does this improve the measurement?`, T.why, T.whyWrongs, T.why);
       if (difficulty === "easy") return { stem: T.stem, parts: lettered([tech, T.num(p)]) };
       if (difficulty === "medium") return { stem: T.stem, parts: lettered([tech, why, T.num(p)]) };
       const T2 = TECH[(p.k + p.j) % TECH.length];
       return {
-        stem: `${T.stem}\nIn a second experiment: ${T2.stem[0].toLowerCase() + T2.stem.slice(1)}`,
+        stem: `${T.stem}\nIn a second experiment: ${lowerFirst(T2.stem)}`,
         parts: lettered([
           { ...tech, stem: "For the first experiment, which technique gives the most accurate measurement?" },
           T.num(p),
-          { ...pickOne("c", "(c)", "For the second experiment, which technique gives the most accurate measurement?", T2.right, T2.wrongs, `${T2.right}: ${T2.why[0].toLowerCase() + T2.why.slice(1)}`) },
+          { ...pickOne("c", "(c)", "For the second experiment, which technique gives the most accurate measurement?", T2.right, T2.wrongs, `${T2.right}: ${lowerFirst(T2.why)}`) },
           pickOne("d", "(d)", `In the second experiment, the student decides to ${lowerFirst(T2.right)}. Why does this improve the measurement?`, T2.why, T2.whyWrongs, T2.why)
         ])
       };
@@ -96,7 +95,7 @@ export function ms2(INST: Instrument[]): Pattern<U & { k: number }> {
         parts: lettered([
           pickOne("a", "(a)", `Which instrument is best for measuring ${I.use}?`, cap(I.name), INST.filter((x) => x !== I).slice(0, 3).map((x) => [cap(x.name), `${cap(x.name)} (resolution ${x.res}) is not suited to ${I.use}.`] as [string, string]), `${cap(I.name)}, resolution ${I.res}, suits ${I.use}.`),
           { ...read, id: "b", label: "(b)", stem: `${read.stem.replace(" What is the reading?", "")} What is the reading on the scale (before any correction)?` },
-          calc("c", "(c)", "Correct the reading for the zero error.", { label: "Corrected value:", answer: dpq(corrected, 2, ["mm"]), errors: [{ match: dpq(reading + zero, 2, ["mm"]), feedback: zero > 0 ? "The gauge reads too high, so subtract the zero error." : "The gauge reads too low (a negative zero error), so add it on." }] }, 1, [`B1 ${f(corrected, 2)} mm`], `Corrected = reading − zero error = ${f(reading, 2)} − (${f(zero, 2)}) = ${f(corrected, 2)} mm.`)
+          calc("c", "(c)", "Correct the reading for the zero error.", { label: "Corrected value:", answer: dpq(corrected, 2, ["mm"]), errors: [{ match: dpq(reading + zero, 2, ["mm"]), feedback: zero > 0 ? "The gauge reads too high, so subtract the zero error." : "The gauge reads too low (a negative zero error), so add it on." }] }, 1, [`B1 ${f(corrected, 2)} mm`], `Corrected = reading − zero error = ${f(reading, 2)} − ${zero < 0 ? `(${f(zero, 2)})` : f(zero, 2)} = ${f(corrected, 2)} mm.`)
         ])
       };
     }
@@ -160,7 +159,7 @@ export function ms3(TABLES: TableCtx[]): Pattern<U & { k: number; f1: number; f2
           stem: `Select ${marks === 1 ? "the criticism that applies" : `the ${marks} criticisms that apply`} to how the results are recorded.`,
           boxes: [{ id: "s", label: "Criticisms:", answer: sel }],
           rule: marks > 1 ? { kind: "regions", box: "s", marks, partial: Array.from({ length: marks - 1 }, (_, i) => ({ minCorrect: marks - 1 - i, marks: marks - 1 - i })) } : { kind: "all", marks: 1 },
-          markScheme: [`1 mark each (score = right ticks − wrong ticks): ${flaws.map((x) => FLAWS[x].toLowerCase()).join("; ")}`],
+          markScheme: [`1 mark each (score = right ticks − wrong ticks): ${flaws.map((x) => lowerFirst(FLAWS[x])).join("; ")}`],
           explanation: `${flaws.map((x) => FLAWS[x]).join(". ")}. ${has("few") ? "At least six values are needed for a reliable graph. " : ""}${has("dp") ? "Readings from the same instrument should all show the same precision. " : ""}${has("mean") ? "A mean can't be more precise than the readings it comes from. " : ""}${has("unit") ? "Every heading needs quantity / unit. " : ""}${has("repeat") ? "Repeats show up anomalies and let a mean be taken. " : ""}`.trim()
         }]
       };
@@ -195,7 +194,7 @@ export function ms4(HAZ: Hazard[]): Pattern<U & { k: number }> {
       const mean = good.reduce((a, b) => a + b, 0) / 3;
       const allMean = shown.reduce((a, b) => a + b, 0) / 4;
       const stem = `A student is ${H.setup}. She records the ${H.reading} four times: ${shown.map((v) => f(v, H.dp)).join(", ")} ${H.unit}.`;
-      const hazard = pickOne("a", "(a)", "What is the main hazard in this experiment?", H.hazard, H.wrongHaz, `${H.hazard}. Precaution: ${H.prec.toLowerCase()}.`);
+      const hazard = pickOne("a", "(a)", "What is the main hazard in this experiment?", H.hazard, H.wrongHaz, `${H.hazard}. Precaution: ${lowerFirst(H.prec)}.`);
       const prec = pickOne("b", "(b)", `${H.hazard}. Which precaution deals with this?`, H.prec, H.wrongPrec, `${H.prec}.`);
       const meanPart = calc("c", "(c)", `Calculate the mean ${H.reading}, leaving out the anomalous reading.`, { label: "Mean:", answer: dpq(mean, H.dp, [H.unit]), errors: Math.abs(Number(raw(allMean, H.dp)) - mean) > 0.75 * 10 ** -H.dp ? [{ match: dpq(allMean, H.dp, [H.unit]), feedback: `Leave out the anomalous reading, ${f(odd, H.dp)} ${H.unit}.` }] : [] }, 2, ["M1 anomalous reading left out", `A1 ${f(mean, H.dp)} ${H.unit}`], `${f(odd, H.dp)} ${H.unit} is anomalous. Mean of the others = ${f(mean, H.dp)} ${H.unit}.`);
       if (difficulty === "easy") return { stem, parts: lettered([hazard, meanPart]) };
@@ -433,12 +432,13 @@ export function gr2(LAWS: Law[]): Pattern<U & { k: number }> {
     },
     build(p, difficulty): QuestionContent {
       const L = LAWS[p.k];
+      // Option ids drop "²", so "h against t²" and "h against t" would clash: write powers in words.
       const sq = (t: string) => t.replace(/²/g, " squared");
       const plot = pickOne("a", "(a)", "Which graph should be plotted to give a straight line?", sq(`${cap(L.y)} against ${L.x}`), L.wrongPlots.map(([t, fb]) => [sq(t), fb] as [string, string]), `Plot ${L.y} against ${L.x}: a straight line through the origin.`);
       const r = L.raw(p.u1);
       const proc = calc("b", "(b)", `${r.given} Calculate the value to enter in the processed column (${r.label}).`, { label: `Processed value (${r.label}):`, answer: r.units.length ? qty(r.value, r.units, { sf: r.sf }) : plain(r.value, r.sf), errors: r.wrong.filter(([v]) => Math.abs(v - r.value) > 0.06 * Math.abs(r.value)).map(([v, fb]) => ({ match: r.units.length ? qty(v, r.units, { sf: r.sf, pot: false }) : plain(v, r.sf), feedback: fb })) }, 1, [`B1 ${pr(r.value, r.sf)}${r.units.length ? ` ${r.units[0]}` : ""}`], `${cap(r.label)} = ${fmt(sig(r.value, r.sf + 1))}${r.units.length ? ` ${r.units[0]}` : ""}.`);
       if (difficulty === "easy") return { stem: L.setup, parts: lettered([plot, proc]) };
-      const grad = pickOne("c", "(c)", "What does the gradient of this graph represent?", L.gradient, L.wrongGradients, `The gradient is ${L.gradient.toLowerCase()}.`);
+      const grad = pickOne("c", "(c)", "What does the gradient of this graph represent?", L.gradient, L.wrongGradients, `The gradient is ${lowerFirst(L.gradient)}.`);
       return { stem: L.setup, parts: lettered(difficulty === "medium" ? [proc, grad] : [plot, proc, grad]) };
     }
   };
@@ -460,7 +460,7 @@ export function gr3(LAWS: Law[]): Pattern<U & { k: number }> {
       const C = ln.constant;
       const constPart = calc("b", "(b)", `${C.how} Use your gradient to calculate the ${C.label}.`, { label: `${cap(C.label)}:`, answer: C.units.length ? qty(C.value, C.units, { sf: 3 }) : plain(C.value, 3), errors: C.wrong.map(([v, fb]) => ({ match: C.units.length ? qty(v, C.units, { sf: 3, pot: false }) : plain(v, 3), feedback: fb })).filter((e) => Math.abs(e.match.value - C.value) > 0.03 * Math.abs(C.value)) }, 2, ["M1 rearranging gradient = …", `A1 ${pr(C.value, 3)}${C.units.length ? ` ${C.units[0]}` : ""}`], `${C.how} ${cap(C.label)} = ${fmt(sig(C.value, 4))}${C.units.length ? ` ${C.units[0]}` : ""}.`);
       if (difficulty === "medium") return { stem, parts: lettered([gradPart, constPart]) };
-      return { stem, parts: lettered([gradPart, constPart, pickOne("c", "(c)", "What does the gradient of this graph represent?", L.gradient, L.wrongGradients, `The gradient is ${L.gradient.toLowerCase()}.`)]) };
+      return { stem, parts: lettered([gradPart, constPart, pickOne("c", "(c)", "What does the gradient of this graph represent?", L.gradient, L.wrongGradients, `The gradient is ${lowerFirst(L.gradient)}.`)]) };
     }
   };
 }

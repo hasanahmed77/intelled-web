@@ -144,7 +144,7 @@ export const kn2: Pattern<KN2> = {
       return {
         stem: `${who} starts from rest. ${graph}`,
         parts: [
-          calc("a", "(a)", "Calculate the deceleration during the last stage.", { label: "Deceleration:", answer: qty(a3, MS2, { sf: 2 }), errors: errors(a3, MS2, [[p.v / p.t3, "Use the time for the last stage only."]]) }, 2, ["M1 gradient of the last section", `A1 ${pr(a3, 2)} m s⁻²`], `Gradient = −${fmt(p.v)} ÷ ${p.t3 - p.t2} = −${fmt(sig(a3, 3))} m s⁻², a deceleration of ${fmt(sig(a3, 2))} m s⁻².`),
+          calc("a", "(a)", "Calculate the deceleration during the last stage.", { label: "Deceleration:", answer: qty(a3, MS2, { sf: 2, alternatives: [-a3] }), errors: errors(a3, MS2, [[p.v / p.t3, "Use the time for the last stage only."]]) }, 2, ["M1 gradient of the last section", `A1 ${pr(a3, 2)} m s⁻² (accept ${fmt(sig(-a3, 2))} m s⁻²)`], `Gradient = −${fmt(p.v)} ÷ ${p.t3 - p.t2} = −${fmt(sig(a3, 3))} m s⁻², a deceleration of ${fmt(sig(a3, 2))} m s⁻².`),
           areaPart("b", "(b)"),
           calc("c", "(c)", "Calculate the average speed for the whole journey.", { label: "Average speed:", answer: qty(area / p.t3, MS, { sf: 2 }), errors: errors(area / p.t3, MS, [[p.v / 2, "Average speed is total distance ÷ total time, not half the top speed."]]) }, 2, ["M1 total distance ÷ total time", `A1 ${pr(area / p.t3, 2)} m s⁻¹`], `Average speed = ${fmt(sig(area, 4))} ÷ ${p.t3} = ${fmt(sig(area / p.t3, 3))} m s⁻¹.`)
         ]
