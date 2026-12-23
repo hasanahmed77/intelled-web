@@ -29,6 +29,7 @@ const numberSpec = z.object({
     .optional(),
   pot: z.boolean().optional(),
   ratio: z.boolean().optional(),
+  toOne: z.boolean().optional(),
   alternatives: z.array(z.number().finite()).optional()
 }).strict();
 
@@ -168,6 +169,85 @@ const tableSpecs = [
     .strict()
 ] as const;
 
+const layoutId = z.string().regex(/^[a-z][a-z0-9-]*$/, "layout ids are lowercase");
+// "d" and "t" are the details and date cells
+const columnId = layoutId.refine((id) => id !== "d" && id !== "t", "d and t are taken");
+const figures = z.record(columnId, z.number().finite());
+const layoutOwn = z
+  .object({
+    plus: z.number().finite().optional(),
+    terms: z
+      .array(z.object({ ref: z.string().min(1), column: columnId.optional(), times: z.number().finite().optional(), but: z.array(layoutId).optional() }).strict())
+      .min(1)
+  })
+  .strict();
+const layoutSpec = z
+  .object({
+    type: z.literal("layout"),
+    form: z
+      .object({
+        title: z.string().min(1),
+        columns: z.array(z.object({ id: columnId, label: z.string().min(1) }).strict()).min(1).max(7),
+        dates: z.enum(["any", "month"]).optional(),
+        detailsLabel: z.string().min(1).optional(),
+        sections: z
+          .array(
+            z
+              .object({
+                id: layoutId,
+                title: z.string().min(1).optional(),
+                side: z.enum(["debit", "credit"]).optional(),
+                columns: z.array(columnId).min(1).optional(),
+                lines: z
+                  .array(z.object({ id: layoutId, label: z.string().min(1), hint: z.string().min(1).optional(), given: figures.optional() }).strict())
+                  .max(24)
+                  .optional(),
+                rows: z.number().int().min(1).max(14).optional(),
+                total: z.boolean().optional()
+              })
+              .strict()
+          )
+          .min(1)
+          .max(16),
+        negatives: z.boolean().optional(),
+        names: z.array(z.string().min(1)).optional()
+      })
+      .strict(),
+    entries: z
+      .array(
+        z
+          .object({
+            id: layoutId,
+            section: layoutId,
+            label: z.string().min(1),
+            accept: z.array(z.string().min(1)).optional(),
+            date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+            values: figures,
+            own: z.record(columnId, layoutOwn).optional(),
+            signed: z.boolean().optional(),
+            minus: z.boolean().optional()
+          })
+          .strict()
+      )
+      .min(1)
+      .max(40),
+    marks: z
+      .array(
+        z
+          .object({
+            id: layoutId,
+            entries: z.array(layoutId).min(1),
+            marks: z.number(),
+            ownMarks: z.number().int().optional(),
+            on: z.enum(["figures", "details", "dates"]).optional(),
+            columns: z.array(columnId).min(1).optional()
+          })
+          .strict()
+      )
+      .min(1)
+  })
+  .strict();
+
 const stateSymbol = z.enum(["s", "l", "g", "aq"]);
 const chemTerm = z
   .object({
@@ -201,6 +281,7 @@ const chemistrySpecs = [
 
 export const answerSpecSchema: z.ZodType<AnswerSpec> = z.union([
   ...chemistrySpecs,
+  layoutSpec,
   writtenSpecSchema,
   unitSpec,
   choiceSpec,

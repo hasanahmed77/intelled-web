@@ -1,14 +1,15 @@
 import { chemistryItemCount } from "@/features/marking/answers/chemistry";
 import { choiceFeedback } from "@/features/marking/answers/choice";
+import { checkLayout, layoutMarks, validateLayoutRefs } from "@/features/marking/answers/layout";
 import { withUnitFrom } from "@/features/marking/answers/number";
-import { checkAnswer } from "@/features/marking/check";
+import { canonicalAnswer, checkAnswer } from "@/features/marking/check";
 import {
   followThroughSpecs,
   validateFollowThrough,
   type FollowThrough,
   type QuestionContext
 } from "@/features/marking/follow-through";
-import type { AnswerInput, AnswerSpec, PointStatus, WrongReason } from "@/features/marking/types";
+import type { AnswerInput, AnswerSpec, LayoutResult, PointStatus, WrongReason } from "@/features/marking/types";
 
 /** A known wrong answer and what to tell a student who gives it. */
 export type CommonError = {
@@ -42,6 +43,7 @@ export type AnswerBox = {
  *          whose minimum number of correct boxes is met ("B1 for 2 of 3 parts correct").
  * - points: a written box; 1 mark per mark-scheme point met, up to `marks`
  *          (Pearson's "any 2 from": a part worth 2 with 4 points).
+ * - layout: an accounting layout (M-26), marked entry by entry; `marks` is the total of its own marks.
  *
  * A number box with `pot` that is right apart from a power of ten loses one mark
  * (Pearson's "−1 POT") under all, each and final, instead of all of them.
@@ -51,6 +53,7 @@ export type MarkRule =
   | { kind: "regions"; box: string; marks: number; partial: Array<{ minCorrect: number; marks: number }> }
   | { kind: "count"; marks: number; partial: Array<{ minCorrect: number; marks: number }> }
   | { kind: "points"; box: string; marks: number }
+  | { kind: "layout"; box: string; marks: number }
   | { kind: "each"; marks: Record<string, number> }
   | { kind: "final"; final: string | string[]; marks: number; method?: Array<{ box: string; marks: number }> };
 
@@ -70,6 +73,8 @@ export type BoxResult = {
   score?: number;
   /** Per-point results for written boxes. */
   points?: Record<string, PointResult>;
+  /** Each row of an accounting layout, and what each mark earned. */
+  layout?: LayoutResult;
   /** Marked correct by follow-through from an earlier answer. */
   followThrough?: true;
   /** Specific feedback for this box, if any. */
@@ -211,6 +216,12 @@ export function validatePart(part: MarkablePart): string[] {
     else if (box.answer.type !== "written") errors.push(`part ${part.id}: points box ${rule.box} isn't a written answer`);
     else if (rule.marks > box.answer.points.length) errors.push(`part ${part.id}: ${rule.marks} marks but only ${box.answer.points.length} points`);
     if (part.boxes.length !== 1) errors.push(`part ${part.id}: a points part has exactly one box`);
+  } else if (rule.kind === "layout") {
+    const box = part.boxes.find((b) => b.id === rule.box);
+    if (!box) errors.push(`part ${part.id}: layout box ${rule.box} doesn't exist`);
+    else if (box.answer.type !== "layout") errors.push(`part ${part.id}: layout box ${rule.box} isn't an accounting layout`);
+    else if (layoutMarks(box.answer) !== rule.marks) errors.push(`part ${part.id}: ${rule.marks} marks, but the layout's add up to ${layoutMarks(box.answer)}`);
+    if (part.boxes.length !== 1) errors.push(`part ${part.id}: a layout part has exactly one box`);
   } else if (rule.kind === "each") {
     for (const id of ids) if (!(id in rule.marks)) errors.push(`part ${part.id}: box ${id} has no marks`);
     for (const [id, m] of Object.entries(rule.marks)) {
@@ -262,19 +273,24 @@ function markBox(
   ctx?: QuestionContext,
   judgement?: Record<string, { met: boolean; quote?: string }>
 ): BoxResult {
-  const result = checkAnswer(box.answer, input ?? "");
+  // a layout's own figures can follow from earlier parts, so it needs the whole question
+  const named = typeof input === "object" && !Array.isArray(input) ? input : undefined;
+  const result = box.answer.type === "layout" && named ? checkLayout(box.answer, named, ctx) : checkAnswer(box.answer, input ?? "");
   if (box.answer.type === "written" && result.points) {
     return markWrittenBox(box, result.points, !result.correct && result.reason === "empty", judgement);
   }
   const regions = {
     ...(result.regions ? { regions: result.regions } : {}),
-    ...(result.score !== undefined ? { score: result.score } : {})
+    ...(result.score !== undefined ? { score: result.score } : {}),
+    ...(result.layout ? { layout: result.layout } : {})
   };
   if (result.correct) return { boxId: box.id, correct: true, ...regions };
 
   if (box.ft && ctx && result.reason !== "empty") {
     const specs = followThroughSpecs(box.ft, ctx) ?? [];
-    if (specs.some((spec) => checkAnswer(spec, input ?? "").correct)) {
+    // an own figure may be written the same way as the answer: "1.8 : 1"
+    const toOne = box.answer.type === "number" && box.answer.toOne;
+    if (specs.some((spec) => checkAnswer(toOne && spec.type === "number" ? { ...spec, toOne } : spec, input ?? "").correct)) {
       return { boxId: box.id, correct: true, followThrough: true, feedback: FOLLOW_THROUGH_FEEDBACK };
     }
   }
@@ -340,6 +356,8 @@ export function markPart(
       delete box.reason;
       delete box.feedback;
     }
+  } else if (rule.kind === "layout") {
+    awarded = boxes.find((b) => b.boxId === rule.box)?.score ?? 0;
   } else if (rule.kind === "each") {
     awarded = Object.entries(rule.marks).reduce((sum, [id, m]) => sum + (correct(id) ? m : pot(id) ? m - 1 : 0), 0);
   } else if (finalBoxes(rule).every(correct)) {
@@ -373,6 +391,19 @@ export function markQuestion(
   };
 }
 
+/** A layout's own figures may only use boxes earlier in the question, and must come out right from right answers. */
+function layoutRefProblems(spec: Extract<AnswerSpec, { type: "layout" }>, earlier: Map<string, AnswerSpec>): string[] {
+  const refs = spec.entries.flatMap((e) => Object.values(e.own ?? {}).flatMap((o) => o.terms.map((t) => t.ref))).filter((r) => r.includes("/"));
+  const bad = [...new Set(refs)].filter((ref) => {
+    const [box, entry] = ref.split("#");
+    const from = earlier.get(box);
+    return entry === undefined ? from?.type !== "number" : from?.type !== "layout" || !from.entries.some((e) => e.id === entry);
+  });
+  if (bad.length) return bad.map((ref) => `an own figure follows ${ref}, which isn't an earlier number or layout entry`);
+  const responses = Object.fromEntries([...earlier].map(([key, from]) => [key, canonicalAnswer(from)]));
+  return validateLayoutRefs(spec, { specs: earlier, responses });
+}
+
 /**
  * Question-level content problems: each part's setup, plus follow-through
  * rules, which may only refer to boxes earlier in the question.
@@ -385,6 +416,9 @@ export function validateQuestion(parts: MarkablePart[]): string[] {
     for (const box of part.boxes) {
       if (box.ft) {
         for (const p of validateFollowThrough(box.ft, earlier)) problems.push(`part ${part.id} box ${box.id}: ${p}`);
+      }
+      if (box.answer.type === "layout") {
+        for (const p of layoutRefProblems(box.answer, earlier)) problems.push(`part ${part.id} box ${box.id}: ${p}`);
       }
       earlier.set(`${part.id}/${box.id}`, box.answer);
     }

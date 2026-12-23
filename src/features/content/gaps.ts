@@ -12,14 +12,14 @@ export type GapReport = { topics: TopicGaps[]; answerTypeCounts: Record<string, 
 export const KNOWN_ANSWER_TYPES = [
   "number", "exact", "expression", "equation", "inequality", "set", "tuple", "matrix", "text", "irrational", "venn", "written",
   "unit", "choice", "tick-table", "select", "match", "order", "gaps", "formula",
-  "chem-formula", "chem-equation", "word-equation", "electron-config"
+  "chem-formula", "chem-equation", "word-equation", "electron-config", "layout"
 ];
 
 /**
  * Backlog stories that are built: a need that names only these (e.g. "unit choice (M-17)")
  * is met and no longer flagged. Add a story here when it is marked done in the backlog.
  */
-export const BUILT_STORIES = new Set(["M-10", "M-11", "M-12", "M-13", "M-14", "M-15", "M-16", "M-17"]);
+export const BUILT_STORIES = new Set(["M-10", "M-11", "M-12", "M-13", "M-14", "M-15", "M-16", "M-17", "M-21", "M-22", "M-26"]);
 
 /** The section under a "## <title>" heading, up to the next "## ". */
 function section(markdown: string, title: RegExp): string {

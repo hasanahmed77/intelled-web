@@ -308,6 +308,18 @@ describe("checkNumber: units, prefixes and powers of ten (M-17)", () => {
     ok({ type: "number", value: 45 }, "45%");
   });
 
+  it("takes a ratio to one with or without the : 1", () => {
+    const current: NumberSpec = { type: "number", value: 1.8, toOne: true, accuracy: { kind: "dp", dp: 2 } };
+    for (const right of ["1.8 : 1", "1.80:1", "1.8 to 1", "1.8 to1", "1.8to1", "1.8", "1.8 : 1.0"]) ok(current, right);
+    bad(current, "1.9 : 1", "wrong");
+    bad(current, "1 : 1.8", "unreadable");
+    bad(current, "3.6 : 2", "unreadable");
+    expect(canonicalNumber(current)).toBe("1.80 : 1");
+    ok(current, canonicalNumber(current));
+    // without toOne a ratio isn't a number
+    bad({ type: "number", value: 1.8 }, "1.8 : 1", "unreadable");
+  });
+
   it("accepts the answers from other values of g", () => {
     const weight: NumberSpec = { type: "number", value: 490, alternatives: [480.2, 480.69], accuracy: { kind: "sf", sf: 2 }, unit: { accept: ["N"] } };
     ok(weight, "490 N");

@@ -1,5 +1,6 @@
 import { renderVenn } from "@/features/content/diagrams/venn";
 import { gapPieces } from "@/features/marking/answers/gaps";
+import { LayoutOutcome } from "@/features/worksheets/components/layout-outcome";
 import { OptionContent, optionLetter } from "@/features/worksheets/components/options";
 import { canonicalAnswer } from "@/features/marking/check";
 import type { BoxResult } from "@/features/marking/mark";
@@ -199,11 +200,13 @@ function BoxOutcome({
           {correct ? "✓" : "✗"}
         </span>
         {label ? <MathText content={label} className="inline text-muted" /> : null}
-        {shape.type !== "venn" && shape.type !== "gaps" && spec.type !== "written" && !ITEM_TYPES.has(shape.type) ? <AnswerText value={given} shape={shape} /> : null}
+        {shape.type !== "venn" && shape.type !== "layout" && shape.type !== "gaps" && spec.type !== "written" && !ITEM_TYPES.has(shape.type) ? <AnswerText value={given} shape={shape} /> : null}
         {result?.followThrough ? <span className="text-xs text-accent">follow-through</span> : null}
       </div>
       {spec.type === "written" ? (
         <WrittenOutcome spec={spec} given={given} result={result} />
+      ) : spec.type === "layout" ? (
+        <LayoutOutcome spec={spec} given={given} result={result?.layout} correct={correct} />
       ) : shape.type === "gaps" ? (
         <GapsOutcome shape={shape} given={given} expected={expected} regions={result?.regions} />
       ) : ITEM_TYPES.has(shape.type) ? (
