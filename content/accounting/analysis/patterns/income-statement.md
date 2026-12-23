@@ -21,7 +21,7 @@ Not found: June 2023 P2, Nov 2023 P2, June 2024 P2, June 2026 P2, June 2026 P2R.
 - **Setup:** revenue, returns, inventories, purchases, carriage inwards, goods for own use.
 - **Asked:** cost of sales and gross profit.
 - **Marks:** 1 per line, own figures for the totals.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** carriage outwards in the trading section; own use added; inventories swapped.
 - **Difficulty:**
   - Easy: no returns
@@ -32,7 +32,7 @@ Not found: June 2023 P2, Nov 2023 P2, June 2024 P2, June 2026 P2, June 2026 P2R.
 - **Setup:** balances and notes at the year end.
 - **Asked:** the full statement.
 - **Marks:** 1 per line; adjusted figures 1-2 marks; own figures for gross profit and profit for the year.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** paid amount not adjusted; discount received as an expense; drawings listed.
 - **Difficulty:**
   - Easy: three expenses, one adjustment
@@ -43,7 +43,7 @@ Not found: June 2023 P2, Nov 2023 P2, June 2024 P2, June 2026 P2, June 2026 P2R.
 - **Setup:** a draft profit and errors found later.
 - **Asked:** the revised profit.
 - **Marks:** 1 per adjustment with its sign, own figure for the total.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** adjusting in the wrong direction.
 - **Difficulty:**
   - Easy: two adjustments
@@ -52,7 +52,7 @@ Not found: June 2023 P2, Nov 2023 P2, June 2024 P2, June 2026 P2, June 2026 P2R.
 
 ## What this means for the build
 
-1. Statements need fixed and free labelled lines: needed M-25.
+1. Statements need fixed and free labelled lines: needed M-26.
 2. Typical marks: 8-20 per Paper 2.
 
 ## Spec coverage

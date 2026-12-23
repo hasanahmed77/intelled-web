@@ -23,7 +23,7 @@ Not found: Nov 2023 P2, June 2024 P2R, June 2025 P2, Nov 2025 P2.
 - **Setup:** profit for the year and the agreement.
 - **Asked:** interest on drawings, interest on capital, salary, residual profit and shares.
 - **Marks:** 1 per line (both partners together where the amounts pair), own figures for the residual and shares.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** interest on drawings deducted; monthly salary not multiplied up; draft profit not adjusted for loan interest.
 - **Difficulty:**
   - Easy: salary or interest, equal shares
@@ -34,7 +34,7 @@ Not found: Nov 2023 P2, June 2024 P2R, June 2025 P2, Nov 2025 P2.
 - **Setup:** the appropriation and opening balances.
 - **Asked:** a partner's current account (and capital account), balanced.
 - **Marks:** 1 per entry, own figure for the balance.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** capital items in the current account; opening debit balance on the wrong side; sides reversed.
 - **Difficulty:**
   - Easy: one partner, credit balance
@@ -43,7 +43,7 @@ Not found: Nov 2023 P2, June 2024 P2R, June 2025 P2, Nov 2025 P2.
 
 ## What this means for the build
 
-1. Appropriation accounts and two-partner columns: needed M-25.
+1. Appropriation accounts and two-partner columns: needed M-26.
 
 ## Spec coverage
 

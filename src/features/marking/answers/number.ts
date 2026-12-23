@@ -186,8 +186,12 @@ function offByPowerOfTen(spec: NumberSpec, value: number): boolean {
   return false;
 }
 
-export function checkNumber(spec: NumberSpec, raw: string): CheckResult {
-  if (!raw.trim()) return wrong("empty");
+/** The end of a ratio written as "x : 1". */
+const TO_ONE = /\s*(?::|\bto\b)\s*1(?:\.0+)?\s*$/i;
+
+export function checkNumber(spec: NumberSpec, input: string): CheckResult {
+  if (!input.trim()) return wrong("empty");
+  const raw = spec.toOne ? input.replace(TO_ONE, "") : input;
   let value: number;
   let parsed: ParsedNumber;
   if (spec.unit) {
@@ -239,7 +243,7 @@ export function canonicalNumber(spec: NumberSpec): string {
   const accuracy = spec.accuracy ?? { kind: "exact" };
   let value = spec.value;
   if (accuracy.kind === "dp") {
-    const text = round(value, accuracy.dp).toFixed(accuracy.dp);
+    const text = `${round(value, accuracy.dp).toFixed(accuracy.dp)}${spec.toOne ? " : 1" : ""}`;
     return spec.unit ? `${text} ${spec.unit.accept[0]}` : text;
   }
   if (spec.form === "prime-factors") return primeFactorisation(value);

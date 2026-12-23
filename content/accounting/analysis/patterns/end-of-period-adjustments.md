@@ -45,7 +45,7 @@ Not found: June 2023 P2, Nov 2023 P2, June 2026 P2R.
 - **Setup:** a draft profit and four adjustments.
 - **Asked:** the revised profit.
 - **Marks:** 1 per adjustment, own figure for the total.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** rent received in advance added; the sign of a provision decrease.
 - **Difficulty:**
   - Easy: two adjustments
@@ -54,7 +54,7 @@ Not found: June 2023 P2, Nov 2023 P2, June 2026 P2R.
 
 ## What this means for the build
 
-1. The revised profit list: needed M-25.
+1. The revised profit list: needed M-26.
 
 ## Spec coverage
 

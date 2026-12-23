@@ -19,7 +19,7 @@ Not found: June 2023 P2, June 2023 P2R, Nov 2023 P2, June 2024 P2R, June 2025 P2
 - **Setup:** balances and year-end notes for two partners.
 - **Asked:** the statement, and which items belong in it.
 - **Marks:** 1 per line, own figures.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** partners' salaries as an expense; loan interest left out.
 - **Difficulty:**
   - Easy: trading section and few expenses
@@ -30,7 +30,7 @@ Not found: June 2023 P2, June 2023 P2R, Nov 2023 P2, June 2024 P2R, June 2025 P2
 - **Setup:** capital and current account balances for each partner.
 - **Asked:** the statement, or its equity and liabilities.
 - **Marks:** 1 per line, own figures for totals.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** debit current account added; partner's loan inside equity.
 - **Difficulty:**
   - Easy: equity section only
@@ -39,7 +39,7 @@ Not found: June 2023 P2, June 2023 P2R, Nov 2023 P2, June 2024 P2R, June 2025 P2
 
 ## What this means for the build
 
-1. Two partners inside the equity section: needed M-25.
+1. Two partners inside the equity section: needed M-26.
 
 ## Spec coverage
 

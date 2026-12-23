@@ -1,6 +1,6 @@
 import type { LayoutColumn, LayoutForm, LayoutSection } from "@/features/marking/types";
 
-/** How an accounting layout is arranged on screen (M-25), shared by the input and the results. */
+/** How an accounting layout is arranged on screen (M-26), shared by the input and the results. */
 
 export function sectionColumns(form: LayoutForm, section: LayoutSection): LayoutColumn[] {
   return section.columns ? form.columns.filter((c) => section.columns?.includes(c.id)) : form.columns;

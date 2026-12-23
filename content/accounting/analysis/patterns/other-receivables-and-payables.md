@@ -46,7 +46,7 @@ Not found: Nov 2023 P1, June 2024 P1R, June 2025 P1R.
 - **Setup:** opening balances, payments, closing balances.
 - **Asked:** the account with the transfer and the balance brought down.
 - **Marks:** 1 per entry, own figure for the transfer.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** opening balance on the wrong side; both balances netted off in a combined account; year in the date wrong.
 - **Difficulty:**
   - Easy: expense with one closing balance
@@ -55,7 +55,7 @@ Not found: Nov 2023 P1, June 2024 P1R, June 2025 P1R.
 
 ## What this means for the build
 
-1. Accounts need M-25: needed.
+1. Accounts need M-26: needed.
 
 ## Spec coverage
 

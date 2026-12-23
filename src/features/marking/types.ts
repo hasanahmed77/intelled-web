@@ -34,6 +34,8 @@ export type NumberSpec = {
   pot?: boolean;
   /** A ratio such as efficiency: `value` is the decimal, and the same value as a percentage is also right (0.25 or 25%). */
   ratio?: boolean;
+  /** A ratio asked for as "x : 1" (current ratio): 1.8, 1.8:1 and 1.8 to 1 are all right. */
+  toOne?: boolean;
   /** Other values that are also right, to the same accuracy (Pearson allows g = 9.8, 9.81 or 10). */
   alternatives?: number[];
 };
@@ -373,7 +375,7 @@ export type LayoutEntry = {
  */
 export type LayoutMark = { id: string; entries: string[]; marks: number; ownMarks?: number; on?: "figures" | "details" | "dates"; columns?: string[] };
 
-/** An accounting layout (M-25): ledger account, journal, cash book, trial balance or statement. */
+/** An accounting layout (M-26): ledger account, journal, cash book, trial balance or statement. */
 export type LayoutSpec = { type: "layout"; form: LayoutForm; entries: LayoutEntry[]; marks: LayoutMark[] };
 
 /** Why a row wasn't credited (or, for a date, what else is wrong with it). */
@@ -382,7 +384,7 @@ export type LayoutNote =
   | {
       kind:
         | "details" | "no-details" | "method" | "amount" | "no-amount" | "unreadable" | "column" | "sign" | "date"
-        | "both-sides" | "wrong-side" | "wrong-place" | "extra";
+        | "both-sides" | "repeated" | "wrong-side" | "wrong-place" | "extra";
     };
 
 /** One row the student filled in: `own` when credited on their own figure. */

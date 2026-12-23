@@ -43,7 +43,7 @@ export type AnswerBox = {
  *          whose minimum number of correct boxes is met ("B1 for 2 of 3 parts correct").
  * - points: a written box; 1 mark per mark-scheme point met, up to `marks`
  *          (Pearson's "any 2 from": a part worth 2 with 4 points).
- * - layout: an accounting layout (M-25), marked entry by entry; `marks` is the total of its own marks.
+ * - layout: an accounting layout (M-26), marked entry by entry; `marks` is the total of its own marks.
  *
  * A number box with `pot` that is right apart from a power of ten loses one mark
  * (Pearson's "−1 POT") under all, each and final, instead of all of them.
@@ -288,7 +288,9 @@ function markBox(
 
   if (box.ft && ctx && result.reason !== "empty") {
     const specs = followThroughSpecs(box.ft, ctx) ?? [];
-    if (specs.some((spec) => checkAnswer(spec, input ?? "").correct)) {
+    // an own figure may be written the same way as the answer: "1.8 : 1"
+    const toOne = box.answer.type === "number" && box.answer.toOne;
+    if (specs.some((spec) => checkAnswer(toOne && spec.type === "number" ? { ...spec, toOne } : spec, input ?? "").correct)) {
       return { boxId: box.id, correct: true, followThrough: true, feedback: FOLLOW_THROUGH_FEEDBACK };
     }
   }

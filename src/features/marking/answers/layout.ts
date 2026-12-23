@@ -3,7 +3,7 @@ import { parseNumber } from "@/features/marking/answers/number";
 import type { AnswerInput, AnswerSpec, CheckResult, LayoutEntry, LayoutForm, LayoutMark, LayoutNote, LayoutOwn, LayoutRowResult, LayoutSection, LayoutSpec } from "@/features/marking/types";
 
 /**
- * Accounting layouts (M-25): ledger accounts, journals, cash books and statements, marked entry by
+ * Accounting layouts (M-26): ledger accounts, journals, cash books and statements, marked entry by
  * entry as Pearson does. Pure.
  *
  * Input keys: a printed line's figure is "<line>.<column>"; a blank row i of a section is
@@ -95,17 +95,31 @@ const same = (a: number, b: number, tolerance = TOLERANCE) => Math.abs(a - b) < 
 const equalFigure = (entry: LayoutEntry, given: number, expected: number, tolerance?: number) =>
   entry.signed ? same(given, expected, tolerance) : same(Math.abs(given), Math.abs(expected), tolerance);
 
+/**
+ * An entry's figure against the student's own one. An unsigned entry says which side or section the
+ * figure is on, so an own figure that comes out below nought belongs somewhere else: a balance on
+ * the other side, a loss where a profit is written.
+ */
+const equalOwn = (entry: LayoutEntry, given: number, value: number, tolerance?: number) =>
+  (entry.signed || value >= 0) && equalFigure(entry, given, value, tolerance);
+
 /** Every figure right, in its own column, with nothing in the others (a nil there is fine). */
-function figuresRight(entry: LayoutEntry, row: Row, expected: (column: string) => number | null = (c) => entry.values[c], tolerance?: number): boolean {
+function figuresRight(entry: LayoutEntry, row: Row, expected: (column: string) => number | null = (c) => entry.values[c], tolerance?: number, equal = equalFigure): boolean {
   for (const [c, given] of Object.entries(row.amounts)) if (!(c in entry.values) && given !== 0) return false;
   return Object.keys(entry.values).every((c) => {
     const want = expected(c);
     const given = row.amounts[c];
     if (want === null) return false;
     if (given === undefined) return want === 0;
-    return given !== null && equalFigure(entry, given, want, tolerance);
+    return given !== null && equal(entry, given, want, tolerance);
   });
 }
+
+/** The same figures in the same columns. */
+const sameAmounts = (a: Row, b: Row) => {
+  const columns = Object.keys(a.amounts);
+  return columns.length > 0 && columns.length === Object.keys(b.amounts).length && columns.every((c) => typeof a.amounts[c] === "number" && typeof b.amounts[c] === "number" && same(Math.abs(a.amounts[c] as number), Math.abs(b.amounts[c] as number)));
+};
 
 type Matched = { rowFor: Map<string, Row>; entryFor: Map<string, LayoutEntry> };
 
@@ -238,7 +252,7 @@ function ownValue(own: LayoutOwn, column: string, student: Student, ctx: Context
 const ownTolerance = (own: LayoutOwn | undefined) => (own?.terms.every((t) => Number.isInteger(t.times ?? 1)) ? TOLERANCE : 1);
 
 /** `cells`: each column's figure on its own. */
-type EntryState = { details: boolean; figure: boolean; own: boolean; date: boolean; bothSides: boolean; cells: Record<string, "right" | "own" | "wrong"> };
+type EntryState = { details: boolean; figure: boolean; own: boolean; date: boolean; bothSides: boolean; repeated: boolean; cells: Record<string, "right" | "own" | "wrong"> };
 
 const total = (marks: LayoutMark[]) => marks.reduce((sum, m) => sum + m.marks, 0);
 export const layoutMarks = (spec: LayoutSpec): number => total(spec.marks);
@@ -258,7 +272,7 @@ export function checkLayout(spec: LayoutSpec, input: Record<string, string>, ctx
   for (const entry of spec.entries) {
     const row = matched.rowFor.get(entry.id);
     if (!row) {
-      state.set(entry.id, { details: false, figure: false, own: false, date: false, bothSides: false, cells: {} });
+      state.set(entry.id, { details: false, figure: false, own: false, date: false, bothSides: false, repeated: false, cells: {} });
       continue;
     }
     const details = row.line !== undefined || labelMatches(row.details, entry.label, entry.accept);
@@ -273,7 +287,8 @@ export function checkLayout(spec: LayoutSpec, input: Record<string, string>, ctx
           const rule = entry.own?.[c];
           return rule ? ownValue(rule, c, student, ctx) : entry.values[c];
         },
-        Math.max(...Object.values(entry.own).map(ownTolerance))
+        Math.max(...Object.values(entry.own).map(ownTolerance)),
+        equalOwn
       );
     const stray = Object.entries(row.amounts).some(([c, given]) => !(c in entry.values) && given !== 0);
     const cells = Object.fromEntries(
@@ -283,7 +298,7 @@ export function checkLayout(spec: LayoutSpec, input: Record<string, string>, ctx
         if (equalFigure(entry, given, entry.values[c])) return [c, "right" as const];
         const rule = entry.own?.[c];
         const value = rule ? ownValue(rule, c, student, ctx) : null;
-        return [c, value !== null && equalFigure(entry, given, value, ownTolerance(rule)) ? ("own" as const) : ("wrong" as const)];
+        return [c, value !== null && equalOwn(entry, given, value, ownTolerance(rule)) ? ("own" as const) : ("wrong" as const)];
       })
     );
     // the same item on the debit and the credit side: neither is an answer
@@ -291,8 +306,10 @@ export function checkLayout(spec: LayoutSpec, input: Record<string, string>, ctx
     const bothSides =
       side !== undefined &&
       extras.some((x) => sideOf(x.section) !== undefined && sideOf(x.section) !== side && labelMatches(x.details, entry.label, entry.accept) && figuresRight(entry, x));
+    // the same item twice on one side: the account now holds a figure that isn't there, so it isn't an answer either
+    const repeated = extras.some((x) => x.section === entry.section && labelMatches(x.details, entry.label, entry.accept) && sameAmounts(x, row));
     const date = entry.date === undefined || dateMatches(row.date, entry.date, dayAlone);
-    state.set(entry.id, { details, figure, own, date, bothSides, cells });
+    state.set(entry.id, { details, figure, own, date, bothSides, repeated, cells });
   }
 
   const marks: Record<string, number> = {};
@@ -300,7 +317,7 @@ export function checkLayout(spec: LayoutSpec, input: Record<string, string>, ctx
     const states = mark.entries.map((id) => state.get(id) as EntryState);
     let usedOwn = false;
     const earned = states.every((s) => {
-      if (s.bothSides) return false;
+      if (s.bothSides || s.repeated) return false;
       if (mark.on === "dates") return s.date && (s.details || s.figure);
       if (mark.on === "details") return s.details;
       if (mark.columns) {
@@ -316,25 +333,29 @@ export function checkLayout(spec: LayoutSpec, input: Record<string, string>, ctx
   }
 
   const results: Record<string, LayoutRowResult> = {};
+  const repeats = (row: Row) => spec.entries.some((e) => state.get(e.id)?.repeated && e.section === row.section && labelMatches(row.details, e.label, e.accept) && sameAmounts(row, matched.rowFor.get(e.id) as Row));
   for (const row of rows) {
     const entry = matched.entryFor.get(row.key);
-    results[row.key] = entry ? judgeRow(entry, row, state.get(entry.id) as EntryState) : { ok: false, note: extraNote(spec, row, matched) };
+    results[row.key] = entry ? judgeRow(entry, row, state.get(entry.id) as EntryState) : { ok: false, note: repeats(row) ? { kind: "repeated" } : extraNote(spec, row, matched) };
   }
   for (const [key, first] of student.joined) results[key] = results[first];
   const regions = Object.fromEntries(
     spec.entries.map((e) => {
       const s = state.get(e.id) as EntryState;
-      return [e.id, s.details && (s.figure || s.own) && !s.bothSides];
+      return [e.id, s.details && (s.figure || s.own) && !s.bothSides && !s.repeated];
     })
   );
   const score = Object.values(marks).reduce((a, b) => a + b, 0);
   const detail = { regions, score, layout: { rows: results, marks } };
-  return score === layoutMarks(spec) ? { correct: true, ...detail } : { correct: false, reason: "wrong", ...detail };
+  // a stray row costs nothing, but the layout isn't right while it's there; words alone (a journal narrative) are fine
+  const clean = rows.every((row) => results[row.key].ok || (!matched.entryFor.has(row.key) && Object.keys(row.amounts).length === 0));
+  return score === layoutMarks(spec) && clean ? { correct: true, ...detail } : { correct: false, reason: "wrong", ...detail };
 }
 
 function judgeRow(entry: LayoutEntry, row: Row, s: EntryState): LayoutRowResult {
   const about = { entry: entry.id };
   if (s.bothSides) return { ok: false, ...about, note: { kind: "both-sides" } };
+  if (s.repeated) return { ok: false, ...about, note: { kind: "repeated" } };
   if (!s.details) {
     const current = currentTerm(row.details);
     if (current && labelMatches(current, entry.label, entry.accept)) return { ok: false, ...about, note: { kind: "old-term", term: current } };
@@ -391,6 +412,8 @@ export function layoutNoteText(note: LayoutNote): string {
       return "Check the date.";
     case "both-sides":
       return "This is on both sides, so it can't be marked.";
+    case "repeated":
+      return "This is entered twice, so it can't be marked.";
     case "wrong-side":
       return "This belongs on the other side.";
     case "wrong-place":
@@ -488,7 +511,7 @@ export function validateLayout(spec: LayoutSpec): string[] {
     for (const [c, own] of Object.entries(entry.own ?? {})) {
       if (own.terms.some((t) => t.ref.includes("/"))) continue;
       const value = ownValue(own, c, student, undefined);
-      if (value === null || !equalFigure(entry, value, entry.values[c], ownTolerance(own))) problems.push(`entry ${entry.id}: its own-figure rule gives ${value}, not ${entry.values[c]}`);
+      if (value === null || !equalOwn(entry, entry.values[c], value, ownTolerance(own))) problems.push(`entry ${entry.id}: its own-figure rule gives ${value}, not ${entry.values[c]}`);
     }
   }
   return problems;
@@ -502,7 +525,7 @@ export function validateLayoutRefs(spec: LayoutSpec, ctx: Context): string[] {
     for (const [c, own] of Object.entries(entry.own ?? {})) {
       if (!own.terms.some((t) => t.ref.includes("/"))) continue;
       const value = ownValue(own, c, student, ctx);
-      if (value === null || !equalFigure(entry, value, entry.values[c], ownTolerance(own))) problems.push(`entry ${entry.id}: its own-figure rule gives ${value} from the earlier answers, not ${entry.values[c]}`);
+      if (value === null || !equalOwn(entry, entry.values[c], value, ownTolerance(own))) problems.push(`entry ${entry.id}: its own-figure rule gives ${value} from the earlier answers, not ${entry.values[c]}`);
     }
   }
   return problems;

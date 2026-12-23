@@ -42,7 +42,7 @@ Not found: none; every sitting has a question on it.
 - **Setup:** balances in alphabetical order.
 - **Asked:** enter each on its side, total, and find the difference or the equity.
 - **Marks:** 1 mark per pair of entries; own figure for totals and for the difference.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** both inventories entered; overdraft as a debit; difference on the wrong side.
 - **Difficulty:**
   - Easy: eight balances, totals agree
@@ -62,7 +62,7 @@ Not found: none; every sitting has a question on it.
 
 ## What this means for the build
 
-1. The trial balance needs a layout with a debit and a credit column: needed M-25.
+1. The trial balance needs a layout with a debit and a credit column: needed M-26.
 
 ## Spec coverage
 

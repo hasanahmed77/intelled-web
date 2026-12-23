@@ -85,7 +85,7 @@ function LayoutTable({ form, values, result }: { form: LayoutForm; values: Recor
   );
 }
 
-/** An accounting layout after marking (M-25): the student's rows, what was missing, and the correct layout. */
+/** An accounting layout after marking (M-26): the student's rows, what was missing, and the correct layout. */
 export function LayoutOutcome({ spec, given, result, correct }: { spec: LayoutSpec; given: AnswerInput | undefined; result?: LayoutResult; correct: boolean }) {
   const values = given && typeof given === "object" && !Array.isArray(given) ? given : {};
   const matched = new Set(Object.values(result?.rows ?? {}).map((r) => r.entry));

@@ -34,7 +34,7 @@ Not found: June 2023 P1, Nov 2023 P1, June 2026 P1.
 - **Setup:** credit purchase of an asset, write-off, goods taken by the owner.
 - **Asked:** a journal entry with a narrative.
 - **Marks:** 1 per row (account and amount), 1 for the narrative.
-- **Answer type:** `layout`: needed: a layout answer type (M-25); `written`
+- **Answer type:** `layout`: needed: a layout answer type (M-26); `written`
 - **Common mistakes:** cash book instead of the supplier's name; no narrative.
 - **Difficulty:**
   - Easy: one entry
@@ -45,7 +45,7 @@ Not found: June 2023 P1, Nov 2023 P1, June 2026 P1.
 - **Setup:** assets and liabilities on the first day.
 - **Asked:** the opening entry with equity worked out.
 - **Marks:** 1 per row, own figure for equity.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** equity left out; loan on the debit side.
 - **Difficulty:**
   - Easy: four items
@@ -54,7 +54,7 @@ Not found: June 2023 P1, Nov 2023 P1, June 2026 P1.
 
 ## What this means for the build
 
-1. Journal rows with debit and credit columns: needed M-25.
+1. Journal rows with debit and credit columns: needed M-26.
 
 ## Spec coverage
 

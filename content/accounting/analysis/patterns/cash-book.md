@@ -24,7 +24,7 @@ Not found: June 2026 P1R.
 - **Setup:** opening balances and six to ten transactions, with contras, discounts and a dishonoured cheque.
 - **Asked:** enter, balance and bring down the balances.
 - **Marks:** 1 mark per entry (date, details and amount); own figure for each balance.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** contra entered on one side only; discount put in the bank column; details naming the method ('standing order') instead of the account; balance of an overdraft on the wrong side.
 - **Difficulty:**
   - Easy: bank and cash, no discount
@@ -44,7 +44,7 @@ Not found: June 2026 P1R.
 
 ## What this means for the build
 
-1. Three money columns a side: needed M-25.
+1. Three money columns a side: needed M-26.
 
 ## Spec coverage
 

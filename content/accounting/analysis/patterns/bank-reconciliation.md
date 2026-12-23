@@ -35,7 +35,7 @@ Not found: Nov 2025 P1.
 - **Setup:** items on the bank statement only, and slips in the cash book.
 - **Asked:** updated bank column and its balance.
 - **Marks:** 1 per entry, own figure for the balance.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** unpresented cheques entered; dishonoured cheque on the debit side; wrong-side item corrected once.
 - **Difficulty:**
   - Easy: three items
@@ -46,7 +46,7 @@ Not found: Nov 2025 P1.
 - **Setup:** the updated balance, unpresented cheques and outstanding lodgements.
 - **Asked:** the statement ending at the bank statement balance.
 - **Marks:** 1 per labelled line, own figure for the start and the total.
-- **Answer type:** `layout`: needed: a layout answer type (M-25); `number`
+- **Answer type:** `layout`: needed: a layout answer type (M-26); `number`
 - **Common mistakes:** adding lodgements to the cash book balance; label missing; overdraft treated as positive.
 - **Difficulty:**
   - Easy: one of each
@@ -55,7 +55,7 @@ Not found: Nov 2025 P1.
 
 ## What this means for the build
 
-1. Both layouts need M-25: needed; the statement has signed figures (brackets).
+1. Both layouts need M-26: needed; the statement has signed figures (brackets).
 
 ## Spec coverage
 

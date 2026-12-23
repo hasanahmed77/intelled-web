@@ -1,4 +1,4 @@
-// Builders for accounting layouts (M-25): ledger accounts, journals and statements. Each works out its own
+// Builders for accounting layouts (M-26): ledger accounts, journals and statements. Each works out its own
 // balances, own-figure rules, marks and mark scheme, so a template only lists what happened.
 import type { QuestionPart } from "@/features/content/template";
 import type { LayoutColumn, LayoutEntry, LayoutForm, LayoutMark, LayoutOwn, LayoutSection } from "@/features/marking/types";
@@ -32,6 +32,8 @@ type AccountOptions = {
     bdMarks?: number;
     /** Closing balances known from the question (an amount owing, a new provision), by the side they are brought down on. The account is then closed with `close`. */
     given?: Array<{ amount: number; side: "dr" | "cr"; accept?: string[] }>;
+    /** A small known balance on the other side (customers who have paid too much), kept apart from the main one. */
+    also?: { amount: number; side: "dr" | "cr" };
   };
   /** The entry that closes the account to the income statement, on whichever side is smaller. */
   close?: Omit<Item, "amount"> & { side: "dr" | "cr" };
@@ -81,8 +83,11 @@ export function account(id: string, stem: string, o: AccountOptions, explanation
     // what is already carried down on either side stays in the sum
     (side === "dr" ? dr : cr).push({ ...rest, id: key, amount, own: { terms: [{ ref: `#${other}` }, { ref: `#${side}`, times: -1, but: [key] }] } });
   }
+  const also = o.carry?.also;
+  if (o.carry && also) (also.side === "dr" ? cr : dr).push({ id: "cds", label: "Balance c/d", amount: also.amount, date: o.carry.on });
+  const main = closing(dr, cr);
   if (o.carry && !known.length) {
-    const { amount, side } = closing(dr, cr);
+    const { amount, side } = main;
     if (amount === 0) throw new Error(`${o.title} has no balance to carry down`);
     const small = side === "dr" ? "cr" : "dr";
     (small === "dr" ? dr : cr).push({ id: "cd", label: "Balance c/d", amount, date: o.carry.on, marks: o.carry.cdMarks ?? 1, own: { terms: [{ ref: `#${side}` }, { ref: `#${small}`, times: -1, but: ["cd"] }] } });
@@ -95,8 +100,9 @@ export function account(id: string, stem: string, o: AccountOptions, explanation
     marks.push({ id: "m-bd", entries: known.map((_, i) => `bd${i + 1}`), marks: bdMarks ?? 1 });
     lines.push(`B${bdMarks ?? 1} ${known.map((g) => `Balance b/d ${figure(g.amount)} on the ${SIDE[g.side]} side`).join(" and ")} (or own figure)`);
   } else if (o.carry) {
-    const { amount, side } = closing(o.dr, o.cr);
+    const { amount, side } = main;
     add(`${side}2`, side, { label: "Balance b/d", amount, date: o.carry.next, marks: o.carry.bdMarks ?? 1, own: { terms: [{ ref: "cd" }] } }, "bd");
+    if (also) add(`${also.side}2`, also.side, { label: "Balance b/d", amount: also.amount, date: o.carry.next, with: "bd", own: { terms: [{ ref: "cds" }] } }, "bds");
   }
   for (const [key, partner] of shared) {
     const mark = marks.find((m) => m.entries.includes(partner));
@@ -194,6 +200,9 @@ export type Line = {
 };
 export type Block = { id: string; title?: string; lines: Line[]; columns?: string[]; spare?: number; total?: boolean };
 
+/** Results that wrong figures can turn into a loss: an own figure then has to be written as one, in brackets. */
+const CAN_BE_LOSS = /^(Gross profit|Total equity|Equity|Opening equity|Profit left to share|Share of profit|Bank)\b(?! overdraft)(?!.*liabilities)/;
+
 /** A statement or table: blocks of printed lines and of rows the student names. */
 export function statement(
   id: string,
@@ -214,7 +223,7 @@ export function statement(
       entries.push({
         id: line.id, section: block.id, label, values: line.values,
         ...(line.accept ? { accept: line.accept } : {}), ...(line.date ? { date: line.date } : {}), ...(line.own ? { own: line.own } : {}),
-        ...(line.minus ? { minus: true } : {}), ...(line.signed ? { signed: true } : {})
+        ...(line.minus ? { minus: true } : {}), ...(line.signed || (line.own && line.values.a !== undefined && CAN_BE_LOSS.test(line.print ?? line.label ?? "")) ? { signed: true } : {})
       });
       if (line.with) later.push([line, line.with]);
       else {

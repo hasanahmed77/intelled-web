@@ -50,7 +50,7 @@ Not found: June 2026 P1R.
 - **Setup:** opening provision and year-end receivables.
 - **Asked:** irrecoverable debts account; provision account with the transfer to the income statement.
 - **Marks:** 1 per entry, own figures.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** transfer on the wrong side when the provision falls; write-off put in the provision account.
 - **Difficulty:**
   - Easy: increase, rate given
@@ -59,7 +59,7 @@ Not found: June 2026 P1R.
 
 ## What this means for the build
 
-1. Accounts need M-25: needed.
+1. Accounts need M-26: needed.
 2. 'Allowance for doubtful debts' appears in some papers beside the specification's 'provision for irrecoverable debts': both labels are accepted, ours always says provision.
 
 ## Spec coverage

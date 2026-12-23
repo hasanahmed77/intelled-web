@@ -20,7 +20,7 @@ function nextCell(e: KeyboardEvent<HTMLDivElement>) {
 }
 
 /**
- * An accounting layout to fill in (M-25): ledger account, journal, cash book or statement. On a
+ * An accounting layout to fill in (M-26): ledger account, journal, cash book or statement. On a
  * phone each row takes two lines (details, then date and amounts) and the credit side goes under
  * the debit side.
  */

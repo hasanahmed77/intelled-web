@@ -32,7 +32,7 @@ Not found: June 2023 P2R, June 2024 P2, June 2024 P2R, June 2025 P2R.
 - **Setup:** inventories, purchases, wages, overheads, shared costs.
 - **Asked:** the account to production cost with raw materials consumed and prime cost.
 - **Marks:** 1 per line, own figures for raw materials consumed, prime cost and production cost.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** finished goods included; work in progress adjusted the wrong way; labels for prime cost missing.
 - **Difficulty:**
   - Easy: no apportionment
@@ -43,7 +43,7 @@ Not found: June 2023 P2R, June 2024 P2, June 2024 P2R, June 2025 P2R.
 - **Setup:** production cost, finished goods, purchases of finished goods.
 - **Asked:** cost of sales and gross profit.
 - **Marks:** 1 per line, own figures.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** raw materials inventory used; production cost left out.
 - **Difficulty:**
   - Easy: production cost given
@@ -52,7 +52,7 @@ Not found: June 2023 P2R, June 2024 P2, June 2024 P2R, June 2025 P2R.
 
 ## What this means for the build
 
-1. Manufacturing account with named subtotals: needed M-25.
+1. Manufacturing account with named subtotals: needed M-26.
 2. The largest layout: about 14 lines. Marks 20-25 when it appears.
 
 ## Spec coverage

@@ -32,7 +32,7 @@ Not found: June 2023 P1, June 2024 P1R, June 2025 P1R, June 2026 P1R.
 - **Setup:** an asset sold, with its history.
 - **Asked:** disposal account, sometimes with the cost and provision accounts.
 - **Marks:** 1 per entry, own figure for the profit or loss.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** cost and depreciation on the wrong sides; loss credited to the income statement; bank missing.
 - **Difficulty:**
   - Easy: figures given
@@ -41,7 +41,7 @@ Not found: June 2023 P1, June 2024 P1R, June 2025 P1R, June 2026 P1R.
 
 ## What this means for the build
 
-1. Disposal accounts need M-25: needed.
+1. Disposal accounts need M-26: needed.
 
 ## Spec coverage
 

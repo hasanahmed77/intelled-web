@@ -19,7 +19,7 @@ Not found: June 2023 P2, June 2024 P2R, June 2025 P2, June 2025 P2R, Nov 2025 P2
 - **Setup:** assets and liabilities at two dates, drawings, new equity.
 - **Asked:** opening or closing equity, then the profit.
 - **Marks:** 1 per step, own figures.
-- **Answer type:** `number` with follow-through; `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `number` with follow-through; `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** drawings taken off; new equity counted as profit.
 - **Difficulty:**
   - Easy: equity from a list
@@ -30,7 +30,7 @@ Not found: June 2023 P2, June 2024 P2R, June 2025 P2, June 2025 P2R, Nov 2025 P2
 - **Setup:** opening and closing balances, receipts or payments, discounts.
 - **Asked:** credit sales or purchases, then total revenue.
 - **Marks:** 1 per entry, own figure for the missing one.
-- **Answer type:** `number`; `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `number`; `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** discount left out; balances swapped; cash sales forgotten.
 - **Difficulty:**
   - Easy: three figures
@@ -41,7 +41,7 @@ Not found: June 2023 P2, June 2024 P2R, June 2025 P2, June 2025 P2R, Nov 2025 P2
 - **Setup:** what a trader can tell you after a year without full books.
 - **Asked:** income statement or statement of financial position; why full records matter.
 - **Marks:** 1 per line, own figures.
-- **Answer type:** `layout`: needed: a layout answer type (M-25); `written`
+- **Answer type:** `layout`: needed: a layout answer type (M-26); `written`
 - **Common mistakes:** cash found by guessing; depreciation missed.
 - **Difficulty:**
   - Easy: trading section
@@ -50,7 +50,7 @@ Not found: June 2023 P2, June 2024 P2R, June 2025 P2, June 2025 P2R, Nov 2025 P2
 
 ## What this means for the build
 
-1. Missing figures inside accounts and statements: needed M-25.
+1. Missing figures inside accounts and statements: needed M-26.
 
 ## Spec coverage
 

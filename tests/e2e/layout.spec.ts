@@ -4,7 +4,7 @@ import type { LayoutSpec } from "@/features/marking/types";
 import { fixtureWorksheet } from "./fixtures";
 import { resetSubmitLimit, signIn } from "./helpers";
 
-// M-25: a ledger account and a journal, filled in on a phone and by keyboard, marked entry by entry.
+// M-26: a ledger account and a journal, filled in on a phone and by keyboard, marked entry by entry.
 
 const account: LayoutSpec = {
   type: "layout",

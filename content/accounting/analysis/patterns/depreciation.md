@@ -54,7 +54,7 @@ Not found: June 2026 P1R.
 - **Setup:** opening balance, a charge, perhaps a disposal.
 - **Asked:** account for one or two years with the transfer to the income statement.
 - **Marks:** 1 per entry, own figures for the charge and the balance.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** charge on the debit side; asset account mixed in; dates missing.
 - **Difficulty:**
   - Easy: one year
@@ -63,7 +63,7 @@ Not found: June 2026 P1R.
 
 ## What this means for the build
 
-1. The account needs M-25: needed.
+1. The account needs M-26: needed.
 
 ## Spec coverage
 

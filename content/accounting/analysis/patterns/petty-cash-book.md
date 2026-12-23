@@ -36,7 +36,7 @@ Not found: Nov 2023 P1, June 2024 P1.
 - **Setup:** an imprest and a month's vouchers.
 - **Asked:** enter with analysis columns, total, balance and restore.
 - **Marks:** 1 per entry, own figures for totals, balance and amount restored.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** no balance carried down; amount left out of its analysis column; restoring to the wrong amount.
 - **Difficulty:**
   - Easy: one or two analysis columns
@@ -56,7 +56,7 @@ Not found: Nov 2023 P1, June 2024 P1.
 
 ## What this means for the build
 
-1. Receipts, total and analysis columns: needed M-25.
+1. Receipts, total and analysis columns: needed M-26.
 
 ## Spec coverage
 

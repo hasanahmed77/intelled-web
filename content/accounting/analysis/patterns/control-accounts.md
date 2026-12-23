@@ -39,7 +39,7 @@ Not found: none; every sitting has a question on it.
 - **Setup:** totals for the month, some of which do not belong.
 - **Asked:** the account, balanced.
 - **Marks:** 1 per entry, 1 own figure for the balance.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** irrelevant items entered; refund or dishonoured cheque on the wrong side; contra missing.
 - **Difficulty:**
   - Easy: five relevant items
@@ -59,7 +59,7 @@ Not found: none; every sitting has a question on it.
 
 ## What this means for the build
 
-1. Control accounts need M-25: needed.
+1. Control accounts need M-26: needed.
 2. Typical marks: 5-15 per Paper 1.
 
 ## Spec coverage

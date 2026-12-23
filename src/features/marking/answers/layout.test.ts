@@ -144,6 +144,49 @@ describe("a ledger account", () => {
     expect(r.rows["dr.1"]).toEqual({ ok: true, entry: "bank", note: { kind: "date" } });
   });
 
+  it("doesn't follow a balance onto the side it doesn't belong on", () => {
+    // the debits now come to 3,000 against 2,100, so the balance of 900 belongs on the credit side
+    const input = { ...right, "dr.1.a": "2855", "dr.3.a": "900", "cr2.0.a": "900" };
+    // brought down from their own balance, so only that mark is left
+    expect(mark(account, input).marks).toMatchObject({ m4: 0, m5: 1 });
+    expect(mark(account, { ...without(input, "cr2.0"), "dr2.0.d": "Balance b/d", "dr2.0.a": "900" }).marks).toMatchObject({ m4: 0, m5: 0 });
+  });
+
+  it("gives nothing for an item entered twice on one side", () => {
+    const r = mark(account, { ...right, "dr.4.t": "12", "dr.4.d": "Returns outwards", "dr.4.a": "100" });
+    expect(r.marks.m2).toBe(0);
+    expect(r.correct).toBe(false);
+    expect([r.rows["dr.0"].note, r.rows["dr.4"].note]).toEqual([{ kind: "repeated" }, { kind: "repeated" }]);
+    // an own balance entered twice, too
+    expect(mark(account, { ...right, "cr.1.a": "1300", "dr.3.a": "1200", "dr.4.d": "Balance c/d", "dr.4.a": "1200" }).marks.m4).toBe(0);
+  });
+
+  it("a stray row costs no mark, but the account isn't right", () => {
+    expect(mark(account, { ...right, "cr.3.d": "Carriage", "cr.3.a": "50" })).toMatchObject({ score: 6, correct: false });
+    // words with no figure change nothing
+    expect(mark(account, { ...right, "cr.3.d": "Paid within the month" })).toMatchObject({ score: 6, correct: true });
+  });
+
+  it("gives nothing for two sides swapped as a whole", () => {
+    const other: Record<string, string> = { dr: "cr", cr: "dr", dr2: "cr2", cr2: "dr2" };
+    const swapped = Object.fromEntries(Object.entries(right).map(([k, v]) => [k.replace(/^\w+/, (s) => other[s]), v]));
+    expect(mark(account, swapped).score).toBe(0);
+  });
+
+  it("gives only the brought down mark for a wrong balance brought down", () => {
+    const r = mark(account, { ...right, "dr.3.a": "1000", "cr2.0.a": "1000" });
+    expect(r.marks).toEqual({ m1: 1, m2: 1, m3: 1, m4: 0, m5: 1, m6: 1 });
+  });
+
+  it("keeps the other marks when the balance isn't brought down", () => {
+    expect(mark(account, without(right, "cr2.0")).marks).toEqual({ m1: 1, m2: 1, m3: 1, m4: 1, m5: 0, m6: 0 });
+  });
+
+  it("doesn't mind blank rows between filled ones", () => {
+    const spread = Object.fromEntries(Object.entries(right).map(([k, v]) => [k.replace("dr.3.", "dr.5.").replace("cr.1.", "cr.4."), v]));
+    expect(mark(account, spread)).toMatchObject({ score: 6, correct: true });
+  });
+
   it("ignores keys that aren't on the form", () => {
     expect(mark(account, { ...right, "zz.0.a": "5", "dr.9.a": "7", "dr.0.zz": "1", a: "9" })).toMatchObject({ correct: true });
   });
@@ -201,6 +244,20 @@ describe("a statement", () => {
     const r = mark(statement, { ...goodStatement, "pfy.a": "(200)" });
     expect(r.marks.m6).toBe(0);
     expect(r.rows.pfy.note).toEqual({ kind: "sign" });
+  });
+
+  it("follows a loss only when it's written as one", () => {
+    const loss = { ...goodStatement, "rev.a": "300", "gp.a": "(100)", "pfy.a": "(500)" };
+    expect(mark(statement, loss).marks).toMatchObject({ m2: 1, m6: 1 });
+    expect(mark(statement, { ...loss, "pfy.a": "500" }).marks.m6).toBe(0);
+    // a total that can't be a loss earns nothing when the figures make it one
+    const unsigned: LayoutSpec = { ...statement, entries: statement.entries.map((e) => (e.id === "gp" ? { ...e, signed: undefined } : e)) };
+    expect(mark(unsigned, { ...goodStatement, "rev.a": "300", "gp.a": "100" }).marks.m2).toBe(0);
+  });
+
+  it("gives nothing for a total with no rows above it", () => {
+    expect(mark(statement, { "pfy.a": "350" }).score).toBe(0);
+    expect(mark(statement, { "rev.a": "900", "gp.a": "500", "pfy.a": "500" }).marks.m6).toBe(0);
   });
 
   it("marks details alone or figures alone where the scheme does", () => {
@@ -425,7 +482,7 @@ describe("validating a layout", () => {
   it("has words for every note", () => {
     const kinds: LayoutNote[] = [
       { kind: "old-term", term: "Inventory" },
-      ...(["details", "no-details", "method", "amount", "no-amount", "unreadable", "column", "sign", "date", "both-sides", "wrong-side", "wrong-place", "extra"] as const).map((kind) => ({ kind }))
+      ...(["details", "no-details", "method", "amount", "no-amount", "unreadable", "column", "sign", "date", "both-sides", "repeated", "wrong-side", "wrong-place", "extra"] as const).map((kind) => ({ kind }))
     ];
     expect(new Set(kinds.map(layoutNoteText)).size).toBe(kinds.length);
   });

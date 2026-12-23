@@ -32,7 +32,7 @@ Not found: June 2023 P2, June 2023 P2R, June 2025 P2R, June 2026 P2, June 2026 P
 - **Setup:** balances after the income statement.
 - **Asked:** the full statement with subtotals.
 - **Marks:** 1 per line, own figures for the totals; equity section 1 per line.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** provision for irrecoverable debts not deducted; drawings added; totals without labels.
 - **Difficulty:**
   - Easy: single-figure assets
@@ -43,7 +43,7 @@ Not found: June 2023 P2, June 2023 P2R, June 2025 P2R, June 2026 P2, June 2026 P
 - **Setup:** assets and liabilities, or an equity section.
 - **Asked:** total equity, closing equity, a missing balance.
 - **Marks:** 1 per step.
-- **Answer type:** `number`; `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `number`; `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** drawings added to equity.
 - **Difficulty:**
   - Easy: equation
@@ -52,7 +52,7 @@ Not found: June 2023 P2, June 2023 P2R, June 2025 P2R, June 2026 P2, June 2026 P
 
 ## What this means for the build
 
-1. Needs grouped lines with subtotals: needed M-25.
+1. Needs grouped lines with subtotals: needed M-26.
 
 ## Spec coverage
 

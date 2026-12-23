@@ -38,7 +38,7 @@ Not found: none; every sitting has a question on it.
 - **Setup:** two to five errors.
 - **Asked:** journal entries to correct them.
 - **Marks:** 1 per row (account and amount).
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** reversal corrected for the single amount instead of double; suspense left out or used when not needed; original entry corrected with the full amount.
 - **Difficulty:**
   - Easy: one error, no suspense
@@ -60,7 +60,7 @@ Not found: none; every sitting has a question on it.
 - **Setup:** the trial balance difference and the errors.
 - **Asked:** the suspense account until it clears.
 - **Marks:** 1 per entry with the name of the other account.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** errors that do not affect the balance entered; opening difference on the wrong side.
 - **Difficulty:**
   - Easy: two entries
@@ -69,7 +69,7 @@ Not found: none; every sitting has a question on it.
 
 ## What this means for the build
 
-1. Journals and the suspense account need M-25: needed.
+1. Journals and the suspense account need M-26: needed.
 
 ## Spec coverage
 

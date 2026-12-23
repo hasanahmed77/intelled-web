@@ -51,7 +51,7 @@ Not found: none; every sitting has a question on it.
 - **Setup:** quantities, unit costs and a trade discount.
 - **Asked:** fill in the line totals, subtotal, trade discount and total.
 - **Marks:** 1 mark per figure, own figures followed.
-- **Answer type:** `number` with follow-through; `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `number` with follow-through; `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** adding the trade discount; taking the cash discount off the invoice.
 - **Difficulty:**
   - Easy: one line, given subtotal
@@ -73,7 +73,7 @@ Not found: none; every sitting has a question on it.
 - **Setup:** a month's transactions with one customer.
 - **Asked:** running balance after each entry, amount due, who sent it and why.
 - **Marks:** 1 mark per balance, own figures.
-- **Answer type:** `number` with follow-through; `choice`; `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `number` with follow-through; `choice`; `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** adding returns; leaving out the discount.
 - **Difficulty:**
   - Easy: three entries
@@ -82,7 +82,7 @@ Not found: none; every sitting has a question on it.
 
 ## What this means for the build
 
-1. A document is a layout with fixed lines: needed M-25.
+1. A document is a layout with fixed lines: needed M-26.
 2. Typical marks: 5-10 per Paper 1.
 
 ## Spec coverage

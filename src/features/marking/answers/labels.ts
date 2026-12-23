@@ -1,5 +1,5 @@
 /**
- * Names of accounts and statement lines (M-25): the ones a student may write for each entry of an
+ * Names of accounts and statement lines (M-26): the ones a student may write for each entry of an
  * accounting layout, and the old terms Pearson's examiners no longer accept. Pure.
  */
 

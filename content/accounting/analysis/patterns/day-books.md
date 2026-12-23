@@ -45,7 +45,7 @@ Not found: June 2026 P1.
 - **Setup:** a month's credit transactions with list prices and trade discounts.
 - **Asked:** enter each in the right day book and total it.
 - **Marks:** 1 mark for date, name and amount together; 1 own figure for the total.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** entering cash purchases; recording the list price instead of the amount after trade discount; no total.
 - **Difficulty:**
   - Easy: one day book, no discount
@@ -65,7 +65,7 @@ Not found: June 2026 P1.
 
 ## What this means for the build
 
-1. Day books need rows entered in any order with a total: needed M-25.
+1. Day books need rows entered in any order with a total: needed M-26.
 
 ## Spec coverage
 

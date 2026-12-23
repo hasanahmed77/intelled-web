@@ -67,7 +67,7 @@ Not found: none; every sitting has a question on it.
 - **Setup:** a month of invoices, returns, payments, discounts, a dishonoured cheque.
 - **Asked:** write up, balance and bring down.
 - **Marks:** 1 per entry with date; own figure for the balance.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** list price instead of net of trade discount; discount missing or on the wrong side; own name in the details.
 - **Difficulty:**
   - Easy: four entries
@@ -78,7 +78,7 @@ Not found: none; every sitting has a question on it.
 - **Setup:** a year's sales or purchases.
 - **Asked:** write up and transfer to the income statement.
 - **Marks:** 1 per entry, 1 own figure for the transfer.
-- **Answer type:** `layout`: needed: a layout answer type (M-25)
+- **Answer type:** `layout`: needed: a layout answer type (M-26)
 - **Common mistakes:** balance carried down instead of transferred.
 - **Difficulty:**
   - Easy: total and transfer
@@ -87,7 +87,7 @@ Not found: none; every sitting has a question on it.
 
 ## What this means for the build
 
-1. T-accounts: needed M-25. This is the commonest layout in the paper.
+1. T-accounts: needed M-26. This is the commonest layout in the paper.
 2. Typical marks: 10-20 per Paper 1.
 
 ## Spec coverage

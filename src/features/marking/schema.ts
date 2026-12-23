@@ -29,6 +29,7 @@ const numberSpec = z.object({
     .optional(),
   pot: z.boolean().optional(),
   ratio: z.boolean().optional(),
+  toOne: z.boolean().optional(),
   alternatives: z.array(z.number().finite()).optional()
 }).strict();
 
