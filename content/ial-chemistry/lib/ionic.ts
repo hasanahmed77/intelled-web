@@ -33,7 +33,7 @@ export const CONDUCT: Point[] = [
   { id: "molten", text: "When molten (or dissolved) the ions are free to move and carry the charge", accept: [["molten|melted|liquid|melt*|dissolved|solution|aqueous", "ion*", "move|mobile|free|flow|carry"]], reject: [["electron* move*|electron* flow*|electrons carry|free electron*|delocalised electron*|mobile electron*"]] }
 ];
 export const BRITTLE: Point[] = [
-  { id: "shift", text: "A force moves layers of ions over each other", accept: [["layer*|row*|plane*", "slide|shift|move|displace*|dislocat*|forced|slip"]] },
+  { id: "shift", text: "A force moves layers of ions over each other", accept: [["layer*|row*|plane*", "slide|shift|move|displace*|dislocat*|forced|slip"]], reject: [["chloride has delocalised|chloride contains delocalised|oxide has delocalised|fluoride has delocalised|bromide has delocalised|iodide has delocalised|ionic compound* ha* delocalised|chloride ha* free electron*|chloride ha* a sea"]] },
   { id: "repel", text: "so ions with the same charge come next to each other and repel, and the lattice splits", accept: [["like charge*|same charge*|ions of the same charge|similar charge*|same sign|like ions|positive ions next to positive|negative ions next to negative", "repel*|repulsion"]] },
   { id: "metal", text: "In a metal the delocalised electrons still hold the cations together after the layers slide", accept: [["delocalised|delocalized|sea of electron*|free electron*|mobile electron*", "hold|still attract*|attract*|bond*|bind|keep*|remain*|same"]] }
 ];
@@ -111,6 +111,7 @@ const EIGHTEEN: Ion[] = [
 const ionWord = (i: Ion) => `${i.name} ion`;
 
 type Melt = { hi: string; lo: string; why: "radius" | "charge"; small: string; smallWord: string };
+const SALT_NAME: Record<string, string> = { NaF: "sodium fluoride", NaCl: "sodium chloride", NaBr: "sodium bromide", NaI: "sodium iodide", KCl: "potassium chloride", LiF: "lithium fluoride", MgO: "magnesium oxide", CaO: "calcium oxide", KF: "potassium fluoride", MgF2: "magnesium fluoride" };
 const MELTS: Melt[] = [
   { hi: "NaF", lo: "NaCl", why: "radius", small: "F-", smallWord: "fluoride" },
   { hi: "NaCl", lo: "NaBr", why: "radius", small: "Cl-", smallWord: "chloride" },
@@ -164,14 +165,21 @@ export const ib2: Pattern<IB2> = {
     if (difficulty === "medium") return { stem: `The ions below all have ${e} electrons.`, parts: [orderPart, why] };
     const M = MELTS[p.m];
     const lo = M.lo;
+    // The lower-melting compound (or its own ion) named as the one with the smaller, more charged ions or stronger attraction.
+    const loName = SALT_NAME[lo];
+    const loOnly = loName.split(" ").filter((w) => !SALT_NAME[M.hi].split(" ").includes(w));
+    const WRONG = [
+      ...[loName, lo.toLowerCase()].flatMap((c) => [`${c} has a higher charge|${c} has a larger charge|${c} has a greater charge|${c} has the higher charge|${c} has a higher charge on its ions|${c} has smaller ions|${c} ions are smaller|${c} has the smaller|${c} has stronger|${c} has a stronger|${c} has the stronger|stronger in ${c}`]),
+      ...loOnly.flatMap((w) => [`${w} ion is smaller|${w} ions are smaller|${w} is smaller|${w} ion has a higher charge|${w} ions have a higher charge|${w} has a higher charge|${w} ion has a larger charge|${w} ions have a larger charge|${w} has a larger charge|${w} ion has a higher charge density|${w} has a higher charge density`])
+    ].join("|");
     return {
       stem: `${f(M.hi)} has a higher melting temperature than ${f(lo)}.`,
       parts: [
         explain("a", "(a)", `Explain why ${f(M.hi)} has the higher melting temperature.`, [
           M.why === "radius"
-            ? { id: "size", text: `The ${M.smallWord} ion is smaller, so the ions are closer together`, accept: [[`${M.smallWord}|${M.small.replace(/\s.*|[+-]$/, "").toLowerCase()}`, "smaller|small radius|smaller radius|smaller ionic radius|smaller ion*|closer"]] }
-            : { id: "size", text: `The ${M.smallWord} ion has a higher charge (and is smaller)`, accept: [[`${M.smallWord}|${M.small.replace(/\s.*|[+-]$/, "").toLowerCase()}|ions in ${M.hi.toLowerCase()}|ions`, "2+|higher charge|greater charge|larger charge|more charge|double charge|charge of 2|bigger charge|higher charge density|greater charge density"]] },
-          { id: "attract", text: "so the electrostatic attraction between the ions is stronger and more energy is needed to overcome it", accept: [["attract*|electrostatic|force*|bond*", "strong*|more energy|greater|harder"]], reject: [["intermolecular|covalent bond*"]] }
+            ? { id: "size", text: `The ${M.smallWord} ion is smaller, so the ions are closer together`, accept: [[`${M.smallWord}|${M.small.replace(/\s.*|[+-]$/, "").toLowerCase()}`, "smaller|small radius|smaller radius|smaller ionic radius|smaller ion*|closer"]], reject: [[WRONG]] }
+            : { id: "size", text: `The ${M.smallWord} ion has a higher charge (and is smaller)`, accept: [[`${M.smallWord}|${M.small.replace(/\s.*|[+-]$/, "").toLowerCase()}|ions in ${M.hi.toLowerCase()}|ions`, "2+|higher charge|greater charge|larger charge|more charge|double charge|charge of 2|bigger charge|higher charge density|greater charge density"]], reject: [[WRONG]] },
+          { id: "attract", text: "so the electrostatic attraction between the ions is stronger and more energy is needed to overcome it", accept: [["attract*|electrostatic|force*|bond*", "strong*|more energy|greater|harder"]], reject: [["intermolecular|covalent bond*"], [WRONG]] }
         ], 2, `${M.why === "radius" ? `The ${M.smallWord} ion is smaller, so the oppositely charged ions sit closer together` : `The ${M.smallWord} ion has a 2+ charge${M.hi.includes("O") && !M.lo.includes("O") ? " and the oxide ion a 2− charge, double the charges in " + M.lo : ", double the charge of the cation in " + M.lo}`}. The electrostatic attraction between the ions is stronger, so more energy is needed to break down the lattice.`),
         pickOne("b", "(b)", "What has to be overcome when an ionic solid melts?", "the electrostatic attraction between oppositely charged ions", [["covalent bonds between atoms", "Ionic solids are held by ionic bonds, not covalent bonds."], ["intermolecular forces between molecules", "An ionic solid is a giant lattice of ions; it has no molecules."], ["the attraction between cations and delocalised electrons", "That is metallic bonding."]], "Melting breaks down the lattice by overcoming the electrostatic attraction between the ions.")
       ]
@@ -194,9 +202,15 @@ const ANIONS: Array<{ s: string; name: string; r: number }> = [{ s: "F", name: "
 const power = (c: Cation) => c.q / (c.r * c.r);
 const formula = (c: Cation, a: { s: string }) => `${c.f.replace(/\s.*|[+-]$/, "")}${a.s}${c.q > 1 ? c.q : ""}`;
 
+/** "Al3+ is large": the cation named as large (or with a low charge density) never earns the cation point. */
+const bigCation = (c: { f: string; name: string }) => {
+  const sym = c.f.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const names = [sym, c.name, `${c.name} ion`, `the ${c.name} ion`];
+  return [names.flatMap((n) => [`${n} is large`, `${n} is big`, `${n} is a large`, `${n} is a big`, `${n} ion is large`, `${n} has a large radius`, `${n} has a low charge density`, `${n} has a lower charge density`]).join("|")];
+};
 const POLAR: Point[] = [
-  { id: "cation", text: "The cation is small and highly charged (a high charge density)", accept: [["small|smaller|high charge|highly charged|charge density|3+|2+|large charge|greater charge|higher charge"]] , reject: [["large cation|big cation|cation is large|cation is big|anion is small|small anion|anion is smaller|anion is highly charged"]] },
-  { id: "anion", text: "so it strongly distorts (polarises) the electron cloud of the large anion", accept: [["distort*|polaris*|polariz*|pull* the electron*|pull* electron*|draw* electron*|attract* the electron*|attract* electron*", "electron cloud|electron density|electrons|anion|iodide|bromide|chloride|large ion|negative ion", "strong*|great*|a lot|significant*|highly|very|more|most|considerabl*|easily|high charge density|charge density is high|so much|large extent|great extent"]], reject: [["anion polaris* the cation|anion distort* the cation"]] }
+  { id: "cation", text: "The cation is small and highly charged (a high charge density)", accept: [["small|smaller|high charge|highly charged|charge density|3+|2+|large charge|greater charge|higher charge"]] , reject: [["large cation|big cation|cation is large|cation is big|anion is small|small anion|anion is smaller|anion is highly charged|iodide ion is small|iodide is small|bromide ion is small|bromide is small|chloride ion is small|chloride is small|oxide ion is small|polari* the cation|polari* the aluminium|polari* the magnesium|polari* the lithium|polari* the beryllium|polari* the sodium|polari* the calcium|polari* the potassium"]] },
+  { id: "anion", text: "so it strongly distorts (polarises) the electron cloud of the large anion", accept: [["distort*|polaris*|polariz*|pull* the electron*|pull* electron*|draw* electron*|attract* the electron*|attract* electron*", "electron cloud|electron density|electrons|anion|iodide|bromide|chloride|large ion|negative ion", "strong*|great*|a lot|significant*|highly|very|more|most|considerabl*|easily|high charge density|charge density is high|so much|large extent|great extent"]], reject: [["anion polaris* the cation|anion distort* the cation|polari* by the anion|polari* by an anion|polari* by anions|distort* by the anion|polari* by the iodide|polari* by the bromide|polari* by the chloride|polari* the cation|distort* the cation|polari* the aluminium|distort* the aluminium|polari* the magnesium|distort* the magnesium|polari* the lithium|distort* the lithium|polari* the beryllium|distort* the beryllium|polari* the sodium|distort* the sodium|polari* the calcium|distort* the calcium|polari* the potassium|distort* the potassium|polari* the al3|distort* the al3|polari* the mg2|distort* the mg2|polari* the li|distort* the li"]] }
 ];
 
 type IB3 = { c: number[]; a: number; b: number };
@@ -225,7 +239,7 @@ export const ib3: Pattern<IB3> = {
         stem: `Consider the cations ${cs.map((c) => f(c.f)).join(", ")}.`,
         parts: [
           pickOne("a", "(a)", "Which cation has the greatest polarising power?", i2t({ f: best.f } as Ion), cs.filter((c) => c !== best).map((c) => [i2t({ f: c.f } as Ion), c.q < best.q ? `${i2t({ f: c.f } as Ion)} has a smaller charge.` : c.q === best.q ? `${i2t({ f: c.f } as Ion)} is larger, with the same charge.` : `${i2t({ f: c.f } as Ion)} has a higher charge but is much larger: compare charge densities.`] as [string, string]), `Polarising power depends on charge density: ${i2t({ f: best.f } as Ion)} (charge ${best.q}+, radius ${best.r} pm) has the highest.`),
-          explain("b", "(b)", `Explain why ${i2t({ f: best.f } as Ion)} polarises anions so strongly.`, [{ ...POLAR[0], text: `${i2t({ f: best.f } as Ion)} is small and highly charged (a high charge density)` }, { ...POLAR[1], text: "so it strongly attracts and distorts the electron cloud of an anion" }], 2, `${i2t({ f: best.f } as Ion)} packs its charge into a small ion. Its high charge density pulls the electron cloud of a neighbouring anion towards it, giving the bond some covalent character.`)
+          explain("b", "(b)", `Explain why ${i2t({ f: best.f } as Ion)} polarises anions so strongly.`, [{ ...POLAR[0], text: `${i2t({ f: best.f } as Ion)} is small and highly charged (a high charge density)`, reject: [...(POLAR[0].reject ?? []), bigCation(best)] }, { ...POLAR[1], text: "so it strongly attracts and distorts the electron cloud of an anion", reject: [...(POLAR[1].reject ?? []), ["has a low charge|low charge and|has a large radius|a large radius so|cation is large"]] }], 2, `${i2t({ f: best.f } as Ion)} packs its charge into a small ion. Its high charge density pulls the electron cloud of a neighbouring anion towards it, giving the bond some covalent character.`)
         ]
       };
     }
@@ -244,7 +258,7 @@ export const ib3: Pattern<IB3> = {
       stem: "Some ionic compounds have partial covalent character.",
       parts: [
         pickOne("a", "(a)", `Which of these compounds has the most covalent character? ${[right, ...options.map((o) => o[0])].map((x) => f(x)).join(", ")}`, right, options, `${f(right)}: ${i2t({ f: c1.f } as Ion)} has the highest charge density of the cations, and ${big.name} is the larger anion, so its electron cloud is distorted most.`),
-        explain("b", "(b)", `Explain why ${f(right)} has the most covalent character.`, [{ ...POLAR[0], text: `${i2t({ f: c1.f } as Ion)} is small and highly charged (it has the highest charge density)` }, { ...POLAR[1], text: `and the ${big.name} ion is large, so its electron cloud is easily distorted (polarised)`, accept: [[`${big.name}|anion|large`, "distort*|polaris*|polariz*|easily"]] }], 2, `Covalent character comes from the cation distorting the anion's electron cloud. ${i2t({ f: c1.f } as Ion)} has the highest charge density, and the large ${big.name} ion holds its outer electrons least tightly.`)
+        explain("b", "(b)", `Explain why ${f(right)} has the most covalent character.`, [{ ...POLAR[0], text: `${i2t({ f: c1.f } as Ion)} is small and highly charged (it has the highest charge density)`, reject: [...(POLAR[0].reject ?? []), bigCation(c1)] }, { ...POLAR[1], text: `and the ${big.name} ion is large, so its electron cloud is easily distorted (polarised)`, accept: [[`${big.name}|anion|large`, "distort*|polaris*|polariz*|easily"]] }], 2, `Covalent character comes from the cation distorting the anion's electron cloud. ${i2t({ f: c1.f } as Ion)} has the highest charge density, and the large ${big.name} ion holds its outer electrons least tightly.`)
       ].map((x) => ({ ...x }))
     };
   }

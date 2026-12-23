@@ -8,7 +8,7 @@ const sf3 = (v: number): NumberSpec => ({ ...plain(v), accuracy: { kind: "range"
 const unit = (accept: string[]): UnitSpec => ({ type: "unit", accept, prefixes: false });
 const tex = (v: number, sf = 3) => {
   const e = Math.floor(Math.log10(Math.abs(v)));
-  return e >= -2 && e <= 3 ? fmt(v, sf) : `${(v / 10 ** e).toFixed(sf - 1)} \\(\\times 10^{${e}}\\)`;
+  return e >= -2 && e <= 3 ? (v.toPrecision(sf).includes("e") ? fmt(v, sf) : v.toPrecision(sf)) : `${(v / 10 ** e).toFixed(sf - 1)} \\(\\times 10^{${e}}\\)`;
 };
 
 /** A choice whose option ids come from a hash of each option's text (symbols such as [ ] ( ) + would vanish from a slug). */

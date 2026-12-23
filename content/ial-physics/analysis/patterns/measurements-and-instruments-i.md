@@ -76,3 +76,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 3A Choosing instruments, resolution and range, Vernier callipers and micrometers, reading instruments, significant figures, repeat readings and anomalies, improving a method (Units 1 and 2) | MS1, MS2, MS3, MS4 |
+
+## Templates (2026-12-23)
+
+- measuring-techniques (MS1), instruments-and-readings (MS2), recording-data (MS3), safety-and-repeats (MS4).

@@ -393,8 +393,9 @@ export type LayoutResult = { rows: Record<string, LayoutRowResult>; marks: Recor
 
 /**
  * What the rules decided about one point. "unsure" (close to the mark scheme) and "unmatched" (a
- * genuine answer with none of the mark scheme's words, perhaps the same idea in other words) may
- * get a second opinion. Without one, "unmatched" is not met and "unsure" couldn't be checked.
+ * genuine answer with none of the mark scheme's words, perhaps the same idea in other words) need a
+ * second opinion, and "met" gets one as a check. Without one, "met" stands, "unmatched" is not met
+ * and "unsure" couldn't be checked. "not-met" is final.
  */
 export type PointStatus = "met" | "not-met" | "unsure" | "unmatched";
 

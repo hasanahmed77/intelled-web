@@ -33,6 +33,15 @@ import p2_solubility from "../../content/ial-chemistry/templates/p2/intermolecul
 import p2_distributions_catalysts from "../../content/ial-chemistry/templates/p2/kinetics-introduction/distributions-catalysts";
 import p2_disproportionation from "../../content/ial-chemistry/templates/p2/redox/disproportionation";
 
+import p4_optical_activity from "../../content/ial-chemistry/templates/p4/chirality/optical-activity";
+import p4_solution_hydration from "../../content/ial-chemistry/templates/p4/lattice-energy/solution-hydration";
+import p4_theoretical_trends from "../../content/ial-chemistry/templates/p4/lattice-energy/theoretical-trends";
+import p4_buffers from "../../content/ial-chemistry/templates/p4/titration-curves-and-buffers/buffers";
+import p5_benzene_structure from "../../content/ial-chemistry/templates/p5/arenes/benzene-structure";
+import p5_phenol from "../../content/ial-chemistry/templates/p5/arenes/phenol";
+import p5_amino_acids from "../../content/ial-chemistry/templates/p5/organic-nitrogen/amino-acids";
+import p5_colour from "../../content/ial-chemistry/templates/p5/transition-metal-complexes/colour";
+import p1_hazard_risk from "../../content/ial-chemistry/templates/p1/introductory-organic/hazard-risk";
 /**
  * IAL Chemistry eval cases. Each takes its question and points live from the template (a fixed seed,
  * difficulty and part), so the cases always test the points students are marked on. Wrong answers
@@ -144,5 +153,111 @@ export const IAL_CHEMISTRY_CASES: Array<{ question: string; points: WrittenPoint
   { ...live(p2_boiling_temperatures, "hard", 7, "a"), met: ["hbond", "stronger", "energy"], answer: "Ethanol molecules form hydrogen bonds with each other. Hydrogen bonds are stronger than the London forces between methoxymethane molecules. So more energy is needed to separate the ethanol molecules." },
   { ...live(p2_solubility, "hard", 1, "a"), met: ["cannot", "water"], answer: "1-bromobutane cannot form hydrogen bonds with water. The hydrogen bonds between water molecules are stronger than its attractions to water, so too much energy is needed to break them." },
   { ...live(p2_distributions_catalysts, "hard", 1, "a"), met: ["route", "more"], answer: "A catalyst provides an alternative route with a lower activation energy. It does not give the molecules more energy. More molecules now have energy at least equal to the activation energy, so there are more successful collisions." },
-  { ...live(p2_distributions_catalysts, "medium", 1, "a"), met: [], answer: "Raising the temperature raises the activation energy, so more energy is needed to react." }
+  { ...live(p2_distributions_catalysts, "medium", 1, "a"), met: [], answer: "Raising the temperature raises the activation energy, so more energy is needed to react." },
+  { ...live(p1_metallic, "hard", 1, "a"), met: [], answer: "Calcium ions are smaller than magnesium ions." },
+  { ...live(p1_metallic, "hard", 1, "a"), met: ["ion", "attract"], answer: "Magnesium ions are smaller than calcium ions, which are larger. So the attraction between the positive ions and the delocalised electrons is stronger and needs more energy to overcome." },
+  { ...live(p1_metallic, "hard", 4, "a"), met: [], answer: "Sodium ions have a larger charge than aluminium ions." },
+  { ...live(p1_periodicity, "hard", 1, "a"), met: [], answer: "Phosphorus has a giant covalent lattice." },
+  { ...live(p1_polarisation, "hard", 1, "b"), met: [], answer: "Al3+ is large and has a low charge density." },
+  { ...live(p1_polarisation, "hard", 1, "b"), met: ["cation", "anion"], answer: "Al3+ is small and highly charged, unlike Na+ which is large. The iodide ion is large, so its electron cloud is easily distorted." },
+  { ...live(p2_industrial, "hard", 1, "a"), met: [], answer: "At a high temperature the rate would be too slow." },
+  { ...live(p2_sulfuric_acid, "hard", 1, "a"), met: [], answer: "Iodide ions are the strongest oxidising agent." },
+  { ...live(p2_trends_displacement, "hard", 1, "a"), met: [], answer: "An iodine atom is smaller than a bromine atom, with fewer shells." },
+  { ...live(p2_trends_displacement, "hard", 1, "a"), met: ["size"], answer: "A bromine atom is smaller than an iodine atom, with fewer shells." },
+  { ...live(p2_flame_tests, "hard", 1, "a"), met: ["excite"], answer: "Heat excites electrons to higher energy levels. Then they fall back to higher energy levels." },
+  { ...live(p2_thermal_stability, "medium", 10, "a"), met: [], answer: "It polarises the calcium ion more." },
+  { ...live(p2_boiling_temperatures, "hard", 7, "a"), met: [], answer: "Methoxymethane molecules form hydrogen bonds with each other." },
+  { ...live(p4_solution_hydration, "hard", 1, "b"), met: [], answer: "K+ is smaller and has a higher charge density. So it attracts the water molecules less strongly." },
+  { ...live(p4_solution_hydration, "hard", 1, "b"), met: [], answer: "The potassium ion is smaller, so it attracts water molecules more strongly." },
+  { ...live(p4_solution_hydration, "hard", 1, "b"), met: ["density", "attract"], answer: "Li+ is smaller than K+, so it has a higher charge density. It attracts the lone pairs on the water molecules more strongly." },
+  { ...live(p4_theoretical_trends, "hard", 1, "a"), met: [], answer: "The iodide ion polarises the lithium ion, distorting its electron cloud." },
+  { ...live(p4_theoretical_trends, "hard", 1, "a"), met: ["polarise", "covalent"], answer: "The small Li+ ion distorts the electron cloud of the large iodide ion. So the bonding has some covalent character, and the ionic model underestimates the lattice energy." },
+  { ...live(p4_buffers, "hard", 5, "a"), met: [], answer: "Added hydrogen ions react with the benzoic acid, and added hydroxide ions react with the benzoate ions." },
+  { ...live(p4_buffers, "hard", 5, "a"), met: ["acid", "base", "ratio"], answer: "Added H+ ions react with the benzoate ions to form benzoic acid. Added OH- ions react with benzoic acid to form benzoate and water. There are large amounts of both, so the ratio [HA]/[A-] hardly changes." },
+  { ...live(p5_benzene_structure, "hard", 1, "b"), met: ["expect"], answer: "Three C=C double bonds would give three times the cyclohexene value. The actual value is more exothermic, so benzene is less stable than expected." },
+  { ...live(p5_benzene_structure, "hard", 1, "b"), met: ["expect"], answer: "Three double bonds would give three times the cyclohexene value. The actual value is less exothermic, so cyclohexene is more stable than expected." },
+  { ...live(p5_benzene_structure, "hard", 1, "b"), met: ["expect", "less", "deloc"], answer: "A Kekulé structure with three C=C bonds would give three times −120 kJ mol⁻¹. The actual value for benzene is less exothermic, so benzene is more stable than expected. This is because its p electrons are delocalised in a ring above and below the plane." },
+  { ...live(p5_phenol, "medium", 1, "a"), met: [], answer: "The electron density of the ring decreases, so the ring polarises bromine less." },
+  { ...live(p5_phenol, "medium", 1, "a"), met: ["lone", "dense", "polarise"], answer: "A lone pair on the oxygen is delocalised into the ring, so the electron density of the ring increases. The ring polarises bromine more, so no halogen carrier is needed, unlike benzene." },
+  { ...live(p5_amino_acids, "medium", 1, "b"), met: ["ionic"], answer: "Amino acids exist as zwitterions, but the attractions between them are weak and need little energy to break." },
+  { ...live(p5_amino_acids, "medium", 1, "b"), met: ["ionic", "strong"], answer: "Valine exists as zwitterions, so there are strong ionic attractions between the molecules, which need a lot of energy to break. No covalent bonds are broken." },
+  { ...live(p5_colour, "medium", 1, "a"), met: ["split"], answer: "The ligands split the d orbitals into two energy levels. Light of the colour we see is absorbed." },
+  { ...live(p5_colour, "medium", 1, "a"), met: ["split", "absorb", "transmit"], answer: "The water ligands split the d orbitals into two levels. An electron absorbs a particular frequency of visible light and is promoted to the higher level. The rest of the light passes through, so we see the complementary colour." },
+  { ...live(p4_optical_activity, "hard", 1, "b"), met: [], answer: "The C=O group is not planar, so the nucleophile attacks from one side only and one enantiomer forms." },
+  { ...live(p4_optical_activity, "hard", 1, "b"), met: ["planar", "sides"], answer: "The C=O group is planar, so the hydride ion attacks equally from either side. A racemic mixture forms, with equal amounts of each enantiomer, so it does not rotate the light." },
+  // Fresh answers from the peer review of Units 1-2 (2026-12-23), on live points.
+  { ...live(p1_fuels, "hard", 1, "a"), met: [], answer: "Bioethanol is carbon neutral because the plants release carbon dioxide as they grow." },
+  { ...live(p1_fuels, "hard", 1, "a"), met: ["energy"], answer: "Growing and transporting the crop burns diesel, which gives out more carbon dioxide." },
+  { ...live(p1_ez_isomerism, "medium", 1, "a"), met: [], answer: "Propene has two different groups on both carbons of the double bond." },
+  { ...live(p1_polymers, "hard", 7, "b"), met: [], answer: "They dissolve in water in landfill, and burning them absorbs carbon dioxide." },
+  { ...live(p1_polymers, "hard", 7, "b"), met: ["burn"], answer: "When burnt they make toxic gases like hydrogen chloride." },
+  { ...live(p1_mass_spectrometer, "easy", 1, "b"), met: ["collide"], answer: "So the ions do not bump into air particles on the way." },
+  { ...live(p1_mass_spectrometer, "easy", 1, "b"), met: [], answer: "So that the air can ionise the sample more easily." },
+  { ...live(p1_mass_spectrometer, "medium", 8, "b"), met: [], answer: "They have the same mass but a different charge." },
+  { ...live(p1_giant_covalent, "medium", 2, "a"), met: [], answer: "Each carbon makes three bonds and there are weak forces between the layers." },
+  { ...live(p1_giant_covalent, "medium", 1, "a"), met: [], answer: "Silicon dioxide has strong ionic bonds in a giant lattice of ions." },
+  { ...live(p1_metallic, "easy", 4, "a"), met: [], answer: "Negative ions attracted to positive electrons in a lattice." },
+  { ...live(p1_metallic, "easy", 4, "a"), met: ["ions", "deloc", "attract"], answer: "Cations sit in a regular pattern with electrons free to roam between them, and the two are pulled together by opposite charges." },
+  { ...live(p1_metallic, "medium", 16, "a"), met: [], answer: "The positive ions move through the metal and carry the charge." },
+  { ...live(p1_metallic, "hard", 7, "a"), met: [], answer: "Sodium ions have a larger charge so the attraction is stronger in sodium." },
+  { ...live(p1_metallic, "hard", 14, "a"), met: [], answer: "Lithium ions are larger than sodium ions so the attraction is weaker." },
+  { ...live(p1_polarity, "hard", 24, "a"), met: [], answer: "Sulfur attracts the electrons more than fluorine and the dipoles add up." },
+  { ...live(p1_ionisation_equations, "medium", 1, "a"), met: ["mole"], answer: "The energy to remove one electron from each atom in a mole of atoms." },
+  { ...live(p1_ionisation_equations, "medium", 1, "a"), met: [], answer: "The energy given out when a gaseous atom gains one electron." },
+  { ...live(p1_ionisation_trends, "medium", 3, "a"), met: [], answer: "The nuclear charge decreases and the shielding increases so the electron is easier to remove." },
+  { ...live(p1_ionisation_trends, "medium", 3, "a"), met: ["charge", "shield", "pull"], answer: "Each element has another proton while the inner shells stay the same, so the outside electrons are gripped more tightly." },
+  { ...live(p1_ionisation_trends, "medium", 1, "a"), met: ["shells", "shield", "pull"], answer: "There are more shells, so more shielding and more distance, and the nucleus has a weaker hold." },
+  { ...live(p1_ionisation_trends, "hard", 7, "b"), met: [], answer: "Nitrogen has a pair of electrons in one p orbital that repel, so it is easier to remove one." },
+  { ...live(p1_ionisation_trends, "hard", 2, "b"), met: [], answer: "Boron loses its electron from the 2s sub-shell, which is lower in energy than 2p." },
+  { ...live(p1_periodicity, "hard", 1, "a"), met: [], answer: "Phosphorus has stronger London forces than silicon." },
+  { ...live(p1_moving_ions, "hard", 7, "a"), met: [], answer: "Dissolve the salt in water and filter it, then evaporate the water to get crystals." },
+  { ...live(p1_hazard_risk, "medium", 7, "a"), met: ["flame"], answer: "Warm it in a water bath instead of over a Bunsen." },
+  { ...live(p1_hazard_risk, "medium", 7, "a"), met: [], answer: "Heat it directly with a Bunsen burner and wear a lab coat." },
+  { ...live(p1_homologous_series, "medium", 1, "b"), met: ["general", "ch2"], answer: "They fit the same general formula and each one has an extra CH2." },
+  { ...live(p1_homologous_series, "medium", 1, "b"), met: [], answer: "They have the same molecular formula and different functional groups." },
+  { ...live(p1_ionic_radii, "medium", 1, "b"), met: [], answer: "The nitride ion has more protons so it is bigger." },
+  { ...live(p1_ionic_radii, "hard", 19, "a"), met: [], answer: "Sodium fluoride has a higher charge on its ions, so its attraction is stronger." },
+  { ...live(p1_ionic_radii, "hard", 19, "a"), met: ["size", "attract"], answer: "Mg is 2+ and O is 2-, against 1+ and 1- in NaF, so they attract much more strongly." },
+  { ...live(p1_lattice, "easy", 7, "a"), met: [], answer: "A shared pair of electrons between two atoms." },
+  { ...live(p1_lattice, "easy", 7, "a"), met: [], answer: "The attraction between ions with the same charge." },
+  { ...live(p1_lattice, "medium", 7, "a"), met: ["solid", "molten"], answer: "The ions are locked in a lattice when solid, but melting lets them move about and carry charge." },
+  { ...live(p1_lattice, "hard", 7, "a"), met: [], answer: "Sodium chloride has delocalised electrons that let its layers slide, but in sodium the ions repel." },
+  { ...live(p1_polarisation, "medium", 5, "b"), met: ["cation", "anion"], answer: "Mg2+ is tiny for its double charge, so it pulls the anion's electrons out of shape." },
+  { ...live(p1_polarisation, "medium", 5, "b"), met: [], answer: "Mg2+ has a low charge and a large radius, so it is easily polarised by the anion." },
+  { ...live(p1_polarisation, "hard", 1, "b"), met: [], answer: "The iodide ion is small so it is hard to distort, and Al3+ has a low charge density." },
+  { ...live(p1_compare_angles, "medium", 15, "c"), met: [], answer: "CH4 has two lone pairs and H2O has none, so water is squeezed." },
+  { ...live(p1_shape_and_angle, "medium", 11, "d"), met: [], answer: "Bond pairs repel more than lone pairs, and N has three lone pairs." },
+  { ...live(p1_shape_and_angle, "hard", 16, "d"), met: [], answer: "There are 2 bond pairs and 4 lone pairs which attract each other." },
+  { ...live(p1_shape_and_angle, "hard", 2, "d"), met: ["pairs", "repel"], answer: "Six pairs of bonding electrons spread out as evenly as they can because they repel." },
+  { ...live(p2_calorimetry, "easy", 1, "b"), met: [], answer: "More heat went into the water than was released." },
+  { ...live(p2_calorimetry, "easy", 1, "b"), met: ["loss"], answer: "Some of the fuel did not burn completely." },
+  { ...live(p2_industrial, "medium", 7, "b"), met: [], answer: "High pressure is cheap and safe but it lowers the rate." },
+  { ...live(p2_industrial, "hard", 7, "a"), met: [], answer: "A higher temperature gives a higher yield as the reaction is exothermic, and it slows the rate." },
+  { ...live(p2_industrial, "hard", 7, "a"), met: ["catalyst"], answer: "Iron makes the reaction faster but does not alter how much ammonia you get at equilibrium." },
+  { ...live(p2_le_chatelier, "medium", 17, "b"), met: [], answer: "It absorbs heat because the forward reaction is exothermic." },
+  { ...live(p2_sulfuric_acid, "hard", 1, "a"), met: [], answer: "Bromide is the strongest, reducing sulfur to hydrogen sulfide, and iodide only makes sulfur dioxide." },
+  { ...live(p2_trends_displacement, "hard", 4, "a"), met: [], answer: "Fluorine has more shells and more shielding, so its nucleus attracts the pair less." },
+  { ...live(p2_trends_displacement, "hard", 9, "a"), met: [], answer: "Chlorine has a larger nuclear charge than bromine so it attracts electrons more." },
+  { ...live(p2_flame_tests, "hard", 1, "a"), met: ["excite"], answer: "Electrons gain energy and move up a level, giving out light as they go up." }, // "gain energy and move up a level" is the excitation mark; the light is wrongly given out going up
+  { ...live(p2_group2_trends, "hard", 2, "b"), met: [], answer: "The acid runs out because the metal is so reactive." },
+  { ...live(p2_thermal_stability, "medium", 11, "a"), met: [], answer: "The bigger ion has a higher charge density, so it strengthens the bonds in the nitrate." },
+  { ...live(p2_thermal_stability, "medium", 5, "a"), met: ["size", "polarise", "weaken"], answer: "Be2+ is much smaller, so it is more charge dense and distorts the carbonate ion more, making the C-O bond weaker." },
+  { ...live(p2_bond_enthalpies, "hard", 3, "b"), met: [], answer: "Because the enthalpies of formation are averages." },
+  { ...live(p2_boiling_temperatures, "medium", 6, "b"), met: [], answer: "Krypton has fewer electrons, so weaker London forces and less energy needed." },
+  { ...live(p2_boiling_temperatures, "medium", 6, "b"), met: [], answer: "The covalent bonds between krypton atoms are stronger and take more energy to break." },
+  { ...live(p2_boiling_temperatures, "hard", 20, "a"), met: [], answer: "Water has weaker hydrogen bonds than hydrogen sulfide, so less energy is needed to separate them." },
+  { ...live(p2_solubility, "medium", 1, "a"), met: [], answer: "The carbon chain forms hydrogen bonds with water and the OH group does not." },
+  { ...live(p2_solubility, "hard", 5, "b"), met: ["cannot"], answer: "It is not able to hydrogen bond to water molecules." },
+  { ...live(p2_solubility, "hard", 5, "b"), met: [], answer: "The hydrogen bonds in water are weak so they break easily and let it dissolve." },
+  { ...live(p2_distributions_catalysts, "medium", 9, "a"), met: [], answer: "More molecules have less than the activation energy so collisions are less frequent." },
+  { ...live(p2_distributions_catalysts, "hard", 9, "a"), met: [], answer: "It raises the temperature so molecules move faster and collide more often." },
+  { ...live(p2_distributions_catalysts, "hard", 9, "a"), met: ["route"], answer: "It offers a different route whose activation energy is lower." },
+  { ...live(p2_disproportionation, "medium", 1, "c"), met: [], answer: "Chlorine is only reduced because it gains electrons." },
+  { ...live(p2_sulfuric_acid, "hard", 1, "a"), met: [], answer: "Chloride is the strongest and reduces the acid to hydrogen sulfide, while iodide only makes HI." }, // chloride named as the reducing agent
+  { ...live(p1_polarity, "hard", 24, "a"), met: ["shape", "cancel"], answer: "It has a symmetrical octahedral shape, so the dipoles cancel." }, // says nothing about electronegativity, so no en mark
+  { ...live(p1_metallic, "hard", 12, "a"), met: [], answer: "Potassium ions have a bigger charge than calcium ions, so the attraction is stronger." }, // wrong metal
+  { ...live(p1_mass_spectrometer, "easy", 1, "b"), met: [], answer: "It is kept under a vacuum so that the ions collide with more air molecules." }, // opposite purpose
+  { ...live(p1_ionisation_equations, "medium", 1, "a"), met: [], answer: "The energy released when one mole of gaseous atoms gains one mole of electrons." }, // electron affinity, not ionisation: an examiner gives 0 for a definition of the wrong process
+  { ...live(p1_polarisation, "hard", 1, "b"), met: [], answer: "The iodide ion is small, so it polarises the aluminium ion." }, // anion and cation swapped
+  { ...live(p2_thermal_stability, "medium", 3, "a"), met: ["weaken"], answer: "The strontium ion is smaller than the magnesium ion, so it polarises the carbonate ion more and weakens the C-O bonds." }, // wrong ion; the weakening still follows
 ];

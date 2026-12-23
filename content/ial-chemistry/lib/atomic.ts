@@ -235,7 +235,7 @@ const DIATOMIC: Array<{ s: string; m: [number, number]; ratio: [number, number] 
 ];
 const SPEC_ELEMENTS: Array<[string, number[]]> = [["Mg", [24, 25, 26]], ["Ne", [20, 21, 22]], ["Si", [28, 29, 30]], ["Cu", [63, 65]], ["Ga", [69, 71]], ["Zr", [90, 91, 92]], ["Cr", [50, 52, 53]]];
 
-const VACUUM: Point[] = [{ id: "collide", text: "Otherwise air molecules would collide with the ions (stopping them reaching the detector)", accept: [["collid*|collision*|hit*|bump*|crash*|interact*", "air|molecule*|particle*|gas"]] }];
+const VACUUM: Point[] = [{ id: "collide", text: "Otherwise air molecules would collide with the ions (stopping them reaching the detector)", accept: [["collid*|collision*|hit*|bump*|crash*|interact*", "air|molecule*|particle*|gas"]], reject: [["so that the ions collide|so the ions collide|so that ions collide|so ions collide|to collide with|ions can collide with air|so they collide|so that they collide"]] }];
 const DEFLECT: Point[] = [{ id: "mz", text: "It has a smaller mass, so a smaller m/z (the charges are the same)", accept: [["smallest mass|lowest mass|least mass|lightest|smallest m/z|lowest m/z|smallest mass to charge|lowest mass to charge|smaller mass|lower mass|less mass|lighter|smaller m/z|lower m/z|least massive"]], reject: [["heaviest|largest mass|greatest mass|highest mass|biggest mass|largest m/z|highest m/z"]] }];
 
 type AS3 = { st: number; e: number; d: number; twoPlus: number };

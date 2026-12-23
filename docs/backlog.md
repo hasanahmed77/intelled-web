@@ -638,6 +638,18 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Drawing (M-9): motion and SHM sketches, free-body diagrams, field lines, ray paths, H-R axes. Until then `choice` of sketches and `select` of forces. Plotting (M-18) for the Unit 3 and 6 graphs: processed values, gradients and constants are asked instead. Circuit drawing (M-19): `choice` of circuits.
     - Extended (*) questions: Pearson's indicative-content points are written points (1 mark each); the two linkage marks are not given, so these parts carry the indicative-content marks only.
     - Topics published locally (newest first):
+      - measurements-and-instruments-i ✅ measuring techniques, instruments and readings, recording data, safety and repeats (4 templates)
+      - uncertainties-i ✅ mean and percentage uncertainty, reducing uncertainty, comparing with accepted values (3 templates)
+      - planning-i ✅ method and measurements, variables and control (2 templates)
+      - graphs-and-results-i ✅ calculations from data, linearising, gradients and constants (3 templates)
+      - wave-properties ✅ wave equation, longitudinal and transverse, wave graphs and phase (3 templates)
+      - superposition-and-stationary-waves ✅ interference, stationary waves, waves on strings (3 templates)
+      - refraction-and-polarisation ✅ refractive index, total internal reflection, polarisation (3 templates)
+      - diffraction-and-wave-particle ✅ diffraction, gratings, electron diffraction, pulse-echo (4 templates)
+      - photons-and-photoelectric-effect ✅ photon energy, photoelectric effect, energy levels (3 templates)
+      - current-and-resistance ✅ charge and current, resistors and power, I-V characteristics, resistance and temperature (4 templates)
+      - resistivity-and-charge-carriers ✅ resistivity, drift velocity, potential along a wire (3 templates)
+      - potential-dividers-and-emf ✅ potential dividers, e.m.f. and internal resistance, thermistors and LDRs (3 templates)
       - moments ✅ principle of moments, centre of gravity (2 templates)
       - work-energy-and-power ✅ work done, Ek and Egrav, power and efficiency (3 templates)
       - fluids ✅ density and upthrust, Stokes' law, falling-ball viscosity (3 templates)
@@ -661,6 +673,12 @@ Production migration run (baseline marked as applied, new migrations pushed), co
 - **M-20 · Proof answers** · P2 · L · later
   As an A Level student, I want to write a short proof (exhaustion, contradiction, an identity) and have each step Pearson credits checked, so that proof questions are practised in full.
   - Today: structured steps (`expression`, `gaps`, `choice`, `order`). A real proof type needs step-by-step parsing of algebra and logic; scope it before building.
+
+- **M-25 · A second opinion on every written point** · P1 · S (owner, 2026-12-23)
+  As a student, I want a wrong "explain" answer not to earn marks for using the right words, so that I can trust my marks.
+  - The rules give marks for words, so "the nuclear charge decreases" could earn the point for "increases". The second opinion now checks every point the rules didn't turn down, and its verdict wins. A point the rules reject stays rejected, which saves calls.
+  - Limits and costs are unchanged; boxes the rules can't decide are sent before boxes that are only being checked. Without a second opinion the rules' decision stands, so accept rules still have to be tight.
+  - Counters for a submission's boxes are read together, not one after another.
 
 - **M-23 · Equilibrium-constant expressions** · P1 · S
   As an IAL Chemistry student, I want to write Kc, Kp and Ka expressions and have them marked by species and powers, so that every equilibrium and acid question can be asked as Pearson asks it.

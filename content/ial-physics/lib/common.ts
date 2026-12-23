@@ -65,8 +65,8 @@ function fmtE(n: number): string {
 }
 
 /** Parts labelled (a), (b), (c)… in the order given, whatever labels they were built with. */
-export function lettered<T extends { label?: string }>(parts: T[]): T[] {
-  return parts.map((p, i) => ({ ...p, label: `(${"abcdefgh"[i]})` }));
+export function lettered<T extends { id?: string; label?: string }>(parts: T[]): T[] {
+  return parts.map((p, i) => ({ ...p, id: "abcdefgh"[i], label: `(${"abcdefgh"[i]})` }));
 }
 
 /**
@@ -83,5 +83,5 @@ export function tied(nouns: string[], direction: "up" | "down"): string {
   return nouns.flatMap((n) => [...after.map((a) => `${n} ${a}`), ...before.map((b) => `${b} ${n}`)]).join("|");
 }
 
-/** "a" or "an" for a word. */
-export const an = (word: string) => (/^[aeiou]/i.test(word) ? "an" : "a");
+/** "a" or "an" for a word or a number as it is read aloud ("an 8 V supply", "an 11 Ω resistor"). */
+export const an = (word: string | number) => (/^[aeiou]|^8|^(11|18)(?![0-9])|^(11|18)[0-9]{3}(?![0-9])/i.test(String(word)) ? "an" : "a");

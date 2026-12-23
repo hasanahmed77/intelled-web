@@ -63,3 +63,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 3D Calculations to the right significant figures, plotting and choosing scales, gradients and intercepts, straight-line relationships, constants from graphs (Units 1 and 2) | GR1, GR2, GR3 |
+
+## Templates (2026-12-23)
+
+- calculations-from-data (GR1), linearising (GR2), gradients-and-constants (GR3).

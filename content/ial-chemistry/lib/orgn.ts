@@ -54,7 +54,7 @@ export const on1: Pattern<ON1> = {
       return {
         stem: `Consider ${mol}.`,
         parts: [
-          pickOne("a", "(a)", "Which is the strongest type of intermolecular force between its molecules?", hb ? "hydrogen bonds" : "permanent dipole–dipole forces", [[hb ? "permanent dipole–dipole forces" : "hydrogen bonds", hb ? "It has an N–H bond, so hydrogen bonds form." : "There is no H on the nitrogen, so no hydrogen bonds between its molecules."], ["covalent bonds", "Covalent bonds are within molecules."]], hb ? "N–H bonds let molecules hydrogen bond." : "A tertiary amine has no N–H bond: dipole–dipole and London forces only."),
+          pickOne("a", "(a)", "Can molecules of this amine form hydrogen bonds with each other?", hb ? "yes, through an N–H bond and the lone pair on nitrogen" : "no, because no hydrogen atom is bonded to the nitrogen", [[hb ? "no, because no hydrogen atom is bonded to the nitrogen" : "yes, through an N–H bond and the lone pair on nitrogen", hb ? "It has an N–H bond, so hydrogen bonds form between its molecules." : "A tertiary amine has no N–H bond, so its molecules can't hydrogen bond to each other."], ["yes, through the C–H bonds", "C–H bonds are not polar enough to hydrogen bond."], ["no, because amines are non-polar", "Amines are polar; what matters is an H on the nitrogen."]], hb ? "An N–H bond and the nitrogen lone pair let the molecules hydrogen bond." : "A tertiary amine has no N–H bond: only dipole–dipole and London forces act between its molecules."),
           pickOne("b", "(b)", BASE_Q[1 + (p.b % 3)][0], BASE_Q[1 + (p.b % 3)][1], BASE_Q[1 + (p.b % 3)][2], BASE_Q[1 + (p.b % 3)][3])
         ]
       };

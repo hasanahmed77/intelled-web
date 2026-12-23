@@ -85,9 +85,24 @@ const NOT_BUFFER: Array<[string, string[]]> = [
   ["sodium ethanoate on its own", ["ethanoic acid and sodium ethanoate", "methanoic acid and sodium methanoate", "excess ethanoic acid and a little potassium hydroxide"]]
 ];
 const SALT: Array<[string, string, number, number]> = [["ethanoic acid", "sodium ethanoate", 1.7e-5, 82.0], ["methanoic acid", "sodium methanoate", 1.6e-4, 68.0], ["propanoic acid", "sodium propanoate", 1.3e-5, 96.0], ["benzoic acid", "sodium benzoate", 6.3e-5, 144.0]];
+/**
+ * "X reacts with Y" with X and Y next to each other in that order, so an answer that pairs the added
+ * ion with the wrong buffer component ("H+ reacts with the acid, and OH- with the salt") is never
+ * awarded: anything looser is left for the second opinion.
+ */
+const H_SIDE = ["hydrogen ions", "hydrogen ion", "the hydrogen ions", "added hydrogen ions", "h", "h ions", "h3o", "h3o ions", "added acid", "the added acid", "acid added", "any acid", "extra acid"];
+const OH_SIDE = ["hydroxide ions", "hydroxide ion", "the hydroxide ions", "added hydroxide ions", "oh", "oh ions", "added alkali", "the added alkali", "alkali added", "any alkali", "added base", "the added base", "extra alkali"];
+const BASE_SIDE = ["a", "the a", "a ions", "the a ions", "conjugate base", "the conjugate base", "anion", "anions", "the anions", "the anion", "salt", "the salt", ...["ethanoate", "methanoate", "propanoate", "benzoate"].flatMap((x) => [x, `the ${x}`, `${x} ions`, `the ${x} ions`])];
+const ACID_SIDE = ["ha", "the ha", "weak acid", "the weak acid", "acid molecules", "the acid molecules", "undissociated acid", "the undissociated acid", ...["ethanoic", "methanoic", "propanoic", "benzoic"].flatMap((x) => [`${x} acid`, `the ${x} acid`])];
+const reactsWith = (added: string[], part: string[]) =>
+  [
+    ...added.flatMap((a) => part.flatMap((p) => [`${a} react* with ${p}`, `${a} combine* with ${p}`, `${a} * react* with ${p}`, `${a} are removed by ${p}`, `${a} is removed by ${p}`, `${a} are neutralised by ${p}`, `${a} is neutralised by ${p}`])),
+    ...part.flatMap((p) => added.flatMap((a) => [`${p} react* with ${a}`, `${p} remove* ${a}`, `${p} remove* the ${a}`, `${p} * react* with ${a}`, `${p} neutralise* ${a}`, `${p} neutralise* the ${a}`]))
+  ].join("|") + (added === H_SIDE ? "|a h ha|h a ha" : "|ha oh a h2o|oh ha a h2o|ha oh h2o a|oh ha h2o a");
+
 const HOW: Point[] = [
-  { id: "acid", text: "Added hydrogen ions react with the conjugate base (A⁻) to form HA", accept: [["hydrogen ion*|h+|h3o+|added acid|acid is added|adding acid", "a-|conjugate base|anion*|ethanoate|methanoate|propanoate|benzoate|salt"]] },
-  { id: "base", text: "Added hydroxide ions react with the weak acid (HA) to form A⁻ and water", accept: [["hydroxide*|oh-|added alkali|alkali is added|added base|base is added|adding alkali|adding base", "ha|weak acid|ethanoic acid|methanoic acid|propanoic acid|benzoic acid|acid molecules|undissociated"]] },
+  { id: "acid", text: "Added hydrogen ions react with the conjugate base (A⁻) to form HA", accept: [[reactsWith(H_SIDE, BASE_SIDE)]] },
+  { id: "base", text: "Added hydroxide ions react with the weak acid (HA) to form A⁻ and water", accept: [[reactsWith(OH_SIDE, ACID_SIDE)]] },
   { id: "ratio", text: "There are large amounts of HA and A⁻, so the ratio [HA]/[A⁻] hardly changes and the pH stays nearly constant", accept: [["large|reservoir|high concentration*|plenty|great amount*", "ha|a-|acid|conjugate base|both|salt|ions"], ["ratio", "hardly|barely|little|almost|approximately|slightly|roughly|nearly|stays about|remains about"]], reject: [["ph stays exactly|ph does not change at all|ph doesnt change at all|changes a lot|changes greatly|large change|changes significantly|changes a great deal"]] }
 ];
 
