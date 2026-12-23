@@ -61,3 +61,9 @@ Not found: June 2023 P1, Nov 2023 P1, June 2026 P1.
 | Spec point | Patterns |
 |---|---|
 | 2G The journal (2.2b) | JO1, JO2, JO3 |
+
+## Names we accept or refuse
+
+- **Capital for equity: accepted.** Pearson is inconsistent. The November 2024 Paper 1 examiner report calls "capital" old terminology in an opening journal, but the June 2026 Paper 1R mark scheme accepts Equity / Capital. We follow the mark scheme, the later of the two.
+- **Old terms refused** (`OLD` in `src/features/marking/answers/labels.ts`), with a note naming the current term. The June 2025 Paper 1 report says details must not use old terminology and that "bad debts" must be irrecoverable debts. The June and November 2025 Paper 2 reports name revenue (not sales) and inventory (not stock); the November 2023 and 2024 Paper 2 reports say old labels in statements cost marks. The other pairs (debtors, creditors, net book value, net profit, fixed assets, prepayments, accruals) come from the specification's list of terms, not from a report that names them.
+- **Allowance for irrecoverable debts, allowance for doubtful debts: accepted.** The November 2023 Paper 2 and June 2024 Paper 2R mark schemes use them.

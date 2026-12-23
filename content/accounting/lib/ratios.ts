@@ -163,7 +163,7 @@ export const gpWhy: Point[] = [
 ];
 export const gpFix: Point[] = [
   P("raise", "Raise selling prices", [["rais*|increas*|higher|put up|charge more", "selling price*|price*"], ["charge more|charge customers more"]], [["purchase price*|buying price*|supplier*", "rais*|increas*|higher"], ["lower* selling|reduc* selling|cut selling|lower* price|reduc* price|cut price*"]]),
-  P("cheaper", "Find a cheaper supplier, or buy goods in bulk to get a discount", [["cheaper|lower|discount*|bulk|less|better price*|negotiat*|reduc*", "supplier*|purchas*|buy*|cost of sales|cost of goods|goods"]], [["cheaper selling|lower selling|more expensive supplier*|advertising|wages|rent"], ["discount*", "customer*"]])
+  P("cheaper", "Find a cheaper supplier, or buy goods in bulk to get a discount", [["cheaper|lower|discount*|bulk|less|better price*|negotiat*|reduc*", "supplier*|purchas*|buy*|cost of sales|cost of goods|goods"]], [["cheaper selling|lower selling|more expensive supplier*"], ["less|fewer", "advertising|wages|rent"], ["discount*", "customer*"]])
 ];
 export const ppWhy: Point[] = [P("expenses", "Expenses rose more quickly than revenue", [
   ["expense*|overhead*|wages|rent|running cost*|advertising|insurance|electricity", "rose|risen|rise|rising|higher|increas*|went up|gone up|more|grew"]
