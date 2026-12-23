@@ -1,0 +1,625 @@
+{
+  "subject": "accounting",
+  "name": "Accounting",
+  "qualification": "O Level",
+  "code": "4AC1",
+  "specification": "Pearson Edexcel International GCSE in Accounting (4AC1), Issue 1, October 2016. Spec points here group Pearson's numbered statements (given in brackets). Paper 1 draws only on topics 1-3; Paper 2 examines topics 4-5 and builds on 1-3.",
+  "worksheetsPerDifficulty": 10,
+  "papers": [
+    {
+      "id": 1,
+      "name": "Paper 1: Introduction to Bookkeeping and Accounting",
+      "durationMinutes": 120,
+      "marks": 100,
+      "questions": "10 multiple choice, 3 short and 5 long questions",
+      "questionsPerWorksheet": 4
+    },
+    {
+      "id": 2,
+      "name": "Paper 2: Financial Statements",
+      "durationMinutes": 75,
+      "marks": 50,
+      "questions": "2 multi-part questions",
+      "questionsPerWorksheet": 3
+    }
+  ],
+  "sections": [
+    {
+      "id": 1,
+      "title": "The accounting environment",
+      "points": [
+        {
+          "ref": "1A",
+          "title": "Types of business organisation: public sector, private sector, sole traders, partnerships (1.1a)"
+        },
+        {
+          "ref": "1B",
+          "title": "Stakeholders and their use of the financial statements (1.1b)"
+        },
+        {
+          "ref": "1C",
+          "title": "Accounting concepts: consistency, prudence, accruals, materiality, money measurement, business entity (1.2a)"
+        },
+        {
+          "ref": "1D",
+          "title": "Benefits of technology in accounting: accounting software and spreadsheets (1.3a)"
+        },
+        {
+          "ref": "1E",
+          "title": "Security of data: data loss, access, confidentiality, and protecting data with hardware and software (1.3b, 1.3c)"
+        },
+        {
+          "ref": "1F",
+          "title": "Principles of professional ethics and applying them (1.4a, 1.4b)"
+        },
+        {
+          "ref": "1G",
+          "title": "The public interest (1.4c)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Introduction to bookkeeping",
+      "points": [
+        {
+          "ref": "2A",
+          "title": "Purpose of business documents (2.1a)"
+        },
+        {
+          "ref": "2B",
+          "title": "Preparing business documents, including the cash receipt (2.1b, 2.1c)"
+        },
+        {
+          "ref": "2C",
+          "title": "Purpose of the books of original entry (2.2a)"
+        },
+        {
+          "ref": "2D",
+          "title": "Purchases, sales and returns day books (2.2b)"
+        },
+        {
+          "ref": "2E",
+          "title": "Three-column cash book (2.2b)"
+        },
+        {
+          "ref": "2F",
+          "title": "Petty cash book (2.2b)"
+        },
+        {
+          "ref": "2G",
+          "title": "The journal (2.2b)"
+        },
+        {
+          "ref": "2H",
+          "title": "Purpose of the nominal, receivables and payables ledgers (2.3a)"
+        },
+        {
+          "ref": "2I",
+          "title": "Recording transactions in ledger accounts by double entry (2.3b)"
+        },
+        {
+          "ref": "2J",
+          "title": "Capital expenditure and revenue expenditure (2.4a)"
+        },
+        {
+          "ref": "2K",
+          "title": "Importance of treating capital and revenue expenditure correctly (2.4b)"
+        },
+        {
+          "ref": "2L",
+          "title": "Causes of depreciation (2.5a)"
+        },
+        {
+          "ref": "2M",
+          "title": "Straight line and reducing balance methods (2.5b)"
+        },
+        {
+          "ref": "2N",
+          "title": "Calculating and recording depreciation (2.5c)"
+        },
+        {
+          "ref": "2O",
+          "title": "Profit or loss on disposal of non-current assets (2.5d)"
+        },
+        {
+          "ref": "2P",
+          "title": "Why a provision for irrecoverable debts is needed; irrecoverable debt or provision (2.6a, 2.6b)"
+        },
+        {
+          "ref": "2Q",
+          "title": "Calculating and recording irrecoverable debts and the provision (2.6c)"
+        },
+        {
+          "ref": "2R",
+          "title": "Why other receivables and payables are accounted for, and the difference between them (2.7a, 2.7b)"
+        },
+        {
+          "ref": "2S",
+          "title": "Calculating and recording other receivables and payables (2.7c)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Introduction to control processes",
+      "points": [
+        {
+          "ref": "3A",
+          "title": "Purpose and limitations of a trial balance (3.1a, 3.1c)"
+        },
+        {
+          "ref": "3B",
+          "title": "Preparing a trial balance (3.1b)"
+        },
+        {
+          "ref": "3C",
+          "title": "Purpose of control accounts (3.2a)"
+        },
+        {
+          "ref": "3D",
+          "title": "Preparing trade receivables and trade payables control accounts (3.2b)"
+        },
+        {
+          "ref": "3E",
+          "title": "Errors that do and do not affect the trial balance (3.3a)"
+        },
+        {
+          "ref": "3F",
+          "title": "Journal entries to correct errors (3.3b)"
+        },
+        {
+          "ref": "3G",
+          "title": "The suspense account (3.3c)"
+        },
+        {
+          "ref": "3H",
+          "title": "Purpose and process of bank reconciliation (3.4a, 3.4b)"
+        },
+        {
+          "ref": "3I",
+          "title": "Preparing a bank reconciliation statement (3.4c)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "The preparation of financial statements",
+      "points": [
+        {
+          "ref": "4A",
+          "title": "Income statement of a sole trader (4.1a)"
+        },
+        {
+          "ref": "4B",
+          "title": "Statement of financial position of a sole trader (4.1b)"
+        },
+        {
+          "ref": "4C",
+          "title": "Partnerships, limited liability partnerships and Section 24 of the Partnership Act 1890 (4.2a, 4.2b, 4.2c)"
+        },
+        {
+          "ref": "4D",
+          "title": "The appropriation account (4.2d, 4.2e)"
+        },
+        {
+          "ref": "4E",
+          "title": "Partners' current accounts and capital accounts (4.2f)"
+        },
+        {
+          "ref": "4F",
+          "title": "Income statement of a partnership (4.2e)"
+        },
+        {
+          "ref": "4G",
+          "title": "Statement of financial position of a partnership (4.2g)"
+        },
+        {
+          "ref": "4H",
+          "title": "Profit from opening and closing equity (4.3a)"
+        },
+        {
+          "ref": "4I",
+          "title": "Revenue and purchases from incomplete records (4.3b)"
+        },
+        {
+          "ref": "4J",
+          "title": "Financial statements from incomplete records (4.3c)"
+        },
+        {
+          "ref": "4K",
+          "title": "Profitability and liquidity (4.4a)"
+        },
+        {
+          "ref": "4L",
+          "title": "Profitability ratios (4.4b)"
+        },
+        {
+          "ref": "4M",
+          "title": "Liquidity ratios (4.4c)"
+        },
+        {
+          "ref": "4N",
+          "title": "Inventories of raw materials, work in progress and finished goods (4.5a)"
+        },
+        {
+          "ref": "4O",
+          "title": "Manufacturing accounts (4.5b)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Accounting for end of period adjustments",
+      "points": [
+        {
+          "ref": "5A",
+          "title": "Applying the accounting concepts at the period end (5.1a)"
+        },
+        {
+          "ref": "5B",
+          "title": "Year-end depreciation: causes and methods (5.2a, 5.2b)"
+        },
+        {
+          "ref": "5C",
+          "title": "Calculating and recording year-end depreciation and disposals (5.2c, 5.2d)"
+        },
+        {
+          "ref": "5D",
+          "title": "Irrecoverable debts and the provision at the year end (5.3a, 5.3b, 5.3c)"
+        },
+        {
+          "ref": "5E",
+          "title": "Other receivables and other payables at the year end (5.4a, 5.4b, 5.4c)"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "business-organisations",
+      "label": "Business organisations and stakeholders",
+      "section": 1,
+      "specRefs": [
+        "1A",
+        "1B"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "accounting-concepts",
+      "label": "Accounting concepts",
+      "section": 1,
+      "specRefs": [
+        "1C"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "technology-in-accounting",
+      "label": "Technology and data security",
+      "section": 1,
+      "specRefs": [
+        "1D",
+        "1E"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "professional-ethics",
+      "label": "Professional ethics",
+      "section": 1,
+      "specRefs": [
+        "1F",
+        "1G"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "business-documents",
+      "label": "Business documents",
+      "section": 2,
+      "specRefs": [
+        "2A",
+        "2B"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "day-books",
+      "label": "Books of original entry and day books",
+      "section": 2,
+      "specRefs": [
+        "2C",
+        "2D"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "cash-book",
+      "label": "Three-column cash book",
+      "section": 2,
+      "specRefs": [
+        "2E"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "petty-cash-book",
+      "label": "Petty cash book",
+      "section": 2,
+      "specRefs": [
+        "2F"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "the-journal",
+      "label": "The journal",
+      "section": 2,
+      "specRefs": [
+        "2G"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "ledger-accounts",
+      "label": "Double entry and ledger accounts",
+      "section": 2,
+      "specRefs": [
+        "2H",
+        "2I"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "capital-and-revenue-expenditure",
+      "label": "Capital and revenue expenditure",
+      "section": 2,
+      "specRefs": [
+        "2J",
+        "2K"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "depreciation",
+      "label": "Depreciation",
+      "section": 2,
+      "specRefs": [
+        "2L",
+        "2M",
+        "2N"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "disposal-of-non-current-assets",
+      "label": "Disposal of non-current assets",
+      "section": 2,
+      "specRefs": [
+        "2O"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "irrecoverable-debts",
+      "label": "Irrecoverable debts and provisions",
+      "section": 2,
+      "specRefs": [
+        "2P",
+        "2Q"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "other-receivables-and-payables",
+      "label": "Other receivables and other payables",
+      "section": 2,
+      "specRefs": [
+        "2R",
+        "2S"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "trial-balance",
+      "label": "The trial balance",
+      "section": 3,
+      "specRefs": [
+        "3A",
+        "3B"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "control-accounts",
+      "label": "Control accounts",
+      "section": 3,
+      "specRefs": [
+        "3C",
+        "3D"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "correction-of-errors",
+      "label": "Correction of errors",
+      "section": 3,
+      "specRefs": [
+        "3E",
+        "3F",
+        "3G"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "bank-reconciliation",
+      "label": "Bank reconciliation",
+      "section": 3,
+      "specRefs": [
+        "3H",
+        "3I"
+      ],
+      "papers": [
+        1
+      ]
+    },
+    {
+      "id": "income-statement",
+      "label": "Income statement of a sole trader",
+      "section": 4,
+      "specRefs": [
+        "4A"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "statement-of-financial-position",
+      "label": "Statement of financial position",
+      "section": 4,
+      "specRefs": [
+        "4B"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "partnerships",
+      "label": "Partnerships and partnership agreements",
+      "section": 4,
+      "specRefs": [
+        "4C"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "partners-accounts",
+      "label": "Appropriation, current and capital accounts",
+      "section": 4,
+      "specRefs": [
+        "4D",
+        "4E"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "partnership-statements",
+      "label": "Financial statements of a partnership",
+      "section": 4,
+      "specRefs": [
+        "4F",
+        "4G"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "incomplete-records",
+      "label": "Incomplete records",
+      "section": 4,
+      "specRefs": [
+        "4H",
+        "4I",
+        "4J"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "accounting-ratios",
+      "label": "Accounting ratios",
+      "section": 4,
+      "specRefs": [
+        "4K",
+        "4L",
+        "4M"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "manufacturing-accounts",
+      "label": "Manufacturing accounts",
+      "section": 4,
+      "specRefs": [
+        "4N",
+        "4O"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "applying-accounting-concepts",
+      "label": "Applying the accounting concepts",
+      "section": 5,
+      "specRefs": [
+        "5A"
+      ],
+      "papers": [
+        2
+      ]
+    },
+    {
+      "id": "end-of-period-adjustments",
+      "label": "End of period adjustments",
+      "section": 5,
+      "specRefs": [
+        "5B",
+        "5C",
+        "5D",
+        "5E"
+      ],
+      "papers": [
+        2
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { SET_SYMBOLS } from "@/features/content/keypads";
 import { marksAvailable } from "@/features/marking/mark";
-import type { AnswerSpec, ChoiceOption, ListItem } from "@/features/marking/types";
+import type { AnswerSpec, ChoiceOption, LayoutForm, ListItem } from "@/features/marking/types";
 import type { QuestionContent, Template } from "@/features/content/template";
 import type { SubjectTopics } from "@/features/content/topics";
 import { buildTopicWorksheets, type Worksheet } from "@/features/content/worksheets";
@@ -27,6 +27,7 @@ export type BoxShape =
   | { type: "tick-table"; mode: "one" | "any"; columns: ListItem[]; rows: ListItem[] }
   | { type: "match"; left: ListItem[]; right: ListItem[] }
   | { type: "order"; items: ListItem[] }
+  | { type: "layout"; form: LayoutForm }
   | { type: "gaps"; text: string; words: Record<string, string[]>; gaps: Array<{ id: string; words: string }> };
 
 /** An option as the student sees it: no feedback, nothing saying which is right. */
@@ -39,6 +40,7 @@ const publicOption = (o: ChoiceOption): PublicOption => ({
 });
 
 export function boxShape(spec: AnswerSpec): BoxShape {
+  if (spec.type === "layout") return { type: "layout", form: spec.form };
   if (spec.type === "tuple") return { type: "tuple", length: spec.items.length };
   if (spec.type === "matrix") return { type: "matrix", rows: spec.rows.length, columns: spec.rows[0]?.length ?? 0 };
   if (spec.type === "venn") {
