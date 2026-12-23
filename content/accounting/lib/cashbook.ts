@@ -136,7 +136,7 @@ export const cb2 = ask((rng, d) => {
     const rows = rng.shuffle([...some(rng, SIDES.filter(([, s]) => s === "Debit"), 3), ...some(rng, SIDES.filter(([, s]) => s === "Credit"), 3)]);
     return {
       stem: `${owner} owns ${shop} and keeps a three-column cash book.`,
-      parts: [tickOne("a", "", "Tick to show whether each item is entered on the debit side or the credit side of the cash book.", ["Debit", "Credit"], rows, 6, SIDE_NOTE)]
+      parts: [tickOne("a", "", "On which side of the cash book does each item go? Tick one side for each.", ["Debit", "Credit"], rows, 6, SIDE_NOTE)]
     };
   }
   const [allowed, received] = some(rng, Array.from({ length: 30 }, (_, i) => 60 + i * 15), 2);

@@ -299,5 +299,138 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). OR3. Expense and rent receivable accounts; hard keeps a balance on each side. Current names of the balances are accepted.",
     "reviewer": "claude",
     "at": "2026-12-22T19:52:14.836Z"
+  },
+  {
+    "templateId": "ac1-cash-book-reading",
+    "decision": "approved",
+    "reviewer": "claude",
+    "note": "Correction to the entry above: it said content:check 0/0, but the check was giving copying warnings (10 to 12 words in a row shared with past papers; no errors). Reworded with no change to the question, answers or marks, samples read again, and content:check now gives no warnings.",
+    "at": "2026-12-23T02:13:54.295Z"
+  },
+  {
+    "templateId": "ac1-irrecoverable-debts-accounts",
+    "decision": "approved",
+    "reviewer": "claude",
+    "note": "Correction to the entry above: it said content:check 0/0, but the check was giving copying warnings (10 to 12 words in a row shared with past papers; no errors). Reworded with no change to the question, answers or marks, samples read again, and content:check now gives no warnings.",
+    "at": "2026-12-23T02:13:55.295Z"
+  },
+  {
+    "templateId": "ac1-irrecoverable-debts-provision",
+    "decision": "approved",
+    "reviewer": "claude",
+    "note": "Correction to the entry above: it said content:check 0/0, but the check was giving copying warnings (10 to 12 words in a row shared with past papers; no errors). Reworded with no change to the question, answers or marks, samples read again, and content:check now gives no warnings.",
+    "at": "2026-12-23T02:13:56.295Z"
+  },
+  {
+    "templateId": "ac1-other-receivables-and-payables-accounts",
+    "decision": "approved",
+    "reviewer": "claude",
+    "note": "Correction to the entry above: it said content:check 0/0, but the check was giving copying warnings (10 to 12 words in a row shared with past papers; no errors). Reworded with no change to the question, answers or marks, samples read again, and content:check now gives no warnings.",
+    "at": "2026-12-23T02:13:57.295Z"
+  },
+  {
+    "templateId": "ac1-other-receivables-and-payables-classify",
+    "decision": "approved",
+    "reviewer": "claude",
+    "note": "Correction to the entry above: it said content:check 0/0, but the check was giving copying warnings (10 to 12 words in a row shared with past papers; no errors). Reworded with no change to the question, answers or marks, samples read again, and content:check now gives no warnings.",
+    "at": "2026-12-23T02:13:58.295Z"
+  },
+  {
+    "templateId": "ac1-depreciation-provision-account",
+    "decision": "approved",
+    "reviewer": "claude",
+    "note": "Correction to the entry above: it said content:check 0/0, but the check was giving copying warnings (10 to 12 words in a row shared with past papers; no errors). Reworded with no change to the question, answers or marks, samples read again, and content:check now gives no warnings.",
+    "at": "2026-12-23T02:13:59.295Z"
+  },
+  {
+    "templateId": "ac1-trial-balance-debit-or-credit",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). TB1. Tricky pairs at medium (returns, discounts, provisions); hard has balances that can be on either side.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:14:15.437Z"
+  },
+  {
+    "templateId": "ac1-trial-balance-prepare",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). TB2. Balances in proportion to revenue, equity positive. A mark per pair, own figures for equity, suspense and totals; hard leaves the counted inventory out.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:14:16.437Z"
+  },
+  {
+    "templateId": "ac1-trial-balance-purpose-and-limits",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). TB3. 'It finds all errors' is refused, 'it does not show all errors' credited; hard also names the suspense account.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:14:17.437Z"
+  },
+  {
+    "templateId": "ac1-control-accounts-which-side",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CA1. 'No entry' items from medium: cash transactions, provisions, trade discount.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:14:18.437Z"
+  },
+  {
+    "templateId": "ac1-control-accounts-prepare",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CA2. Items that don't belong from medium; hard keeps small opposite balances apart at both ends.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:14:19.437Z"
+  },
+  {
+    "templateId": "ac1-control-accounts-purpose",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CA3. Benefits as points; hard asks how it helps against fraud (another person, comparison of the totals) and which record each error affects.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:14:20.437Z"
+  },
+  {
+    "templateId": "ac1-correction-of-errors-type-of-error",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CE1. Commission and principle offered against each other; hard asks whether the totals still agree and for the name of two types.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:14:21.437Z"
+  },
+  {
+    "templateId": "ac1-correction-of-errors-correcting-journal",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CE2. A mark a row. Suspense only when one side was wrong; hard needs double amounts for reversals and wrong-side entries.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:14:22.437Z"
+  },
+  {
+    "templateId": "ac1-correction-of-errors-effect-on-profit",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CE3. Effects, then a corrected profit with a mark for each total; the feedback names a doubled amount left single.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:14:23.437Z"
+  },
+  {
+    "templateId": "ac1-correction-of-errors-suspense-account",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). CE4. The opening difference is always what the corrections clear; hard mixes in two errors that do not go through suspense.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:14:24.437Z"
+  },
+  {
+    "templateId": "ac1-bank-reconciliation-terms-and-purpose",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). BR1. Terms by meaning; hard asks two reasons and where each item is dealt with.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:14:25.437Z"
+  },
+  {
+    "templateId": "ac1-bank-reconciliation-update-cash-book",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). BR2. An unpresented cheque must be left out from medium; hard corrects a transposed cheque and a receipt on the wrong side, some overdrawn.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:14:26.437Z"
+  },
+  {
+    "templateId": "ac1-bank-reconciliation-statement",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). BR3. Items under Add or Less, so the direction is tested; hard starts overdrawn, from the bank statement, or from the student's own updated balance.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:14:27.437Z"
   }
 ]

@@ -201,7 +201,7 @@ export const de3 = ask((rng, d) => {
     const open = yearly * rng.int(1, 2);
     return {
       stem: `${owner} owns ${rng.pick(SHOPS)}. On ${day(start)} the business had ${group} that cost ${money(cost)}, with depreciation to date of ${money(open)}. Depreciation is charged at ${rate}% a year using the straight line method. No ${group} ${a.account === "Motor vehicles" ? "were" : "was"} bought or sold in the year.`,
-      parts: [account("a", `Prepare the provision for depreciation account for the year ended ${day(end)}. Balance the account and bring down the balance.`,
+      parts: [account("a", `Prepare the ledger account for the provision for depreciation, for the year ended ${day(end)}. Balance the account and bring down the balance.`,
         { title, dr: [], cr: [{ id: "open", label: "Balance b/d", amount: open, date: start }, { id: "charge", ...charge, amount: yearly, date: end }], carry: { on: end, next: nextDay(end) }, dates: "any", dateMark: true },
         `The charge is ${rate}% × ${money(cost)} = ${money(yearly)}. ${PROV_NOTE}`)]
     };
@@ -216,7 +216,7 @@ export const de3 = ask((rng, d) => {
     return {
       stem: `${owner} owns ${rng.pick(SHOPS)}. On ${day(start)} the business had ${group} that cost ${money(cost)}, with depreciation to date of ${money(cost - v[1])}. Depreciation is charged at ${rate}% a year using the reducing balance method. No ${group} ${a.account === "Motor vehicles" ? "were" : "was"} bought or sold in the next two years.`,
       parts: [
-        account("a", `Prepare the provision for depreciation account for the year ended ${day(end)}. Balance the account and bring down the balance.`,
+        account("a", `Prepare the ledger account for the provision for depreciation, for the year ended ${day(end)}. Balance the account and bring down the balance.`,
           { title, dr: [], cr: [open, { id: "charge", ...charge, amount: c1, date: end }], carry: { on: end, next: nextDay(end) }, dates: "any" },
           `Carrying value on ${day(start)}: ${money(cost)} − ${money(cost - v[1])} = ${money(v[1])}. The charge is ${rate}% × ${money(v[1])} = ${money(c1)}. ${PROV_NOTE}`),
         account("b", `Prepare the same account for the year ended ${day(end2)}, starting with the balance brought down.`,
@@ -249,7 +249,7 @@ export const de3 = ask((rng, d) => {
       work("a", `Calculate the depreciation charge for the year ended ${day(end)}.`, { label: "Depreciation ($):", value: yearly, errors: [[cents((cost * rate) / 100), "Take out the asset sold and add the asset bought."], [cents(((cost + fresh) * rate) / 100), "Take out the cost of the asset sold."], [cents(((cost - sold) * rate) / 100), "Add the cost of the asset bought."]] }, 2,
         [`M1 cost at the end of the year: ${money(cost - sold + fresh)}`, `A1 ${money(yearly)}`], `${money(cost)} − ${money(sold)} + ${money(fresh)} = ${money(cost - sold + fresh)}. ${rate}% of this is ${money(yearly)}.`,
         [{ id: "m", label: "Cost of the assets owned at the end of the year ($):", answer: amount(cost - sold + fresh), marks: 1 }]),
-      account("b", `Prepare the provision for depreciation account for the year ended ${day(end)}. Balance the account and bring down the balance.`,
+      account("b", `Prepare the ledger account for the provision for depreciation, for the year ended ${day(end)}. Balance the account and bring down the balance.`,
         {
           title, dr: [{ id: "gone", label: "Disposal", amount: gone, date: mid }],
           cr: [{ id: "open", label: "Balance b/d", amount: open, date: start }, { id: "charge", ...charge, amount: yearly, date: end, own: { terms: [{ ref: "a/v" }] } }],

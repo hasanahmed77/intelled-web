@@ -106,7 +106,7 @@ export const id2 = ask((rng, d) => {
   const made = cents((good * rate) / 100);
   if (d === "easy") {
     return {
-      stem: `${owner} owns ${rng.pick(SHOPS)}. On ${day(end)} trade receivables were ${money(good)}. A provision for irrecoverable debts of ${rate}% of trade receivables is to be made.`,
+      stem: `${owner} owns ${rng.pick(SHOPS)}. On ${day(end)} trade receivables were ${money(good)}. The owner wants a provision for irrecoverable debts equal to ${rate}% of this figure.`,
       parts: [
         work("a", "Calculate the provision for irrecoverable debts.", { label: "Provision ($):", value: made, errors: [[good - made, "This is what is left after the provision."]] }, 1, [`B1 ${rate}% × ${money(good)} = ${money(made)}`], `${rate}% × ${money(good)} = ${money(made)}.`),
         own(work("b", "Calculate the amount shown for trade receivables in the statement of financial position, after the provision.", { label: "Trade receivables ($):", value: good - made, errors: [[good + made, "The provision is taken off."]] }, 1, [`B1 ${money(good - made)}, or ${money(good)} − their provision`], `${money(good)} − ${money(made)} = ${money(good - made)}.`), `${good}-x`, "a/v")
@@ -177,7 +177,7 @@ export const id3 = ask((rng, d) => {
   const made = cents((good * rate) / 100);
   const provision = (id: string, old: number, note: string) => {
     const up = made > old;
-    return account(id, `Prepare the provision for irrecoverable debts account for the year ended ${day(end)}. Bring down the balance.`, {
+    return account(id, `Prepare the ledger account for the provision for irrecoverable debts, for the year ended ${day(end)}. Bring down the balance.`, {
       title: TITLE, dr: [], cr: [{ id: "open", label: "Balance b/d", amount: old, date: start }],
       close: { side: up ? "cr" : "dr", label: "Income statement", accept: up ? ["Increase in provision", "Irrecoverable debts"] : ["Decrease in provision", "Reduction in provision"], date: end },
       carry: { on: end, next: nextDay(end), given: [{ amount: made, side: "cr" }] }, dates: "any", dateMark: true

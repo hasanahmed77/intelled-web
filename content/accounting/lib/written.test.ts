@@ -4,6 +4,9 @@ import type { Point } from "./common";
 import { SITUATIONS } from "./concepts";
 import { ACCRUAL_WHY } from "./accruals";
 import { DAY_BOOK_PURPOSE } from "./daybooks";
+import { BR_USES } from "./bankrec";
+import { CA_FRAUD, CA_USES } from "./control";
+import { TB_LIMITS, TB_USES } from "./trial";
 import { REDUCE, WHAT_DEBT, WHAT_PROV, WHY_PROV } from "./debts";
 import { CAUSES, WHY_RB, WHY_SL } from "./depreciation";
 import { CASH_REASON, TRADE_REASON } from "./documents";
@@ -12,6 +15,10 @@ import { DEFINE_CAP, DEFINE_REV, EXPENDITURE_WHY, WHY_CAPITAL, WHY_REVENUE } fro
 import { IN_CREDIT } from "./ledgers";
 import { PARTNER_ADVANTAGES, PARTNER_DRAWBACKS, READERS, SOLE_ADVANTAGES, SOLE_DRAWBACKS } from "./organisations";
 import { PETTY_CONTROLS, PETTY_WHY } from "./petty";
+import { RECORDS } from "./incomplete";
+import { AGREE, LLP_BAD, LLP_GOOD, TERMS } from "./partners";
+import { APPLIED } from "./period";
+import { gpFix, gpWhy, liqFix, liqWhy, MEANS, ppFix, ppWhy, SHORT } from "./ratios";
 import { INCIDENTS, METHODS, SOFT_BAD, SOFT_GOOD } from "./technology";
 
 /**
@@ -29,6 +36,12 @@ const situation = (start: string) => {
 const reader = (who: string) => READERS.find((r) => r.who.includes(who))!.points;
 const control = (text: string) => [PETTY_CONTROLS.find((c) => c.ask.includes(text))!.point];
 const incident = (text: string) => [INCIDENTS.find((i) => i.text.includes(text))!.fix];
+
+const term = (name: string) => TERMS.find((t) => t.name === name)!.points;
+const applied = (text: string) => {
+  const a = APPLIED.find((x) => x.text.includes(text))!;
+  return [...a.points, a.effect];
+};
 
 const CASES: Case[] = [
   {
@@ -298,6 +311,156 @@ const CASES: Case[] = [
     points: ACCRUAL_WHY,
     right: [["To follow the matching concept.", ["match"]], ["So that expenses are charged in the period they relate to.", ["match"]], ["Otherwise the profit would be overstated.", ["profit"]], ["So that current liabilities are shown correctly.", ["assets"]]],
     wrong: ["To record expenses when they are paid.", "So that the profit is higher.", "To pay the bills.", "It is important.", "To save money for next year.", "So that suppliers are paid."]
+  },
+  {
+    name: "why prepare a trial balance",
+    points: TB_USES,
+    right: [["To check that total debits equal total credits.", ["agree"]], ["To check the arithmetical accuracy of the books.", ["agree"]], ["It helps to find errors.", ["find"]], ["It is used to prepare the financial statements.", ["statements"]]],
+    wrong: ["To find all errors.", "It shows that there are no errors.", "To show the profit.", "To prevent errors.", "It cannot find errors.", "To check the bank balance.", "To record transactions.", "It is useful for the owner."]
+  },
+  {
+    name: "limits of a trial balance",
+    points: TB_LIMITS,
+    right: [["It does not show all errors.", ["hidden"]], ["Errors of omission are not shown.", ["hidden"]], ["The totals can agree even if there are errors.", ["hidden"]], ["Some errors do not affect the trial balance.", ["hidden"]]],
+    wrong: ["It shows all errors.", "It does not show the profit.", "It takes a long time.", "If the totals agree there are no errors.", "It is only prepared once a year.", "The books are correct."]
+  },
+  {
+    name: "benefits of control accounts",
+    points: CA_USES,
+    right: [["To check the accuracy of the receivables ledger.", ["check"]], ["Errors can be located quickly.", ["find"]], ["It gives the total owed by customers.", ["total"]], ["To help prevent fraud.", ["fraud"]]],
+    wrong: ["To check the bank statement.", "It shows all errors.", "It shows the profit.", "To pay suppliers.", "It increases fraud.", "It replaces the ledgers.", "To record cash sales."]
+  },
+  {
+    name: "control accounts and fraud",
+    points: CA_FRAUD,
+    right: [["It is prepared by a different person.", ["other"]], ["The balance is compared with the ledger total.", ["compare"]], ["Another employee prepares it and the totals are compared.", ["other", "compare"]]],
+    wrong: ["It is prepared by the same person as the ledger.", "It stops fraud.", "The employee can be trusted.", "It is compared with the bank statement.", "It shows the total owed."]
+  },
+  {
+    name: "why reconcile the bank",
+    points: BR_USES,
+    right: [["To find errors in the cash book.", ["errors"]], ["To update the cash book with bank charges.", ["update"]], ["To know the true bank balance.", ["true"]], ["To detect fraud.", ["fraud"]], ["To identify unpresented cheques.", ["late"]]],
+    wrong: ["To update the bank statement.", "To find all errors.", "To get a higher bank balance.", "To pay bank charges.", "To work out the profit.", "It increases fraud.", "To check the trial balance."]
+  },
+  {
+    name: "interest on capital",
+    points: term("Interest on capital"),
+    right: [["To reward the partner who invested more capital.", ["reward"]], ["It compensates partners for contributing more capital.", ["reward"]]],
+    wrong: ["It rewards the partner with less capital.", "It rewards the partner who does more work.", "It discourages drawings.", "It is in the agreement.", "It gives more profit to the partner who takes out more money.", "The partner with more capital pays more interest."]
+  },
+  {
+    name: "interest on drawings",
+    points: term("Interest on drawings"),
+    right: [["To discourage partners from making large drawings.", ["discourage"]], ["It stops them taking too much money out.", ["discourage"]]],
+    wrong: ["It encourages partners to make drawings.", "It rewards the partner for drawings.", "It reduces the profit.", "It limits the capital put in.", "It gives the partner more money."]
+  },
+  {
+    name: "a partner's salary",
+    points: term("Partner's salary"),
+    right: [["It rewards the partner for the extra work.", ["work"]], ["They work more hours so it is fair.", ["work"]]],
+    wrong: ["It rewards the partner who does less work.", "It rewards the partner who put in more capital.", "The partner needs money.", "It is an expense of the business.", "It pays the partner who works less than the other."]
+  },
+  {
+    name: "interest on a partner's loan",
+    points: term("Interest on a partner's loan"),
+    right: [["The partner is compensated for lending money to the business.", ["lend"]], ["A bank would also charge interest on a loan.", ["lend"]]],
+    wrong: ["It rewards the partner for doing more work.", "The partner pays interest to the business for drawings.", "It is a share of profit.", "The partner has to pay the interest on the loan to the business."]
+  },
+  {
+    name: "a profit-sharing ratio",
+    points: term("Profit-sharing ratio"),
+    right: [["It avoids disputes over profit.", ["dispute"]], ["Each partner knows how the profits will be divided.", ["dispute"]]],
+    wrong: ["It causes disputes about profit.", "There will be more arguments.", "It makes more profit.", "It is the law.", "There will be less profit for each partner."]
+  },
+  {
+    name: "why have an agreement",
+    points: AGREE,
+    right: [["To avoid disputes.", ["dispute"]], ["It states how profits and losses will be shared.", ["shares"]], ["It sets out the salary of each partner.", ["terms"]], ["Otherwise the Partnership Act 1890 applies.", ["law"]]],
+    wrong: ["It causes arguments.", "To make more profit.", "The law says there has to be one.", "It is good for the partners.", "Partners have limited liability.", "There will be less profit."]
+  },
+  {
+    name: "LLP advantages",
+    points: LLP_GOOD,
+    right: [["The partners have limited liability.", ["limited"]], ["Their personal possessions are protected.", ["limited"]], ["The business is a separate legal entity.", ["legal"]]],
+    wrong: ["The partners have unlimited liability.", "They could lose their personal possessions.", "It is not a separate legal entity.", "The profit is higher.", "It is easier to set up.", "A partner may leave.", "The business has limited money."]
+  },
+  {
+    name: "LLP disadvantages",
+    points: LLP_BAD,
+    right: [["It has to be registered, which costs money.", ["register"]], ["Its accounts are published so competitors can see them.", ["public"]]],
+    wrong: ["It does not need to be registered.", "Its accounts are kept private.", "The partners have unlimited liability.", "It is cheaper to set up.", "It costs more.", "The public like it.", "It sells to the public."]
+  },
+  {
+    name: "why keep full records",
+    points: RECORDS,
+    right: [["To know who owes money.", ["owed"]], ["Errors can be found with a trial balance.", ["errors"]], ["It is easier to prepare the financial statements.", ["statements"]], ["To make better decisions.", ["decide"]], ["To show to the bank when applying for a loan.", ["outside"]]],
+    wrong: ["To make more profit.", "There are more errors.", "To reduce what is owed.", "To avoid paying tax.", "It is the law.", "It is good.", "To keep customers happy.", "It takes more time.", "To pay suppliers less."]
+  },
+  {
+    name: "a lower gross profit percentage",
+    points: gpWhy,
+    right: [["The cost of goods increased.", ["cost"]], ["Selling prices were reduced.", ["price"]], ["Suppliers charged more, so buying prices rose.", ["cost"]]],
+    wrong: ["Expenses increased.", "Selling prices increased.", "The cost of goods fell.", "Suppliers lowered their prices.", "Fewer goods were sold.", "Wages rose.", "The rent increased.", "Purchase prices were lower."]
+  },
+  {
+    name: "raising the gross profit percentage",
+    points: gpFix,
+    right: [["Increase the selling price.", ["raise"]], ["Buy from cheaper suppliers.", ["cheaper"]], ["Negotiate a trade discount with the supplier.", ["cheaper"]]],
+    wrong: ["Reduce the selling price.", "Reduce expenses.", "Buy more expensive goods.", "Give customers discounts on goods.", "Sell more goods.", "Buy less advertising.", "Increase the purchase price.", "Buy fewer goods.", "Pay less rent."]
+  },
+  {
+    name: "a lower profit percentage",
+    points: ppWhy,
+    right: [["Expenses increased.", ["expenses"]], ["Wages and rent went up.", ["expenses"]]],
+    wrong: ["Expenses fell.", "Wages were lower.", "The rent was reduced.", "Revenue rose.", "The owner took more drawings.", "More rent was received.", "Expenses increased less than revenue.", "Selling prices rose."]
+  },
+  {
+    name: "raising the profit percentage",
+    points: ppFix,
+    right: [["Reduce expenses.", ["cut"]], ["Find cheaper insurance.", ["cut"]], ["Employ fewer staff.", ["cut"]]],
+    wrong: ["Increase expenses.", "Spend more on advertising.", "Reduce revenue.", "Reduce drawings.", "Pay staff higher wages.", "Pay more wages and sell less.", "Borrow less."]
+  },
+  {
+    name: "a lower liquid ratio",
+    points: liqWhy,
+    right: [["The owner bought a machine with cash.", ["spent"]], ["The owner took large drawings.", ["spent"]], ["Cash was spent on inventory.", ["stock"]], ["Trade payables increased.", ["owing"]]],
+    wrong: ["Drawings were lower.", "Trade receivables increased.", "Trade payables decreased.", "A machine was sold for cash.", "Inventory was sold.", "Expenses fell.", "The owner put in more capital.", "Customers owe more.", "A long-term loan was taken out.", "Inventory was lower."]
+  },
+  {
+    name: "raising the liquid ratio",
+    points: liqFix,
+    right: [["Introduce more capital.", ["equity"]], ["Take out a long-term loan.", ["loan"]], ["Reduce drawings.", ["drawings"]], ["Sell unused machinery.", ["sell"]], ["Sell inventory for cash.", ["stock"]]],
+    wrong: ["Take a bank overdraft.", "Increase drawings.", "Buy more inventory.", "Buy more equipment.", "Repay the long-term loan early.", "Take out more capital.", "Buy goods on credit.", "Pay suppliers sooner.", "Reduce capital."]
+  },
+  {
+    name: "profitability and liquidity",
+    points: MEANS,
+    right: [["Profitability is the ability to make profit. Liquidity is the ability to pay short-term debts.", ["profit", "liquid"]], ["Profitability measures the profit earned from revenue, while liquidity shows whether the business can pay its debts.", ["profit", "liquid"]]],
+    wrong: ["Profitability is the ability to pay debts. Liquidity is the ability to make a profit.", "Liquidity is about making profit and profitability is about having enough cash.", "Profitability is how quickly assets turn into cash, and liquidity is how much profit is earned.", "Both are ratios.", "Liquidity is good.", "Profitability is being able to pay suppliers."]
+  },
+  {
+    name: "profit but no cash",
+    points: SHORT,
+    right: [["They bought a new van.", ["asset"]], ["The owner withdrew a lot of money for personal use.", ["drawings"]], ["Customers have not paid yet.", ["credit"]], ["Too much was spent on inventory.", ["stock"]], ["It repaid a loan.", ["loan"]]],
+    wrong: ["It sold a van.", "The owner put in more money.", "Customers paid early.", "It took out a loan.", "Inventory was lower.", "Expenses were high.", "Sales were for cash.", "Suppliers have not been paid yet.", "Depreciation was charged on the machine.", "It took a loan from the bank."]
+  },
+  {
+    name: "interest still owed",
+    points: applied("Interest on a bank loan"),
+    right: [["The interest relates to this year. Profit would be overstated.", ["period", "effect"]]],
+    wrong: ["The interest belongs to next year. Profit would be too low.", "It is recorded when it is paid.", "Profit would change.", "Expenses would be overstated.", "It is a loan.", "The profit would be understated."]
+  },
+  {
+    name: "rent received in advance",
+    points: applied("A tenant paid"),
+    right: [["The rent is for next year. Profit would be too high.", ["period", "effect"]]],
+    wrong: ["The rent is income of this year. Profit would be understated.", "It has not been received.", "The income would be too low.", "It is an expense.", "The tenant is good."]
+  },
+  {
+    name: "writing off a debt",
+    points: applied("gone out of business"),
+    right: [["Otherwise trade receivables would be overstated. The profit would be too high.", ["overstate", "effect"]]],
+    wrong: ["Trade receivables would be understated.", "Profit would be too low.", "The customer may pay later.", "Expenses would be overstated.", "It makes a loss.", "It is careful."]
   }
 ];
 

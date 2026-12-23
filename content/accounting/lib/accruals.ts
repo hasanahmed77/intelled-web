@@ -62,7 +62,7 @@ export const or1 = ask((rng, d) => {
       tickOne("a", "", "Tick to show the effect of leaving out the adjustment.", ["Overstated", "Understated", "Not affected"], rng.shuffle([
         ["Profit for the year", owing ? "Overstated" : "Understated"], [owing ? "Current liabilities" : "Current assets", "Understated"], [`${E(n)} in the income statement`, owing ? "Understated" : "Overstated"], ["Revenue", "Not affected"]
       ] as Array<[string, string]>), 4, owing ? "An expense of this year is missing, so expenses are too low and the profit is too high. The amount owed is missing from current liabilities." : "Part of next year's expense has been charged to this year, so expenses are too high and the profit is too low. The amount paid in advance is missing from current assets."),
-      explain("b", "", "State one reason why it is necessary to adjust for other receivables and other payables.", WHY, 1, MATCH)
+      explain("b", "", "At the end of the year, expenses are adjusted for amounts owed and amounts paid in advance. State one reason why.", WHY, 1, MATCH)
     ]
   };
 });
@@ -189,7 +189,7 @@ export const or3 = ask((rng, d) => {
   return {
     stem: `${owner} owns ${rng.pick(SHOPS)}.${income ? " Part of the building is rented to a tenant." : ""} The financial year ends on ${day(end)}. These are the details for ${n}:\n${facts.join("\n")}`,
     parts: [
-      account("a", `Prepare the ${n} account for the year ended ${day(end)}, including the transfer to the income statement. Bring down the balance${both ? "s" : ""} on ${day(nextDay(end))}.`, {
+      account("a", `Prepare the ledger account for ${n}, for the year ended ${day(end)}, including the transfer to the income statement. Bring down the balance${both ? "s" : ""} on ${day(nextDay(end))}.`, {
         title: `${T} Account`, dr, cr, close: { side: income ? "dr" : "cr", label: "Income statement", date: end }, carry: { on: end, next: nextDay(end), given: closing }, dates: "any", dateMark: true
       }, `${income ? "Rent receivable is income: money received is a credit." : "Payments are debits."} An amount ${income ? "owed by the tenant is an asset, so it is brought down as a debit; one received in advance is a liability, brought down as a credit" : "owing is a liability, so it is brought down as a credit; one paid in advance is an asset, brought down as a debit"}. ${both ? "The two balances are kept apart: one is a liability and the other an asset. " : ""}The transfer makes the account balance: ${money(transfer)}, the ${income ? "income" : "expense"} of the year. ${MATCH}`)
     ]
