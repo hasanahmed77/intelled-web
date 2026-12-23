@@ -2,7 +2,7 @@
 // Spec 5D, Unit 5.
 import type { QuestionContent } from "@/features/content/template";
 import type { ChemFormulaSpec, OrderSpec } from "@/features/marking/types";
-import { calc, fmt, hashChoice, pickOne, plain, type Pattern } from "./common";
+import { calc, fmt, hashChoice, pickOne, plain, type Pattern, sgf } from "./common";
 
 const cplx = (value: string): ChemFormulaSpec => ({ type: "chem-formula", value, match: "composition" });
 
@@ -53,7 +53,7 @@ export const tr1: Pattern<TR1> = {
       stem: "This question is about redox in transition metal chemistry.",
       parts: [
         pickOne("a", "(a)", `Is this a redox reaction? ${eq}`, isRedox ? "yes" : "no", [[isRedox ? "no" : "yes", why]], why),
-        calc("b", "(b)", `${fmt(p.n, 3)} mol of VO₂⁺ is reduced to vanadium in the +${p.to} state by zinc (Zn → Zn²⁺ + 2e⁻). Calculate the minimum mass of zinc needed, in g. [\\(A_r\\) Zn = 65.4]`, { label: "Mass / g:", answer: { ...plain(m), accuracy: { kind: "sf", sf: 3 } }, errors: electrons === 2 ? [] : [{ match: { ...plain(p.n * 65.4), accuracy: { kind: "sf", sf: 3 } }, feedback: `Each V gains ${electrons} electron${electrons > 1 ? "s" : ""}, and each Zn gives 2.` }] }, 2, [`M1 electrons = ${fmt(p.n, 3)} × ${electrons} = ${fmt(p.n * electrons, 3)} mol; Zn = ÷ 2`, `A1 ${fmt(m, 3)} g`], `+5 → +${p.to}: ${electrons} e⁻ per V, ${fmt(p.n * electrons, 3)} mol e⁻, ${fmt(nZn, 3)} mol Zn = ${fmt(m, 3)} g.`)
+        calc("b", "(b)", `${sgf(p.n, 3)} mol of VO₂⁺ is reduced to vanadium in the +${p.to} state by zinc (Zn → Zn²⁺ + 2e⁻). Calculate the minimum mass of zinc needed, in g. [\\(A_r\\) Zn = 65.4]`, { label: "Mass / g:", answer: { ...plain(m), accuracy: { kind: "sf", sf: 3 } }, errors: electrons === 2 ? [] : [{ match: { ...plain(p.n * 65.4), accuracy: { kind: "sf", sf: 3 } }, feedback: `Each V gains ${electrons} electron${electrons > 1 ? "s" : ""}, and each Zn gives 2.` }] }, 2, [`M1 electrons = ${sgf(p.n, 3)} × ${electrons} = ${sgf(p.n * electrons, 3)} mol; Zn = ÷ 2`, `A1 ${sgf(m, 3)} g`], `+5 → +${p.to}: ${electrons} e⁻ per V, ${sgf(p.n * electrons, 3)} mol e⁻, ${sgf(nZn, 3)} mol Zn = ${sgf(m, 3)} g.`)
       ]
     };
   }

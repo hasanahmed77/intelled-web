@@ -52,10 +52,28 @@ export const ss1: Pattern<SS1> = {
 // SS2 · Stationary waves
 // ---------------------------------------------------------------------------
 
+/**
+ * "Nodes … cancel" only when the cancelling is tied to the nodes in the words themselves: a sentence that names both nodes
+ * and antinodes may give each the other's property ("nodes are where they're in phase, antinodes where they cancel"), so
+ * a loose node + cancel match would be wrong; anything else with these words comes out unsure for the second opinion.
+ */
+const NODE_WORDS = ["nodes", "a node", "node", "the nodes"];
+const NODE_LINKS = ["are where", "is where", "form where", "are formed where", "occur where", "are points where", "are the points where", "are places where", "is a point where", "where"];
+const NODE_WHO = ["the waves", "the two waves", "they", "waves", "the two waves are always", "the waves are always", "they are always", "the waves always", "they always"];
+const NODE_DO = ["cancel", "cancel out", "are in antiphase", "are out of phase", "are in anti-phase", "interfere destructively", "destructively interfere", "in antiphase", "out of phase", "antiphase"];
+const CANCEL_FIRST = ["cancel", "cancel out", "cancels", "cancels out", "cancelling", "destructive interference", "interfere destructively", "are in antiphase", "always in antiphase", "always cancel"];
+const NODE_TIED = [
+  ...NODE_WORDS.flatMap((n) => NODE_LINKS.flatMap((l) => NODE_WHO.flatMap((w) => NODE_DO.map((d) => `${n} ${l} ${w} ${d}`)))),
+  ...NODE_WORDS.flatMap((n) => ["have zero amplitude", "are points of zero amplitude", "are points of no displacement", "have no displacement", "don't move", "do not move", "never move", "are always at rest", "are stationary", "have zero displacement"].map((d) => `${n} ${d}`)),
+  ...CANCEL_FIRST.flatMap((c) => ["at the nodes", "at nodes", "at a node", "forming nodes", "to form nodes", "producing nodes", "giving nodes", "creating nodes", "forming a node", "making nodes"].map((t) => `${c} ${t}`)),
+  "at the nodes the waves cancel", "at the nodes the waves always cancel", "at the nodes the two waves cancel", "at the nodes the two waves always cancel", "at the nodes they cancel", "at the nodes they always cancel", "at nodes the waves cancel", "at a node the waves cancel",
+  "zero amplitude at the nodes", "no displacement at the nodes", "nodes are formed by destructive interference", "nodes form by destructive interference", "nodes are caused by destructive interference"
+].join("|");
+
 export const STATIONARY: Point[] = [
   { id: "reflect", text: "The wave is reflected at the fixed end", accept: [["reflect*|bounces back|bounce back|bounces off|bounced"]] },
   { id: "opposite", text: "Two waves of the same frequency travel along the string in opposite directions and superpose", accept: [["opposite direction*|both directions|two directions|other direction|other way|travelling back|travels back|travel back|back along|towards each other|reverse direction"]], reject: [["same direction|in the same direction"]] },
-  { id: "nodes", text: "Nodes form where the two waves are always in antiphase and cancel (destructive interference); antinodes where they reinforce", accept: [["node*", "antiphase|anti-phase|out of phase|cancel*|destructive*|zero amplitude|no displacement|no movement|always zero|don't move|do not move|stationary|never move"]], reject: [["nodes are where the waves reinforce|nodes are where it is constructive|nodes are maximum|nodes have maximum|nodes are the points of maximum|antinodes are where the waves cancel|antinodes have zero|antinodes don't move|antinodes do not move|antinodes are stationary"]] }
+  { id: "nodes", text: "Nodes form where the two waves are always in antiphase and cancel (destructive interference); antinodes where they reinforce", accept: [[NODE_TIED]], reject: [["nodes are where the waves reinforce|nodes are where it is constructive|nodes are maximum|nodes have maximum|nodes are the points of maximum|antinodes are where the waves cancel|antinodes have zero|antinodes don't move|antinodes do not move|antinodes are stationary"]] }
 ];
 
 const STRINGS = ["a string between a vibration generator and a pulley", "a rubber cord fixed at both ends", "a guitar string", "a wire fixed at both ends"];

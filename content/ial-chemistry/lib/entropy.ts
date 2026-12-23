@@ -2,7 +2,7 @@
 // Standard entropies in J K⁻¹ mol⁻¹ and enthalpies in kJ mol⁻¹ are rounded Data Booklet-style values.
 import type { QuestionContent } from "@/features/content/template";
 import type { NumberSpec } from "@/features/marking/types";
-import { calc, fmt, perr, pickOne, plain, type Pattern } from "./common";
+import { calc, fmt, perr, pickOne, plain, type Pattern, sgf } from "./common";
 
 const near = (v: number, d: number): NumberSpec => ({ ...plain(v), accuracy: { kind: "range", min: v - d, max: v + d } });
 const sgn = (v: number, sf = 3) => (v > 0 ? "+" : "−") + fmt(Math.abs(v), sf);
@@ -124,7 +124,7 @@ export const en2: Pattern<EN2> = {
     return {
       stem: `${r.eq}  ΔH = ${sgn(r.dh, 4)} kJ mol\\(^{-1}\\), \\(\\Delta S^\\circ_{system}\\) = ${sgn(s, 4)} J K\\(^{-1}\\) mol\\(^{-1}\\). Assume ΔH and \\(\\Delta S_{system}\\) don't change with temperature.`,
       parts: [
-        calc("a", "(a)", `Calculate the temperature ${above ? "above" : "below"} which the reaction is feasible, in K. Give your answer to three significant figures.`, { label: "T / K:", answer: { ...plain(Tmin), accuracy: { kind: "sf", sf: 3 } }, errors: perr(Tmin, [[r.dh / s, "Convert ΔH to J mol⁻¹."]]) }, 2, ["M1 ΔS(total) = 0, so T = ΔH ÷ ΔS(system) (ΔH in J)", `A1 ${fmt(Tmin, 3)} K`], `At the boundary ΔS(system) − ΔH/T = 0, so T = ${r.dh * 1000} ÷ ${s} = ${fmt(Tmin, 3)} K. ${above ? "Above it" : "Below it"} ΔS(total) is positive.`),
+        calc("a", "(a)", `Calculate the temperature ${above ? "above" : "below"} which the reaction is feasible, in K. Give your answer to three significant figures.`, { label: "T / K:", answer: { ...plain(Tmin), accuracy: { kind: "sf", sf: 3 } }, errors: perr(Tmin, [[r.dh / s, "Convert ΔH to J mol⁻¹."]]) }, 2, ["M1 ΔS(total) = 0, so T = ΔH ÷ ΔS(system) (ΔH in J)", `A1 ${sgf(Tmin, 3)} K`], `At the boundary ΔS(system) − ΔH/T = 0, so T = ${r.dh * 1000} ÷ ${s} = ${sgf(Tmin, 3)} K. ${above ? "Above it" : "Below it"} ΔS(total) is positive.`),
         pickOne("b", "(b)", "A reaction is feasible at room temperature but nothing is seen to happen. Why?", "the activation energy is high, so the rate is very slow", [["ΔS(total) is negative", "Feasible means ΔS(total) is positive."], ["the reaction is endothermic", "Feasibility already takes ΔH into account."], ["the reaction is at equilibrium", "Nothing has reacted; it is kinetically stable."]], "Feasibility says nothing about rate: a high activation energy makes it too slow to see.")
       ]
     };

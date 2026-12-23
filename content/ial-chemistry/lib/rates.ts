@@ -9,7 +9,7 @@ const unit = (accept: string[]): UnitSpec => ({ type: "unit", accept, prefixes: 
 function sci(v: number, sf = 3): string {
   const e = Math.floor(Math.log10(Math.abs(v)));
   const m = v / 10 ** e;
-  if (e >= -2 && e <= 2) return Number(v.toPrecision(sf)).toString();
+  if (e >= -2 && e <= 2) return v.toPrecision(sf);
   return `\\(${m.toFixed(sf - 1)} \\times 10^{${e}}\\)`;
 }
 const round3 = (v: number) => Number(v.toPrecision(3));

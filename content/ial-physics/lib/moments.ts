@@ -4,7 +4,7 @@ import { calc, cosd, errors, explain, fmt, pickOne, pr, qty, sig, sind, tied, ty
 
 export const PRINCIPLE: Point[] = [
   { id: "sum", text: "The sum of the clockwise moments equals the sum of the anticlockwise moments", accept: [["moment*", "clockwise", "anticlockwise|anti-clockwise|counterclockwise|counter-clockwise", "equal*|same|=|balance*"]], reject: [["greater than|more than|bigger than|larger than|less than|smaller than|exceed*"]] },
-  { id: "point", text: "about any point, for a body in equilibrium", accept: [["about|around", "point|pivot|axis"], ["equilibrium|at rest|not rotating|doesn't rotate|does not rotate|no resultant"]], reject: [["not in equilibrium|accelerat*|rotating faster|speeding up"]] }
+  { id: "point", text: "about any point, for a body in equilibrium", accept: [["about|around", "point|pivot|axis"], ["equilibrium|at rest|not rotating|doesn't rotate|does not rotate|no resultant"]], reject: [["not in equilibrium|is accelerating|it accelerates|rotating faster|is speeding up|starts to rotate|starts rotating"]] }
 ];
 
 // ---------------------------------------------------------------------------
@@ -92,7 +92,7 @@ export const mo1: Pattern<MO1> = {
 // ---------------------------------------------------------------------------
 
 export const HANGING: Point[] = [
-  { id: "moment", text: "When the centre of gravity is to one side of the support, the weight has a moment about the support", accept: [["weight|gravity", "moment|turning effect|turns|rotat*|torque"]], reject: [["no moment about the support when|weight has no moment if|weight has no moment when it is not"]] },
+  { id: "moment", text: "When the centre of gravity is to one side of the support, the weight has a moment about the support", accept: [["weight", "moment|turning effect|turns|rotat*|torque"]], reject: [["no moment about the support when|weight has no moment if|weight has no moment when it is not"]] },
   { id: "turn", text: "so the object turns until its centre of gravity is directly below the support, where the weight has no moment", accept: [["below|beneath|under|vertical line|vertically", "support|pivot|hook|point of suspension|suspension"], ["no moment|zero moment|moment is zero|no turning effect|no resultant moment|line of action"]], reject: [["above the support|above the pivot|above the hook"]] }
 ];
 

@@ -2,7 +2,7 @@
 // Spec 4E, Unit 4. Typed Kc/Kp expressions wait for M-23; until then they are chosen (Section A style).
 import type { QuestionContent, QuestionPart } from "@/features/content/template";
 import type { NumberSpec, UnitSpec } from "@/features/marking/types";
-import { calc, fmt, perr, pickOne, plain, type Pattern } from "./common";
+import { calc, fmt, perr, pickOne, plain, type Pattern, sgf } from "./common";
 
 const sf3 = (v: number): NumberSpec => ({ ...plain(v), accuracy: { kind: "range", min: v * 0.99, max: v * 1.01 } });
 const unit = (accept: string[]): UnitSpec => ({ type: "unit", accept, prefixes: false });
@@ -98,7 +98,7 @@ export const ek2: Pattern<EK> = {
       const val = E.p.reduce((a, [s, n]) => a * conc.get(s)! ** n, 1) / E.r.reduce((a, [s, n]) => a * conc.get(s)! ** n, 1);
       const noPow = E.p.reduce((a, [s]) => a * conc.get(s)!, 1) / E.r.reduce((a, [s]) => a * conc.get(s)!, 1);
       return {
-        stem: `${E.eq}. At equilibrium: ${all.map(([s, c]) => `[${s}] = ${fmt(c, 3)}`).join(", ")} mol dm\\(^{-3}\\).`,
+        stem: `${E.eq}. At equilibrium: ${all.map(([s, c]) => `[${s}] = ${sgf(c, 3)}`).join(", ")} mol dm\\(^{-3}\\).`,
         parts: [
           calc("a", "(a)", "Calculate \\(K_c\\). Give your answer to three significant figures.", { label: "\\(K_c\\) =", answer: sf3(val), errors: perr(val, [[1 / val, "Products over reactants."], [noPow, "Raise each concentration to the power of its coefficient."]]) }, 1, [`B1 ${tex(val)}`], `Kc = ${E.p.map(([s, n]) => `[${s}]${n > 1 ? `^${n}` : ""}`).join("")} / ${E.r.map(([s, n]) => `[${s}]${n > 1 ? `^${n}` : ""}`).join("")} = ${tex(val)}.`),
           { id: "b", label: "(b)", stem: "Give the units of \\(K_c\\).", boxes: [{ id: "u", label: "Units:", answer: unit([E.units!]) }], rule: { kind: "all", marks: 1 }, markScheme: [`B1 ${E.show}`], explanation: `Cancel the units of the concentrations in the expression: ${E.show}.` }
@@ -114,8 +114,8 @@ export const ek2: Pattern<EK> = {
       const prod = hi ? 2 * x : x;
       const val = hi ? (2 * x) ** 2 / ((a - x) * (b - x)) : (x * x) / ((a - x) * (b - x));
       return {
-        stem: `${M.eq}. ${fmt(a, 3)} mol of ${M.a} and ${fmt(b, 3)} mol of ${M.b} are mixed${hi ? " in a sealed flask and heated" : ""}. At equilibrium the mixture contains ${fmt(prod, 3)} mol of ${M.what}.`,
-        parts: [calc("a", "(a)", "Calculate \\(K_c\\). Give your answer to three significant figures.", { label: "\\(K_c\\) =", answer: sf3(val), errors: perr(val, [[hi ? (prod * prod) / (a * b) : (x * x) / (a * b), "Use the equilibrium amounts of the reactants, not the starting amounts."], [hi ? prod / ((a - x) * (b - x)) : val, "Square [HI]."]]) }, 3, [`M1 equilibrium amount of ${M.a} = ${fmt(a, 3)} − ${fmt(x, 3)} = ${fmt(a - x, 3)} mol`, `M1 ${M.b} ${fmt(b - x, 3)} mol${hi ? "" : `, ${M.d} ${fmt(x, 3)} mol`}; the volume cancels`, `A1 ${fmt(val, 3)} (no units)`], `${hi ? `${fmt(x, 3)} mol of each reactant reacted (half the HI). ` : ""}Kc = ${hi ? `${fmt(prod, 3)}²` : `${fmt(x, 3)} × ${fmt(x, 3)}`} ÷ (${fmt(a - x, 3)} × ${fmt(b - x, 3)}) = ${fmt(val, 3)}. The volumes cancel because the moles on each side are equal.`, [{ id: "w", label: `Equilibrium amount of ${M.a} / mol:`, answer: { ...plain(a - x), accuracy: { kind: "range", min: a - x - 0.005, max: a - x + 0.005 } }, marks: 1 }])]
+        stem: `${M.eq}. ${sgf(a, 3)} mol of ${M.a} and ${sgf(b, 3)} mol of ${M.b} are mixed${hi ? " in a sealed flask and heated" : ""}. At equilibrium the mixture contains ${sgf(prod, 3)} mol of ${M.what}.`,
+        parts: [calc("a", "(a)", "Calculate \\(K_c\\). Give your answer to three significant figures.", { label: "\\(K_c\\) =", answer: sf3(val), errors: perr(val, [[hi ? (prod * prod) / (a * b) : (x * x) / (a * b), "Use the equilibrium amounts of the reactants, not the starting amounts."], [hi ? prod / ((a - x) * (b - x)) : val, "Square [HI]."]]) }, 3, [`M1 equilibrium amount of ${M.a} = ${sgf(a, 3)} − ${sgf(x, 3)} = ${sgf(a - x, 3)} mol`, `M1 ${M.b} ${sgf(b - x, 3)} mol${hi ? "" : `, ${M.d} ${sgf(x, 3)} mol`}; the volume cancels`, `A1 ${sgf(val, 3)} (no units)`], `${hi ? `${sgf(x, 3)} mol of each reactant reacted (half the HI). ` : ""}Kc = ${hi ? `${sgf(prod, 3)}²` : `${sgf(x, 3)} × ${sgf(x, 3)}`} ÷ (${sgf(a - x, 3)} × ${sgf(b - x, 3)}) = ${sgf(val, 3)}. The volumes cancel because the moles on each side are equal.`, [{ id: "w", label: `Equilibrium amount of ${M.a} / mol:`, answer: { ...plain(a - x), accuracy: { kind: "range", min: a - x - 0.005, max: a - x + 0.005 } }, marks: 1 }])]
       };
     }
     const K = KP[p.k % KP.length];
@@ -128,7 +128,7 @@ export const ek2: Pattern<EK> = {
     return {
       stem: `${K.eq}. 1.00 mol of ${K.a} is heated in a container. At equilibrium ${Math.round(al * 100)}% of it has dissociated and the total pressure is ${p.P} kPa.`,
       parts: [
-        calc("a", "(a)", "Calculate \\(K_p\\), in kPa. Give your answer to three significant figures.", { label: "\\(K_p\\) / kPa:", answer: sf3(kp), errors: perr(kp, [[K.c ? (al * p.P) ** 2 / ((1 - al) * p.P) : (2 * al * p.P) ** 2 / ((1 - al) * p.P), "Use mole fractions: divide each amount by the total amount at equilibrium."], [pB / pA, `Square the partial pressure of ${K.b}${K.c ? ` (or multiply by p(${K.c}))` : ""}.`]]) }, 4, [`M1 equilibrium amounts: ${K.a} ${fmt(1 - al, 3)} mol, ${K.c ? `${K.b} and ${K.c} ${fmt(al, 3)} mol each` : `${K.b} ${fmt(2 * al, 3)} mol`}, total ${fmt(1 + al, 3)} mol`, `M1 mole fraction of ${K.b} = ${fmt(xB, 3)}`, `M1 p(${K.b}) = ${fmt(pB, 3)} kPa, p(${K.a}) = ${fmt(pA, 3)} kPa`, `A1 ${fmt(kp, 3)} kPa`], `Mole fractions: ${K.b} ${fmt(xB, 3)}, ${K.a} ${fmt(xA, 3)}. Partial pressures: ${fmt(pB, 3)} and ${fmt(pA, 3)} kPa. Kp = ${K.c ? `p(${K.b}) × p(${K.c})` : `p(${K.b})²`} ÷ p(${K.a}) = ${fmt(kp, 3)} kPa.`, [
+        calc("a", "(a)", "Calculate \\(K_p\\), in kPa. Give your answer to three significant figures.", { label: "\\(K_p\\) / kPa:", answer: sf3(kp), errors: perr(kp, [[K.c ? (al * p.P) ** 2 / ((1 - al) * p.P) : (2 * al * p.P) ** 2 / ((1 - al) * p.P), "Use mole fractions: divide each amount by the total amount at equilibrium."], [pB / pA, `Square the partial pressure of ${K.b}${K.c ? ` (or multiply by p(${K.c}))` : ""}.`]]) }, 4, [`M1 equilibrium amounts: ${K.a} ${sgf(1 - al, 3)} mol, ${K.c ? `${K.b} and ${K.c} ${sgf(al, 3)} mol each` : `${K.b} ${sgf(2 * al, 3)} mol`}, total ${sgf(1 + al, 3)} mol`, `M1 mole fraction of ${K.b} = ${sgf(xB, 3)}`, `M1 p(${K.b}) = ${sgf(pB, 3)} kPa, p(${K.a}) = ${sgf(pA, 3)} kPa`, `A1 ${sgf(kp, 3)} kPa`], `Mole fractions: ${K.b} ${sgf(xB, 3)}, ${K.a} ${sgf(xA, 3)}. Partial pressures: ${sgf(pB, 3)} and ${sgf(pA, 3)} kPa. Kp = ${K.c ? `p(${K.b}) × p(${K.c})` : `p(${K.b})²`} ÷ p(${K.a}) = ${sgf(kp, 3)} kPa.`, [
           { id: "w", label: `Mole fraction of ${K.b}:`, answer: { ...plain(xB), accuracy: { kind: "range", min: xB - 0.005, max: xB + 0.005 } }, marks: 1 },
           { id: "x", label: `Partial pressure of ${K.b} / kPa:`, answer: { ...plain(pB), accuracy: { kind: "range", min: pB * 0.99, max: pB * 1.01 } }, marks: 1 }
         ])

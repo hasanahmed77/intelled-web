@@ -260,4 +260,12 @@ export const IAL_CHEMISTRY_CASES: Array<{ question: string; points: WrittenPoint
   { ...live(p1_ionisation_equations, "medium", 1, "a"), met: [], answer: "The energy released when one mole of gaseous atoms gains one mole of electrons." }, // electron affinity, not ionisation: an examiner gives 0 for a definition of the wrong process
   { ...live(p1_polarisation, "hard", 1, "b"), met: [], answer: "The iodide ion is small, so it polarises the aluminium ion." }, // anion and cation swapped
   { ...live(p2_thermal_stability, "medium", 3, "a"), met: ["weaken"], answer: "The strontium ion is smaller than the magnesium ion, so it polarises the carbonate ion more and weakens the C-O bonds." }, // wrong ion; the weakening still follows
+  // Peer review of Units 3-6 (2026-12-23).
+  { ...live(p4_solution_hydration, "hard", 1, "b"), met: [], answer: "A larger ion has a higher charge density, so it attracts water more strongly." },
+  { ...live(p4_solution_hydration, "hard", 1, "b"), met: [], answer: "The smaller ion has a lower charge density, so it attracts water less." },
+  { ...live(p4_solution_hydration, "hard", 1, "b"), met: ["density", "attract"], answer: "Li+ is a smaller ion than K+ with the same charge, so it has a higher charge density and attracts the lone pairs on water molecules more strongly." },
+  { ...live(p5_benzene_structure, "hard", 1, "b"), met: [], answer: "The value is more exothermic than expected, so benzene is less stable than the three double bond structure." },
+  { ...live(p5_phenol, "medium", 1, "a"), met: [], answer: "The lone pair on oxygen lowers the electron density of the ring." },
+  { ...live(p5_phenol, "medium", 1, "a"), met: ["lone", "dense"], answer: "A lone pair from the oxygen overlaps with the ring's delocalised electrons, which increases the electron density of the ring." },
+  { ...live(p5_colour, "medium", 1, "a"), met: [], answer: "The colour we see is the colour that is absorbed by the electrons." },
 ];

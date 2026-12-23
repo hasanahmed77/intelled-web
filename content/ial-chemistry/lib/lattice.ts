@@ -184,6 +184,11 @@ const weakerAttracts = (ion: string) => {
   const names = [ion, ION_NAMES[ion], `${ION_NAMES[ion]} ion`, `the ${ION_NAMES[ion]} ion`];
   return [names.flatMap((n) => [`${n} attract*`, `${n} ions attract*`, `${n} is smaller so it attract*`, `${n} ion is smaller so it attract*`, `${n} is smaller and attract*`, `${n} has a higher charge density so it attract*`, `${n} attract* * more`, `${n} attract* * * more`]).join("|")];
 };
+/** Size or charge density tied to the wrong direction: "a larger ion has a higher charge density", "the smaller ion has a lower charge density". */
+const SIZE_WRONG = ["larger", "bigger"].flatMap((w) => [`${w} ion has a higher|${w} ion has a greater|${w} ion has higher|${w} ions have a higher|${w} ions have higher|${w} ion * higher charge density|${w} ion * greater charge density|${w} radius * higher charge density|${w} ion is more|${w} ion attract* * more|${w} ion attract* more`]).concat(["smaller ion has a lower|smaller ion has lower|smaller ion has a smaller charge density|smaller ion * lower charge density|smaller ion has less|smaller ions have a lower|smaller radius * lower charge density|higher charge * lower charge density"]).join("|");
+const isHigher = (ion: string) => /[²³]/.test(ion);
+/** The density point worded for the ions in the question. */
+const densityText = (big: string, small: string) => isHigher(big) && !isHigher(small) || /³/.test(big) && !/³/.test(small) ? `${big} has a higher charge and is smaller, so its charge density is higher` : `${big} is smaller (same charge), so its charge density is higher`;
 const HYD_PAIRS: Array<[string, string]> = [["Li⁺", "K⁺"], ["Mg²⁺", "Na⁺"], ["F⁻", "Br⁻"], ["Mg²⁺", "Ca²⁺"], ["Al³⁺", "Na⁺"], ["Na⁺", "K⁺"]];
 
 type LE3 = { s: number; h: number };
@@ -223,7 +228,7 @@ const le3Raw: Pattern<LE3> = {
     const [big, small] = HYD_PAIRS[p.h];
     return {
       stem: "Enthalpy changes of solution link lattice energies and hydration enthalpies.",
-      parts: [part, explain("b", "(b)", `Explain why the enthalpy change of hydration of ${big} is more exothermic than that of ${small}.`, HYD_WHY.map((pt) => (pt.id === "density" ? { ...pt, reject: [weakerIon(small)] } : { ...pt, reject: [...(pt.reject ?? []), weakerAttracts(small)] })), 2, `${big} has a higher charge density, so it attracts the water molecules' dipoles more strongly.`)]
+      parts: [part, explain("b", "(b)", `Explain why the enthalpy change of hydration of ${big} is more exothermic than that of ${small}.`, HYD_WHY.map((pt) => (pt.id === "density" ? { ...pt, text: densityText(big, small), reject: [weakerIon(small), [SIZE_WRONG]] } : { ...pt, reject: [...(pt.reject ?? []), weakerAttracts(small), [SIZE_WRONG]] })), 2, `${densityText(big, small)}, so it attracts the water molecules' dipoles more strongly.`)]
     };
   }
 };

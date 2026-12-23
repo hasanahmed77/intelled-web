@@ -13,7 +13,9 @@ export const on = (u: number, lo: number, hi: number, step: number) => Number((l
 /** A number spec accepting the value to `dp` decimal places (half a unit either way). */
 const dp = (v: number, places: number): NumberSpec => ({ ...plain(Number(v.toFixed(places))), accuracy: { kind: "range", min: v - 0.6 * 10 ** -places, max: v + 0.6 * 10 ** -places } });
 const dpq = (v: number, places: number, units: string[]): NumberSpec => ({ ...qty(Number(v.toFixed(places)), units), accuracy: { kind: "range", min: v - 0.6 * 10 ** -places, max: v + 0.6 * 10 ** -places } });
-const f = (v: number, places: number) => v.toFixed(places);
+const raw = (v: number, places: number) => v.toFixed(places);
+const f = (v: number, places: number) => raw(v, places).replace(/^-/, "−");
+const lowerFirst = (t: string) => t[0].toLowerCase() + t.slice(1);
 /** A percentage: a plain number (the label says %). */
 const pctSpec = (v: number, sfig = 2) => plain(v, sfig);
 /** Wrong percentages, leaving out any within 6% of the right one. */
@@ -41,7 +43,7 @@ export function ms1(TECH: Technique[]): Pattern<U & { k: number; j: number }> {
     build(p, difficulty): QuestionContent {
       const T = TECH[p.k];
       const tech = pickOne("a", "(a)", "Which technique gives the most accurate measurement?", T.right, T.wrongs, `${T.right}: ${T.why[0].toLowerCase() + T.why.slice(1)}`);
-      const why = pickOne("b", "(b)", `Why does "${T.right.toLowerCase()}" improve the measurement?`, T.why, T.whyWrongs, T.why);
+      const why = pickOne("b", "(b)", `The student decides to ${lowerFirst(T.right)}. Why does this improve the measurement?`, T.why, T.whyWrongs, T.why);
       if (difficulty === "easy") return { stem: T.stem, parts: lettered([tech, T.num(p)]) };
       if (difficulty === "medium") return { stem: T.stem, parts: lettered([tech, why, T.num(p)]) };
       const T2 = TECH[(p.k + p.j) % TECH.length];
@@ -51,7 +53,7 @@ export function ms1(TECH: Technique[]): Pattern<U & { k: number; j: number }> {
           { ...tech, stem: "For the first experiment, which technique gives the most accurate measurement?" },
           T.num(p),
           { ...pickOne("c", "(c)", "For the second experiment, which technique gives the most accurate measurement?", T2.right, T2.wrongs, `${T2.right}: ${T2.why[0].toLowerCase() + T2.why.slice(1)}`) },
-          pickOne("d", "(d)", `In the second experiment, why does "${T2.right.toLowerCase()}" improve the measurement?`, T2.why, T2.whyWrongs, T2.why)
+          pickOne("d", "(d)", `In the second experiment, the student decides to ${lowerFirst(T2.right)}. Why does this improve the measurement?`, T2.why, T2.whyWrongs, T2.why)
         ])
       };
     }
@@ -143,7 +145,7 @@ export function ms3(TABLES: TableCtx[]): Pattern<U & { k: number; f1: number; f2
         const y2 = T.y(x) * noise(i, 2);
         const d = has("dp") && i === badRow ? Math.max(0, T.ydp - 1) : T.ydp;
         if (has("repeat")) return [fmt(x), f(y1, d)].join(" | ");
-        const m = (Number(f(y1, d)) + Number(f(y2, T.ydp))) / 2;
+        const m = (Number(raw(y1, d)) + Number(raw(y2, T.ydp))) / 2;
         return [fmt(x), f(y1, d), f(y2, T.ydp), f(m, has("mean") ? T.ydp + 2 : T.ydp)].join(" | ");
       });
       const table = [head.join(" | "), ...lines].join("\n");
@@ -180,10 +182,14 @@ export function ms4(HAZ: Hazard[]): Pattern<U & { k: number }> {
     build(p, difficulty): QuestionContent {
       const H = HAZ[p.k];
       const base = on(p.u1, H.range[0], H.range[1], 10 ** -H.dp);
-      const spread = (i: number) => base * (1 + 0.03 * Math.sin(5 * i + p.u2 * 20));
-      const vals = [0, 1, 2, 3].map((i) => Number(f(spread(i), H.dp)));
+      // offsets −1, 0, +1, +1 steps in a seeded order: whichever reading is replaced by the anomaly, the other three differ
+      const step = 10 ** -H.dp;
+      const size = Math.max(1, Math.round((base * 0.012) / step));
+      const turn = Math.floor(p.u2 * 4);
+      const offsets = [-1, 0, 1, 1].map((_, i, a) => a[(i + turn) % 4]);
+      const vals = offsets.map((o) => Number(raw(base + o * size * step, H.dp)));
       const bad = Math.floor(p.u3 * 4);
-      const odd = Number(f(base * (p.u4 < 0.5 ? 1.25 : 0.78), H.dp));
+      const odd = Number(raw(base * (p.u4 < 0.5 ? 1.25 : 0.78), H.dp));
       const shown = vals.map((v, i) => (i === bad ? odd : v));
       const good = shown.filter((_, i) => i !== bad);
       const mean = good.reduce((a, b) => a + b, 0) / 3;
@@ -191,7 +197,7 @@ export function ms4(HAZ: Hazard[]): Pattern<U & { k: number }> {
       const stem = `A student is ${H.setup}. She records the ${H.reading} four times: ${shown.map((v) => f(v, H.dp)).join(", ")} ${H.unit}.`;
       const hazard = pickOne("a", "(a)", "What is the main hazard in this experiment?", H.hazard, H.wrongHaz, `${H.hazard}. Precaution: ${H.prec.toLowerCase()}.`);
       const prec = pickOne("b", "(b)", `${H.hazard}. Which precaution deals with this?`, H.prec, H.wrongPrec, `${H.prec}.`);
-      const meanPart = calc("c", "(c)", `Calculate the mean ${H.reading}, leaving out the anomalous reading.`, { label: "Mean:", answer: dpq(mean, H.dp, [H.unit]), errors: Math.abs(allMean - mean) > 0.6 * 10 ** -H.dp ? [{ match: dpq(allMean, H.dp, [H.unit]), feedback: `Leave out the anomalous reading, ${f(odd, H.dp)} ${H.unit}.` }] : [] }, 2, ["M1 anomalous reading left out", `A1 ${f(mean, H.dp)} ${H.unit}`], `${f(odd, H.dp)} ${H.unit} is anomalous. Mean of the others = ${f(mean, H.dp)} ${H.unit}.`);
+      const meanPart = calc("c", "(c)", `Calculate the mean ${H.reading}, leaving out the anomalous reading.`, { label: "Mean:", answer: dpq(mean, H.dp, [H.unit]), errors: Math.abs(Number(raw(allMean, H.dp)) - mean) > 0.75 * 10 ** -H.dp ? [{ match: dpq(allMean, H.dp, [H.unit]), feedback: `Leave out the anomalous reading, ${f(odd, H.dp)} ${H.unit}.` }] : [] }, 2, ["M1 anomalous reading left out", `A1 ${f(mean, H.dp)} ${H.unit}`], `${f(odd, H.dp)} ${H.unit} is anomalous. Mean of the others = ${f(mean, H.dp)} ${H.unit}.`);
       if (difficulty === "easy") return { stem, parts: lettered([hazard, meanPart]) };
       if (difficulty === "medium") return { stem, parts: lettered([prec, meanPart]) };
       const halfRange = (Math.max(...good) - Math.min(...good)) / 2;
@@ -222,11 +228,11 @@ export function un1(READ: Reading[]): Pattern<U & { k: number }> {
     build(p, difficulty): QuestionContent {
       const R = READ[p.k];
       const base = on(p.u1, R.range[0], R.range[1], 10 ** -R.dp);
-      const vals = [0, 1, 2, 3, 4].map((i) => Number(f(base * (1 + 0.02 * Math.sin(3 * i + p.u2 * 30)), R.dp)));
+      const vals = [0, 1, 2, 3, 4].map((i) => Number(raw(base * (1 + 0.02 * Math.sin(3 * i + p.u2 * 30)), R.dp)));
       const mean = vals.reduce((a, b) => a + b, 0) / 5;
       const half = (Math.max(...vals) - Math.min(...vals)) / 2;
       const show = vals.map((v) => f(v, R.dp)).join(", ");
-      const meanPart = calc("a", "(a)", `Calculate the mean ${R.what.replace(/ (of|across|between) a /, " $1 the ")}.`, { label: "Mean:", answer: dpq(mean, R.dp + 1, [R.unit]) }, 1, [`B1 ${f(mean, R.dp + 1)} ${R.unit}`], `Mean = (${vals.map((v) => f(v, R.dp)).join(" + ")}) ÷ 5 = ${f(mean, R.dp + 1)} ${R.unit}.`);
+      const meanPart = calc("a", "(a)", `Calculate the mean ${R.what.replace(/ (of|across|between) a /, " $1 the ")}.`, { label: "Mean:", answer: dpq(mean, R.dp, [R.unit]) }, 1, [`B1 ${f(mean, R.dp)} ${R.unit} (to the precision of the readings)`], `Mean = (${vals.map((v) => f(v, R.dp)).join(" + ")}) ÷ 5 = ${f(mean, R.dp)} ${R.unit}, given to ${R.dp} decimal place${R.dp === 1 ? "" : "s"} like the readings.`);
       if (difficulty === "easy") {
         return { stem: `A student measures the ${R.what} five times: ${show} ${R.unit}.`, parts: lettered([meanPart, pickOne("b", "(b)", "Why are repeat readings taken?", "To reduce the effect of random errors and spot anomalous readings", [["To remove a zero error", "A zero error is systematic: every reading is out by the same amount, so repeating doesn't help."], ["To make the readings more precise than the instrument", "The resolution of each reading is set by the instrument."]], "Repeats reduce the effect of random error on the mean and show up anomalies.")]) };
       }
@@ -238,12 +244,12 @@ export function un1(READ: Reading[]): Pattern<U & { k: number }> {
           parts: [calc("a", "(a)", "Calculate the percentage uncertainty in the reading.", { label: "Percentage uncertainty (%):", answer: pctSpec(pct), errors: perr(pct, [[(R.res / single) * 100, "The uncertainty is half the resolution."]]) }, 2, ["M1 uncertainty = ½ × resolution", `A1 ${pr(pct, 2)}%`], `Uncertainty = ${fmt(R.res / 2)} ${R.unit}. % = ${fmt(R.res / 2)} ÷ ${fmt(single)} × 100 = ${fmt(sig(pct, 3))}%.`)]
         };
       }
-      const pct = (half / mean) * 100;
+      const pct = (half / Number(raw(mean, R.dp))) * 100;
       return {
         stem: `A student measures the ${R.what} five times: ${show} ${R.unit}.`,
         parts: lettered([
           meanPart,
-          calc("b", "(b)", "Calculate the percentage uncertainty in the mean, using half the range as the uncertainty.", { label: "Percentage uncertainty (%):", answer: pctSpec(pct), errors: perr(pct, [[(2 * half / mean) * 100, "Use half the range, not the full range."]]) }, 2, ["M1 half range ÷ mean", `A1 ${pr(pct, 2)}%`], `Half range = (${f(Math.max(...vals), R.dp)} − ${f(Math.min(...vals), R.dp)}) ÷ 2 = ${f(half, R.dp + 1)} ${R.unit}. % = ${f(half, R.dp + 1)} ÷ ${f(mean, R.dp + 1)} × 100 = ${fmt(sig(pct, 3))}%.`)
+          calc("b", "(b)", "Calculate the percentage uncertainty in the mean, using half the range as the uncertainty.", { label: "Percentage uncertainty (%):", answer: pctSpec(pct), errors: perr(pct, [[(2 * half / mean) * 100, "Use half the range, not the full range."]]) }, 2, ["M1 half range ÷ mean", `A1 ${pr(pct, 2)}%`], `Half range = (${f(Math.max(...vals), R.dp)} − ${f(Math.min(...vals), R.dp)}) ÷ 2 = ${f(half, R.dp + 1)} ${R.unit}. % = ${f(half, R.dp + 1)} ÷ ${f(mean, R.dp)} × 100 = ${fmt(sig(pct, 3))}%.`)
         ])
       };
     }
@@ -255,10 +261,12 @@ export function un1(READ: Reading[]): Pattern<U & { k: number }> {
 // ---------------------------------------------------------------------------
 
 const PCT_NOUNS = ["percentage uncertainty", "percentage error", "fractional uncertainty", "relative uncertainty"];
+const VALUE_UP = `${tied(["measured value", "measured quantity", "value", "reading", "measurement", "length", "distance", "thickness", "total time", "total length", "total thickness"], "up")}|larger value|bigger value|larger reading|larger measurement|longer time|longer length|greater length|longer distance|more oscillations|more swings|more sheets|longer wire|larger quantity|bigger quantity|larger total|value measured is larger`;
+const RELATIVE = "smaller fraction of|smaller proportion of|smaller percentage of|smaller part of|less significant compared";
 
 export const REDUCE: Point[] = [
   { id: "same", text: "The absolute uncertainty stays the same", accept: [["uncertainty|reaction time|error", "same|unchanged|doesn't change|does not change|constant|stays|still"]], reject: [[`${tied(["absolute uncertainty", "reaction time"], "up")}|${tied(["absolute uncertainty", "reaction time"], "down")}|uncertainty goes away|no uncertainty|removes the uncertainty|eliminat*|gets rid of the uncertainty`]] },
-  { id: "smaller", text: "But the measured quantity is larger, so the percentage uncertainty is smaller", accept: [[tied(PCT_NOUNS, "down")], ["smaller fraction|smaller proportion|smaller percentage|less significant|smaller part of"]], reject: [[`${tied(PCT_NOUNS, "up")}|larger fraction|bigger fraction|more significant|uncertainty goes away|no uncertainty|removes the uncertainty|eliminat*`]] }
+  { id: "smaller", text: "But the measured quantity is larger, so the percentage uncertainty is smaller", accept: [[VALUE_UP, `${tied(PCT_NOUNS, "down")}|smaller fraction|smaller proportion|smaller percentage|less significant|smaller part`], [RELATIVE]], reject: [[`${tied(PCT_NOUNS, "up")}|larger fraction|bigger fraction|more significant|uncertainty goes away|no uncertainty|removes the uncertainty|eliminat*`]] }
 ];
 
 export type Reduce = { stem: string; change: string; wrongs: Array<[string, string]>; quantity: string; unit: string; abs: number; small: [number, number]; factor: number; dp: number };

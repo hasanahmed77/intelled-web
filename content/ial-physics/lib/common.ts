@@ -1,14 +1,29 @@
 // Shared helpers for IAL Physics (YPH11) templates. The general part builders (numbers with units,
 // written answers, choices, tick tables, calculations) are the O Level Physics ones; IAL data lives here.
-export { fmt, sig, exactTo, qty, plain, unitBox, written, choice, CORRECT_ANSWER_NOTE, type Pattern, type Point, type Option } from "../../physics/lib/common";
+export { sig, exactTo, qty, plain, unitBox, written, choice, CORRECT_ANSWER_NOTE, type Pattern, type Point, type Option } from "../../physics/lib/common";
 export { slug, cap, pickOne, explain, tickOne, matchUp, calc } from "../../physics/lib/parts";
 import { errors as physicsErrors } from "../../physics/lib/parts";
+import { fmt as physicsFmt, sig as physicsSig } from "../../physics/lib/common";
+
+/** Minus signs as printed: "−", never a hyphen. */
+const minus = (s: string) => s.replace(/^-/, "−");
+
+/** A number as printed (see the Physics fmt), with "−" for minus and standard form in LaTeX instead of "2.87e-8". */
+export function fmt(n: number, sigFigs = 10): string {
+  const r = Number(n.toPrecision(sigFigs));
+  const s = String(r);
+  if (s.includes("e")) return sf(r, s.split("e")[0].replace(/[-.]/g, "").length);
+  if (r !== 0 && (Math.abs(r) >= 1e6 || Math.abs(r) < 1e-3)) return sf(r, Math.max(1, s.replace(/[-.]/g, "").replace(/^0+/, "").replace(/0+$/, "").length));
+  return minus(physicsFmt(n, sigFigs));
+}
 
 /** Common errors for a number box (see the Physics helper), with repeated wrong values given once (the first feedback wins). */
 export function errors(right: number, units: string[], list: Array<[number, string]>) {
   const seen: number[] = [];
   const unique = list.filter(([v]) => {
     if (seen.some((x) => Math.abs(x - v) <= 1e-6 * Math.max(1, Math.abs(v)))) return false;
+    // a wrong value written to 3 s.f. that rounds to the right answer at 2 s.f. would be marked right
+    if (physicsSig(physicsSig(v, 3), 2) === physicsSig(right, 2)) return false;
     seen.push(v);
     return true;
   });
@@ -43,13 +58,14 @@ export function sf(n: number, digits = 3): string {
   const e = Math.floor(Math.log10(Math.abs(n)) + 1e-12);
   if (e >= -2 && e <= 4) {
     const r = Number(n.toPrecision(digits));
-    return String(r);
+    return minus(String(r));
   }
-  let m = Number((n / 10 ** e).toPrecision(digits));
+  // the mantissa keeps its trailing zeros ("3.00 × 10⁸", "1.60 × 10⁻¹⁹"): they are significant figures
   let ee = e;
-  if (Math.abs(m) >= 10) {
-    m /= 10;
+  let m = (n / 10 ** e).toPrecision(digits);
+  if (Math.abs(Number(m)) >= 10) {
     ee += 1;
+    m = (n / 10 ** ee).toPrecision(digits);
   }
   return `\\(${m} \\times 10^{${ee}}\\)`;
 }
@@ -57,11 +73,9 @@ export function sf(n: number, digits = 3): string {
 /** A value to sf significant figures as printed, keeping trailing zeros ("3.0", "0.250"). */
 export function pr(n: number, sfig: number): string {
   const s = Number(n).toPrecision(sfig);
-  if (s.includes("e")) return fmtE(Number(s));
-  return s;
-}
-function fmtE(n: number): string {
-  return String(n);
+  if (s.includes("e")) return sf(Number(s), sfig);
+  // thousands spaced as in fmt ("12 000"), from five digits
+  return minus(s.replace(/^(-?)(\d{5,})/, (_, sign: string, int: string) => sign + int.replace(/\B(?=(\d{3})+(?!\d))/g, " ")));
 }
 
 /** Parts labelled (a), (b), (c)… in the order given, whatever labels they were built with. */
