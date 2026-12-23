@@ -31,25 +31,29 @@ const BOOK_USE: Record<Book, string> = {
   journal: "The journal: anything that fits no other book, such as buying a non-current asset on credit, writing off a debt or correcting an error."
 };
 const BOOKS = Object.keys(BOOK) as Book[];
-/** {p} is a person, {m} an amount. */
-const EVENTS: Array<[Book, string]> = [
-  ["purchases", "Bought goods for resale on credit from {p}, {m}"],
-  ["sales", "Sold goods on credit to {p}, {m}"],
-  ["outwards", "Returned goods worth {m} to {p}, a credit supplier"],
-  ["inwards", "{p}, a credit customer, returned goods worth {m}"],
-  ["cash", "Paid the rent of {m} by cheque"],
-  ["cash", "Sold goods for cash, {m}"],
-  ["cash", "Bought goods and paid {m} by debit card"],
-  ["cash", "Received {m} by cheque from {p}, a credit customer"],
+/** {p} is a person, {m} an amount from a range that is believable for that item. */
+const EVENTS: Array<[book: Book, text: string, prices?: [min: number, max: number, by: number]]> = [
+  ["purchases", "Bought goods for resale on credit from {p}, {m}", [300, 2400, 20]],
+  ["sales", "Sold goods on credit to {p}, {m}", [120, 2400, 20]],
+  ["outwards", "Returned goods worth {m} to {p}, a credit supplier", [60, 600, 20]],
+  ["inwards", "{p}, a credit customer, returned goods worth {m}", [60, 600, 20]],
+  ["cash", "Paid the rent of {m} by cheque", [400, 1800, 50]],
+  ["cash", "Sold goods for cash, {m}", [120, 900, 20]],
+  ["cash", "Bought goods and paid {m} by debit card", [120, 900, 20]],
+  ["cash", "Received {m} by cheque from {p}, a credit customer", [120, 2400, 20]],
   ["petty", "Paid $6 from petty cash for tea"],
   ["petty", "Paid a $9 taxi fare from petty cash"],
-  ["journal", "Bought a delivery van on credit from {p}, {m}"],
-  ["journal", "Wrote off an irrecoverable debt of {m} owed by {p}"],
-  ["journal", "The owner took goods costing {m} for personal use"],
+  ["journal", "Bought a delivery van on credit from {p}, {m}", [9000, 24000, 500]],
+  ["journal", "Wrote off an irrecoverable debt of {m} owed by {p}", [60, 900, 20]],
+  ["journal", "The owner took goods costing {m} for personal use", [40, 400, 10]],
   ["journal", "Corrected an error in the account of {p}"],
-  ["journal", "Bought office equipment on credit from {p}, {m}"]
+  ["journal", "Bought office equipment on credit from {p}, {m}", [600, 4800, 50]]
 ];
-const say = (rng: Rng, t: string) => t.replace("{p}", rng.pick(PEOPLE)).replace("{m}", money(step(rng, 120, 2400, 20)));
+/** A transaction for this book, with an amount and the name of someone other than the owner. */
+const happen = (rng: Rng, book: Book, owner: string) => {
+  const [, text, prices = [0, 0, 1]] = rng.pick(EVENTS.filter(([b]) => b === book));
+  return text.replace("{p}", rng.pick(PEOPLE.filter((x) => x !== owner))).replace("{m}", money(step(rng, ...prices)));
+};
 
 export const db1 = ask((rng, d) => {
   const owner = rng.pick(PEOPLE);
@@ -57,20 +61,20 @@ export const db1 = ask((rng, d) => {
   if (d === "easy") {
     const [x, y] = some(rng, BOOKS, 2);
     const part = (id: string, b: Book) =>
-      pickOne(id, "", `${say(rng, rng.pick(EVENTS.filter(([k]) => k === b))[1])}.\nIn which book of original entry is this first recorded?`, BOOK[b], some(rng, BOOKS.filter((k) => k !== b), 3).map((k): [string, string] => [BOOK[k], BOOK_USE[k]]), BOOK_USE[b]);
+      pickOne(id, "", `${happen(rng, b, owner)}.\nIn which book of original entry is this first recorded?`, BOOK[b], some(rng, BOOKS.filter((k) => k !== b), 3).map((k): [string, string] => [BOOK[k], BOOK_USE[k]]), BOOK_USE[b]);
     return { stem: `${owner} owns ${shop}.`, parts: [part("a", x), part("b", y)] };
   }
   if (d === "medium") {
     const books = some(rng, BOOKS, 5);
     return {
       stem: `${owner} owns ${shop}.`,
-      parts: [matchUp("a", "", "Match each transaction to the book of original entry in which it is first recorded.", books.map((b): [string, string] => [say(rng, rng.pick(EVENTS.filter(([k]) => k === b))[1]), BOOK[b]]), 5, books.map((b) => BOOK_USE[b]).join("\n"), BOOKS.filter((b) => !books.includes(b)).slice(0, 1).map((b) => BOOK[b]))]
+      parts: [matchUp("a", "", "Match each transaction to the book of original entry in which it is first recorded.", books.map((b): [string, string] => [happen(rng, b, owner), BOOK[b]]), 5, books.map((b) => BOOK_USE[b]).join("\n"), BOOKS.filter((b) => !books.includes(b)).slice(0, 1).map((b) => BOOK[b]))]
     };
   }
   const books: Book[] = rng.shuffle(["journal", ...some(rng, ["purchases", "sales", "outwards", "inwards", "cash"] as Book[], 3)] as Book[]);
   const R = ["i", "ii", "iii", "iv"];
   return {
-    stem: `${owner} owns ${shop}. These transactions took place:\n${books.map((b, i) => `(${R[i]}) ${say(rng, rng.pick(EVENTS.filter(([k]) => k === b))[1])}`).join("\n")}`,
+    stem: `${owner} owns ${shop}. These transactions took place:\n${books.map((b, i) => `(${R[i]}) ${happen(rng, b, owner)}`).join("\n")}`,
     parts: [nameIt("a", "Name the book of original entry in which each transaction is first recorded.", books.map((b, i) => ({ id: R[i], label: `(${R[i]})`, accept: BOOK_ACCEPT[b] })), books.map((b) => BOOK_USE[b]).join("\n"))]
   };
 });
@@ -118,7 +122,7 @@ export const db2 = ask((rng, d) => {
       const same = gives(from.list) ? cents((list * (100 - rate)) / 100) : list;
       events.push({
         on: 0, book: back, who: from.who, list, net: same,
-        text: buying ? `Returned to ${from.who} some of the goods bought from ${from.who}, ${price(list)}` : `${from.who} returned some of the goods sold to ${from.who}, ${price(list)}`
+        text: buying ? `Returned some of the goods to ${from.who}, ${price(list)}` : `${from.who} returned some of the goods, ${price(list)}`
       });
     }
   }

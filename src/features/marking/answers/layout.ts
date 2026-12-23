@@ -252,7 +252,7 @@ function ownValue(own: LayoutOwn, column: string, student: Student, ctx: Context
 const ownTolerance = (own: LayoutOwn | undefined) => (own?.terms.every((t) => Number.isInteger(t.times ?? 1)) ? TOLERANCE : 1);
 
 /** `cells`: each column's figure on its own. */
-type EntryState = { details: boolean; figure: boolean; own: boolean; date: boolean; bothSides: boolean; repeated: boolean; cells: Record<string, "right" | "own" | "wrong"> };
+type EntryState = { details: boolean; figure: boolean; own: boolean; date: boolean; bothSides: boolean; repeated: boolean; conflict: Set<string>; cells: Record<string, "right" | "own" | "wrong"> };
 
 const total = (marks: LayoutMark[]) => marks.reduce((sum, m) => sum + m.marks, 0);
 export const layoutMarks = (spec: LayoutSpec): number => total(spec.marks);
@@ -272,7 +272,7 @@ export function checkLayout(spec: LayoutSpec, input: Record<string, string>, ctx
   for (const entry of spec.entries) {
     const row = matched.rowFor.get(entry.id);
     if (!row) {
-      state.set(entry.id, { details: false, figure: false, own: false, date: false, bothSides: false, repeated: false, cells: {} });
+      state.set(entry.id, { details: false, figure: false, own: false, date: false, bothSides: false, repeated: false, conflict: new Set(), cells: {} });
       continue;
     }
     const details = row.line !== undefined || labelMatches(row.details, entry.label, entry.accept);
@@ -309,17 +309,21 @@ export function checkLayout(spec: LayoutSpec, input: Record<string, string>, ctx
     // the same item twice on one side: the account now holds a figure that isn't there, so it isn't an answer either
     const repeated = extras.some((x) => x.section === entry.section && labelMatches(x.details, entry.label, entry.accept) && sameAmounts(x, row));
     const date = entry.date === undefined || dateMatches(row.date, entry.date, dayAlone);
-    state.set(entry.id, { details, figure, own, date, bothSides, repeated, cells });
+    state.set(entry.id, { details, figure, own, date, bothSides, repeated, conflict: new Set(), cells });
   }
+  const guesses = markConflicts(spec, extras, matched, state);
 
   const marks: Record<string, number> = {};
   for (const mark of spec.marks) {
     const states = mark.entries.map((id) => state.get(id) as EntryState);
     let usedOwn = false;
     const earned = states.every((s) => {
-      if (s.bothSides || s.repeated) return false;
+      if (s.bothSides) return false;
+      // a repeat or a second amount costs the entry's own mark, not the dates mark too
       if (mark.on === "dates") return s.date && (s.details || s.figure);
+      if (s.repeated) return false;
       if (mark.on === "details") return s.details;
+      if (mark.columns?.every((c) => !s.conflict.has(c)) === false || (!mark.columns && s.conflict.size)) return false;
       if (mark.columns) {
         const cells = mark.columns.map((c) => s.cells[c]);
         if (cells.includes("own")) usedOwn = true;
@@ -336,13 +340,13 @@ export function checkLayout(spec: LayoutSpec, input: Record<string, string>, ctx
   const repeats = (row: Row) => spec.entries.some((e) => state.get(e.id)?.repeated && e.section === row.section && labelMatches(row.details, e.label, e.accept) && sameAmounts(row, matched.rowFor.get(e.id) as Row));
   for (const row of rows) {
     const entry = matched.entryFor.get(row.key);
-    results[row.key] = entry ? judgeRow(entry, row, state.get(entry.id) as EntryState) : { ok: false, note: repeats(row) ? { kind: "repeated" } : extraNote(spec, row, matched) };
+    results[row.key] = entry ? judgeRow(entry, row, state.get(entry.id) as EntryState) : { ok: false, note: repeats(row) ? { kind: "repeated" } : guesses.has(row.key) ? { kind: "conflict" } : extraNote(spec, row, matched) };
   }
   for (const [key, first] of student.joined) results[key] = results[first];
   const regions = Object.fromEntries(
     spec.entries.map((e) => {
       const s = state.get(e.id) as EntryState;
-      return [e.id, s.details && (s.figure || s.own) && !s.bothSides && !s.repeated];
+      return [e.id, s.details && (s.figure || s.own) && !s.bothSides && !s.repeated && !s.conflict.size];
     })
   );
   const score = Object.values(marks).reduce((a, b) => a + b, 0);
@@ -352,10 +356,40 @@ export function checkLayout(spec: LayoutSpec, input: Record<string, string>, ctx
   return score === layoutMarks(spec) && clean ? { correct: true, ...detail } : { correct: false, reason: "wrong", ...detail };
 }
 
+/**
+ * A second amount for an entry that already has its row ("Bank 800" and "Bank 900" where there is one
+ * Bank) is a guess, so the entry earns nothing. Returns the keys of those rows. With several entries of
+ * one name, each extra row costs one of them; an entry that is already wrong takes the blame first.
+ */
+function markConflicts(spec: LayoutSpec, extras: Row[], matched: Matched, state: Map<string, EntryState>): Set<string> {
+  const guesses = new Set<string>();
+  for (const x of extras) {
+    const columns = Object.keys(x.amounts).filter((c) => typeof x.amounts[c] === "number" && x.amounts[c] !== 0);
+    if (columns.length === 0) continue; // a name with no amount guesses nothing
+    // every entry of this name has a row already, or this one would have been matched
+    const named = spec.entries.flatMap((entry) => {
+      const row = matched.rowFor.get(entry.id);
+      const s = state.get(entry.id) as EntryState;
+      return row && entry.section === x.section && s.details && labelMatches(x.details, entry.label, entry.accept) ? [{ entry, row, s }] : [];
+    });
+    if (named.length === 0 || named.some(({ row }) => sameAmounts(x, row))) continue; // an exact repeat is dealt with already
+    const earning = ({ s }: (typeof named)[number]) => (s.figure || s.own || Object.values(s.cells).some((c) => c !== "wrong")) && !s.repeated && !s.conflict.size;
+    const gap = ({ row }: (typeof named)[number]) => Math.min(...columns.map((c) => Math.abs((x.amounts[c] as number) - (row.amounts[c] ?? 0))));
+    const blamed = named.find((n) => !n.s.conflict.size && !earning(n)) ?? named.filter(earning).sort((a, b) => gap(a) - gap(b))[0];
+    guesses.add(x.key);
+    if (!blamed) continue;
+    // with a mark per column, only a guess in that column counts; an amount in a column the entry doesn't use counts against all of it
+    const inside = columns.filter((c) => c in blamed.entry.values);
+    for (const c of inside.length === columns.length ? inside : Object.keys(blamed.entry.values)) blamed.s.conflict.add(c);
+  }
+  return guesses;
+}
+
 function judgeRow(entry: LayoutEntry, row: Row, s: EntryState): LayoutRowResult {
   const about = { entry: entry.id };
   if (s.bothSides) return { ok: false, ...about, note: { kind: "both-sides" } };
   if (s.repeated) return { ok: false, ...about, note: { kind: "repeated" } };
+  if (s.conflict.size && s.details) return { ok: false, ...about, note: { kind: "conflict" } };
   if (!s.details) {
     const current = currentTerm(row.details);
     if (current && labelMatches(current, entry.label, entry.accept)) return { ok: false, ...about, note: { kind: "old-term", term: current } };
@@ -381,7 +415,10 @@ function amountNote(entry: LayoutEntry, row: Row): "no-amount" | "unreadable" | 
 /** A row that matches nothing in its own section: on the wrong side, or not part of this layout. */
 function extraNote(spec: LayoutSpec, row: Row, matched: Matched): LayoutNote {
   const elsewhere = spec.entries.find((e) => e.section !== row.section && !matched.rowFor.has(e.id) && labelMatches(row.details, e.label, e.accept));
-  if (!elsewhere) return { kind: "extra" };
+  if (!elsewhere) {
+    const term = currentTerm(row.details);
+    return term && spec.entries.some((e) => labelMatches(term, e.label, e.accept)) ? { kind: "old-term", term } : { kind: "extra" };
+  }
   const side = (id: string) => spec.form.sections.find((s) => s.id === id)?.side;
   const [from, to] = [side(row.section), side(elsewhere.section)];
   return { kind: from !== undefined && to !== undefined && from !== to ? "wrong-side" : "wrong-place" };
@@ -414,6 +451,8 @@ export function layoutNoteText(note: LayoutNote): string {
       return "This is on both sides, so it can't be marked.";
     case "repeated":
       return "This is entered twice, so it can't be marked.";
+    case "conflict":
+      return "Two different amounts are given for this, so it can't be marked.";
     case "wrong-side":
       return "This belongs on the other side.";
     case "wrong-place":

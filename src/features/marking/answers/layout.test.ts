@@ -154,12 +154,33 @@ describe("a ledger account", () => {
 
   it("gives nothing for an item entered twice on one side", () => {
     const r = mark(account, { ...right, "dr.4.t": "12", "dr.4.d": "Returns outwards", "dr.4.a": "100" });
-    expect(r.marks.m2).toBe(0);
+    expect(r.marks).toEqual({ m1: 1, m2: 0, m3: 1, m4: 1, m5: 1, m6: 1 }); // one slip, one mark
     expect(r.correct).toBe(false);
     expect([r.rows["dr.0"].note, r.rows["dr.4"].note]).toEqual([{ kind: "repeated" }, { kind: "repeated" }]);
     // an own balance entered twice, too
     expect(mark(account, { ...right, "cr.1.a": "1300", "dr.3.a": "1200", "dr.4.d": "Balance c/d", "dr.4.a": "1200" }).marks.m4).toBe(0);
   });
+
+  it("gives nothing for an entry with two different amounts", () => {
+    for (const guesses of [["800"], ["800", "900"]]) {
+      const extra = Object.fromEntries(guesses.flatMap((a, i) => [[`dr.${4 + i}.d`, "Bank"], [`dr.${4 + i}.a`, a]]));
+      const r = mark(account, { ...right, ...extra });
+      expect(r).toMatchObject({ score: 5, correct: false, marks: { m3: 0, m6: 1 } });
+      for (const row of ["dr.1", ...guesses.map((_, i) => `dr.${4 + i}`)]) expect(r.rows[row].note, row).toEqual({ kind: "conflict" });
+    }
+    // another accepted name is still the same entry
+    expect(mark(account, { ...right, "dr.4.d": "Cash book", "dr.4.a": "800" }).marks.m3).toBe(0);
+    expect(mark(account, { ...right, "cr.2.d": "Purchases", "cr.2.a": "1100", "cr.3.d": "Purchases", "cr.3.a": "1300" })).toMatchObject({ score: 5, marks: { m1: 0 } });
+    expect(mark(account, { ...right, "dr.4.d": "Balance c/d", "dr.4.a": "700" })).toMatchObject({ score: 5, marks: { m4: 0, m5: 1 } });
+  });
+
+  it("doesn't take a name with no amount, or a nil, for a second amount", () => {
+    expect(mark(account, { ...right, "dr.4.d": "Bank" }).score).toBe(6);
+    expect(mark(account, { ...right, "dr.4.d": "Bank", "dr.4.a": "-" }).score).toBe(6);
+  });
+
+  it("names the current term even when the amount is wrong too", () =>
+    expect(mark(journal, { ...goodJournal, "one.0.d": "Bad debts", "one.0.dr": "70" }).rows["one.0"].note).toEqual({ kind: "old-term", term: "Irrecoverable debts" }));
 
   it("a stray row costs no mark, but the account isn't right", () => {
     expect(mark(account, { ...right, "cr.3.d": "Carriage", "cr.3.a": "50" })).toMatchObject({ score: 6, correct: false });
@@ -300,6 +321,8 @@ describe("a journal", () => {
     expect(r.rows["one.0"].note).toEqual({ kind: "column" });
   });
   it("gives nothing for the amount in both columns", () => expect(mark(journal, { "one.0.d": "Osman", "one.0.cr": "75", "one.0.dr": "75" }).score).toBe(0));
+  it("gives nothing for one account debited and credited on two rows", () =>
+    expect(mark(journal, { ...goodJournal, "one.2.d": "Osman", "one.2.dr": "75" }).marks).toEqual({ ma: 1, mb: 0, mc: 1, md: 1 }));
   it("allows a nil in the other column", () => expect(mark(journal, { "one.0.d": "Osman", "one.0.cr": "75", "one.0.dr": "0" }).score).toBe(1));
   it("names the current term for an old one", () => {
     const r = mark(journal, { ...goodJournal, "one.0.d": "Bad debts" });
@@ -352,6 +375,22 @@ describe("several figures in a row, rounding and nil", () => {
   it("lets a nil be left out only if the row is there", () => expect(mark(book, { ...good, "nil.bank": "-" }).marks.nil).toBe(1));
 });
 
+describe("two entries of the same name", () => {
+  const twice: LayoutSpec = {
+    type: "layout",
+    form: { title: "Osman", columns: [{ id: "a", label: "$" }], sections: [{ id: "dr", side: "debit", rows: 6 }] },
+    entries: [{ id: "p", section: "dr", label: "Bank", values: { a: 500 } }, { id: "q", section: "dr", label: "Bank", values: { a: 300 } }],
+    marks: ["p", "q"].map((id) => ({ id, entries: [id], marks: 1 }))
+  };
+  const rows = (...amounts: string[]) => Object.fromEntries(amounts.flatMap((a, i) => [[`dr.${i}.d`, "Bank"], [`dr.${i}.a`, a]]));
+  it("marks both normally", () => expect(mark(twice, rows("300", "500"))).toMatchObject({ score: 2, correct: true }));
+  it("takes one mark for one extra guess, and both for two", () => {
+    expect(mark(twice, rows("300", "500", "520"))).toMatchObject({ marks: { p: 0, q: 1 }, correct: false });
+    expect(mark(twice, rows("300", "500", "520", "310")).score).toBe(0);
+  });
+  it("blames the entry that is wrong already", () => expect(mark(twice, rows("500", "350", "310")).marks).toEqual({ p: 1, q: 0 }));
+});
+
 describe("balances of cash and bank on one row", () => {
   const both: LayoutSpec = {
     type: "layout",
@@ -392,6 +431,8 @@ describe("balances of cash and bank on one row", () => {
     expect(mark(both, { ...book, "cr.2.d": "Balance c/d", "cr.2.cash": "200", "cr.3.d": "Rent", "cr.3.bank": "1300" }).marks.bank).toBe(0);
     expect(mark(both, { ...book, "cr.2.d": "Balance c/d", "cr.2.cash": "200", "cr.3.d": "Balance c/d", "cr.3.cash": "1300" }).marks.bank).toBe(0);
   });
+  it("takes only the mark of the column with two amounts", () =>
+    expect(mark(both, { ...book, "cr.2.d": "Balance c/d", "cr.2.cash": "200", "cr.2.bank": "1300", "cr.3.d": "Balance c/d", "cr.3.bank": "1200" }).marks).toMatchObject({ cash: 1, bank: 0 }));
   it("refuses a mark for a column the entry doesn't have", () =>
     expect(validateSpec({ ...both, marks: [...both.marks, { id: "x", entries: ["sales"], marks: 1, columns: ["bank"] }] }).join()).toContain("column bank"));
 });
@@ -482,7 +523,7 @@ describe("validating a layout", () => {
   it("has words for every note", () => {
     const kinds: LayoutNote[] = [
       { kind: "old-term", term: "Inventory" },
-      ...(["details", "no-details", "method", "amount", "no-amount", "unreadable", "column", "sign", "date", "both-sides", "repeated", "wrong-side", "wrong-place", "extra"] as const).map((kind) => ({ kind }))
+      ...(["details", "no-details", "method", "amount", "no-amount", "unreadable", "column", "sign", "date", "both-sides", "repeated", "conflict", "wrong-side", "wrong-place", "extra"] as const).map((kind) => ({ kind }))
     ];
     expect(new Set(kinds.map(layoutNoteText)).size).toBe(kinds.length);
   });

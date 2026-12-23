@@ -310,7 +310,7 @@ describe("checkNumber: units, prefixes and powers of ten (M-17)", () => {
 
   it("takes a ratio to one with or without the : 1", () => {
     const current: NumberSpec = { type: "number", value: 1.8, toOne: true, accuracy: { kind: "dp", dp: 2 } };
-    for (const right of ["1.8 : 1", "1.80:1", "1.8 to 1", "1.8", "1.8 : 1.0"]) ok(current, right);
+    for (const right of ["1.8 : 1", "1.80:1", "1.8 to 1", "1.8 to1", "1.8to1", "1.8", "1.8 : 1.0"]) ok(current, right);
     bad(current, "1.9 : 1", "wrong");
     bad(current, "1 : 1.8", "unreadable");
     bad(current, "3.6 : 2", "unreadable");

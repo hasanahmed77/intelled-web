@@ -384,7 +384,7 @@ export type LayoutNote =
   | {
       kind:
         | "details" | "no-details" | "method" | "amount" | "no-amount" | "unreadable" | "column" | "sign" | "date"
-        | "both-sides" | "repeated" | "wrong-side" | "wrong-place" | "extra";
+        | "both-sides" | "repeated" | "conflict" | "wrong-side" | "wrong-place" | "extra";
     };
 
 /** One row the student filled in: `own` when credited on their own figure. */

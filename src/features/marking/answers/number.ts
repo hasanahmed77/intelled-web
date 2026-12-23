@@ -187,7 +187,7 @@ function offByPowerOfTen(spec: NumberSpec, value: number): boolean {
 }
 
 /** The end of a ratio written as "x : 1". */
-const TO_ONE = /\s*(?::|\bto\b)\s*1(?:\.0+)?\s*$/i;
+const TO_ONE = /\s*(?::|to)\s*1(?:\.0+)?\s*$/i;
 
 export function checkNumber(spec: NumberSpec, input: string): CheckResult {
   if (!input.trim()) return wrong("empty");

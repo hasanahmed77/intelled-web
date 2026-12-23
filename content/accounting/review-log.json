@@ -649,5 +649,19 @@
     "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). SF3. Equity section with profit and drawings; hard finds the opening equity.",
     "reviewer": "claude",
     "at": "2026-12-23T02:27:28.190Z"
+  },
+  {
+    "templateId": "ac1-day-books-which-book",
+    "decision": "approved",
+    "reviewer": "claude",
+    "note": "Approved again after an independent review by the parent session. The earlier entry missed two faults: one price range for every item (a $600 delivery van) and a name said twice (Elif returned some of the goods sold to Elif). Each kind of item now has its own range, the wording is shorter, and the other person is never the owner. Stress and samples checked again.",
+    "at": "2026-12-23T02:49:54.726Z"
+  },
+  {
+    "templateId": "ac1-day-books-writing-up",
+    "decision": "approved",
+    "reviewer": "claude",
+    "note": "Approved again after an independent review by the parent session. The earlier entry missed two faults: one price range for every item (a $600 delivery van) and a name said twice (Elif returned some of the goods sold to Elif). Each kind of item now has its own range, the wording is shorter, and the other person is never the owner. Stress and samples checked again.",
+    "at": "2026-12-23T02:49:55.726Z"
   }
 ]
