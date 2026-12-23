@@ -83,7 +83,7 @@ export const ir2 = ask((rng, d) => {
   const disc = kind === "sales" ? "Discount allowed" : "Discount received";
   if (d !== "easy") extras.push([disc, disc, size(0.012), []], [back, back, size(0.02), kind === "sales" ? ["Sales returns"] : ["Purchases returns"]]);
   if (d === "hard") {
-    if (kind === "sales" && rng.bool()) extras.push(["Irrecoverable debts written off", "Irrecoverable debts", size(0.008), ["Irrecoverable debt", "Bad debts"]]);
+    if (kind === "sales" && rng.bool()) extras.push(["Irrecoverable debts written off", "Irrecoverable debts", size(0.008), ["Irrecoverable debt"]]);
     else extras.push([`Balances set off against accounts in the ${kind === "sales" ? "payables" : "receivables"} ledger`, "Set-off", size(0.006), ["Contra", "Set off", kind === "sales" ? "Trade payables control account" : "Trade receivables control account", kind === "sales" ? "Payables ledger" : "Receivables ledger", "Contra entry"]]);
   }
   let close = near(rng, credit, 0.095);

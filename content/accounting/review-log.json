@@ -453,5 +453,201 @@
     "reviewer": "claude",
     "note": "Reviewed again after new eval cases: one written point in this template credited a wrong answer by the rules (comparing results with a different method each year; the same person doing both jobs; a higher credit limit). Each is refused now and has a test. Stress 300 seeds clean; nothing else changed.",
     "at": "2026-12-23T02:21:03.349Z"
+  },
+  {
+    "templateId": "ac2-income-statement-trading-section",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). IS1. Realistic margins; carriage outwards must be left out from medium; own figures for net revenue, cost of sales and gross profit (a gross loss must be bracketed).",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:01.190Z"
+  },
+  {
+    "templateId": "ac2-income-statement-revised-profit",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). IS2. A mark a correction, sign matters, own figure for the total. Each correction checked for direction.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:02.190Z"
+  },
+  {
+    "templateId": "ac2-income-statement-with-adjustments",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). IS3. Accruals, prepayments, depreciation and provisions inside the expenses; drawings must be left out. Tried in the browser at 390 px, with a wrong expense followed through.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:03.190Z"
+  },
+  {
+    "templateId": "ac2-applying-accounting-concepts-which-concept",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). AC1. Concept, why, and at hard the effect on profit; flipped effects refused.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:04.190Z"
+  },
+  {
+    "templateId": "ac2-applying-accounting-concepts-change-of-policy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). AC2. The plan, what to do and the effect; every effect checked by working it out.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:05.190Z"
+  },
+  {
+    "templateId": "ac2-applying-accounting-concepts-put-it-right",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). AC3. A figure corrected, or a draft profit with three corrections; feedback for each correction made the wrong way.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:06.190Z"
+  },
+  {
+    "templateId": "ac2-incomplete-records-credit-sales-and-purchases",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). IR1. Missing figures found through a control account.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:07.190Z"
+  },
+  {
+    "templateId": "ac2-incomplete-records-profit-from-equity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). IR2. Profit from the change in equity, with drawings and new capital.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:08.190Z"
+  },
+  {
+    "templateId": "ac2-incomplete-records-statements",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). IR3. Statements from incomplete records; later parts follow the student's own earlier figures. Hard asks one reason for full records.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:09.190Z"
+  },
+  {
+    "templateId": "ac2-partners-accounts-current-and-capital-accounts",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). PA2. Interest on a loan and debit opening balances at hard; items that belong in the other account must be left out.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:10.190Z"
+  },
+  {
+    "templateId": "ac2-partners-accounts-appropriation-account",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). PA1. Loan interest is an expense, not an appropriation; shares divide exactly.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:11.190Z"
+  },
+  {
+    "templateId": "ac2-partnerships-agreement",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). PT1. Each term has its own reason and wrong ones (another term's reason) are refused.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:12.190Z"
+  },
+  {
+    "templateId": "ac2-partnerships-section-24-and-llps",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). PT2. Partnership Act 1890 defaults as in the specification; advantages and disadvantages of an LLP not interchangeable.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:13.190Z"
+  },
+  {
+    "templateId": "ac2-partnership-statements-statement-of-financial-position",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). PS2. Two partners' capital and current accounts; balances at every seed.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:14.190Z"
+  },
+  {
+    "templateId": "ac2-partnership-statements-income-statement",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). PS1. Income statement and appropriation in one statement.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:15.190Z"
+  },
+  {
+    "templateId": "ac2-manufacturing-accounts-manufacturing-account",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). MA2. Raw materials used, prime cost, overheads and work in progress; shared costs and adjustments at medium and hard; office costs and finished goods must be left out.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:16.190Z"
+  },
+  {
+    "templateId": "ac2-manufacturing-accounts-trading-section",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). MA3. Production cost in the cost of sales; hard follows the student's own production cost.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:17.190Z"
+  },
+  {
+    "templateId": "ac2-manufacturing-accounts-inventories-and-costs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). MA1. Three kinds of inventory, and where each cost goes; the factory's share at hard.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:18.190Z"
+  },
+  {
+    "templateId": "ac2-end-of-period-adjustments-revise-the-profit",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). EP3. Year-end adjustments to a draft profit, sign matters.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:19.190Z"
+  },
+  {
+    "templateId": "ac2-end-of-period-adjustments-adjustments",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). EP1. Expense of the year, balance sheet amount, depreciation and carrying value; hard has payments across two years and part-year depreciation.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:20.190Z"
+  },
+  {
+    "templateId": "ac2-end-of-period-adjustments-receivables",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). EP2. Write off first, then the provision; only the change is charged.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:21.190Z"
+  },
+  {
+    "templateId": "ac2-accounting-ratios-profitability-ratios",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). AR1. Formula, calculation and rounding stated.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:22.190Z"
+  },
+  {
+    "templateId": "ac2-accounting-ratios-liquidity-ratios",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). AR2. Written as x : 1 or x; inventory left out of the acid test.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:23.190Z"
+  },
+  {
+    "templateId": "ac2-accounting-ratios-what-ratios-say",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). AR3. A reason and an improvement for one ratio; expenses refused for gross profit, both kinds taken for the profit percentage. Evaluations worth five marks are not asked.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:24.190Z"
+  },
+  {
+    "templateId": "ac2-accounting-ratios-profitability-or-liquidity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). AR4. The two terms can't be swapped by the rules.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:25.190Z"
+  },
+  {
+    "templateId": "ac2-statement-of-financial-position-prepare",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). SF2. Pairs of items, carrying values, own totals; both sides agree at every seed.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:26.190Z"
+  },
+  {
+    "templateId": "ac2-statement-of-financial-position-where-it-goes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). SF1. Sorting items by section.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:27.190Z"
+  },
+  {
+    "templateId": "ac2-statement-of-financial-position-equity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0 errors and 0 warnings, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; samples read at every difficulty and figures checked; written points tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). SF3. Equity section with profit and drawings; hard finds the opening equity.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:27:28.190Z"
   }
 ]
