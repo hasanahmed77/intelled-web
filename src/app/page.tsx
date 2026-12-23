@@ -180,7 +180,7 @@ export default function HomePage() {
                 Ready today.
               </h2>
               <p className="mt-3 max-w-2xl text-sm text-zinc-300 sm:text-base">
-                Pearson Edexcel Mathematics B, Further Pure Mathematics, Physics, Chemistry and A Level Mathematics.
+                Pearson Edexcel Mathematics B, Further Pure Mathematics, Physics, Chemistry, A Level Mathematics and A Level Chemistry.
                 Every topic, at three levels.
               </p>
             </div>
@@ -228,10 +228,10 @@ export default function HomePage() {
             </div>
 
             <div className="card p-4">
-              <p className="text-xs uppercase tracking-[0.16em] text-muted">Coming next</p>
-              <p className="mt-2 text-base font-semibold">A Level Chemistry</p>
+              <p className="text-xs uppercase tracking-[0.16em] text-muted">A Level Chemistry · IAL</p>
+              <p className="mt-2 text-base font-semibold">48 topics</p>
               <p className="mt-2 text-sm leading-6 text-zinc-300">
-                Then A Level Physics.
+                All six units. A Level Physics and O Level Accounting are next.
               </p>
             </div>
 
