@@ -361,6 +361,17 @@ describe("a journal", () => {
     expect(r.rows["one.0"].note).toEqual({ kind: "column" });
   });
   it("gives nothing for the amount in both columns", () => expect(mark(journal, { "one.0.d": "Osman", "one.0.cr": "75", "one.0.dr": "75" }).score).toBe(0));
+  it("gives nothing for an entry when another account has its amount on the same side", () => {
+    const dr = (journal.entries.find((e) => e.id === "a")?.values.dr ?? 0).toString();
+    const guess = mark(journal, { ...goodJournal, "one.2.d": "Machinery", "one.2.dr": dr });
+    expect(guess).toMatchObject({ correct: false, marks: { ma: 0, mb: 1, mc: 1, md: 1 } });
+    expect([guess.rows["one.0"].note, guess.rows["one.2"].note]).toEqual([{ kind: "two-accounts" }, { kind: "extra" }]);
+    // another amount, the other side, no amount, a total and a row with no name aren't guesses at it
+    for (const extra of [{ d: "Machinery", dr: "9999" }, { d: "Machinery" }, { d: "Total", dr }, { dr }]) {
+      const row = Object.fromEntries(Object.entries(extra).map(([k, v]) => [`one.2.${k}`, v]));
+      expect(mark(journal, { ...goodJournal, ...row }).score, JSON.stringify(extra)).toBe(4);
+    }
+  });
   it("gives nothing for one account debited and credited on two rows", () =>
     expect(mark(journal, { ...goodJournal, "one.2.d": "Osman", "one.2.dr": "75" }).marks).toEqual({ ma: 1, mb: 0, mc: 1, md: 1 }));
   it("allows a nil in the other column", () => expect(mark(journal, { "one.0.d": "Osman", "one.0.cr": "75", "one.0.dr": "0" }).score).toBe(1));
@@ -423,6 +434,14 @@ describe("two entries of the same name", () => {
     marks: ["p", "q"].map((id) => ({ id, entries: [id], marks: 1 }))
   };
   const rows = (...amounts: string[]) => Object.fromEntries(amounts.flatMap((a, i) => [[`dr.${i}.d`, "Bank"], [`dr.${i}.a`, a]]));
+  it("never takes an account of the answer for a guess, though two share an amount", () => {
+    const shared: LayoutSpec = { ...twice, entries: [{ id: "p", section: "dr", label: "Purchases", values: { a: 500 } }, { id: "q", section: "dr", label: "Rent", values: { a: 500 } }] };
+    const both = { "dr.0.d": "Rent", "dr.0.a": "500", "dr.1.d": "Purchases", "dr.1.a": "500" };
+    expect(mark(shared, both)).toMatchObject({ score: 2, correct: true });
+    // each guess costs one of them
+    expect(mark(shared, { ...both, "dr.2.d": "Machinery", "dr.2.a": "500" }).score).toBe(1);
+    expect(mark(shared, { ...both, "dr.2.d": "Machinery", "dr.2.a": "500", "dr.3.d": "Wages", "dr.3.a": "500" }).score).toBe(0);
+  });
   it("marks both normally", () => expect(mark(twice, rows("300", "500"))).toMatchObject({ score: 2, correct: true }));
   it("takes one mark for one extra guess, and both for two", () => {
     expect(mark(twice, rows("300", "500", "520"))).toMatchObject({ marks: { p: 0, q: 1 }, correct: false });
@@ -563,7 +582,7 @@ describe("validating a layout", () => {
   it("has words for every note", () => {
     const kinds: LayoutNote[] = [
       { kind: "old-term", term: "Inventory" },
-      ...(["details", "no-details", "method", "amount", "no-amount", "unreadable", "column", "sign", "date", "both-sides", "repeated", "conflict", "includes-extra", "wrong-side", "wrong-place", "extra"] as const).map((kind) => ({ kind }))
+      ...(["details", "no-details", "method", "amount", "no-amount", "unreadable", "column", "sign", "date", "both-sides", "repeated", "conflict", "includes-extra", "two-accounts", "wrong-side", "wrong-place", "extra"] as const).map((kind) => ({ kind }))
     ];
     expect(new Set(kinds.map(layoutNoteText)).size).toBe(kinds.length);
   });
