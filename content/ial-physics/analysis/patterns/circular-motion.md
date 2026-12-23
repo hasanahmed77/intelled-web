@@ -52,3 +52,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 4B Radians, angular velocity, centripetal acceleration and force (87-91) | CM1, CM2 |
+
+## Templates (2026-12-23)
+
+- angular-velocity (CM1), centripetal-force (CM2).

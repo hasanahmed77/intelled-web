@@ -63,3 +63,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 4A Impulse and force-time graphs, momentum in two dimensions, elastic and inelastic collisions, Ek = p²/2m (81-86) | MC1, MC2, MC3 |
+
+## Templates (2026-12-23)
+
+- impulse-and-force (MC1), collisions-in-two-dimensions (MC2), elastic-and-inelastic (MC3).

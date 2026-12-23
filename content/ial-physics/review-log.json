@@ -411,5 +411,152 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). GR2. Five laws (pendulum, waves on a string, free fall, R = rhoL/A, photoelectric): what to plot, a processed value, what the gradient means.",
     "reviewer": "claude",
     "at": "2026-12-22T20:02:18.440Z"
+  },
+  {
+    "templateId": "iph4-momentum-and-collisions-collisions-in-two-dimensions",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). MC2. Easy: puck at rest, the perpendicular component after; medium/hard: skaters collide at right angles and stick, speed and angle from momentum components; hard adds kinetic energy lost.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:47:46.315Z"
+  },
+  {
+    "templateId": "iph4-momentum-and-collisions-elastic-and-inelastic",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). MC3. Ek = p²/2m and doubling p; trolleys sticking (velocity, Ek lost); hard: before-and-after values, elastic check by total Ek (momentum is conserved either way). Errors that round onto the answer are dropped.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:47:47.315Z"
+  },
+  {
+    "templateId": "iph4-momentum-and-collisions-impulse-and-force",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). MC1. Golf club impulse and speed; catching a ball (mean force, why hands move back); hard: rebound off a wall with direction, force of the wall and Newton's third law.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:47:48.315Z"
+  },
+  {
+    "templateId": "iph4-circular-motion-angular-velocity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). CM1. Degrees to radians and 2π per revolution; ω = 2π/T and v = ωr for carousels, wheels, Ferris wheels, drums; hard adds the time to turn through an angle.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:47:49.315Z"
+  },
+  {
+    "templateId": "iph4-circular-motion-centripetal-force",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). CM2. Car on a flat bend (friction provides it); ball on a string (mrω², tangent after it breaks); hard: banked track with no friction or minimum speed at the top of a vertical circle.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:47:50.315Z"
+  },
+  {
+    "templateId": "iph4-electric-fields-coulombs-law",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). EF1. E = kQ/r² and the inverse square; force between two charges and its direction; hard: alpha particle closest approach to a nucleus (2e and Ze), why it bounds the nuclear radius.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:47:51.315Z"
+  },
+  {
+    "templateId": "iph4-electric-fields-field-lines-and-potential",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). EF3. Field patterns, definition of E, potential between plates; hard: moving along an equipotential and potential as a scalar.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:47:52.315Z"
+  },
+  {
+    "templateId": "iph4-electric-fields-uniform-fields",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). EF2. E = V/d and uniformity; electron acceleration; hard: deflection over the plate length (t = L/u, y = ½at²).",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:47:53.315Z"
+  },
+  {
+    "templateId": "iph4-capacitors-capacitance-and-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). CA1. Flash, defibrillator and back-up capacitors: Q = CV, the farad, W = ½CV²; hard: energy released on partial discharge (½C(V₁² − V₂²)) and ¾ released when V halves.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:47:54.315Z"
+  },
+  {
+    "templateId": "iph4-capacitors-charging-and-discharging",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). CA2. Time constant RC and 37% after one; V = V₀e^(−t/RC); hard: time to fall to a percentage with ln, gradient of ln V against t.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:47:55.315Z"
+  },
+  {
+    "templateId": "iph4-magnetic-fields-and-induction-electromagnetic-induction",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). MI3. Φ = BA and flux linkage NΦ; average e.m.f.; hard: Lenz explanation (the induced north pole must be the coil's, tied phrases) and peak e.m.f. BANω.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:47:56.315Z"
+  },
+  {
+    "templateId": "iph4-magnetic-fields-and-induction-force-on-a-current",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). MI2. F = BIl and zero along the field; B from the force with sin θ and the tesla in words; hard: rod on rails, acceleration and the back e.m.f. (Lenz).",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:47:57.315Z"
+  },
+  {
+    "templateId": "iph4-magnetic-fields-and-induction-force-on-moving-charges",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). MI1. F = Bqv and why the speed is constant; Bqv sin θ and the force direction on an electron; hard: Hall probe drift velocity and why a semiconductor.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:47:58.315Z"
+  },
+  {
+    "templateId": "iph4-nuclear-structure-and-accelerators-accelerators",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). NA3. Thermionic emission and eV; cyclotron radius r = mv/BQ for protons, alphas, deuterons, ions; why the dee p.d. alternates; hard: which particle doubles the radius.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:47:59.315Z"
+  },
+  {
+    "templateId": "iph4-nuclear-structure-and-accelerators-alpha-scattering",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). NA2. Which observation shows a small dense nucleus; linking an observation to its conclusion; hard: the three-point explanation (rejects 'most bounced back', electrons deflecting) and the percentage bounced back.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:48:00.315Z"
+  },
+  {
+    "templateId": "iph4-nuclear-structure-and-accelerators-nucleon-and-proton-numbers",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). NA1. Neutrons from A and Z, isotopes, comparing two nuclei; hard: daughter numbers after alpha or beta-minus decay.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:48:01.315Z"
+  },
+  {
+    "templateId": "iph4-nuclear-structure-and-accelerators-probing-nucleons",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). NA4. GeV to J; λ = h/p with p = E/c; hard: why high energies (short wavelength comparable with a nucleon, so diffraction).",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:48:02.315Z"
+  },
+  {
+    "templateId": "iph4-particle-physics-conservation-laws",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). PP3. Charge, baryon and lepton number for ten interactions (allowed and forbidden); missing particle in beta decays.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:48:03.315Z"
+  },
+  {
+    "templateId": "iph4-particle-physics-mass-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). PP1. Rest energy in MeV and MeV to J; minimum pair-production energy; hard: kinetic energy of each particle from a larger photon and why one photon can't make one electron.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:48:04.315Z"
+  },
+  {
+    "templateId": "iph4-particle-physics-quarks-and-hadrons",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). PP2. Baryon or meson, fundamental particles; charge from quark content (options in words so ids differ); hard: antiparticles.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:48:05.315Z"
+  },
+  {
+    "templateId": "iph4-particle-physics-relativistic-lifetime",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). PP4. Distance in one lifetime without relativity; time dilation (rejects 'faster than light' and a shorter lifetime); hard: γ and the dilated lifetime.",
+    "reviewer": "claude",
+    "at": "2026-12-23T02:48:06.315Z"
   }
 ]

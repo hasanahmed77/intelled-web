@@ -69,3 +69,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 4C Field strength, Coulomb's law, radial and uniform fields, potential, field lines and equipotentials (92-99) | EF1, EF2, EF3 |
+
+## Templates (2026-12-23)
+
+- coulombs-law (EF1), uniform-fields (EF2), field-lines-and-potential (EF3).

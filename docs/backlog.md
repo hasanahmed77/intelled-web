@@ -638,6 +638,13 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Drawing (M-9): motion and SHM sketches, free-body diagrams, field lines, ray paths, H-R axes. Until then `choice` of sketches and `select` of forces. Plotting (M-18) for the Unit 3 and 6 graphs: processed values, gradients and constants are asked instead. Circuit drawing (M-19): `choice` of circuits.
     - Extended (*) questions: Pearson's indicative-content points are written points (1 mark each); the two linkage marks are not given, so these parts carry the indicative-content marks only.
     - Topics published locally (newest first):
+      - momentum-and-collisions ✅ impulse and force, collisions in two dimensions, elastic and inelastic (3 templates)
+      - circular-motion ✅ angular velocity, centripetal force (2 templates)
+      - electric-fields ✅ Coulomb's law, uniform fields, field lines and potential (3 templates)
+      - capacitors ✅ capacitance and energy, charging and discharging (2 templates)
+      - magnetic-fields-and-induction ✅ force on moving charges, force on a current, electromagnetic induction (3 templates)
+      - nuclear-structure-and-accelerators ✅ nucleon and proton numbers, alpha scattering, accelerators, probing nucleons (4 templates)
+      - particle-physics ✅ mass-energy, quarks and hadrons, conservation laws, relativistic lifetime (4 templates)
       - measurements-and-instruments-i ✅ measuring techniques, instruments and readings, recording data, safety and repeats (4 templates)
       - uncertainties-i ✅ mean and percentage uncertainty, reducing uncertainty, comparing with accepted values (3 templates)
       - planning-i ✅ method and measurements, variables and control (2 templates)
