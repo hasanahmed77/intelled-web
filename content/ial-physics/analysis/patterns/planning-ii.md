@@ -58,3 +58,7 @@ Not found: Jan 2026 (no planning question).
 | Spec point | Patterns |
 |---|---|
 | 6A Most appropriate apparatus with details, calibration, measuring technique, control variables, safety, how the data will be used (Units 4 and 5) | PN1, PN2, PN3 |
+
+## Templates (2026-12-23)
+
+- devising-a-plan (PN1), variables-and-apparatus (PN2), safety (PN3).

@@ -60,3 +60,7 @@ Not found: Jan 2026 parts are in the list above.
 | Spec point | Patterns |
 |---|---|
 | 6C Precision, accuracy and sensitivity, percentage uncertainties, compounding uncertainties, comparing with an accepted value (Units 4 and 5) | UC1, UC2, UC3 |
+
+## Templates (2026-12-23)
+
+- percentage-uncertainty (UC1), compounding-uncertainties (UC2), consistency-with-accepted-values (UC3).

@@ -61,3 +61,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 6B Improving a method, number and range of readings, significant figures and units in tables, inconsistent readings (Units 4 and 5) | MI1, MI2, MI3 |
+
+## Templates (2026-12-23)
+
+- techniques-for-accuracy (MI1), instruments-and-resolution (MI2), recording-data (MI2), precision-and-accuracy (MI3).

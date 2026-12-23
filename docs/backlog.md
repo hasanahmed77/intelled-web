@@ -672,6 +672,10 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Drawing (M-9): motion and SHM sketches, free-body diagrams, field lines, ray paths, H-R axes. Until then `choice` of sketches and `select` of forces. Plotting (M-18) for the Unit 3 and 6 graphs: processed values, gradients and constants are asked instead. Circuit drawing (M-19): `choice` of circuits.
     - Extended (*) questions: Pearson's indicative-content points are written points (1 mark each); the two linkage marks are not given, so these parts carry the indicative-content marks only.
     - Topics published locally (newest first):
+      - planning-ii ✅ devising a plan, variables and apparatus, safety (3 templates)
+      - measurements-and-instruments-ii ✅ techniques for accuracy, instruments and resolution, recording data, precision and accuracy (4 templates)
+      - uncertainties-ii ✅ percentage uncertainty, compounding uncertainties, consistency with accepted values (3 templates)
+      - graphs-and-results-ii ✅ logarithmic graphs, constants from log graphs, oscilloscope readings (3 templates)
       - thermal-energy ✅ specific heat capacity, specific latent heat, internal energy (3 templates)
       - ideal-gases ✅ gas equation, kinetic theory (2 templates)
       - binding-energy-fission-fusion ✅ binding energy, fission and fusion (2 templates)

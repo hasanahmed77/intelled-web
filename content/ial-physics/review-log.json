@@ -719,5 +719,96 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). CO1. z from four spectral lines, receding galaxies, v = zc; hard: radar speed camera Δf = 2vf/c and its sign.",
     "reviewer": "claude",
     "at": "2026-12-23T03:16:03.837Z"
+  },
+  {
+    "templateId": "iph6-planning-ii-devising-a-plan",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). PN1 via pl1 with Unit 4-5 plans: instrument and method choices, then capacitance from the 37% time, stiffness from T, inverse-square prediction, c from a joulemeter, absolute zero by extending p against θ.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:25:49.529Z"
+  },
+  {
+    "templateId": "iph6-planning-ii-safety",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). PN3 via ms4: main hazard and precaution for five Unit 4-5 experiments, mean leaving out an anomaly, half range (never 0).",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:25:50.529Z"
+  },
+  {
+    "templateId": "iph6-planning-ii-variables-and-apparatus",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). PN2 via pl2: dependent variable, two controls (select), step size from the number of readings, meter connections for the capacitor circuit.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:25:51.529Z"
+  },
+  {
+    "templateId": "iph6-measurements-and-instruments-ii-instruments-and-resolution",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). MI2 via ms2 with Unit 4-5 instruments: resolution, choosing an instrument, rule and micrometer readings, zero error correction.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:25:52.529Z"
+  },
+  {
+    "templateId": "iph6-measurements-and-instruments-ii-precision-and-accuracy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). MI3. Two students' readings against an accepted value: which set is precise, which mean is accurate, the mean, and a systematic error as the cause.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:25:53.529Z"
+  },
+  {
+    "templateId": "iph6-measurements-and-instruments-ii-recording-data",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). MI2 via ms3 with Unit 4-5 tables: one to three criticisms selected (units, decimal places, means, too few values, no repeats).",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:25:54.529Z"
+  },
+  {
+    "templateId": "iph6-measurements-and-instruments-ii-techniques-for-accuracy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). MI1 via ms1: fiducial marker and 20 oscillations, data logger for discharge, long counts minus background, insulation and oil, waiting for thermal equilibrium; each with a short calculation.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:25:55.529Z"
+  },
+  {
+    "templateId": "iph6-uncertainties-ii-compounding-uncertainties",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). UC2. Easy: two terms added (P = VI, Q = CV, τ = RC); medium: one squared (½CV², ½mv², 4π²m/T²); hard: powers 3 and 4 (6m/πd³, 4π²l/T², πd²R/4L, 4πr²σT⁴) and which to improve first.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:25:56.529Z"
+  },
+  {
+    "templateId": "iph6-uncertainties-ii-consistency-with-accepted-values",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). UC3 via un3: percentage difference, consistency with the experiment's own uncertainty, upper limit and the closest specific heat capacity.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:25:57.529Z"
+  },
+  {
+    "templateId": "iph6-uncertainties-ii-percentage-uncertainty",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). UC1 via un1 with Unit 4-5 readings: mean to the readings' precision, half resolution, half range.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:25:58.529Z"
+  },
+  {
+    "templateId": "iph6-graphs-and-results-ii-constants-from-log-graphs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). GL2. Gradient from two points (sign kept), constant from the gradient (RC, λ, n with scatter), constant from the intercept by the right antilog.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:25:59.529Z"
+  },
+  {
+    "templateId": "iph6-graphs-and-results-ii-logarithmic-graphs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). GL1. Which graph linearises an exponential (ln y against t) or a power law (log–log), the processed value (ln or log₁₀ errors), what the gradient and intercept equal (options in words).",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:26:00.529Z"
+  },
+  {
+    "templateId": "iph6-graphs-and-results-ii-oscilloscope-readings",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). GL3. Period from divisions and time base, frequency, peak from peak-to-peak and Y-gain, doubling a generator's speed.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:26:01.529Z"
   }
 ]

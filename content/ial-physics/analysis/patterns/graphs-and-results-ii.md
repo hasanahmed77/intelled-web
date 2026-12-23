@@ -60,3 +60,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 6D Calculations, plotting, linearising exponential and power-law relationships with logarithms, constants from gradients and intercepts (Units 4 and 5) | GL1, GL2, GL3 |
+
+## Templates (2026-12-23)
+
+- logarithmic-graphs (GL1), constants-from-log-graphs (GL2), oscilloscope-readings (GL3).
