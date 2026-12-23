@@ -2,7 +2,7 @@
 // Spec 5A, Unit 5. E° values in V, Data Booklet-style. Cell diagrams and apparatus are chosen or selected (M-9 for drawing).
 import type { QuestionContent } from "@/features/content/template";
 import type { NumberSpec, SelectSpec } from "@/features/marking/types";
-import { calc, fmt, hashChoice, perr, pickOne, plain, type Pattern } from "./common";
+import { calc, fmt, hashChoice, perr, pickOne, plain, type Pattern, sgf } from "./common";
 import { equationPart, type Rx } from "./equations";
 
 const volts = (v: number): NumberSpec => ({ ...plain(Number(v.toFixed(2))), accuracy: { kind: "range", min: v - 0.006, max: v + 0.006 } });
@@ -72,7 +72,7 @@ export const ep1: Pattern<EP1> = {
     return {
       stem: `A student makes up ${p.v} cm\\(^3\\) of a solution containing 1.00 mol dm\\(^{-3}\\) ${ion} using ${salt} (\\(M_r\\) = ${M}).`,
       parts: [
-        calc("a", "(a)", "Calculate the mass of the salt needed, in g. Give your answer to three significant figures.", { label: "Mass / g:", answer: { ...plain(mass), accuracy: { kind: "sf", sf: 3 } }, errors: perr(mass, k > 1 ? [[mass * k, `Each formula unit gives ${k} ${ion} ions: half as many moles of salt.`]] : []) }, 2, [`M1 moles of ${ion} = ${p.v / 1000} × 1.00 = ${p.v / 1000}${k > 1 ? `; moles of salt = ÷ ${k}` : ""}`, `A1 ${fmt(mass, 3)} g`], `Moles of ${ion} = ${p.v / 1000}; ${k > 1 ? `moles of salt = ${p.v / 1000} ÷ ${k} = ${p.v / 1000 / k}; ` : ""}mass = × ${M} = ${fmt(mass, 3)} g.`),
+        calc("a", "(a)", "Calculate the mass of the salt needed, in g. Give your answer to three significant figures.", { label: "Mass / g:", answer: { ...plain(mass), accuracy: { kind: "sf", sf: 3 } }, errors: perr(mass, k > 1 ? [[mass * k, `Each formula unit gives ${k} ${ion} ions: half as many moles of salt.`]] : []) }, 2, [`M1 moles of ${ion} = ${p.v / 1000} × 1.00 = ${p.v / 1000}${k > 1 ? `; moles of salt = ÷ ${k}` : ""}`, `A1 ${sgf(mass, 3)} g`], `Moles of ${ion} = ${p.v / 1000}; ${k > 1 ? `moles of salt = ${p.v / 1000} ÷ ${k} = ${p.v / 1000 / k}; ` : ""}mass = × ${M} = ${sgf(mass, 3)} g.`),
         hashChoice("b", "(b)", `A cell is made from ${A.name} and ${B.name} half-cells (E°: ${A.ion}/${A.m} ${sv(A.e)} V, ${B.ion}/${B.m} ${sv(B.e)} V). Which is the conventional cell diagram, with the positive electrode on the right?`, right, [[`${pos.m}(s) | ${pos.ion}(aq) ‖ ${neg.ion}(aq) | ${neg.m}(s)`, "The more negative electrode goes on the left."], [`${neg.ion}(aq) | ${neg.m}(s) ‖ ${pos.m}(s) | ${pos.ion}(aq)`, "Each half-cell is written in the order of the reaction there: oxidation on the left (metal | ion), reduction on the right (ion | metal)."], [`${neg.m}(s) ‖ ${neg.ion}(aq) | ${pos.ion}(aq) ‖ ${pos.m}(s)`, "The double line is the salt bridge, between the half-cells."]], `The ${neg.name} electrode (more negative E°) is the negative electrode, on the left: ${right}.`)
       ]
     };
@@ -180,7 +180,7 @@ export const ep3: Pattern<EP3> = {
     return {
       stem: `For ${C.rx}, \\(E^\\circ_{cell}\\) = +${C.e.toFixed(2)} V. Use \\(\\Delta S_{total}\\) = nF\\(E_{cell}\\)/T with F = 96 500 C mol\\(^{-1}\\).`,
       parts: [
-        calc("a", "(a)", `Calculate \\(\\Delta S_{total}\\) at ${T} K, in J K\\(^{-1}\\) mol\\(^{-1}\\). Give your answer to three significant figures.`, { label: "\\(\\Delta S_{total}\\):", answer: { ...plain(dS), accuracy: { kind: "sf", sf: 3 } }, errors: perr(dS, [[dS / C.n, `n = ${C.n} electrons are transferred.`]]) }, 2, [`M1 ${C.n} × 96 500 × ${C.e.toFixed(2)} ÷ ${T}`, `A1 +${fmt(dS, 3)} J K⁻¹ mol⁻¹`], `ΔS total = ${C.n} × 96 500 × ${C.e.toFixed(2)} ÷ ${T} = +${fmt(dS, 3)} J K⁻¹ mol⁻¹.`),
+        calc("a", "(a)", `Calculate \\(\\Delta S_{total}\\) at ${T} K, in J K\\(^{-1}\\) mol\\(^{-1}\\). Give your answer to three significant figures.`, { label: "\\(\\Delta S_{total}\\):", answer: { ...plain(dS), accuracy: { kind: "sf", sf: 3 } }, errors: perr(dS, [[dS / C.n, `n = ${C.n} electrons are transferred.`]]) }, 2, [`M1 ${C.n} × 96 500 × ${C.e.toFixed(2)} ÷ ${T}`, `A1 +${sgf(dS, 3)} J K⁻¹ mol⁻¹`], `ΔS total = ${C.n} × 96 500 × ${C.e.toFixed(2)} ÷ ${T} = +${sgf(dS, 3)} J K⁻¹ mol⁻¹.`),
         pickOne("b", "(b)", "The concentration of the ion being reduced is lowered below 1.00 mol dm⁻³. What happens to \\(E_{cell}\\)?", "it becomes less positive", [["it becomes more positive", "Lowering the oxidised form's concentration shifts that half-equilibrium to the left: its E falls."], ["it stays the same", "E depends on concentration; only E° is fixed."]], "Less of the oxidised species makes that electrode potential less positive, so Ecell falls.")
       ]
     };

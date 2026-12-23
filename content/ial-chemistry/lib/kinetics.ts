@@ -1,7 +1,7 @@
 // Kinetics I (pattern catalogue: content/ial-chemistry/analysis/patterns/kinetics-introduction.md).
 // Spec 2H, Unit 2. Sketches are asked as a choice of descriptions (drawing answers: M-9).
 import type { QuestionContent, QuestionPart } from "@/features/content/template";
-import { calc, explain, fmt, perr, pickOne, plain, type Pattern, type Point } from "./common";
+import { calc, explain, fmt, perr, pickOne, plain, type Pattern, type Point, sgf } from "./common";
 
 const near = (v: number, rel: number) => ({ ...plain(v), accuracy: { kind: "range" as const, min: Math.min(v * (1 - rel), v * (1 + rel)), max: Math.max(v * (1 - rel), v * (1 + rel)) } });
 const CONTEXTS = [
@@ -38,7 +38,7 @@ export const ki1: Pattern<KI1> = {
       return {
         stem: `When ${C.what}, ${C.gas} is collected in a gas syringe. For the first ${p.t} s the volume rises steadily, reaching ${p.v} cm\\(^3\\).`,
         parts: [
-          calc("a", "(a)", "Calculate the rate of reaction over this time, in cm\\(^3\\) s\\(^{-1}\\). Give your answer to three significant figures.", { label: "Rate / cm\\(^3\\) s\\(^{-1}\\):", answer: plain(rate, 3), errors: perr(rate, [[p.t / p.v, "Rate = volume ÷ time."]]) }, 1, [`B1 ${p.v} ÷ ${p.t} = ${fmt(rate, 3)}`], `Rate = change in volume ÷ time = ${p.v} ÷ ${p.t} = ${fmt(rate, 3)} cm³ s⁻¹.`),
+          calc("a", "(a)", "Calculate the rate of reaction over this time, in cm\\(^3\\) s\\(^{-1}\\). Give your answer to three significant figures.", { label: "Rate / cm\\(^3\\) s\\(^{-1}\\):", answer: plain(rate, 3), errors: perr(rate, [[p.t / p.v, "Rate = volume ÷ time."]]) }, 1, [`B1 ${p.v} ÷ ${p.t} = ${sgf(rate, 3)}`], `Rate = change in volume ÷ time = ${p.v} ÷ ${p.t} = ${sgf(rate, 3)} cm³ s⁻¹.`),
           pickOne("b", "(b)", "Later, the rate slows down. Why?", "the reactant concentration falls, so there are fewer collisions per second", [["the activation energy increases", "Ea doesn't change during a reaction."], ["the product slows the reaction down", "It is the falling reactant concentration."], ["the particles lose energy", "The temperature is constant."]], "As reactant is used up its concentration falls, so collisions (and successful ones) happen less often.")
         ]
       };
@@ -51,7 +51,7 @@ export const ki1: Pattern<KI1> = {
         const rate = (y2 - y1) / 40;
         return {
           stem: `When ${C.what}, the volume of ${C.gas} is plotted against time. A tangent to the curve at ${p.x1 + 20} s passes through (${p.x1} s, ${y1} cm\\(^3\\)) and (${x2} s, ${y2} cm\\(^3\\)).`,
-          parts: [calc("a", "(a)", `Calculate the rate of reaction at ${p.x1 + 20} s, in cm\\(^3\\) s\\(^{-1}\\). Give your answer to three significant figures.`, { label: "Rate / cm\\(^3\\) s\\(^{-1}\\):", answer: near(rate, 0.01), errors: perr(rate, [[y2 / x2, "Use the gradient of the tangent, not volume ÷ time from the origin."]]) }, 2, [`M1 gradient = (${y2} − ${y1}) ÷ (${x2} − ${p.x1})`, `A1 ${fmt(rate, 3)} cm³ s⁻¹`], `Rate = gradient of the tangent = (${y2} − ${y1}) ÷ (${x2} − ${p.x1}) = ${fmt(rate, 3)} cm³ s⁻¹.`, [{ id: "w", label: "Change in volume / cm³:", answer: near(y2 - y1, 0.001), marks: 1 }]), pickOne("b", "(b)", "Why is a tangent used to find the rate at a particular time?", "the rate keeps changing, and the tangent's gradient gives the rate at that instant", [["the curve is a straight line", "The curve isn't straight; that's why a tangent is needed."], ["a tangent gives the average rate over the whole reaction", "That is total change ÷ total time."], ["it shows the final volume", "The final volume is where the curve levels off."]], "The gradient of the curve changes; the tangent gives its gradient at one instant.")]
+          parts: [calc("a", "(a)", `Calculate the rate of reaction at ${p.x1 + 20} s, in cm\\(^3\\) s\\(^{-1}\\). Give your answer to three significant figures.`, { label: "Rate / cm\\(^3\\) s\\(^{-1}\\):", answer: near(rate, 0.01), errors: perr(rate, [[y2 / x2, "Use the gradient of the tangent, not volume ÷ time from the origin."]]) }, 2, [`M1 gradient = (${y2} − ${y1}) ÷ (${x2} − ${p.x1})`, `A1 ${sgf(rate, 3)} cm³ s⁻¹`], `Rate = gradient of the tangent = (${y2} − ${y1}) ÷ (${x2} − ${p.x1}) = ${sgf(rate, 3)} cm³ s⁻¹.`, [{ id: "w", label: "Change in volume / cm³:", answer: near(y2 - y1, 0.001), marks: 1 }]), pickOne("b", "(b)", "Why is a tangent used to find the rate at a particular time?", "the rate keeps changing, and the tangent's gradient gives the rate at that instant", [["the curve is a straight line", "The curve isn't straight; that's why a tangent is needed."], ["a tangent gives the average rate over the whole reaction", "That is total change ÷ total time."], ["it shows the final volume", "The final volume is where the curve levels off."]], "The gradient of the curve changes; the tangent gives its gradient at one instant.")]
         };
       }
       const y1 = Number((0.5 + p.slope).toFixed(2));
@@ -60,7 +60,7 @@ export const ki1: Pattern<KI1> = {
       const rate = drop / 40;
       return {
         stem: `The concentration of a reactant is plotted against time. A tangent at ${p.x1 + 20} s passes through (${p.x1} s, ${y1} mol dm\\(^{-3}\\)) and (${x2} s, ${y2} mol dm\\(^{-3}\\)).`,
-        parts: [calc("a", "(a)", `Calculate the rate at which the reactant is used up at ${p.x1 + 20} s, in mol dm\\(^{-3}\\) s\\(^{-1}\\). Give your answer to three significant figures.`, { label: "Rate / mol dm\\(^{-3}\\) s\\(^{-1}\\):", answer: near(rate, 0.01), errors: perr(rate, [[-rate, "The rate of use is positive: the concentration falls."]]) }, 2, [`M1 gradient = (${y2} − ${y1}) ÷ (${x2} − ${p.x1})`, `A1 ${fmt(rate, 3)} mol dm⁻³ s⁻¹`], `Gradient = (${y2} − ${y1}) ÷ 40 = −${fmt(rate, 3)}, so the reactant is used at ${fmt(rate, 3)} mol dm⁻³ s⁻¹.`, [{ id: "w", label: "Change in concentration / mol dm\\(^{-3}\\):", answer: near(drop, 0.001), marks: 1 }]), pickOne("b", "(b)", "What are the units of rate here?", "mol dm⁻³ s⁻¹", [["mol dm⁻³", "That is concentration."], ["s⁻¹", "Rate is concentration per unit time."], ["mol s", "Rate is concentration change ÷ time."]], "Rate = change in concentration ÷ time: mol dm⁻³ s⁻¹.")]
+        parts: [calc("a", "(a)", `Calculate the rate at which the reactant is used up at ${p.x1 + 20} s, in mol dm\\(^{-3}\\) s\\(^{-1}\\). Give your answer to three significant figures.`, { label: "Rate / mol dm\\(^{-3}\\) s\\(^{-1}\\):", answer: near(rate, 0.01), errors: perr(rate, [[-rate, "The rate of use is positive: the concentration falls."]]) }, 2, [`M1 gradient = (${y2} − ${y1}) ÷ (${x2} − ${p.x1})`, `A1 ${sgf(rate, 3)} mol dm⁻³ s⁻¹`], `Gradient = (${y2} − ${y1}) ÷ 40 = −${sgf(rate, 3)}, so the reactant is used at ${sgf(rate, 3)} mol dm⁻³ s⁻¹.`, [{ id: "w", label: "Change in concentration / mol dm\\(^{-3}\\):", answer: near(drop, 0.001), marks: 1 }]), pickOne("b", "(b)", "What are the units of rate here?", "mol dm⁻³ s⁻¹", [["mol dm⁻³", "That is concentration."], ["s⁻¹", "Rate is concentration per unit time."], ["mol s", "Rate is concentration change ÷ time."]], "Rate = change in concentration ÷ time: mol dm⁻³ s⁻¹.")]
       };
     }
     const X = CHANGES[p.ch];

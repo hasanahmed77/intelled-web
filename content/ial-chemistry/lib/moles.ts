@@ -2,10 +2,10 @@
 // Spec 1B, Unit 1. Units are named in each question ("in mol dm⁻³") and answers are plain numbers
 // until the unit reader knows mol and dm (asked of the Physics/Chemistry session).
 import type { QuestionContent, QuestionPart } from "@/features/content/template";
-import { AR, arData, atomCount, calc, cap, perr, f, fmt, L, mr, pickOne, plain, R, sig, stdForm, tex, type Pattern } from "./common";
+import { AR, arData, atomCount, calc, cap, perr, f, fmt, L, mr, pickOne, plain, R, sig, stdForm, tex, type Pattern, sgf } from "./common";
 
 const n3 = (v: number) => plain(v, 3);
-const sf3 = (v: number) => (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3 ? `\\(${stdForm(v)}\\)` : v.toPrecision(3));
+const sf3 = (v: number) => (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3 ? `\\(${stdForm(v)}\\)` : v.toPrecision(3).includes("e") ? fmt(Number(v.toPrecision(3))) : v.toPrecision(3));
 /** A measured value as given in a question, to 3 sf (4.00 g, 12.5 cm³). */
 const g3 = (v: number) => (v >= 1000 ? fmt(v) : v.toPrecision(3));
 const big = (v: number) => `\\(${stdForm(v)}\\)`;
@@ -365,10 +365,10 @@ export const mc5: Pattern<MC5> = {
           [{ id: "w", label: "Volume of CO / dm\\(^3\\):", answer: n3(coDm), marks: 1 }, { id: "x", label: "Amount / mol:", answer: n3(coMol), marks: 1 }]),
         calc("b", "(b)", `Nitrogen dioxide has a short-term exposure limit of 0.5 ppm. ${fmt(p.rel)} cm\\(^3\\) of nitrogen dioxide is released into a laboratory of volume ${fmt(p.lab)} dm\\(^3\\). Calculate the concentration of nitrogen dioxide in ppm. Give your answer to two significant figures.`,
           { label: "Concentration / ppm:", answer: plain(relPpm, 2), errors: perr(relPpm, [[(p.rel / p.lab) * 1e6, "Use the same units: 1 dm\\(^3\\) = 1000 cm\\(^3\\)."]]) },
-          2, [`M1 laboratory volume = ${big(p.lab * 1000)} cm\\(^3\\)`, `A1 ${fmt(sig(relPpm, 2))} ppm`],
-          `Laboratory = ${fmt(p.lab)} × 1000 = ${big(p.lab * 1000)} cm\\(^3\\). ppm = ${fmt(p.rel)} ÷ ${big(p.lab * 1000)} × \\(10^6\\) = ${fmt(sig(relPpm, 2))} ppm.`,
+          2, [`M1 laboratory volume = ${big(p.lab * 1000)} cm\\(^3\\)`, `A1 ${sgf(relPpm, 2)} ppm`],
+          `Laboratory = ${fmt(p.lab)} × 1000 = ${big(p.lab * 1000)} cm\\(^3\\). ppm = ${fmt(p.rel)} ÷ ${big(p.lab * 1000)} × \\(10^6\\) = ${sgf(relPpm, 2)} ppm.`,
           [{ id: "w", label: "Laboratory volume / cm\\(^3\\):", answer: plain(p.lab * 1000), marks: 1 }]),
-        pickOne("c", "(c)", "Has the short-term exposure limit for nitrogen dioxide been exceeded?", over ? "yes, the concentration is above 0.5 ppm" : "no, the concentration is below 0.5 ppm", [[over ? "no, the concentration is below 0.5 ppm" : "yes, the concentration is above 0.5 ppm", `Compare your answer to (b) with 0.5 ppm: ${fmt(sig(relPpm, 2))} is ${over ? "above" : "below"} it.`], ["it can't be decided without the temperature", "The ppm by volume compares two volumes at the same conditions, so the temperature isn't needed."]], `${fmt(sig(relPpm, 2))} ppm is ${over ? "more" : "less"} than 0.5 ppm, so the limit ${over ? "has" : "has not"} been exceeded.`)
+        pickOne("c", "(c)", "Has the short-term exposure limit for nitrogen dioxide been exceeded?", over ? "yes, the concentration is above 0.5 ppm" : "no, the concentration is below 0.5 ppm", [[over ? "no, the concentration is below 0.5 ppm" : "yes, the concentration is above 0.5 ppm", `Compare your answer to (b) with 0.5 ppm: ${sgf(relPpm, 2)} is ${over ? "above" : "below"} it.`], ["it can't be decided without the temperature", "The ppm by volume compares two volumes at the same conditions, so the temperature isn't needed."]], `${sgf(relPpm, 2)} ppm is ${over ? "more" : "less"} than 0.5 ppm, so the limit ${over ? "has" : "has not"} been exceeded.`)
       ]
     };
   }

@@ -68,7 +68,7 @@ export const md5: Pattern<MD5> = {
     return {
       stem: `A weak acid HA is titrated with sodium hydroxide using a pH probe. The equivalence point is at ${(p.v).toFixed(2)} cm\\(^3\\); at ${(p.v / 2).toFixed(2)} cm\\(^3\\) the pH is ${p.ph.toFixed(2)}.`,
       parts: [
-        calc("a", "(a)", "Calculate \\(K_a\\) of the acid, in mol dm\\(^{-3}\\). Give your answer to two significant figures.", { label: "\\(K_a\\):", answer: rel(ka, 0.03), errors: [] }, 2, ["M1 at half-neutralisation [HA] = [A⁻], so pH = pKa", `A1 ${sg(ka, 2)} mol dm⁻³`], `At half the equivalence volume, pKa = pH = ${p.ph.toFixed(2)}; Ka = 10^−${p.ph.toFixed(2)} = ${sg(ka, 2)} mol dm⁻³.`),
+        calc("a", "(a)", "Calculate \\(K_a\\) of the acid, in mol dm\\(^{-3}\\). Give your answer to two significant figures.", { label: "\\(K_a\\):", answer: rel(ka, 0.03), errors: [] }, 2, ["M1 at half-neutralisation [HA] = [A⁻], so pH = pKa", `A1 ${sg(ka, 2)} mol dm⁻³`], `At half the equivalence volume, pKa = pH = ${p.ph.toFixed(2)}; Ka = \\(10^{-${p.ph.toFixed(2)}}\\) = ${sg(ka, 2)} mol dm⁻³.`),
         pickOne("b", "(b)", "Why is the pH at half-neutralisation equal to pKa?", "half the acid has been converted to A⁻, so [HA] = [A⁻] and Ka = [H⁺]", [["the solution is neutral there", "It is acidic: pH = pKa."], ["all the acid has reacted", "That is the equivalence point."], ["the indicator changes colour there", "It's because [HA] = [A⁻]."]], "Ka = [H⁺][A⁻]/[HA] and [A⁻] = [HA], so Ka = [H⁺].")
       ]
     };

@@ -1,5 +1,6 @@
 // Shared helpers for IAL Chemistry (YCH11) templates. The general part builders (numbers,
 // written answers, choices, tick tables, calculations) are the Physics ones; IAL data lives here.
+import { fmt as physicsFmt } from "../../physics/lib/common";
 export { fmt, sig, exactTo, qty, plain, unitBox, written, choice, CORRECT_ANSWER_NOTE, type Pattern, type Point, type Option } from "../../physics/lib/common";
 export { slug, cap, pickOne, explain, tickOne, matchUp, errors, calc } from "../../physics/lib/parts";
 
@@ -82,6 +83,12 @@ export function tex(formula: string): string {
   const charge = m[2] ?? m[3];
   return `\\mathrm{${parts.join("{\\cdot}")}}${charge ? `^{${charge}}` : ""}`;
 }
+
+/** A number to n significant figures with trailing zeros kept (85.0, 0.0500, 0.40); a large one without e-notation (9880). */
+export const sgf = (v: number, n = 3): string => {
+  const t = v.toPrecision(n);
+  return t.includes("e") ? physicsFmt(Number(t)) : t;
+};
 
 /** A formula in inline maths: \(\mathrm{…}\). */
 export const f = (formula: string) => `\\(${tex(formula)}\\)`;
