@@ -72,6 +72,14 @@ export const ef2: Pattern<EF2> = {
   pick(rng) {
     return { V: rng.int(10, 200) * 10, d: rng.int(10, 60), L: rng.int(3, 8), u: rng.int(15, 60) };
   },
+  accept(p, difficulty) {
+    if (difficulty !== "hard") return true;
+    // The electron must clear the plates: deflection at most 80% of half the gap.
+    const d = p.d / 1000;
+    const a = (p.V / d) * E_CHARGE / M_E;
+    const t = p.L / 100 / (p.u * 1e6);
+    return 0.5 * a * t ** 2 <= 0.8 * (d / 2);
+  },
   build(p, difficulty): QuestionContent {
     const d = p.d / 1000;
     const E = p.V / d;
@@ -90,7 +98,7 @@ export const ef2: Pattern<EF2> = {
       parts: lettered([
         field,
         acc,
-        calc("c", "(c)", "Calculate the vertical deflection of the electron as it leaves the plates (assume it doesn't hit them).", { label: "Deflection:", answer: qty(y, ["m"], { sf: 2 }), errors: errors(y, ["m"], [[a * t ** 2, "s = ½at²."], [0.5 * a * (d / u) ** 2, "The time between the plates uses their length, not their separation."]]) }, 3, ["M1 t = L/u", "M1 y = ½at²", `A1 ${sf(y, 2)} m`], `t = ${fmt(L)} ÷ ${sf(u, 2)} = ${sf(t, 3)} s. y = ½ × ${sf(a, 3)} × (${sf(t, 3)})² = ${sf(y, 3)} m.${y > d / 2 ? " (In fact this is more than half the gap, so the electron would hit a plate.)" : ""}`)
+        calc("c", "(c)", "Calculate the vertical deflection of the electron as it leaves the plates.", { label: "Deflection:", answer: qty(y, ["m"], { sf: 2 }), errors: errors(y, ["m"], [[a * t ** 2, "s = ½at²."], [0.5 * a * (d / u) ** 2, "The time between the plates uses their length, not their separation."]]) }, 3, ["M1 t = L/u", "M1 y = ½at²", `A1 ${sf(y, 2)} m`], `t = ${fmt(L)} ÷ ${sf(u, 2)} = ${sf(t, 3)} s. y = ½ × ${sf(a, 3)} × (${sf(t, 3)})² = ${sf(y, 3)} m.`)
       ])
     };
   }

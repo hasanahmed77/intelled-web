@@ -26,7 +26,7 @@ export const pp1: Pattern<PP1> = {
     const XJ = p.x * 1e6 * E_CHARGE;
     const conv = calc("b", "(b)", `A particle has a kinetic energy of ${p.x} MeV. Convert this to joules.`, { label: "Energy:", answer: qty(XJ, ["J"], { sf: 3 }), errors: errors(XJ, ["J"], [[p.x * E_CHARGE, "1 MeV = 10⁶ eV."], [(p.x * 1e6) / E_CHARGE, "Multiply by e to change eV into J."]]) }, 1, [`B1 ${sf(XJ, 3)} J`], `${p.x} × 10⁶ × ${sf(E_CHARGE, 3)} = ${sf(XJ, 3)} J.`);
     if (difficulty === "easy") return { stem: "Mass and energy are related by E = mc².", parts: lettered([rest, conv]) };
-    const pair = calc("b", "(b)", `Calculate the minimum photon energy, in MeV, needed to create ${P.pair}.`, { label: "Minimum energy:", answer: qty(2 * MeV, ["MeV"], { sf: 3 }), errors: errors(2 * MeV, ["MeV"], [[MeV, "Two particles are created: twice the rest energy."]]) }, 1, [`B1 ${pr(2 * MeV, 3)} MeV`], `2 × ${fmt(sig(MeV, 3))} = ${fmt(sig(2 * MeV, 3))} MeV.`);
+    const pair = calc("b", "(b)", `Calculate the minimum photon energy, in MeV, needed to create ${P.pair}.`, { label: "Minimum energy:", answer: qty(2 * MeV, ["MeV"], { sf: 3 }), errors: errors(2 * MeV, ["MeV"], [[MeV, "Two particles are created: twice the rest energy."]]) }, 1, [`B1 ${pr(2 * MeV, 3)} MeV`], `2 × ${fmt(sig(MeV, 4))} = ${fmt(sig(2 * MeV, 4))} MeV, so ${fmt(sig(2 * MeV, 3))} MeV.`);
     if (difficulty === "medium") return { stem: "Mass and energy are related by E = mc².", parts: lettered([rest, pair, conv]) };
     const Eph = sig(2 * MeV * p.E, 3);
     const ke = (Eph - 2 * MeV) / 2;
@@ -34,7 +34,7 @@ export const pp1: Pattern<PP1> = {
       stem: `A photon of energy ${fmt(Eph)} MeV creates ${P.pair}.`,
       parts: lettered([
         rest,
-        calc("b", "(b)", "The two particles share the extra energy equally. Calculate the kinetic energy of each, in MeV.", { label: "Kinetic energy:", answer: qty(ke, ["MeV"], { sf: 2 }), errors: errors(ke, ["MeV"], [[Eph - 2 * MeV, "Share the extra energy between the two particles."], [(Eph - MeV) / 2, "Subtract the rest energy of both particles."]]) }, 3, ["M1 rest energy of the pair", "M1 extra = photon energy − 2mc²", `A1 ${pr(ke, 2)} MeV`], `Extra energy = ${fmt(Eph)} − ${fmt(sig(2 * MeV, 3))} = ${fmt(sig(Eph - 2 * MeV, 3))} MeV; each gets ${fmt(sig(ke, 3))} MeV.`),
+        calc("b", "(b)", "The two particles share the extra energy equally. Calculate the kinetic energy of each, in MeV.", { label: "Kinetic energy:", answer: qty(ke, ["MeV"], { sf: 2 }), errors: errors(ke, ["MeV"], [[Eph - 2 * MeV, "Share the extra energy between the two particles."], [(Eph - MeV) / 2, "Subtract the rest energy of both particles."]]) }, 3, ["M1 rest energy of the pair", "M1 extra = photon energy − 2mc²", `A1 ${pr(ke, 2)} MeV`], `Rest energy of the pair = 2 × ${fmt(sig(MeV, 4))} = ${fmt(sig(2 * MeV, 4))} MeV. Extra energy = ${fmt(Eph)} − ${fmt(sig(2 * MeV, 4))} = ${fmt(sig(Eph - 2 * MeV, 4))} MeV; each gets ${fmt(sig(ke, 3))} MeV.`),
         pickOne("c", "(c)", "Why can't a single photon in empty space create just one electron?", "Charge would not be conserved", [["The photon doesn't have enough energy", "Even with enough energy, one charged particle alone breaks charge conservation."], ["Photons can only create protons", "Photons create particle–antiparticle pairs of any kind, given the energy."]], "A photon has no charge, so the particles created must have total charge zero: a particle and its antiparticle.")
       ])
     };

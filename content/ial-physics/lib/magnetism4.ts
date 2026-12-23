@@ -9,16 +9,32 @@ const WB = ["Wb"];
 // MI1 · Force on moving charges
 // ---------------------------------------------------------------------------
 
-type MI1 = { B: number; v: number; th: number; d: number; dir: number };
+type MI1 = { B: number; v: number; th: number; d: number; dir: number; vel?: number };
 
-const DIRS = [
-  ["into the page", "to the right", "towards the top of the page", "towards the bottom of the page"],
-  ["out of the page", "to the right", "towards the bottom of the page", "towards the top of the page"]
+// x to the right, y towards the top of the page, z out of the page.
+type Vec = [number, number, number];
+export const DIRECTIONS: Array<[string, Vec]> = [
+  ["to the right", [1, 0, 0]],
+  ["to the left", [-1, 0, 0]],
+  ["towards the top of the page", [0, 1, 0]],
+  ["towards the bottom of the page", [0, -1, 0]],
+  ["out of the page", [0, 0, 1]],
+  ["into the page", [0, 0, -1]]
 ];
+const vec = (name: string): Vec => DIRECTIONS.find(([n]) => n === name)![1];
+const named = (v: Vec): string => DIRECTIONS.find(([, d]) => d.every((x, i) => x === v[i]))![0];
+/** The direction of the magnetic force F = qv × B on a charge of sign q (+1 or −1). */
+export function forceDirection(q: 1 | -1, velocity: string, field: string): string {
+  const [a, b] = [vec(velocity), vec(field)];
+  return named([q * (a[1] * b[2] - a[2] * b[1]), q * (a[2] * b[0] - a[0] * b[2]), q * (a[0] * b[1] - a[1] * b[0])] as Vec);
+}
+const FIELDS = ["into the page", "out of the page"];
+const VELOCITIES = ["to the right", "to the left", "towards the top of the page", "towards the bottom of the page"];
+const opposite = (d: string) => named(vec(d).map((x) => -x || 0) as Vec);
 
 export const mi1: Pattern<MI1> = {
   pick(rng) {
-    return { B: rng.int(5, 80), v: rng.int(10, 90) / 10, th: rng.int(3, 9) * 10, d: rng.int(20, 90), dir: rng.int(0, 1) };
+    return { B: rng.int(5, 80), v: rng.int(10, 90) / 10, th: rng.int(3, 9) * 10, d: rng.int(20, 90), dir: rng.int(0, 1), vel: rng.int(0, 3) };
   },
   build(p, difficulty): QuestionContent {
     const B = p.B / 1000;
@@ -35,12 +51,15 @@ export const mi1: Pattern<MI1> = {
     }
     if (difficulty === "medium") {
       const F = B * E_CHARGE * v * sind(p.th);
-      const D = DIRS[p.dir];
+      const field = FIELDS[p.dir];
+      const velocity = VELOCITIES[p.vel ?? 0];
+      const force = forceDirection(-1, velocity, field);
+      const wrongWay = opposite(force);
       return {
         stem: `An electron moves at ${fmt(p.v)} × 10⁶ m s⁻¹ in a magnetic field of ${p.B} mT, at ${p.th}° to the field lines. e = ${sf(E_CHARGE, 3)} C.`,
         parts: lettered([
           calc("a", "(a)", "Calculate the magnetic force on the electron.", { label: "Force:", answer: qty(F, ["N"], { sf: 2 }), errors: errors(F, ["N"], [[B * E_CHARGE * v, "Include sin θ: F = Bqv sin θ."], [B * E_CHARGE * v * Math.cos((p.th * Math.PI) / 180), "Use the sine of the angle between v and B."]]) }, 2, ["M1 F = Bqv sin θ", `A1 ${sf(F, 2)} N`], `F = ${fmt(B)} × ${sf(E_CHARGE, 3)} × ${sf(v, 2)} × sin ${p.th}° = ${sf(F, 3)} N.`),
-          pickOne("b", "(b)", `In another field directed ${D[0]}, an electron moves ${D[1]}. Which way is the force on it?`, cap(D[2]), [[cap(D[3]), "Fleming's left-hand rule gives the force on conventional current; an electron moving right is a current to the left, so the force is reversed."], ["To the left", "The force is perpendicular to both the field and the velocity."]], `For an electron, the current is opposite to its motion. With the field ${D[0]}, the force is ${D[2]}.`)
+          pickOne("b", "(b)", `In another field directed ${field}, an electron moves ${velocity}. Which way is the force on it?`, cap(force), [[cap(wrongWay), `That is the force on a positive charge. An electron moving ${velocity} is a conventional current the other way, so the force is reversed.`], [cap(velocity), "The force is perpendicular to both the field and the velocity."]], `Fleming's left-hand rule uses conventional current, which is opposite to the electron's motion. With the field ${field}, the force on the electron is ${force}.`)
         ])
       };
     }

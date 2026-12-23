@@ -111,7 +111,7 @@ export const mc2: Pattern<MC2> = {
       parts: lettered([
         speed,
         angle,
-        calc("c", "(c)", "Calculate the kinetic energy lost in the collision.", { label: "Energy lost:", answer: qty(ke0 - ke1, J, { sf: 2 }), errors: errors(ke0 - ke1, J, [[ke0, "Subtract the kinetic energy after the collision."]]) }, 3, ["M1 Ek before (both skaters)", "M1 Ek after", `A1 ${pr(ke0 - ke1, 2)} J`], `Before: ${fmt(sig(ke0, 3))} J. After: ½ × ${p.m1 + p.m2} × ${fmt(sig(v, 3))}² = ${fmt(sig(ke1, 3))} J. Lost: ${fmt(sig(ke0 - ke1, 3))} J.`)
+        calc("c", "(c)", "Calculate the kinetic energy lost in the collision.", { label: "Energy lost:", answer: qty(ke0 - ke1, J, { sf: 2 }), errors: errors(ke0 - ke1, J, [[ke0, "Subtract the kinetic energy after the collision."]]) }, 3, ["M1 Ek before (both skaters)", "M1 Ek after", `A1 ${pr(ke0 - ke1, 2)} J`], `Before: ${fmt(sig(ke0, 3))} J. After: ½ × ${p.m1 + p.m2} × ${fmt(sig(v, 4))}² = ${fmt(sig(ke1, 3))} J. Lost: ${fmt(sig(ke0 - ke1, 3))} J.`)
       ])
     };
   }

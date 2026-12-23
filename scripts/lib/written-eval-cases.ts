@@ -521,6 +521,8 @@ CASES.push(
   { question: IPH4.alpha, points: pts(IPH_ALPHA), met: ["straight", "deflected", "back"], answer: "Most went straight through so the atom is mostly empty space. Some were deflected slightly so the nucleus is positively charged. A very few bounced back so the nucleus is tiny and dense." },
   { question: IPH4.alpha, points: pts(IPH_ALPHA), met: [], answer: "Most were deflected so the atom is mostly empty space. Few passed straight through." },
   { question: IPH4.alpha, points: pts(IPH_ALPHA), met: [], answer: "A few bounced back because they hit electrons. Most bounced back so the nucleus is large." },
+  { question: IPH4.alpha, points: pts(IPH_ALPHA), met: [], answer: "Most went straight through, showing that the atom is solid." },
+  { question: IPH4.alpha, points: pts(IPH_ALPHA), met: [], answer: "Very few bounced back, which shows the mass is spread evenly." },
   { question: IPH4.highE, points: pts(IPH_HIGH_E), met: ["wavelength", "size"], answer: "High energy electrons have a short de Broglie wavelength, about the size of a nucleon, so they diffract and show its structure." },
   { question: IPH4.highE, points: pts(IPH_HIGH_E), met: ["size"], answer: "High energy gives a longer wavelength so it is similar in size to the nucleus." },
   { question: IPH4.highE, points: pts(IPH_HIGH_E), met: [], answer: "They need lots of energy to break the nucleus." },

@@ -1,6 +1,6 @@
 // Nuclear structure, alpha scattering and accelerators (pattern catalogue: content/ial-physics/analysis/patterns/nuclear-structure-and-accelerators.md). Unit 4, spec 4F.
 import type { QuestionContent } from "@/features/content/template";
-import { E_CHARGE, H_PLANCK, U_KG, calc, cap, errors, explain, fmt, lettered, lowerFirst, pickOne, plain, pr, qty, sf, sig, tied, type Pattern, type Point } from "./common";
+import { C_LIGHT, E_CHARGE, H_PLANCK, U_KG, calc, cap, errors, explain, fmt, lettered, lowerFirst, pickOne, plain, pr, qty, sf, sig, tied, type Pattern, type Point } from "./common";
 
 // ---------------------------------------------------------------------------
 // NA1 · Nucleon and proton numbers
@@ -46,9 +46,9 @@ export const na1: Pattern<NA1> = {
 // ---------------------------------------------------------------------------
 
 export const ALPHA: Point[] = [
-  { id: "straight", text: "Most alpha particles passed straight through the foil, so most of the atom is empty space", accept: [["most|majority|nearly all|almost all", "straight through|passed through|went through|undeflected|not deflected|weren't deflected|were not deflected|no deflection"], ["empty space|mostly empty|mainly empty|mostly space"]], reject: [["most were deflected|most bounced back|most came back|most were reflected|few passed straight through|most deflected"]] },
+  { id: "straight", text: "Most alpha particles passed straight through the foil, so most of the atom is empty space", accept: [["most|majority|nearly all|almost all", "straight through|passed through|went through|undeflected|not deflected|weren't deflected|were not deflected|no deflection"], ["empty space|mostly empty|mainly empty|mostly space"]], reject: [["most were deflected|most bounced back|most came back|most were reflected|few passed straight through|most deflected"], ["solid|full of matter|dense atom|atom is dense|filled"]] },
   { id: "deflected", text: "Some were deflected through small angles, so the nucleus is charged (positive, repelling the alpha particles)", accept: [["some|a few|small number|small angle*|slightly", "deflect*|scatter*|repel*"], ["nucleus|centre", "positive*|charged|charge"]], reject: [["deflected by electrons|electrons deflect*|bounced off electrons|negative nucleus|nucleus is negative|attracted by the nucleus"]] },
-  { id: "back", text: "A very few bounced back (deflected by more than 90°), so the positive charge and most of the mass are in a tiny, dense nucleus", accept: [["very few|tiny fraction|1 in|one in|small number|very small number|few", "back|backwards|more than 90|over 90|large angle*|reflected|rebound*|bounced"], ["small|tiny|dense|concentrated|very small", "nucleus|centre|core"]], reject: [["most bounced back|many bounced back|large nucleus|nucleus is large|nucleus is big|spread out|evenly spread"]] }
+  { id: "back", text: "A very few bounced back (deflected by more than 90°), so the positive charge and most of the mass are in a tiny, dense nucleus", accept: [["very few|tiny fraction|1 in|one in|small number|very small number|few", "back|backwards|more than 90|over 90|large angle*|reflected|rebound*|bounced"], ["small|tiny|dense|concentrated|very small", "nucleus|centre|core"]], reject: [["most bounced back|many bounced back|large nucleus|nucleus is large|nucleus is big|spread out|evenly spread|spread evenly|evenly distributed|distributed evenly|spread throughout|uniformly|uniform"]] }
 ];
 
 type NA2 = { k: number; n: number };
@@ -147,7 +147,7 @@ export const na4: Pattern<NA4> = {
     // at these energies p ≈ E/c
     const pm = EJ / 3e8;
     const lam = H_PLANCK / pm;
-    const wl = calc("b", "(b)", `At this energy the electron's momentum is E/c. Calculate its de Broglie wavelength. h = ${sf(H_PLANCK, 3)} J s; c = 3.00 × 10⁸ m s⁻¹.`, { label: "Wavelength:", answer: qty(lam, ["m"], { sf: 2 }), errors: errors(lam, ["m"], [[H_PLANCK / EJ, "Momentum = E/c: divide the energy by c first."]]) }, 2, ["M1 p = E/c", `A1 ${sf(lam, 2)} m`], `p = ${sf(EJ, 3)} ÷ 3.00 × 10⁸ = ${sf(pm, 3)} kg m s⁻¹. λ = h/p = ${sf(lam, 3)} m.`);
+    const wl = calc("b", "(b)", `At this energy the electron's momentum is E/c. Calculate its de Broglie wavelength. h = ${sf(H_PLANCK, 3)} J s; c = ${sf(C_LIGHT, 3)} m s⁻¹.`, { label: "Wavelength:", answer: qty(lam, ["m"], { sf: 2 }), errors: errors(lam, ["m"], [[H_PLANCK / EJ, "Momentum = E/c: divide the energy by c first."]]) }, 2, ["M1 p = E/c", `A1 ${sf(lam, 2)} m`], `p = ${sf(EJ, 3)} ÷ (${sf(C_LIGHT, 3)}) = ${sf(pm, 3)} kg m s⁻¹. λ = h/p = ${sf(lam, 3)} m.`);
     if (difficulty === "medium") return { stem, parts: lettered([conv, wl]) };
     return { stem, parts: lettered([wl, explain("b", "(b)", "Explain why such high energies are needed to investigate the structure of nucleons.", HIGH_E, 2, "High-energy electrons have a large momentum, so their de Broglie wavelength is very short. It needs to be about the size of a nucleon, around 10⁻¹⁵ m, for the electrons to be diffracted by it and reveal its structure.")]) };
   }
