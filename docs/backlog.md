@@ -660,7 +660,7 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Free-form proofs (P2 proof, P4 proof by contradiction, identities): **M-20**. Until then proofs are asked as Pearson's marked steps (the key expression, the cases, the conclusion as a choice), never as a weaker "type the answer".
     - Topics live in production: **P1** all 12 ✅ 2026-12-21 (sketches, IN3 and PC2, asked as values until M-9). **P2** all 11 ✅ 2026-12-22. Skipped: sketches (EL5: M-9), proving the geometric sum formula (GS4: M-20). **P3** all 11, **P4** all 11, **S1** all 6 and **M1** all 7 ✅ 2026-12-22: IAL Mathematics complete (58 topics). Skipped: box plot and speed–time sketches (asked as values until M-9), free-form proofs by contradiction (marked steps until M-20).
     - Engine fixes found on the way: `\le7` with no space (as MathLive writes it) was unreadable; `inequality` takes `aliases` so a range can be written with f(x) (2026-12-21); answers only defined further from 0, such as ln(x − 7), were always marked wrong (2026-12-22).
-  - **IAL Chemistry (`ial-chemistry`, YCH11):** started 2026-12-22 (owner: alongside O Level Chemistry). 48 topics over 6 units (WCH11–16; units 3 and 6 are the practical papers, split into tests, measurements and preparations). Sources: the specification and the four latest sittings per unit (Oct 2025 – Oct 2026; Oct 2026 has no mark schemes yet; the archive has no recent examiner reports). Setup ✅ 2026-12-22 (1f1bf5c). All 48 pattern catalogues written ✅ 2026-12-22. `content:gaps` needs:
+  - **IAL Chemistry (`ial-chemistry`, YCH11):** started 2026-12-22 (owner: alongside O Level Chemistry). 48 topics over 6 units (WCH11–16; units 3 and 6 are the practical papers, split into tests, measurements and preparations). Sources: the specification and the four latest sittings per unit (Oct 2025 – Oct 2026; Oct 2026 has no mark schemes yet; the archive has no recent examiner reports). Setup ✅ 2026-12-22 (1f1bf5c). All 48 pattern catalogues written ✅ 2026-12-22. All 48 topics authored, reviewed and approved ✅ 2026-12-22 (136 templates, libs in `content/ial-chemistry/lib/`); local publish and e2e spot checks pass; production publish waits for the owner. Kc/Kp/Ka expressions are asked as choices until M-23. `content:gaps` needs:
     - **M-21** (`chem-formula`, `chem-equation`): in 30 of the 48 topics (formulae, full, ionic and half-equations, complex ions, fragment ions). Built by the O Level Chemistry session, not wired in yet. Tried for IAL: complex ions, half-equations and ionisation equations read; asked of that session: radicals (Cl•, CH₃•) for free-radical steps, and `^` charges inside an equation (`8H^+`).
     - **M-22** (`electron-config`, orbitals notation): IAL configurations read, including [Ar] cores and 4s/3d in either order; asked: `4s0` for ions.
     - **M-23** equilibrium-constant expressions (Kc, Kp, Ka): IAL only.
@@ -672,9 +672,34 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Drawing (M-9): motion and SHM sketches, free-body diagrams, field lines, ray paths, H-R axes. Until then `choice` of sketches and `select` of forces. Plotting (M-18) for the Unit 3 and 6 graphs: processed values, gradients and constants are asked instead. Circuit drawing (M-19): `choice` of circuits.
     - Extended (*) questions: Pearson's indicative-content points are written points (1 mark each); the two linkage marks are not given, so these parts carry the indicative-content marks only.
     - Topics published locally (newest first):
+      - measurements-and-instruments-i ✅ measuring techniques, instruments and readings, recording data, safety and repeats (4 templates)
+      - uncertainties-i ✅ mean and percentage uncertainty, reducing uncertainty, comparing with accepted values (3 templates)
+      - planning-i ✅ method and measurements, variables and control (2 templates)
+      - graphs-and-results-i ✅ calculations from data, linearising, gradients and constants (3 templates)
+      - wave-properties ✅ wave equation, longitudinal and transverse, wave graphs and phase (3 templates)
+      - superposition-and-stationary-waves ✅ interference, stationary waves, waves on strings (3 templates)
+      - refraction-and-polarisation ✅ refractive index, total internal reflection, polarisation (3 templates)
+      - diffraction-and-wave-particle ✅ diffraction, gratings, electron diffraction, pulse-echo (4 templates)
+      - photons-and-photoelectric-effect ✅ photon energy, photoelectric effect, energy levels (3 templates)
+      - current-and-resistance ✅ charge and current, resistors and power, I-V characteristics, resistance and temperature (4 templates)
+      - resistivity-and-charge-carriers ✅ resistivity, drift velocity, potential along a wire (3 templates)
+      - potential-dividers-and-emf ✅ potential dividers, e.m.f. and internal resistance, thermistors and LDRs (3 templates)
+      - moments ✅ principle of moments, centre of gravity (2 templates)
+      - work-energy-and-power ✅ work done, Ek and Egrav, power and efficiency (3 templates)
+      - fluids ✅ density and upthrust, Stokes' law, falling-ball viscosity (3 templates)
+      - materials ✅ Hooke's law, Young modulus, strain energy, stress-strain graphs (4 templates)
+      - kinematics ✅ suvat, motion graphs, light-gate g (3 templates)
+      - vectors-and-projectiles ✅ scalars and vectors, adding forces, projectiles (3 templates)
+      - forces-and-momentum ✅ F = ma and free-body diagrams, third-law pairs, momentum (3 templates)
 - **M-20 · Proof answers** · P2 · L · later
   As an A Level student, I want to write a short proof (exhaustion, contradiction, an identity) and have each step Pearson credits checked, so that proof questions are practised in full.
   - Today: structured steps (`expression`, `gaps`, `choice`, `order`). A real proof type needs step-by-step parsing of algebra and logic; scope it before building.
+
+- **M-25 · A second opinion on every written point** · P1 · S (owner, 2026-12-23)
+  As a student, I want a wrong "explain" answer not to earn marks for using the right words, so that I can trust my marks.
+  - The rules give marks for words, so "the nuclear charge decreases" could earn the point for "increases". The second opinion now checks every point the rules didn't turn down, and its verdict wins. A point the rules reject stays rejected, which saves calls.
+  - Limits and costs are unchanged; boxes the rules can't decide are sent before boxes that are only being checked. Without a second opinion the rules' decision stands, so accept rules still have to be tight.
+  - Counters for a submission's boxes are read together, not one after another.
 
 - **M-23 · Equilibrium-constant expressions** · P1 · S
   As an IAL Chemistry student, I want to write Kc, Kp and Ka expressions and have them marked by species and powers, so that every equilibrium and acid question can be asked as Pearson asks it.

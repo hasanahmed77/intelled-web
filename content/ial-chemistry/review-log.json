@@ -460,5 +460,495 @@
     "note": "Read samples at every difficulty and checked the chemistry against the spec and Data Booklet. Written points probed with right and wrong answers (e.g. 'the catalyst gives the molecules more energy' fails, 'more collisions' alone fails, 'the forward reaction is exothermic' fails when it is endothermic, 'bromine attracts more' fails, 'chloride ions are the strongest' fails); apostrophes are dropped by the matcher, so negations use dont/doesnt/cant. Sketches and drawn mechanisms are asked as choices or selects of features (M-9). content:check 0/0, stress 300 seeds × 3 with 0 problems, each topic builds with drafts.AC2. Two apparatus/safety questions (easy); reagent for a chloro-, bromo- or iodoalkane and its equation (medium); order the purification steps for 2-chloro-2-methylpropane plus why a step is done (hard).",
     "reviewer": "claude",
     "at": "2026-12-22T09:49:20.061Z"
+  },
+  {
+    "templateId": "ich2-spectra-mass-spectra",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MS1/MS2. Molecular ion and a fragment with its charge (easy); which isomer gives a fragment, then the fragment (medium); molecular formula from combustion masses and M⁺ with method marks for C and H (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:16.855Z"
+  },
+  {
+    "templateId": "ich2-spectra-infrared",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.IR1/IR2. Absorption present in one compound not another (easy); the IR change on an oxidation and the fingerprint region (medium); ester C=O range and absence of the acid O–H (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:17.855Z"
+  },
+  {
+    "templateId": "ich4-rates-initial-rates",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.RE1. Orders from initial-rate experiments with the comparison in the mark scheme, rate constant and its units (unit answer type accepts any term order).",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:18.855Z"
+  },
+  {
+    "templateId": "ich4-rates-half-life-graphs",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.RE2. Half-lives and order from concentration–time data; zero-order data stay positive; rate from the gradient.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:19.855Z"
+  },
+  {
+    "templateId": "ich4-rates-methods",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.RE3. Following a reaction (colorimetry, gas volume, quenching), why initial rates are used, continuous vs sampling methods.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:20.855Z"
+  },
+  {
+    "templateId": "ich4-mech-rate-determining",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.RM1. Rate-determining step from a rate equation, consistent mechanisms, SN1/SN2 from kinetics and the optical activity of the product.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:21.855Z"
+  },
+  {
+    "templateId": "ich4-mech-arrhenius",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.RM2. Ea from the gradient of ln k against 1/T and from two rate constants (method marks for ln ratio and 1/T difference); kinetic stability.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:22.855Z"
+  },
+  {
+    "templateId": "ich4-entropy-system",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EN1. Sign of ΔS system from states and moles, ΔS system from standard entropies with coefficients, why the sign is expected.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:23.855Z"
+  },
+  {
+    "templateId": "ich4-entropy-feasibility",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EN2. ΔS surroundings = −ΔH/T, ΔS total, feasibility, the temperature where ΔS total = 0, feasible but slow.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:24.855Z"
+  },
+  {
+    "templateId": "ich4-lattice-born-haber",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.LE1. Born–Haber cycle: lattice energy or a missing step from data with multiples; electron affinity equations; naming a step.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:25.855Z"
+  },
+  {
+    "templateId": "ich4-lattice-theoretical-trends",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.LE2. Trends in lattice energy with ion size and charge; Born–Haber vs theoretical values and polarisation (2 points); ionic character.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:26.855Z"
+  },
+  {
+    "templateId": "ich4-lattice-solution-hydration",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.LE3. ΔsolH = −L + ΣΔhydH with multiples, which ion hydrates more, charge density explanation (2 points).",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:27.855Z"
+  },
+  {
+    "templateId": "ich4-kc-expressions",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EK1. Kc and Kp expressions as choices (heterogeneous systems leave out solids), units of Kc.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:28.855Z"
+  },
+  {
+    "templateId": "ich4-kc-calculations",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EK2. Kc from equilibrium amounts and volume; Kp from percentage dissociation with method marks for amounts, mole fraction and partial pressure.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:29.855Z"
+  },
+  {
+    "templateId": "ich4-kc-conditions",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EK3. Effect of temperature, pressure and catalysts on K and the quotient; the quotient argument for shifting position.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:30.855Z"
+  },
+  {
+    "templateId": "ich4-acids-bronsted-lowry",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AP1. Conjugate pairs (charges needed), amphoteric water, Brønsted–Lowry definitions and equations (reversible for weak acids).",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:31.855Z"
+  },
+  {
+    "templateId": "ich4-acids-strong-ph",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AP2. pH of strong acids and bases with Kw, dilution, excess after mixing with method marks.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:32.855Z"
+  },
+  {
+    "templateId": "ich4-acids-weak-acids",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AP3. Ka expression (choice), pH from Ka and concentration with the approximations, Ka from pH, pKa.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:33.855Z"
+  },
+  {
+    "templateId": "ich4-buffers-curves-indicators",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TC1. Equivalence point, indicator choice from the vertical section, pH beyond equivalence with method marks, half-neutralisation pH = pKa.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:34.855Z"
+  },
+  {
+    "templateId": "ich4-buffers-buffers",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TC2. How buffers work (written points: large reservoirs of HA and A⁻, ratio hardly changes; 'changes a lot' rejected), buffer pH from moles after partial neutralisation, mass of salt for a target pH.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:35.855Z"
+  },
+  {
+    "templateId": "ich4-chirality-chiral-centres",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.CH1. Chiral centres counted or identified, number of stereoisomers 2ⁿ, enantiomer definition.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:36.855Z"
+  },
+  {
+    "templateId": "ich4-chirality-optical-activity",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.CH2. Plane-polarised light, racemic mixtures from planar intermediates (SN1, nucleophilic addition) with 2 written points, SN2 inversion.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:46:37.855Z"
+  },
+  {
+    "templateId": "ich4-carbonyls-tests",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.CC1. Tests for aldehydes and ketones (2,4-DNPH, Tollens', Fehling's, iodoform) as selects of positive results; which test separates a pair.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:31.501Z"
+  },
+  {
+    "templateId": "ich4-carbonyls-addition-reduction",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.CC2. HCN addition (product names checked, e.g. 2-ethyl-2-hydroxybutanenitrile), nucleophilic addition, reduction with LiAlH₄/NaBH₄ to the right alcohol class.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:32.501Z"
+  },
+  {
+    "templateId": "ich4-carbonyls-carboxylic-acids",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.CC3. Carboxylic acids from nitriles (acid or alkali hydrolysis, salt names), reduction to primary alcohols, reactions as acids; medium alternates the acid reduced for variety.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:33.501Z"
+  },
+  {
+    "templateId": "ich4-acyl-acyl-esters",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AE1. Acyl chloride products with water, alcohols, ammonia and amines; observations; ester hydrolysis in acid and alkali (why alkali goes to completion).",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:34.501Z"
+  },
+  {
+    "templateId": "ich4-acyl-polyesters",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AE2. Polyester repeat units and monomers (choices, hashed ids), condensation, hydrolysis and biodegradability.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:35.501Z"
+  },
+  {
+    "templateId": "ich4-nmr-fragments",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.SC1. Acylium and alkyl fragments of ketones, molecular ion and M+1 peaks; more ketones added for variety.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:36.501Z"
+  },
+  {
+    "templateId": "ich4-nmr-nmr",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.SC2. Number of ¹H environments, peak area ratios, n+1 splitting, chemical shifts from the Data Booklet, TMS and deuterated solvents.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:37.501Z"
+  },
+  {
+    "templateId": "ich4-nmr-chromatography",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet values. Option ids are unique (hashed where symbols would collide); written points probed with right and wrong answers (e.g. 'electrons emit light' and 'bonds with water' fail, 'charge density … attracts water dipoles' passes). Kc/Kp/Ka expressions are choices until the k-expression answer type (M-23); graphs and drawn structures are choices (M-9). Numbers shown to the significant figures asked. content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.SC3. Rf values, substances present from reference Rf values (select), TLC/GC/HPLC principles and retention times.",
+    "reviewer": "claude",
+    "at": "2026-12-22T13:54:38.501Z"
+  },
+  {
+    "templateId": "ich5-electrodes-measuring",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EP1. SHE features (select), half-cell items for a given couple (select with wrong items such as an ammeter or a metal electrode for an ion/ion couple), mass of salt for 1.00 mol dm⁻³ with the ions per formula unit, conventional cell diagram (choice).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:09:59.754Z"
+  },
+  {
+    "templateId": "ich5-electrodes-feasibility",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EP2. E°cell from two metal half-cells and the negative electrode; feasibility from E°cell with sign; final vanadium oxidation state with a reducing agent from stepwise E° values; feasible but slow.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:00.754Z"
+  },
+  {
+    "templateId": "ich5-electrodes-entropy-k",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EP3. Sign of ΔS total and K from E°cell; K from ln K = nFE/RT (method mark for ln K, n errors); ΔS total = nFE/T; effect of concentration on E.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:01.754Z"
+  },
+  {
+    "templateId": "ich5-electrodes-fuel-cells",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.EP4. Where fuel is oxidised, electron flow, advantages/disadvantages; half-equations in acid and alkali (H₂/O₂ and methanol); mass of fuel from It/F with electrons per molecule. Reworded to avoid past-paper phrasing.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:02.754Z"
+  },
+  {
+    "templateId": "ich5-redox-titr-calculations",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.RT1. Iodine–thiosulfate with the overall ratio (iodate 1:6, Cu²⁺ 1:1, dichromate 1:6, H₂O₂ 1:2); manganate(VII) concentration from Fe²⁺/ethanedioate/H₂O₂; % iron in tablets with the ×10 scale-up and method marks. Concentrations shown to 3 sf.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:03.754Z"
+  },
+  {
+    "templateId": "ich5-redox-titr-practical",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.RT2. Starch timing and colour change, acid for manganate(VII) (not HCl; too little gives MnO₂), pale pink end point, standardising KMnO₄; percentage uncertainty of a titre from two readings. Starch question reworded after the copy check.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:04.754Z"
+  },
+  {
+    "templateId": "ich5-tm-configurations",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TM1. Configurations of d-block ions (electron-config answer type, [Ar] shorthand accepted, 4s removed first), oxidation number and d electrons or coordination number in a complex, why Zn/Sc aren't transition metals, several oxidation states.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:05.754Z"
+  },
+  {
+    "templateId": "ich5-tm-ligands-shapes",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TM2. Coordination number (bidentate en counted twice), dative bonds, shapes and angles (90° octahedral error), cis–trans and optical isomerism, cisplatin, chelate effect by entropy, EDTA hexadentate.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:06.754Z"
+  },
+  {
+    "templateId": "ich5-tm-colour",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TM3. Colourless d⁰/d¹⁰ ions, complementary colours both ways, why ions are coloured (3 written points; 'emit' and 'fall back' rejected), why colour changes with ligand, coordination number or oxidation state, ΔE = hf.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:07.754Z"
+  },
+  {
+    "templateId": "ich5-trx-vanadium-chromium",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TR1. Vanadium and chromium colours, zinc reduction sequence (order), VO²⁺ formula, redox or not (chromate–dichromate is acid–base), mass of zinc from electrons gained (error only where it differs).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:08.754Z"
+  },
+  {
+    "templateId": "ich5-trx-precipitation-ligands",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TR2. Ions from NaOH and NH₃ observations, deprotonation vs ligand exchange, complex formula in excess ammonia (composition match, charge styles accepted), chelation therapy, ammonia as a ligand.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:09.754Z"
+  },
+  {
+    "templateId": "ich5-tmcat-heterogeneous",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TK1. Adsorption steps (order), converter equations, honeycomb support, lead poisoning, adsorption strength, Haber iron, how bonds are weakened; V₂O₅ two-step equations.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:10.754Z"
+  },
+  {
+    "templateId": "ich5-tmcat-homogeneous",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TK2. Autocatalysis by Mn²⁺ (rate profile, definition, anion repulsion, homogeneous); Fe²⁺/Fe³⁺ catalysis steps as equations; E°cell for each step, another couple that could catalyse (E° between the two reactant couples).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:11.754Z"
+  },
+  {
+    "templateId": "ich5-arenes-benzene-structure",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AR1. Sideways p-orbital overlap, 6 delocalised electrons, evidence against Kekulé (select), isomers or bond lengths, stabilisation from hydrogenation enthalpies (varied data) with a 3-point explanation.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:12.754Z"
+  },
+  {
+    "templateId": "ich5-arenes-substitution",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AR2. Reagents for nitration, halogenation, Friedel–Crafts acylation/alkylation; the electrophile (charges) and its formation equation; mechanism stages (order); yield with 3 sf.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:13.754Z"
+  },
+  {
+    "templateId": "ich5-arenes-phenol",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.AR3. 2,4,6-tribromophenol (name, observation, mass); why phenol is more reactive (3 points, electronegativity rejected); phenol as a weak acid, ester with ethanoyl chloride, 3 Br₂; comparison with an alkene.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:14.754Z"
+  },
+  {
+    "templateId": "ich5-orgn-amines",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.ON1. Salts and N-substituted amides from amines, basicity (lone pair, phenylamine weaker, alkyl stronger, Cu²⁺ complex), hydrogen bonding only with N–H, multiple substitution with halogenoalkanes (alternative names accepted).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:15.754Z"
+  },
+  {
+    "templateId": "ich5-orgn-amino-acids",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.ON2. Zwitterions, forms at low and high pH, high melting temperature (2 points), polyamide monomers (nylon-6,6, nylon-6,10, Kevlar), alkaline hydrolysis products.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:16.754Z"
+  },
+  {
+    "templateId": "ich5-orgn-azo-dyes",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.ON3. NaNO₂/HCl below 10 °C and why, coupling in alkali (phenoxide), electrophilic substitution, dye colour, the four-step route (order).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:17.754Z"
+  },
+  {
+    "templateId": "ich5-synth-routes",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.OS1. Grignard formula and dry ether; reagent (CO₂, methanal, ethanal, propanone) for an acid or 1°/2°/3° alcohol with the product named; reagents for a step; overall yield multiplied.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:18.754Z"
+  },
+  {
+    "templateId": "ich5-synth-identifying",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.OS2. Empirical formula from percentages or masses, molecular formula from M⁺ (only chemically possible multiples), tests that separate isomer pairs, every positive test for a compound (iodoform included for CH₃CO–).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:19.754Z"
+  },
+  {
+    "templateId": "ich5-synth-purification",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry and arithmetic against the spec and Data Booklet E° values. Option ids are unique (hashed where symbols or ion charges would collide; select and choice options are shuffled by seed); written points probed with right and wrong answers ('electrons emit light' fails, 'electronegativity of oxygen' rejected for phenol). Curly-arrow mechanisms, displayed structures and cell diagrams are orders, selects or choices until drawing input exists (M-9). Wording checked against past papers (no shared run of 10+ words). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.OS3. Extraction solvent, recrystallisation steps and reasons (minimum hot solvent, hot filtration, cold wash), melting temperature for purity, 2,4-DNPH derivatives (order of steps).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:10:20.754Z"
+  },
+  {
+    "templateId": "ich3-qual-ion-tests",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TF1. Flame colours and halide precipitates (easy); tests for sulfate, ammonium, carbonate/hydrogencarbonate, why HNO₃ not HCl, cleaning the wire, gas tests (medium); ionic equation for the silver halide with state symbols, the ammonia confirmation and the acid (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:14.640Z"
+  },
+  {
+    "templateId": "ich3-qual-organic-tests",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TF2. Observation for one test on a compound, including no change (easy); every positive result for a compound as a select (tertiary alcohols not oxidised) (medium); the compound that fits three results, distractors explained by their own results (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:15.640Z"
+  },
+  {
+    "templateId": "ich3-quant-titrations",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MD1. End-point colours and the effect of rinsing burette, pipette or flask (easy); mean of concordant titres with exact halves avoided, rough/non-concordant errors (medium); n in Na₂CO₃·nH₂O with method marks (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:16.640Z"
+  },
+  {
+    "templateId": "ich3-quant-mass-gas",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MD2. Constant mass, loose lids, low gas volume (easy/medium); molar mass of a gas from mass and volume with cm³/dm³ error; % of a carbonate or hydrogencarbonate in a mixture from mass loss with method marks (hard). Reworded after the copy check.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:17.640Z"
+  },
+  {
+    "templateId": "ich3-quant-uncertainty",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MD3. % uncertainty of apparatus and of a burette titre from two readings (easy); which apparatus is more precise by calculation (medium); evaluation: heat loss, small masses, accuracy vs precision (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:18.640Z"
+  },
+  {
+    "templateId": "ich3-quant-thermometric",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MD4. End point from extrapolated lines and why extrapolate (easy); acid concentration from the end-point volume (medium); ΔH neutralisation from the extrapolated maximum, total volume, sign (hard). Temperatures follow ΔH ≈ −57 kJ mol⁻¹ with small scatter.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:19.640Z"
+  },
+  {
+    "templateId": "ich3-prep-preparation-steps",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.PT1. Reasons for granules, venting, NaHCO₃ wash, drying agent, ice cooling, water bath (easy); which layer from densities (medium); % yield from volume and density with method marks (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:20.640Z"
+  },
+  {
+    "templateId": "ich3-prep-apparatus",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.PT2. Naming reflux, distillation, extraction, recrystallisation and their uses (easy); distil for the aldehyde vs reflux for the acid, dichromate colour (medium); select the wrong features of a distillation set-up (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:21.640Z"
+  },
+  {
+    "templateId": "ich3-prep-hazards",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.PT3. Main hazard of common reagents (easy), with a matching precaution (medium), plus why eye protection alone isn't a precaution (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:22.640Z"
+  },
+  {
+    "templateId": "ich6-qual-ion-tests",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TA1. d-block ions with a few drops and excess NaOH (easy); the full ammonia observation for an ion, deprotonation (medium); formulae of Cu²⁺ species with OH⁻, NH₃ and Cl⁻ (composition match) and reaction type (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:23.640Z"
+  },
+  {
+    "templateId": "ich6-qual-organic-tests",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TA2. Result of one test across Brady's, Tollens', dichromate, iodoform, hydrogencarbonate, bromine water (easy); every positive result (medium); a test positive for one compound but not another, distractors explained (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:24.640Z"
+  },
+  {
+    "templateId": "ich6-qual-spectra",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.TA3. ¹³C and low-resolution ¹H peak counts (easy); peak area ratios (medium); identify from ¹³C/¹H data (compounds with identical data excluded as distractors) and an n+1 splitting (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:25.640Z"
+  },
+  {
+    "templateId": "ich6-quant-titrations",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MD5. Starch timing and colour change (easy); indicator whose range lies in the vertical section (medium); % copper in brass (1 Cu²⁺ : 1 S₂O₃²⁻, ×10 scale-up) or Ka from half-neutralisation pH (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:26.640Z"
+  },
+  {
+    "templateId": "ich6-quant-rates",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MD6. 1/t in clock reactions, graph shapes and half-lives, quenching, Ea from the gradient (choices, hashed ids) (easy/medium); Ea = −gradient × R with sign and kJ errors (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:27.640Z"
+  },
+  {
+    "templateId": "ich6-quant-heating-gases",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MD7. Observations, fume cupboard, constant mass and oxidising hazard for nitrates (easy); reheating to constant mass and weighing cold (medium); Ar of M from the total gas volume (2.5 mol gas per mol nitrate) and identifying M (hard). Reworded after the copy check.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:28.640Z"
+  },
+  {
+    "templateId": "ich6-quant-cells",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.MD8. E°cell from two half-cells (easy); salt bridge (medium); everything needed for an accurate E°cell (select) and the negative electrode losing mass (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:29.640Z"
+  },
+  {
+    "templateId": "ich6-prep-preparations",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.PT4. Reagents for methyl benzoate, nitration, nylon-6,10, an azo dye and aspirin (easy); temperature control and excess methanol (medium); % yield of methyl 3-nitrobenzoate from volume and density, nitronium or diazonium-decomposition equation (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:30.640Z"
+  },
+  {
+    "templateId": "ich6-prep-purification",
+    "decision": "approved",
+    "note": "Read samples at every difficulty and checked the chemistry, practical details and arithmetic against the spec, the Data Booklet and the core practicals. Option ids are unique (hashed where symbols or ion charges would collide; select, choice and order items are shuffled by seed). Apparatus diagrams, graphs and drawn structures are orders, selects or choices until drawing and plotting inputs exist (M-9, M-18). Wording checked against past papers (no shared run of 10+ words after rewording). content:check 0/0, stress 300 seeds × 3 with 0 problems, builds with drafts.PT5. Cold-solvent wash, slow cooling, solvent choice, steam distillation (easy); impure melting behaviour (select) (medium); full recrystallisation order with insoluble and soluble impurities (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:47:31.640Z"
   }
 ]

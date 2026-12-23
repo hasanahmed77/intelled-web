@@ -76,3 +76,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 2D Diffraction and Huygens' construction, diffraction gratings, electron diffraction and the de Broglie wavelength, pulse-echo (50-56) | DW1, DW2, DW3, DW4 |
+
+## Templates (2026-12-23)
+
+- diffraction (DW1), diffraction-gratings (DW2), electron-diffraction (DW3), pulse-echo (DW4).

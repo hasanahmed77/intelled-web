@@ -206,13 +206,13 @@ describe("written answers: points rule", () => {
     expect(judged.parts[0].boxes[0].feedback).toBeUndefined();
   });
 
-  it("a second opinion can't overturn what the rules decided", () => {
+  it("a second opinion can take away a point the rules gave, but not give one they turned down", () => {
     const result = markQuestion([part(3)], { "a/x": "The particles move faster and the particles expand. The pressure rises." }, {
       "a/x": { faster: { met: true, quote: "move faster" }, pressure: { met: false } }
     });
     expect(result.parts[0].boxes[0].points).toMatchObject({
       faster: { met: false, by: "rules" },
-      pressure: { met: true, by: "rules" }
+      pressure: { met: false, by: "ai" }
     });
   });
 

@@ -78,3 +78,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 2F Current as flow of charge, potential difference, resistance and Ohm's law, Kirchhoff's laws, series and parallel resistors, electrical power, I-V graphs (64-70) | CR1, CR2, CR3, CR4 |
+
+## Templates (2026-12-23)
+
+- charge-and-current (CR1), resistors-and-power (CR2), iv-characteristics (CR3), resistance-and-temperature (CR4).

@@ -65,3 +65,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 1E Work done, kinetic and gravitational potential energy, conservation of energy, power and efficiency (17-22) | WE1, WE2, WE3 |
+
+## Templates (2026-12-22)
+
+- work-done (WE1), kinetic-and-potential-energy (WE2), power-and-efficiency (WE3).

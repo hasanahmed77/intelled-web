@@ -1,0 +1,415 @@
+[
+  {
+    "templateId": "iph1-kinematics-free-fall",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. KN3. Core practical 1: which pair of measurements isn't enough, light-gate v^2 = u^2 + 2as with mm to m, why a stopwatch gives a large uncertainty (reaction time; 'negligible reaction time' rejected), and the length needed for the speed.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:32.596Z"
+  },
+  {
+    "templateId": "iph1-kinematics-motion-graphs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. KN2. v-t graph from corner points: gradient, zero acceleration, area; hard: lift floors and reading a curving s-t graph (gradient is velocity; 'gradient is acceleration' and 'area' rejected, direction words in each point).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:33.596Z"
+  },
+  {
+    "templateId": "iph1-kinematics-suvat",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. KN1. Easy: from rest, v and s; medium: braking, deceleration (sign accepted either way), time and the four-times-as-far stopping idea; hard: thrown up from a cliff, max height, impact speed, total time with signs.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:34.596Z"
+  },
+  {
+    "templateId": "iph1-vectors-and-projectiles-adding-vectors",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. VP2. Perpendicular forces (Pythagoras, angle from north); medium: component F cos theta and the resultant at an angle; hard: obtuse angles, resultant and its direction.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:35.596Z"
+  },
+  {
+    "templateId": "iph1-vectors-and-projectiles-projectiles",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. VP3. Horizontal launch (time, range, why horizontal velocity is constant; 'a horizontal force acts' rejected); medium: components, max height, range; hard: thrown up from a height, time to land by the quadratic, landing speed and angle.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:36.596Z"
+  },
+  {
+    "templateId": "iph1-vectors-and-projectiles-scalars-and-vectors",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. VP1. Select the vectors (a mark off per wrong tick); explain vector vs scalar with the swapped answer (scalar has direction, vector magnitude only) rejected on both points; hard adds which unit is only a vector's.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:37.596Z"
+  },
+  {
+    "templateId": "iph1-forces-and-momentum-conservation-of-momentum",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. FM3. State the principle (total momentum constant, no external force; 'when an external force acts' rejected); collisions that stick, or carry on with a physically possible split, and whether kinetic energy is lost; hard: pushing apart from rest and why total momentum stays zero by Newton's laws ('same direction' and 'for longer' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:38.596Z"
+  },
+  {
+    "templateId": "iph1-forces-and-momentum-newtons-second-law",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. FM1. Resultant force and acceleration, which forces go on a free-body diagram; medium: scales reading in an accelerating lift (sign of a checked both ways); hard: masses over a pulley (acceleration, tension) and the lift.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:39.596Z"
+  },
+  {
+    "templateId": "iph1-forces-and-momentum-third-law-pairs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer. FM2. What is always true of a pair, which force pairs with a given one (decoy: equal and opposite on the same object); explain why weight and tension aren't a pair (same object, different types; 'different objects' and 'same type' rejected). Wording changed away from a past paper's.",
+    "reviewer": "claude",
+    "at": "2026-12-22T14:58:40.596Z"
+  },
+  {
+    "templateId": "iph1-moments-centre-of-gravity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). MO2. Meaning of centre of gravity, uniform rod; medium: why a hanging object's centre of gravity is below the support ('above the support' rejected); hard: ladder against a smooth wall (perpendicular distances) and why the wall force increases as someone climbs ('decreases' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:30.414Z"
+  },
+  {
+    "templateId": "iph1-moments-principle-of-moments",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). MO1. State the principle ('greater than' rejected, 'moments balance' alone not enough); seesaw distance; medium: plank with its own weight and the pivot force; hard: bridge on two supports with a lorry, and which support force grows as it moves.",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:31.414Z"
+  },
+  {
+    "templateId": "iph1-work-energy-and-power-kinetic-and-potential-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). WE2. Ek and Egrav; medium: speed at the bottom without friction and why mass doesn't matter; hard: friction along the slope and where the energy goes.",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:32.414Z"
+  },
+  {
+    "templateId": "iph1-work-energy-and-power-power-and-efficiency",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). WE3. P = W/t and the watt; medium: efficiency (percentage or decimal); hard: time from efficiency and input power, P = Fv, and why doubling speed needs much more than double the power (drag rises; 'drag decreases' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:33.414Z"
+  },
+  {
+    "templateId": "iph1-work-energy-and-power-work-done",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). WE1. W = Fs and the joule; medium: pull at an angle (F cos theta) and why the weight does no work; hard: cyclist freewheeling downhill, work against resistance and the average resistive force (seeds where a mistake lands near the answer are skipped).",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:34.414Z"
+  },
+  {
+    "templateId": "iph1-fluids-density-and-upthrust",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). FL1. Density of a cylinder (radius from the diameter) and Archimedes' principle; medium: upthrust on a submerged sphere and whether it rises; hard: lifting bags (net weight with the object's own upthrust, round up the number of bags).",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:35.414Z"
+  },
+  {
+    "templateId": "iph1-fluids-falling-ball-viscosity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). FL3. Core practical 2: terminal speed between marks (mm to m), why the upper mark is below the surface, the micrometer; medium and hard: viscosity from the force balance; hard also explains the first mark ('slows down' and 'before terminal' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:36.414Z"
+  },
+  {
+    "templateId": "iph1-fluids-stokes-law",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). FL2. F = 6 pi eta r v and laminar flow; medium: terminal velocity with upthrust and the effect of warming the liquid; hard: why it reaches terminal velocity (weight > upthrust + drag, drag rises with speed, forces balance; 'drag greater than weight' and 'drag decreases' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:37.414Z"
+  },
+  {
+    "templateId": "iph1-materials-elastic-strain-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). MA3. 1/2 F x and the area under a force-extension graph; medium: from k and F, and doubling F quadruples the energy; hard: extension of a wire from E, then the energy stored.",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:38.414Z"
+  },
+  {
+    "templateId": "iph1-materials-hookes-law",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). MA1. Stiffness from a hanging mass (g to kg, cm to m) and Hooke's law; medium: stretched length and an unknown weight from a length; hard: two identical springs in series or parallel, extension and combined stiffness.",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:39.414Z"
+  },
+  {
+    "templateId": "iph1-materials-stress-strain-graphs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). MA4. Name the point from its description (limit of proportionality, elastic limit, yield point, UTS, breaking stress), the gradient is the Young modulus; hard: elastic vs plastic deformation (the swapped answer rejected on both points).",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:40.414Z"
+  },
+  {
+    "templateId": "iph1-materials-young-modulus",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems; read samples at every difficulty on two seeds; every written point tried with a flipped, a swapped and a vague answer; values kept physically sensible (wire stresses 40-300 MPa, collisions that can happen). MA2. Stress from force and diameter; medium: Young modulus from extension; hard: identify the metal from a table and the new length with double the load. Stresses kept to 40-300 MPa.",
+    "reviewer": "claude",
+    "at": "2026-12-22T15:13:41.414Z"
+  },
+  {
+    "templateId": "iph2-wave-properties-longitudinal-and-transverse",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). WP2. Which wave is transverse, which can be polarised; describe the difference (swapped answers rejected); hard: compressions one wavelength apart, air at a compression (pressure tied to compression).",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:40.103Z"
+  },
+  {
+    "templateId": "iph2-wave-properties-wave-equation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). WP1. v = f lambda; frequency and wavelength from an oscilloscope trace (time base); what loudness and the time base change.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:41.103Z"
+  },
+  {
+    "templateId": "iph2-wave-properties-wave-graphs-and-phase",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). WP3. Amplitude and wavelength from a displacement-distance graph; phase difference in rad between two points.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:42.103Z"
+  },
+  {
+    "templateId": "iph2-superposition-and-stationary-waves-interference",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). SS1. Coherence, path difference in wavelengths, maximum or minimum; why a quiet point ('in phase'/'constructive' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:43.103Z"
+  },
+  {
+    "templateId": "iph2-superposition-and-stationary-waves-stationary-waves",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). SS2. Wavelength from loops, node spacing, speed, fundamental; how a stationary wave forms (reflection, opposite directions, nodes).",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:44.103Z"
+  },
+  {
+    "templateId": "iph2-superposition-and-stationary-waves-waves-on-strings",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). SS3. v = sqrt(T/mu), mu from a measured frequency, tension for a target fundamental.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:45.103Z"
+  },
+  {
+    "templateId": "iph2-refraction-and-polarisation-polarisation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). RP3. Plane-polarised light, rotating a second filter, aerials; why crossed filters give darkness.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:46.103Z"
+  },
+  {
+    "templateId": "iph2-refraction-and-polarisation-refractive-index",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). RP1. n = c/v, Snell's law from air, identify a liquid from a glass-liquid refraction.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:47.103Z"
+  },
+  {
+    "templateId": "iph2-refraction-and-polarisation-total-internal-reflection",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). RP2. Critical angle into air or another material; whether TIR happens; the two conditions ('less dense to denser', 'critical angle bigger than the angle of incidence' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:48.103Z"
+  },
+  {
+    "templateId": "iph2-diffraction-and-wave-particle-diffraction-gratings",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). DW2. Line spacing, first-order angle, highest order; hard: wavelength from spot positions on a screen (core practical 6).",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:49.103Z"
+  },
+  {
+    "templateId": "iph2-diffraction-and-wave-particle-diffraction",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). DW1. Meaning, gap size, white light through a grating; hard: why bright spots form ('out of phase' rejected) and the number of spots (2n + 1).",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:50.103Z"
+  },
+  {
+    "templateId": "iph2-diffraction-and-wave-particle-electron-diffraction",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). DW3. de Broglie wavelength from speed or accelerating voltage; rings shrink with voltage; lambda proportional to 1/sqrt(V).",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:51.103Z"
+  },
+  {
+    "templateId": "iph2-diffraction-and-wave-particle-pulse-echo",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). DW4. Thickness and crack depth from echo times (halve the distance); hard: describe the method.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:52.103Z"
+  },
+  {
+    "templateId": "iph2-photons-and-photoelectric-effect-energy-levels",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). PH3. Transition energy in eV and wavelength; negative levels; why a line spectrum ('jumps up and emits' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:53.103Z"
+  },
+  {
+    "templateId": "iph2-photons-and-photoelectric-effect-photoelectric-effect",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). PH2. Ek(max) = hf - phi, threshold frequency, intensity changes only the number; hard: the photon explanation ('builds up over time', 'intensity gives faster electrons' rejected).",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:54.103Z"
+  },
+  {
+    "templateId": "iph2-photons-and-photoelectric-effect-photon-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). PH1. E = hf and eV; photons per second from power; hard: photons per second on a solar cell from intensity.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:55.103Z"
+  },
+  {
+    "templateId": "iph2-current-and-resistance-charge-and-current",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). CR1. Q = It, electrons per second, the coulomb; hard: electrons in a minute from V and R.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:56.103Z"
+  },
+  {
+    "templateId": "iph2-current-and-resistance-iv-characteristics",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). CR3. Identify a component from its I-V curve (described), resistance at a point (V/I, not the gradient); hard: diode with a series resistor.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:57.103Z"
+  },
+  {
+    "templateId": "iph2-current-and-resistance-resistance-and-temperature",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). CR4. Resistance of a hot metal; why it rises (ions vibrate, more collisions, lower drift velocity; restating the question gets nothing).",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:58.103Z"
+  },
+  {
+    "templateId": "iph2-current-and-resistance-resistors-and-power",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). CR2. P = I^2 R and energy; a resistor in series with a parallel pair; hard: power in one of the pair.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:36:59.103Z"
+  },
+  {
+    "templateId": "iph2-resistivity-and-charge-carriers-drift-velocity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). RC2. I = nqvA in mm s^-1; a thinner wire in series; hard: why a thin section gets hotter and semiconductors' larger drift velocity.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:00.103Z"
+  },
+  {
+    "templateId": "iph2-resistivity-and-charge-carriers-potential-along-a-wire",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). RC3. p.d. in proportion to length; a wire in series with a resistor and a voltmeter part way along.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:01.103Z"
+  },
+  {
+    "templateId": "iph2-resistivity-and-charge-carriers-resistivity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). RC1. R = rho L/A with the radius; rho of a strip; hard: rho from an R-L gradient, which metal, why several diameter readings (core practical 7).",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:02.103Z"
+  },
+  {
+    "templateId": "iph2-potential-dividers-and-emf-emf-and-internal-resistance",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). PD2. Meaning of e.m.f., lost volts, terminal p.d.; hard: r and e.m.f. from two points on a V-I line (core practical 8).",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:03.103Z"
+  },
+  {
+    "templateId": "iph2-potential-dividers-and-emf-potential-dividers",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). PD1. Output of two resistors; with an NTC thermistor; hard: whether a fan switches on and the switching resistance.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:04.103Z"
+  },
+  {
+    "templateId": "iph2-potential-dividers-and-emf-thermistors-and-ldrs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; every written point tried with a right, a flipped, a swapped and a vague answer (direction words tied to their own nouns). PD3. Direction of change; why an NTC thermistor's resistance falls (more carriers, n up, current up); hard: an LDR divider and making it switch on in the dark.",
+    "reviewer": "claude",
+    "at": "2026-12-22T19:37:05.103Z"
+  },
+  {
+    "templateId": "iph3-measurements-and-instruments-i-instruments-and-readings",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). MS2. Resolution of six instruments, metre-rule length, micrometer reading (sleeve with half-millimetre mark plus thimble); hard: instrument choice and zero-error correction.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:07.440Z"
+  },
+  {
+    "templateId": "iph3-measurements-and-instruments-i-measuring-techniques",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). MS1. Six Unit 1-2 measurements (pendulum, spring, wire diameter, falling ball, rebound, stationary wave): best technique, why it helps, a short calculation; hard: two experiments.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:08.440Z"
+  },
+  {
+    "templateId": "iph3-measurements-and-instruments-i-recording-data",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). MS3. A generated results table with one, two or three recording faults (missing unit, inconsistent decimal places, over-precise means, too few values, no repeats); select the criticisms, partial marks.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:09.440Z"
+  },
+  {
+    "templateId": "iph3-measurements-and-instruments-i-safety-and-repeats",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). MS4. Hazard and precaution for six set-ups; mean leaving out an anomaly; hard: half-range uncertainty.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:10.440Z"
+  },
+  {
+    "templateId": "iph3-uncertainties-i-comparing-with-accepted-values",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). UN3. % difference; consistent or not against the % uncertainty; hard: upper limit and the closest material.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:11.440Z"
+  },
+  {
+    "templateId": "iph3-uncertainties-i-mean-and-percentage-uncertainty",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). UN1. Mean of five readings, why repeats; % from half the resolution; hard: % from half the range.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:12.440Z"
+  },
+  {
+    "templateId": "iph3-uncertainties-i-reducing-uncertainty",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). UN2. Which change reduces the % uncertainty (more oscillations, longer wire, a stack of sheets, several loops); explain (same absolute uncertainty, larger value; 'removes the uncertainty' rejected); new %.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:13.440Z"
+  },
+  {
+    "templateId": "iph3-planning-i-method-and-measurements",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). PL1. Five plans (terminal velocity of a cake case, trolley on a ramp, Young modulus, speed of sound with an oscilloscope, e.m.f. and internal resistance): instrument, the key method step, a calculation; hard adds the terminal-velocity check for the cake case.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:14.440Z"
+  },
+  {
+    "templateId": "iph3-planning-i-variables-and-control",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). PL2. Eight investigations: dependent variable, step size for n readings, select the two controls; hard: meter connections for circuits or why controls matter.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:15.440Z"
+  },
+  {
+    "templateId": "iph3-graphs-and-results-i-calculations-from-data",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). GR1. Density of a cylinder, speed of sound from node spacing, resistivity from V, I and d, trolley through light gates; hard adds the % uncertainty or kinetic energy step.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:16.440Z"
+  },
+  {
+    "templateId": "iph3-graphs-and-results-i-gradients-and-constants",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). GR3. Gradient from two points on the best-fit line, the constant from it (g, mu, rho, h); why a large triangle.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:17.440Z"
+  },
+  {
+    "templateId": "iph3-graphs-and-results-i-linearising",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty on two seeds; the two written points tried with right, flipped and vague answers. Question shapes are shared with Unit 6 (lib/practical.ts); Unit 3 uses Units 1-2 experiments (lib/practical1.ts). GR2. Five laws (pendulum, waves on a string, free fall, R = rhoL/A, photoelectric): what to plot, a processed value, what the gradient means.",
+    "reviewer": "claude",
+    "at": "2026-12-22T20:02:18.440Z"
+  }
+]

@@ -63,3 +63,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 2G Resistivity, I = nqvA and charge carriers, potential along a wire (71-74) | RC1, RC2, RC3 |
+
+## Templates (2026-12-23)
+
+- resistivity (RC1), drift-velocity (RC2), potential-along-a-wire (RC3).

@@ -48,3 +48,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 1D Moment of a force, principle of moments, centre of gravity (15-16) | MO1, MO2 |
+
+## Templates (2026-12-22)
+
+- principle-of-moments (MO1), centre-of-gravity (MO2).

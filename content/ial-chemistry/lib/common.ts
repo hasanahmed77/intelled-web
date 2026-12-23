@@ -116,3 +116,14 @@ export const ATOMIC_NUMBER: Record<string, number> = {
 
 /** A nuclide symbol as inline LaTeX content: mass number over atomic number, with an optional charge. */
 export const nuclide = (A: number, symbol: string, charge = "") => `{}^{${A}}_{${ATOMIC_NUMBER[symbol]}}\\mathrm{${symbol}}${charge ? `^{${charge}}` : ""}`;
+
+/** A one-mark choice whose option ids are hashes of the option text, for options that differ only in symbols
+ *  ([ ], ( ), +, charges) that a slug would drop. The hash doesn't reveal which option is right. */
+export function hashChoice(id: string, label: string, stem: string, right: string, wrong: Array<[string, string]>, explanation: string): import("@/features/content/template").QuestionPart {
+  const hid = (t: string) => {
+    let h = 5381;
+    for (const ch of t) h = ((h * 33) ^ ch.codePointAt(0)!) >>> 0;
+    return `k${h.toString(36)}`;
+  };
+  return { id, label, stem, boxes: [{ id: "c", label: "Answer:", answer: { type: "choice", answer: hid(right), options: [{ id: hid(right), text: right }, ...wrong.map(([t, feedback]) => ({ id: hid(t), text: t, feedback }))] } }], rule: { kind: "all", marks: 1 }, markScheme: [`B1 ${right}`], explanation };
+}

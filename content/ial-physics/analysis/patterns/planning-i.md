@@ -48,3 +48,7 @@ Not found: Jan 2026 and June 2026 have short planning parts only, listed above.
 | Spec point | Patterns |
 |---|---|
 | 3C Apparatus, variables and control, measuring technique, safety, how the data will be used (Units 1 and 2) | PL1, PL2 |
+
+## Templates (2026-12-23)
+
+- method-and-measurements (PL1), variables-and-control (PL2).

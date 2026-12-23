@@ -62,3 +62,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 2E Photon energy E = hf, the photoelectric effect, threshold frequency and work function, electronvolts, energy levels and line spectra (57-63) | PH1, PH2, PH3 |
+
+## Templates (2026-12-23)
+
+- photon-energy (PH1), photoelectric-effect (PH2), energy-levels (PH3).

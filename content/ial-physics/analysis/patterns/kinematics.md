@@ -64,3 +64,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 1A Equations of uniformly accelerated motion, displacement-, velocity- and acceleration-time graphs, free fall (1-3, 11) | KN1, KN2, KN3 |
+
+## Templates (2026-12-22)
+
+- suvat (KN1), motion-graphs (KN2), free-fall (KN3).

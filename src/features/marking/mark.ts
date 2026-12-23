@@ -83,7 +83,7 @@ export type BoxResult = {
  */
 export type PointResult = { met: boolean; by: "rules" | "ai" | "unchecked"; quote?: string };
 
-/** Second opinions on unsure and unmatched points: "<partId>/<boxId>" → point id → verdict. */
+/** Second opinions on written points (any the rules didn't turn down): "<partId>/<boxId>" → point id → verdict. */
 export type PointJudgements = Record<string, Record<string, { met: boolean; quote?: string }>>;
 
 export const UNCHECKED_FEEDBACK =
@@ -245,9 +245,9 @@ function markWrittenBox(
 ): BoxResult {
   const points: Record<string, PointResult> = {};
   for (const [id, status] of Object.entries(statuses)) {
-    if (status === "met" || status === "not-met") points[id] = { met: status === "met", by: "rules" };
-    else if (judgement[id]) points[id] = { met: judgement[id].met, by: "ai", ...(judgement[id].quote ? { quote: judgement[id].quote } : {}) };
-    else points[id] = { met: false, by: status === "unsure" ? "unchecked" : "rules" };
+    // a second opinion overrules the rules, except on a point they turned down
+    if (status !== "not-met" && judgement[id]) points[id] = { met: judgement[id].met, by: "ai", ...(judgement[id].quote ? { quote: judgement[id].quote } : {}) };
+    else points[id] = { met: status === "met", by: status === "unsure" ? "unchecked" : "rules" };
   }
   const correct = Object.values(points).every((p) => p.met);
   if (correct) return { boxId: box.id, correct: true, points };

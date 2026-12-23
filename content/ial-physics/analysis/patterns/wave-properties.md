@@ -59,3 +59,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 2A Amplitude, frequency, period, speed and wavelength, v = fλ, longitudinal and transverse waves and their graphs, speed of sound (33-38) | WP1, WP2, WP3 |
+
+## Templates (2026-12-23)
+
+- wave-equation (WP1), longitudinal-and-transverse (WP2), wave-graphs-and-phase (WP3).

@@ -65,3 +65,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 2C Refractive index, Snell's law, critical angle and total internal reflection, plane polarisation (45-49) | RP1, RP2, RP3 |
+
+## Templates (2026-12-23)
+
+- refractive-index (RP1), total-internal-reflection (RP2), polarisation (RP3).
