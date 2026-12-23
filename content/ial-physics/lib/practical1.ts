@@ -20,7 +20,7 @@ export const ms1u3 = ms1([
     num: (u) => {
       const n = [10, 20][Math.floor(u.u1 * 2)];
       const t = Number(raw(n * on(u.u2, 1.2, 2.4, 0.01), 2));
-      return calc("b", "(b)", `The time for ${n} oscillations is ${f(t, 2)} s. Calculate the period.`, { label: "Period:", answer: qty(t / n, ["s"], { sf: 3 }), errors: errors(t / n, ["s"], [[(2 * t) / n, `There are ${n} complete oscillations, not ${n / 2}.`]]) }, 1, [`B1 ${pr(t / n, 3)} s`], `T = ${f(t, 2)} ÷ ${n} = ${fmt(sig(t / n, 3))} s.`);
+      return calc("b", "(b)", `The time for ${n} oscillations is ${f(t, 2)} s. Calculate the period.`, { label: "Period:", answer: qty(t / n, ["s"], { sf: 3 }), errors: errors(t / n, ["s"], [[(2 * t) / n, `There are ${n} complete oscillations, not ${n / 2}.`]]) }, 1, [`B1 ${pr(t / n, 3)} s`], `T = ${f(t, 2)} ÷ ${n} = ${pr(t / n, 3)} s.`);
     }
   },
   {
@@ -57,7 +57,7 @@ export const ms1u3 = ms1([
     num: (u) => {
       const d = on(u.u1, 1.5, 3, 0.1);
       const t = on(u.u2, 4, 12, 0.1);
-      return calc("b", "(b)", `The ball, of diameter ${f(d, 1)} cm, takes ${f(t, 1)} ms to pass through a light gate. Calculate its speed.`, { label: "Speed:", answer: qty(d / 100 / (t / 1000), ["m s⁻¹", "m/s"], { sf: 2 }), errors: errors(d / 100 / (t / 1000), ["m s⁻¹", "m/s"], [[t / 1000 / (d / 100), "Speed = distance ÷ time."]]) }, 2, ["M1 v = d/t with units in m and s", `A1 ${pr(d / 100 / (t / 1000), 2)} m s⁻¹`], `v = ${f(d / 100, 3)} m ÷ ${f(t / 1000, 4)} s = ${fmt(sig(d / 100 / (t / 1000), 3))} m s⁻¹.`);
+      return calc("b", "(b)", `The ball, of diameter ${f(d, 1)} cm, takes ${f(t, 1)} ms to pass through a light gate. Calculate its speed.`, { label: "Speed:", answer: qty(d / 100 / (t / 1000), ["m s⁻¹", "m/s"], { sf: 2 }), errors: errors(d / 100 / (t / 1000), ["m s⁻¹", "m/s"], [[t / 1000 / (d / 100), "Speed = distance ÷ time."]]) }, 2, ["M1 v = d/t with units in m and s", `A1 ${pr(d / 100 / (t / 1000), 2)} m s⁻¹`], `v = ${f(d / 100, 3)} m ÷ ${f(t / 1000, 4)} s = ${pr(d / 100 / (t / 1000), 3)} m s⁻¹.`);
     }
   },
   {
@@ -69,7 +69,7 @@ export const ms1u3 = ms1([
     num: (u) => {
       const h1 = on(u.u1, 80, 150, 1);
       const h2 = Math.round(h1 * on(u.u2, 0.45, 0.8, 0.01));
-      return calc("b", "(b)", `It is dropped from ${h1} cm and rebounds to ${h2} cm. Calculate the rebound height as a percentage of the drop height.`, { label: "Percentage (%):", answer: plain((100 * h2) / h1, 2), errors: pctErr((100 * h2) / h1, [[(100 * h1) / h2, "Divide the rebound height by the drop height."]]) }, 1, [`B1 ${pr((100 * h2) / h1, 2)}%`], `${h2} ÷ ${h1} × 100 = ${fmt(sig((100 * h2) / h1, 3))}%.`);
+      return calc("b", "(b)", `It is dropped from ${h1} cm and rebounds to ${h2} cm. Calculate the rebound height as a percentage of the drop height.`, { label: "Percentage (%):", answer: plain((100 * h2) / h1, 2), errors: pctErr((100 * h2) / h1, [[(100 * h1) / h2, "Divide the rebound height by the drop height."]]) }, 1, [`B1 ${pr((100 * h2) / h1, 2)}%`], `${h2} ÷ ${h1} × 100 = ${pr((100 * h2) / h1, 3)}%.`);
     }
   },
   {
@@ -82,7 +82,7 @@ export const ms1u3 = ms1([
       const n = 3 + Math.floor(u.u1 * 3);
       const D = on(u.u2, 60, 150, 0.5);
       const lam = (2 * D) / n;
-      return calc("b", "(b)", `The distance across ${n} loops, from node to node, is ${f(D, 1)} cm. Calculate the wavelength.`, { label: "Wavelength:", answer: qty(lam, ["cm"], { sf: 3 }), errors: errors(lam, ["cm"], [[D / n, "Each loop is half a wavelength: λ = 2 × (distance ÷ number of loops)."]]) }, 2, ["M1 one loop = λ/2", `A1 ${pr(lam, 3)} cm`], `One loop = ${f(D, 1)} ÷ ${n} = ${fmt(sig(D / n, 3))} cm = λ/2, so λ = ${fmt(sig(lam, 3))} cm.`);
+      return calc("b", "(b)", `The distance across ${n} loops, from node to node, is ${f(D, 1)} cm. Calculate the wavelength.`, { label: "Wavelength:", answer: qty(lam, ["cm"], { sf: 3 }), errors: errors(lam, ["cm"], [[D / n, "Each loop is half a wavelength: λ = 2 × (distance ÷ number of loops)."]]) }, 2, ["M1 one loop = λ/2", `A1 ${pr(lam, 3)} cm`], `One loop = ${f(D, 1)} ÷ ${n} = ${pr(D / n, 3)} cm = λ/2, so λ = ${pr(lam, 3)} cm.`);
     }
   }
 ]);
@@ -159,7 +159,7 @@ const PLANS: Plan[] = [
     num: (u) => {
       const d = on(u.u1, 0.8, 1.6, 0.05);
       const t = on(u.u2, 0.7, 1.6, 0.01);
-      return calc("c", "(c)", `At terminal velocity the case falls ${fmt(d)} m in ${f(t, 2)} s. Calculate its terminal velocity.`, { label: "Terminal velocity:", answer: qty(d / t, ["m s⁻¹", "m/s"], { sf: 2 }), errors: errors(d / t, ["m s⁻¹", "m/s"], [[t / d, "Velocity = distance ÷ time."]]) }, 1, [`B1 ${pr(d / t, 2)} m s⁻¹`], `v = ${fmt(d)} ÷ ${f(t, 2)} = ${fmt(sig(d / t, 3))} m s⁻¹.`);
+      return calc("c", "(c)", `At terminal velocity the case falls ${fmt(d)} m in ${f(t, 2)} s. Calculate its terminal velocity.`, { label: "Terminal velocity:", answer: qty(d / t, ["m s⁻¹", "m/s"], { sf: 2 }), errors: errors(d / t, ["m s⁻¹", "m/s"], [[t / d, "Velocity = distance ÷ time."]]) }, 1, [`B1 ${pr(d / t, 2)} m s⁻¹`], `v = ${fmt(d)} ÷ ${f(t, 2)} = ${pr(d / t, 3)} m s⁻¹.`);
     },
     extra: explain("d", "(d)", "Describe how the student could check that the case has reached terminal velocity before the timed section.", TERMINAL_CHECK, 2, "Time the case over two equal distances, one after the other. If the two times are the same, it is falling at a constant (terminal) velocity.")
   },
@@ -173,7 +173,7 @@ const PLANS: Plan[] = [
       const s = on(u.u1, 0.5, 1.5, 0.05);
       const t = on(u.u2, 0.8, 2.2, 0.01);
       const a = (2 * s) / t ** 2;
-      return calc("c", "(c)", `The trolley rolls ${fmt(s)} m from rest in ${f(t, 2)} s. Calculate its acceleration.`, { label: "Acceleration:", answer: qty(a, ["m s⁻²", "m/s²", "m/s^2"], { sf: 2 }), errors: errors(a, ["m s⁻²", "m/s²", "m/s^2"], [[s / t ** 2, "s = ½at², so a = 2s/t²."], [(2 * s) / t, "Square the time: a = 2s/t²."]]) }, 2, ["M1 s = ½at²", `A1 ${pr(a, 2)} m s⁻²`], `a = 2s/t² = 2 × ${fmt(s)} ÷ ${f(t, 2)}² = ${fmt(sig(a, 3))} m s⁻².`);
+      return calc("c", "(c)", `The trolley rolls ${fmt(s)} m from rest in ${f(t, 2)} s. Calculate its acceleration.`, { label: "Acceleration:", answer: qty(a, ["m s⁻²", "m/s²", "m/s^2"], { sf: 2 }), errors: errors(a, ["m s⁻²", "m/s²", "m/s^2"], [[s / t ** 2, "s = ½at², so a = 2s/t²."], [(2 * s) / t, "Square the time: a = 2s/t²."]]) }, 2, ["M1 s = ½at²", `A1 ${pr(a, 2)} m s⁻²`], `a = 2s/t² = 2 × ${fmt(s)} ÷ ${f(t, 2)}² = ${pr(a, 3)} m s⁻².`);
     }
   },
   {
@@ -200,7 +200,7 @@ const PLANS: Plan[] = [
       const n = 3 + Math.floor(u.u2 * 4);
       const d = Number(raw((n * 340) / fr, 3));
       const v = (d / n) * fr;
-      return calc("c", "(c)", `At ${fr} Hz the microphone is moved ${f(d * 100, 1)} cm while the traces come back into phase ${n} times. Calculate the speed of sound.`, { label: "Speed:", answer: qty(v, ["m s⁻¹", "m/s"], { sf: 3 }), errors: errors(v, ["m s⁻¹", "m/s"], [[d * fr, `The distance is ${n} wavelengths: divide by ${n}.`]]) }, 2, ["M1 λ = distance ÷ number of wavelengths", `A1 ${pr(v, 3)} m s⁻¹`], `λ = ${f(d, 3)} ÷ ${n} = ${fmt(sig(d / n, 3))} m. v = fλ = ${fmt(sig(v, 3))} m s⁻¹.`);
+      return calc("c", "(c)", `At ${fr} Hz the microphone is moved ${f(d * 100, 1)} cm while the traces come back into phase ${n} times. Calculate the speed of sound.`, { label: "Speed:", answer: qty(v, ["m s⁻¹", "m/s"], { sf: 3 }), errors: errors(v, ["m s⁻¹", "m/s"], [[d * fr, `The distance is ${n} wavelengths: divide by ${n}.`]]) }, 2, ["M1 λ = distance ÷ number of wavelengths", `A1 ${pr(v, 3)} m s⁻¹`], `λ = ${f(d, 3)} ÷ ${n} = ${pr(d / n, 3)} m. v = fλ = ${pr(v, 3)} m s⁻¹.`);
     }
   },
   {
@@ -214,7 +214,7 @@ const PLANS: Plan[] = [
       const r = on(u.u2, 0.4, 2.5, 0.1);
       const I = on(u.u3, 0.2, 0.5, 0.01);
       const V = Number(raw(E - I * r, 2));
-      return calc("c", "(c)", `With no current the voltmeter reads ${f(E, 2)} V. With a current of ${f(I, 2)} A it reads ${f(V, 2)} V. Calculate the internal resistance.`, { label: "Internal resistance:", answer: qty((E - V) / I, ["Ω", "ohm"], { sf: 2 }), errors: errors((E - V) / I, ["Ω", "ohm"], [[V / I, "r = lost volts ÷ current, and the lost volts are ε − V."]]) }, 2, ["M1 ε = V + Ir", `A1 ${pr((E - V) / I, 2)} Ω`], `Lost volts = ${f(E, 2)} − ${f(V, 2)} = ${f(E - V, 2)} V. r = ${f(E - V, 2)} ÷ ${f(I, 2)} = ${fmt(sig((E - V) / I, 3))} Ω.`);
+      return calc("c", "(c)", `With no current the voltmeter reads ${f(E, 2)} V. With a current of ${f(I, 2)} A it reads ${f(V, 2)} V. Calculate the internal resistance.`, { label: "Internal resistance:", answer: qty((E - V) / I, ["Ω", "ohm"], { sf: 2 }), errors: errors((E - V) / I, ["Ω", "ohm"], [[V / I, "r = lost volts ÷ current, and the lost volts are ε − V."]]) }, 2, ["M1 ε = V + Ir", `A1 ${pr((E - V) / I, 2)} Ω`], `Lost volts = ${f(E, 2)} − ${f(V, 2)} = ${f(E - V, 2)} V. r = ${f(E - V, 2)} ÷ ${f(I, 2)} = ${pr((E - V) / I, 3)} Ω.`);
     }
   }
 ];
@@ -246,7 +246,7 @@ const CALCS: Calc[] = [
       const V = Math.PI * (D / 2) ** 2 * L;
       const rho = m / V;
       const vol = calc("a", "(a)", "Calculate the volume of the cylinder in m³.", { label: "Volume:", answer: qty(V, ["m³", "m^3"], { sf: 3 }), errors: errors(V, ["m³", "m^3"], [[Math.PI * D ** 2 * L, "Use the radius, half the diameter."]]) }, 2, ["M1 V = πr²L", `A1 ${sf(V, 3)} m³`], `V = π × (${f(D / 2, 5)})² × ${f(L, 4)} = ${sf(V, 4)} m³.`);
-      const den = calc("b", "(b)", "Calculate the density of the metal, to an appropriate number of significant figures.", { label: "Density:", answer: qty(rho, ["kg m⁻³", "kg/m³", "kg/m^3"], { sf: 3 }), errors: errors(rho, ["kg m⁻³", "kg/m³", "kg/m^3"], [[m / (Math.PI * D ** 2 * L), "Use the radius in the volume."], [m * 1000 / V, "Change the mass to kg."]]) }, 2, ["M1 ρ = m/V", `A1 ${pr(rho, 3)} kg m⁻³ (3 s.f., matching the data)`], `ρ = ${f(m, 4)} ÷ ${sf(V, 4)} = ${fmt(sig(rho, 3))} kg m⁻³.`);
+      const den = calc("b", "(b)", "Calculate the density of the metal, to an appropriate number of significant figures.", { label: "Density:", answer: qty(rho, ["kg m⁻³", "kg/m³", "kg/m^3"], { sf: 3 }), errors: errors(rho, ["kg m⁻³", "kg/m³", "kg/m^3"], [[m / (Math.PI * D ** 2 * L), "Use the radius in the volume."], [m * 1000 / V, "Change the mass to kg."]]) }, 2, ["M1 ρ = m/V", `A1 ${pr(rho, 3)} kg m⁻³ (3 s.f., matching the data)`], `ρ = ${f(m, 4)} ÷ ${sf(V, 4)} = ${pr(rho, 3)} kg m⁻³.`);
       return d === "easy" ? [vol] : d === "medium" ? [vol, den] : [vol, den, pickOne("c", "(c)", "Which measurement contributes the largest percentage uncertainty to the density if each is made with a ruler of resolution 1 mm?", "The diameter", [["The mass", "The mass is measured on a balance, not a ruler, and to 0.1 g."], ["The length", "The length is larger than the diameter, so the same 1 mm is a smaller percentage of it; and the diameter is squared."]], "The diameter is the smallest length and it is squared in the volume, doubling its percentage uncertainty.")];
     }
   },
@@ -258,9 +258,9 @@ const CALCS: Calc[] = [
       const lam = 2 * dn;
       const v = fr * lam;
       const wl = calc("a", "(a)", "Calculate the wavelength.", { label: "Wavelength:", answer: qty(lam, ["m"], { sf: 3 }), errors: errors(lam, ["m"], [[dn, "Neighbouring nodes are half a wavelength apart."]]) }, 1, [`B1 ${pr(lam, 3)} m`], `λ = 2 × ${f(dn, 3)} = ${f(lam, 3)} m.`);
-      const sp = calc("b", "(b)", "Calculate the speed of sound.", { label: "Speed:", answer: qty(v, ["m s⁻¹", "m/s"], { sf: 3 }), errors: errors(v, ["m s⁻¹", "m/s"], [[fr * dn, "λ is twice the node spacing."]]) }, 2, ["M1 v = fλ", `A1 ${pr(v, 3)} m s⁻¹`], `v = ${fr} × ${f(lam, 3)} = ${fmt(sig(v, 3))} m s⁻¹.`);
+      const sp = calc("b", "(b)", "Calculate the speed of sound.", { label: "Speed:", answer: qty(v, ["m s⁻¹", "m/s"], { sf: 3 }), errors: errors(v, ["m s⁻¹", "m/s"], [[fr * dn, "λ is twice the node spacing."]]) }, 2, ["M1 v = fλ", `A1 ${pr(v, 3)} m s⁻¹`], `v = ${fr} × ${f(lam, 3)} = ${pr(v, 3)} m s⁻¹.`);
       const pc = ((0.5 / 100) / dn) * 100 + 0;
-      return d === "easy" ? [wl] : d === "medium" ? [wl, sp] : [wl, sp, calc("c", "(c)", "The node spacing is uncertain by ±0.5 cm and the frequency uncertainty is negligible. Calculate the percentage uncertainty in the speed.", { label: "Percentage uncertainty (%):", answer: plain(pc, 2), errors: pctErr(pc, [[2 * pc, "v ∝ λ ∝ node spacing, so the percentage uncertainty is the same as the spacing's."]]) }, 2, ["M1 % in spacing", `A1 ${pr(pc, 2)}%`], `0.5 ÷ ${f(dn * 100, 1)} × 100 = ${fmt(sig(pc, 3))}%; v is proportional to the spacing, so the same percentage.`)];
+      return d === "easy" ? [wl] : d === "medium" ? [wl, sp] : [wl, sp, calc("c", "(c)", "The node spacing is uncertain by ±0.5 cm and the frequency uncertainty is negligible. Calculate the percentage uncertainty in the speed.", { label: "Percentage uncertainty (%):", answer: plain(pc, 2), errors: pctErr(pc, [[2 * pc, "v ∝ λ ∝ node spacing, so the percentage uncertainty is the same as the spacing's."]]) }, 2, ["M1 % in spacing", `A1 ${pr(pc, 2)}%`], `0.5 ÷ ${f(dn * 100, 1)} × 100 = ${pr(pc, 3)}%; v is proportional to the spacing, so the same percentage.`)];
     }
   },
   {
@@ -273,8 +273,8 @@ const CALCS: Calc[] = [
       const R = V / I;
       const A = Math.PI * (D / 2) ** 2;
       const rho = (R * A) / L;
-      const res = calc("a", "(a)", "Calculate the resistance of the wire.", { label: "Resistance:", answer: qty(R, ["Ω", "ohm"], { sf: 3 }), errors: errors(R, ["Ω", "ohm"], [[I / V, "R = V/I."]]) }, 1, [`B1 ${pr(R, 3)} Ω`], `R = ${f(V, 2)} ÷ ${f(I, 2)} = ${fmt(sig(R, 3))} Ω.`);
-      const rh = calc("b", "(b)", "Calculate the resistivity of the metal.", { label: "Resistivity:", answer: qty(rho, ["Ω m", "ohm m"], { sf: 3 }), errors: errors(rho, ["Ω m", "ohm m"], [[(R * Math.PI * D ** 2) / L, "Use the radius in A = πr²."]]) }, 2, ["M1 ρ = RA/L with A = πd²/4", `A1 ${sf(rho, 3)} Ω m`], `A = ${sf(A, 4)} m². ρ = ${fmt(sig(R, 3))} × ${sf(A, 4)} ÷ ${f(L, 2)} = ${sf(rho, 4)} Ω m.`);
+      const res = calc("a", "(a)", "Calculate the resistance of the wire.", { label: "Resistance:", answer: qty(R, ["Ω", "ohm"], { sf: 3 }), errors: errors(R, ["Ω", "ohm"], [[I / V, "R = V/I."]]) }, 1, [`B1 ${pr(R, 3)} Ω`], `R = ${f(V, 2)} ÷ ${f(I, 2)} = ${pr(R, 3)} Ω.`);
+      const rh = calc("b", "(b)", "Calculate the resistivity of the metal.", { label: "Resistivity:", answer: qty(rho, ["Ω m", "ohm m"], { sf: 3 }), errors: errors(rho, ["Ω m", "ohm m"], [[(R * Math.PI * D ** 2) / L, "Use the radius in A = πr²."]]) }, 2, ["M1 ρ = RA/L with A = πd²/4", `A1 ${sf(rho, 3)} Ω m`], `A = ${sf(A, 4)} m². ρ = ${pr(R, 3)} × ${sf(A, 4)} ÷ ${f(L, 2)} = ${sf(rho, 4)} Ω m.`);
       return d === "easy" ? [res] : d === "medium" ? [res, rh] : [res, rh, pickOne("c", "(c)", "Why does the percentage uncertainty in the diameter count twice in the resistivity?", "The area depends on the diameter squared", [["The diameter is measured twice", "Repeating a measurement doesn't double its uncertainty."], ["The resistance depends on the diameter", "It's the area, πd²/4, that brings in d²."]], "ρ = RA/L and A ∝ d², so the percentage uncertainty in d is doubled.")];
     }
   },
@@ -287,10 +287,10 @@ const CALCS: Calc[] = [
       const t = on(u.u4, 0.3, 1.2, 0.01);
       const a = (v2 - v1) / t;
       const F = m * a;
-      const acc = calc("a", "(a)", "Calculate the acceleration of the trolley.", { label: "Acceleration:", answer: qty(a, ["m s⁻²", "m/s²", "m/s^2"], { sf: 2 }), errors: errors(a, ["m s⁻²", "m/s²", "m/s^2"], [[v2 / t, "Use the change in velocity."]]) }, 1, [`B1 ${pr(a, 2)} m s⁻²`], `a = (${f(v2, 2)} − ${f(v1, 2)}) ÷ ${f(t, 2)} = ${fmt(sig(a, 3))} m s⁻².`);
-      const force = calc("b", "(b)", "Calculate the resultant force on the trolley.", { label: "Force:", answer: qty(F, ["N"], { sf: 2 }), errors: errors(F, ["N"], [[m * (v2 / t), "Use the acceleration from the change in velocity."]]) }, 2, ["M1 F = ma", `A1 ${pr(F, 2)} N`], `F = ${f(m, 2)} × ${fmt(sig(a, 3))} = ${fmt(sig(F, 3))} N.`);
+      const acc = calc("a", "(a)", "Calculate the acceleration of the trolley.", { label: "Acceleration:", answer: qty(a, ["m s⁻²", "m/s²", "m/s^2"], { sf: 2 }), errors: errors(a, ["m s⁻²", "m/s²", "m/s^2"], [[v2 / t, "Use the change in velocity."]]) }, 1, [`B1 ${pr(a, 2)} m s⁻²`], `a = (${f(v2, 2)} − ${f(v1, 2)}) ÷ ${f(t, 2)} = ${pr(a, 3)} m s⁻².`);
+      const force = calc("b", "(b)", "Calculate the resultant force on the trolley.", { label: "Force:", answer: qty(F, ["N"], { sf: 2 }), errors: errors(F, ["N"], [[m * (v2 / t), "Use the acceleration from the change in velocity."]]) }, 2, ["M1 F = ma", `A1 ${pr(F, 2)} N`], `F = ${f(m, 2)} × ${pr(a, 3)} = ${pr(F, 3)} N.`);
       const dKE = 0.5 * m * (v2 ** 2 - v1 ** 2);
-      return d === "easy" ? [acc] : d === "medium" ? [acc, force] : [acc, force, calc("c", "(c)", "Calculate the gain in kinetic energy between the gates.", { label: "Gain in kinetic energy:", answer: qty(dKE, ["J"], { sf: 2 }), errors: errors(dKE, ["J"], [[0.5 * m * (v2 - v1) ** 2, "Find each kinetic energy, then subtract: ½m(v₂² − v₁²), not ½m(v₂ − v₁)²."]]) }, 2, ["M1 ½mv² for each", `A1 ${pr(dKE, 2)} J`], `ΔKE = ½ × ${f(m, 2)} × (${f(v2, 2)}² − ${f(v1, 2)}²) = ${fmt(sig(dKE, 3))} J.`)];
+      return d === "easy" ? [acc] : d === "medium" ? [acc, force] : [acc, force, calc("c", "(c)", "Calculate the gain in kinetic energy between the gates.", { label: "Gain in kinetic energy:", answer: qty(dKE, ["J"], { sf: 2 }), errors: errors(dKE, ["J"], [[0.5 * m * (v2 - v1) ** 2, "Find each kinetic energy, then subtract: ½m(v₂² − v₁²), not ½m(v₂ − v₁)²."]]) }, 2, ["M1 ½mv² for each", `A1 ${pr(dKE, 2)} J`], `ΔKE = ½ × ${f(m, 2)} × (${f(v2, 2)}² − ${f(v1, 2)}²) = ${pr(dKE, 3)} J.`)];
     }
   }
 ];

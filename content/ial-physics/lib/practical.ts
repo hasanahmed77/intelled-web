@@ -65,6 +65,9 @@ export function ms1(TECH: Technique[]): Pattern<U & { k: number; j: number }> {
 
 export type Instrument = { name: string; res: string; use: string };
 
+/** The kind of instrument (its last word): two thermometers are never offered together, as either could be right. */
+const kind = (x: { name: string }) => x.name.split(" ").pop();
+
 export function ms2(INST: Instrument[]): Pattern<U & { k: number }> {
   return {
     pick(rng) {
@@ -93,7 +96,7 @@ export function ms2(INST: Instrument[]): Pattern<U & { k: number }> {
       return {
         stem: `A micrometer screw gauge reads ${zero > 0 ? "+" : "−"}${f(Math.abs(zero), 2)} mm when its jaws are closed with nothing between them.`,
         parts: lettered([
-          pickOne("a", "(a)", `Which instrument is best for measuring ${I.use}?`, cap(I.name), INST.filter((x) => x !== I).slice(0, 3).map((x) => [cap(x.name), `${cap(x.name)} (resolution ${x.res}) is not suited to ${I.use}.`] as [string, string]), `${cap(I.name)}, resolution ${I.res}, suits ${I.use}.`),
+          pickOne("a", "(a)", `Which instrument is best for measuring ${I.use}?`, cap(I.name), INST.filter((x) => x !== I && kind(x) !== kind(I)).slice(0, 3).map((x) => [cap(x.name), `${cap(x.name)} (resolution ${x.res}) is not suited to ${I.use}.`] as [string, string]), `${cap(I.name)}, resolution ${I.res}, suits ${I.use}.`),
           { ...read, id: "b", label: "(b)", stem: `${read.stem.replace(" What is the reading?", "")} What is the reading on the scale (before any correction)?` },
           calc("c", "(c)", "Correct the reading for the zero error.", { label: "Corrected value:", answer: dpq(corrected, 2, ["mm"]), errors: [{ match: dpq(reading + zero, 2, ["mm"]), feedback: zero > 0 ? "The gauge reads too high, so subtract the zero error." : "The gauge reads too low (a negative zero error), so add it on." }] }, 1, [`B1 ${f(corrected, 2)} mm`], `Corrected = reading − zero error = ${f(reading, 2)} − ${zero < 0 ? `(${f(zero, 2)})` : f(zero, 2)} = ${f(corrected, 2)} mm.`)
         ])
@@ -231,7 +234,7 @@ export function un1(READ: Reading[]): Pattern<U & { k: number }> {
       const mean = vals.reduce((a, b) => a + b, 0) / 5;
       const half = (Math.max(...vals) - Math.min(...vals)) / 2;
       const show = vals.map((v) => f(v, R.dp)).join(", ");
-      const meanPart = calc("a", "(a)", `Calculate the mean ${R.what.replace(/ (of|across|between) a /, " $1 the ")}.`, { label: "Mean:", answer: dpq(mean, R.dp, [R.unit]) }, 1, [`B1 ${f(mean, R.dp)} ${R.unit} (to the precision of the readings)`], `Mean = (${vals.map((v) => f(v, R.dp)).join(" + ")}) ÷ 5 = ${f(mean, R.dp)} ${R.unit}, given to ${R.dp} decimal place${R.dp === 1 ? "" : "s"} like the readings.`);
+      const meanPart = calc("a", "(a)", `Calculate the mean ${R.what.replace(/ (of|across|between) a /, " $1 the ")}.`, { label: "Mean:", answer: dpq(mean, R.dp, [R.unit]) }, 1, [`B1 ${f(mean, R.dp)} ${R.unit} (to the precision of the readings)`], `Mean = (${vals.map((v) => f(v, R.dp)).join(" + ")}) ÷ 5 = ${f(mean, R.dp)} ${R.unit}, given ${R.dp === 0 ? `to the nearest 1 ${R.unit}` : `to ${R.dp} decimal place${R.dp === 1 ? "" : "s"}`}, like the readings.`);
       if (difficulty === "easy") {
         return { stem: `A student measures the ${R.what} five times: ${show} ${R.unit}.`, parts: lettered([meanPart, pickOne("b", "(b)", "Why are repeat readings taken?", "To reduce the effect of random errors and spot anomalous readings", [["To remove a zero error", "A zero error is systematic: every reading is out by the same amount, so repeating doesn't help."], ["To make the readings more precise than the instrument", "The resolution of each reading is set by the instrument."]], "Repeats reduce the effect of random error on the mean and show up anomalies.")]) };
       }
@@ -240,7 +243,7 @@ export function un1(READ: Reading[]): Pattern<U & { k: number }> {
         const pct = ((R.res / 2) / single) * 100;
         return {
           stem: `A student measures the ${R.what} once with ${R.instrument}, of resolution ${fmt(R.res)} ${R.unit}. The reading is ${f(single, Math.max(0, -Math.floor(Math.log10(R.res) + 1e-9)))} ${R.unit}. The uncertainty is taken as half the resolution.`,
-          parts: [calc("a", "(a)", "Calculate the percentage uncertainty in the reading.", { label: "Percentage uncertainty (%):", answer: pctSpec(pct), errors: perr(pct, [[(R.res / single) * 100, "The uncertainty is half the resolution."]]) }, 2, ["M1 uncertainty = ½ × resolution", `A1 ${pr(pct, 2)}%`], `Uncertainty = ${fmt(R.res / 2)} ${R.unit}. % = ${fmt(R.res / 2)} ÷ ${fmt(single)} × 100 = ${fmt(sig(pct, 3))}%.`)]
+          parts: [calc("a", "(a)", "Calculate the percentage uncertainty in the reading.", { label: "Percentage uncertainty (%):", answer: pctSpec(pct), errors: perr(pct, [[(R.res / single) * 100, "The uncertainty is half the resolution."]]) }, 2, ["M1 uncertainty = ½ × resolution", `A1 ${pr(pct, 2)}%`], `Uncertainty = ${fmt(R.res / 2)} ${R.unit}. % = ${fmt(R.res / 2)} ÷ ${fmt(single)} × 100 = ${pr(pct, 3)}%.`)]
         };
       }
       const pct = (half / Number(raw(mean, R.dp))) * 100;
@@ -248,7 +251,7 @@ export function un1(READ: Reading[]): Pattern<U & { k: number }> {
         stem: `A student measures the ${R.what} five times: ${show} ${R.unit}.`,
         parts: lettered([
           meanPart,
-          calc("b", "(b)", "Calculate the percentage uncertainty in the mean, using half the range as the uncertainty.", { label: "Percentage uncertainty (%):", answer: pctSpec(pct), errors: perr(pct, [[(2 * half / mean) * 100, "Use half the range, not the full range."]]) }, 2, ["M1 half range ÷ mean", `A1 ${pr(pct, 2)}%`], `Half range = (${f(Math.max(...vals), R.dp)} − ${f(Math.min(...vals), R.dp)}) ÷ 2 = ${f(half, R.dp + 1)} ${R.unit}. % = ${f(half, R.dp + 1)} ÷ ${f(mean, R.dp)} × 100 = ${fmt(sig(pct, 3))}%.`)
+          calc("b", "(b)", "Calculate the percentage uncertainty in the mean, using half the range as the uncertainty.", { label: "Percentage uncertainty (%):", answer: pctSpec(pct), errors: perr(pct, [[(2 * half / mean) * 100, "Use half the range, not the full range."]]) }, 2, ["M1 half range ÷ mean", `A1 ${pr(pct, 2)}%`], `Half range = (${f(Math.max(...vals), R.dp)} − ${f(Math.min(...vals), R.dp)}) ÷ 2 = ${f(half, R.dp + 1)} ${R.unit}. % = ${f(half, R.dp + 1)} ÷ ${f(mean, R.dp)} × 100 = ${pr(pct, 3)}%.`)
         ])
       };
     }
@@ -282,7 +285,7 @@ export function un2(RED: Reduce[]): Pattern<U & { k: number }> {
       const v2 = v1 * R.factor;
       const p1 = (R.abs / v1) * 100;
       const p2 = (R.abs / v2) * 100;
-      const num = calc("b", "(b)", `The ${R.quantity} is ${f(v1, R.dp)} ${R.unit} with an uncertainty of ${fmt(R.abs)} ${R.unit}. After the change it is ${f(v2, R.dp)} ${R.unit}, with the same uncertainty. Calculate the new percentage uncertainty.`, { label: "Percentage uncertainty (%):", answer: pctSpec(p2), errors: perr(p2, [[p1, "Use the new, larger value."], [(R.abs / R.factor / v2) * 100, "The absolute uncertainty stays the same."]]) }, 2, ["M1 uncertainty ÷ new value × 100", `A1 ${pr(p2, 2)}%`], `Before: ${fmt(sig(p1, 3))}%. After: ${fmt(R.abs)} ÷ ${f(v2, R.dp)} × 100 = ${fmt(sig(p2, 3))}%.`);
+      const num = calc("b", "(b)", `The ${R.quantity} is ${f(v1, R.dp)} ${R.unit} with an uncertainty of ${fmt(R.abs)} ${R.unit}. After the change it is ${f(v2, R.dp)} ${R.unit}, with the same uncertainty. Calculate the new percentage uncertainty.`, { label: "Percentage uncertainty (%):", answer: pctSpec(p2), errors: perr(p2, [[p1, "Use the new, larger value."], [(R.abs / R.factor / v2) * 100, "The absolute uncertainty stays the same."]]) }, 2, ["M1 uncertainty ÷ new value × 100", `A1 ${pr(p2, 2)}%`], `Before: ${pr(p1, 3)}%. After: ${fmt(R.abs)} ÷ ${f(v2, R.dp)} × 100 = ${pr(p2, 3)}%.`);
       if (difficulty === "easy") return { stem: R.stem, parts: lettered([which, num]) };
       const why = explain("b", "(b)", `Explain how this change reduces the percentage uncertainty.`, REDUCE, 2, "The absolute uncertainty stays the same, but the measured value is larger, so the uncertainty is a smaller percentage of it.");
       if (difficulty === "medium") return { stem: R.stem, parts: lettered([which, why]) };
@@ -322,10 +325,10 @@ export function un3(ACC: Accepted[]): Pattern<U & { k: number; c: number }> {
       const [name, real] = A.candidates[p.c];
       const { got, diff, unc } = un3Values(ACC, p);
       const consistent = diff <= unc;
-      const pd = calc("a", "(a)", `Calculate the percentage difference between the student's value and the accepted value for ${name}, ${fmt(real)} ${A.unit}.`, { label: "Percentage difference (%):", answer: pctSpec(diff), errors: perr(diff, [[(Math.abs(got - real) / got) * 100, "Divide by the accepted value."]]) }, 2, ["M1 difference ÷ accepted value × 100", `A1 ${pr(diff, 2)}%`], `|${fmt(got)} − ${fmt(real)}| ÷ ${fmt(real)} × 100 = ${fmt(sig(diff, 3))}%.`);
+      const pd = calc("a", "(a)", `Calculate the percentage difference between the student's value and the accepted value for ${name}, ${fmt(real)} ${A.unit}.`, { label: "Percentage difference (%):", answer: pctSpec(diff), errors: perr(diff, [[(Math.abs(got - real) / got) * 100, "Divide by the accepted value."]]) }, 2, ["M1 difference ÷ accepted value × 100", `A1 ${pr(diff, 2)}%`], `|${fmt(got)} − ${fmt(real)}| ÷ ${fmt(real)} × 100 = ${pr(diff, 3)}%.`);
       const stem = `A student's experiment gives a value of ${fmt(got)} ${A.unit} for the ${A.what}.`;
       if (difficulty === "easy") return { stem, parts: [pd] };
-      const verdict = pickOne("b", "(b)", `The percentage uncertainty in the student's value is ${unc}%. Is the value consistent with the accepted value for ${name}?`, consistent ? "Yes, because the percentage difference is less than the percentage uncertainty" : "No, because the percentage difference is more than the percentage uncertainty", [[consistent ? "No, because the percentage difference is more than the percentage uncertainty" : "Yes, because the percentage difference is less than the percentage uncertainty", `Compare ${fmt(sig(diff, 2))}% with ${unc}%.`], ["Yes, because any value within 10% is consistent", "Consistency depends on this experiment's own uncertainty."]], `${fmt(sig(diff, 2))}% is ${consistent ? "within" : "outside"} the ${unc}% uncertainty.`);
+      const verdict = pickOne("b", "(b)", `The percentage uncertainty in the student's value is ${unc}%. Is the value consistent with the accepted value for ${name}?`, consistent ? "Yes, because the percentage difference is less than the percentage uncertainty" : "No, because the percentage difference is more than the percentage uncertainty", [[consistent ? "No, because the percentage difference is more than the percentage uncertainty" : "Yes, because the percentage difference is less than the percentage uncertainty", `Compare ${pr(diff, 2)}% with ${unc}%.`], ["Yes, because any value within 10% is consistent", "Consistency depends on this experiment's own uncertainty."]], `${pr(diff, 2)}% is ${consistent ? "within" : "outside"} the ${unc}% uncertainty.`);
       if (difficulty === "medium") return { stem, parts: lettered([pd, verdict]) };
       // which candidates lie within the value ± its uncertainty
       const lo = got * (1 - unc / 100);
@@ -335,7 +338,7 @@ export function un3(ACC: Accepted[]): Pattern<U & { k: number; c: number }> {
       return {
         stem: `${stem} Its percentage uncertainty is ${unc}%. Accepted values: ${A.candidates.map(([n, v]) => `${n} ${fmt(v)} ${A.unit}`).join("; ")}.`,
         parts: lettered([
-          calc("a", "(a)", "Calculate the upper limit of the student's value (value + uncertainty).", { label: "Upper limit:", answer: qty(hi, [A.unit], { sf: A.sf }), errors: errors(hi, [A.unit], [[got + unc, `Use ${unc}% of the value, not ${unc} ${A.unit}.`]]) }, 2, ["M1 absolute uncertainty = % × value", `A1 ${pr(hi, A.sf)} ${A.unit}`], `Uncertainty = ${unc}% × ${fmt(got)} = ${fmt(sig(got * unc / 100, 3))} ${A.unit}; upper limit = ${fmt(sig(hi, A.sf + 1))} ${A.unit}.`),
+          calc("a", "(a)", "Calculate the upper limit of the student's value (value + uncertainty).", { label: "Upper limit:", answer: qty(hi, [A.unit], { sf: A.sf }), errors: errors(hi, [A.unit], [[got + unc, `Use ${unc}% of the value, not ${unc} ${A.unit}.`]]) }, 2, ["M1 absolute uncertainty = % × value", `A1 ${pr(hi, A.sf)} ${A.unit}`], `Uncertainty = ${unc}% × ${fmt(got)} = ${pr(got * unc / 100, 3)} ${A.unit}; upper limit = ${pr(hi, A.sf + 1)} ${A.unit}.`),
           pickOne("b", "(b)", "Which material's accepted value is closest to the student's value?", cap(best[0]), A.candidates.filter((c) => c !== best).slice(0, 3).map(([n, v]) => [cap(n), `${fmt(v)} ${A.unit} is further from ${fmt(got)} ${A.unit}.`] as [string, string]), `${cap(best[0])} (${fmt(best[1])} ${A.unit}) is closest. ${inside.length > 1 ? `Within the uncertainty it could also be ${inside.filter((c) => c !== best).map((c) => c[0]).join(" or ")}.` : ""}`.trim())
         ])
       };
@@ -447,7 +450,7 @@ export function gr2(LAWS: Law[]): Pattern<U & { k: number }> {
       const sq = (t: string) => t.replace(/²/g, " squared");
       const plot = pickOne("a", "(a)", "Which graph should be plotted to give a straight line?", sq(`${cap(L.y)} against ${L.x}`), L.wrongPlots.map(([t, fb]) => [sq(t), fb] as [string, string]), `Plot ${L.y} against ${L.x}: a straight line through the origin.`);
       const r = L.raw(p.u1);
-      const proc = calc("b", "(b)", `${r.given} Calculate the value to enter in the processed column (${r.label}).`, { label: `Processed value (${r.label}):`, answer: r.units.length ? qty(r.value, r.units, { sf: r.sf }) : plain(r.value, r.sf), errors: r.wrong.filter(([v]) => Math.abs(v - r.value) > 0.06 * Math.abs(r.value)).map(([v, fb]) => ({ match: r.units.length ? qty(v, r.units, { sf: r.sf, pot: false }) : plain(v, r.sf), feedback: fb })) }, 1, [`B1 ${pr(r.value, r.sf)}${r.units.length ? ` ${r.units[0]}` : ""}`], `${cap(r.label)} = ${fmt(sig(r.value, r.sf + 1))}${r.units.length ? ` ${r.units[0]}` : ""}.`);
+      const proc = calc("b", "(b)", `${r.given} Calculate the value to enter in the processed column (${r.label}).`, { label: `Processed value (${r.label}):`, answer: r.units.length ? qty(r.value, r.units, { sf: r.sf }) : plain(r.value, r.sf), errors: r.wrong.filter(([v]) => Math.abs(v - r.value) > 0.06 * Math.abs(r.value)).map(([v, fb]) => ({ match: r.units.length ? qty(v, r.units, { sf: r.sf, pot: false }) : plain(v, r.sf), feedback: fb })) }, 1, [`B1 ${pr(r.value, r.sf)}${r.units.length ? ` ${r.units[0]}` : ""}`], `${cap(r.label)} = ${pr(r.value, r.sf + 1)}${r.units.length ? ` ${r.units[0]}` : ""}.`);
       if (difficulty === "easy") return { stem: L.setup, parts: lettered([plot, proc]) };
       const grad = pickOne("c", "(c)", "What does the gradient of this graph represent?", L.gradient, L.wrongGradients, `The gradient is ${lowerFirst(L.gradient)}.`);
       return { stem: L.setup, parts: lettered(difficulty === "medium" ? [proc, grad] : [plot, proc, grad]) };
@@ -465,11 +468,11 @@ export function gr3(LAWS: Law[]): Pattern<U & { k: number }> {
       const ln = L.line(p.u1, p.u2);
       const [[x1, y1], [x2, y2]] = ln.pts;
       const g = (y2 - y1) / (x2 - x1);
-      const gradPart = calc("a", "(a)", `The best-fit line of ${L.y} (${ln.yu}) against ${L.x} (${ln.xu}) passes through (${fmt(x1)}, ${fmt(y1)}) and (${fmt(x2)}, ${fmt(y2)}). Calculate the gradient.`, { label: "Gradient:", answer: ln.gradUnits.length ? qty(g, ln.gradUnits, { sf: 3 }) : plain(g, 3), errors: [{ match: ln.gradUnits.length ? qty(1 / g, ln.gradUnits, { sf: 3, pot: false }) : plain(1 / g, 3), feedback: "Gradient = change in y ÷ change in x." }] }, 2, ["M1 Δy/Δx from points far apart on the line", `A1 ${pr(g, 3)}`], `Gradient = (${fmt(y2)} − ${fmt(y1)}) ÷ (${fmt(x2)} − ${fmt(x1)}) = ${fmt(sig(g, 4))}.`);
+      const gradPart = calc("a", "(a)", `The best-fit line of ${L.y} (${ln.yu}) against ${L.x} (${ln.xu}) passes through (${fmt(x1)}, ${fmt(y1)}) and (${fmt(x2)}, ${fmt(y2)}). Calculate the gradient.`, { label: "Gradient:", answer: ln.gradUnits.length ? qty(g, ln.gradUnits, { sf: 3 }) : plain(g, 3), errors: [{ match: ln.gradUnits.length ? qty(1 / g, ln.gradUnits, { sf: 3, pot: false }) : plain(1 / g, 3), feedback: "Gradient = change in y ÷ change in x." }] }, 2, ["M1 Δy/Δx from points far apart on the line", `A1 ${pr(g, 3)}`], `Gradient = (${fmt(y2)} − ${fmt(y1)}) ÷ (${fmt(x2)} − ${fmt(x1)}) = ${pr(g, 4)}.`);
       const stem = L.setup;
       if (difficulty === "easy") return { stem, parts: lettered([gradPart, pickOne("b", "(b)", "Why should the gradient be found from points far apart on the line?", "A larger triangle makes the percentage uncertainty in reading the values smaller", [["Points close together are more accurate", "Close points give small differences, so the reading uncertainty is a larger fraction of them."], ["The line is only straight at its ends", "The best-fit line is straight all the way; a large triangle just reduces the uncertainty."]], "Using a large triangle reduces the percentage uncertainty in Δx and Δy.")]) };
       const C = ln.constant;
-      const constPart = calc("b", "(b)", `${C.how} Use your gradient to calculate the ${C.label}.`, { label: `${cap(C.label)}:`, answer: C.units.length ? qty(C.value, C.units, { sf: 3 }) : plain(C.value, 3), errors: C.wrong.map(([v, fb]) => ({ match: C.units.length ? qty(v, C.units, { sf: 3, pot: false }) : plain(v, 3), feedback: fb })).filter((e) => Math.abs(e.match.value - C.value) > 0.03 * Math.abs(C.value)) }, 2, ["M1 rearranging gradient = …", `A1 ${pr(C.value, 3)}${C.units.length ? ` ${C.units[0]}` : ""}`], `${C.how} ${cap(C.label)} = ${fmt(sig(C.value, 4))}${C.units.length ? ` ${C.units[0]}` : ""}.`);
+      const constPart = calc("b", "(b)", `${C.how} Use your gradient to calculate the ${C.label}.`, { label: `${cap(C.label)}:`, answer: C.units.length ? qty(C.value, C.units, { sf: 3 }) : plain(C.value, 3), errors: C.wrong.map(([v, fb]) => ({ match: C.units.length ? qty(v, C.units, { sf: 3, pot: false }) : plain(v, 3), feedback: fb })).filter((e) => Math.abs(e.match.value - C.value) > 0.03 * Math.abs(C.value)) }, 2, ["M1 rearranging gradient = …", `A1 ${pr(C.value, 3)}${C.units.length ? ` ${C.units[0]}` : ""}`], `${C.how} ${cap(C.label)} = ${pr(C.value, 4)}${C.units.length ? ` ${C.units[0]}` : ""}.`);
       if (difficulty === "medium") return { stem, parts: lettered([gradPart, constPart]) };
       return { stem, parts: lettered([gradPart, constPart, pickOne("c", "(c)", "What does the gradient of this graph represent?", L.gradient, L.wrongGradients, `The gradient is ${lowerFirst(L.gradient)}.`)]) };
     }

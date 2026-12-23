@@ -4,6 +4,11 @@ import { loadTemplateFiles } from "../../../scripts/lib/load-content";
 import { readableStrings, textStyleProblem } from "@/features/content/text-style";
 
 const SEEDS = 8;
+/** Any "^" outside \( \): e^(−t/RC), (½)^3, kg^(−½). The shared check only looks for "10^". */
+const anyCaret = (s: string) => {
+  const plain = s.replace(/\\\(.*?\\\)/g, "");
+  return plain.includes("^") ? `plain-text power: ${plain.slice(Math.max(0, plain.indexOf("^") - 30), plain.indexOf("^") + 20)}` : null;
+};
 
 describe("IAL Physics text is written for students", async () => {
   const { files } = await loadTemplateFiles("ial-physics");
@@ -18,7 +23,7 @@ describe("IAL Physics text is written for students", async () => {
           continue;
         }
         for (const s of readableStrings(q)) {
-          const bad = textStyleProblem(s);
+          const bad = textStyleProblem(s) ?? anyCaret(s);
           if (bad) problems.push(`${difficulty} seed ${seed}: ${bad}`);
         }
       }

@@ -3,7 +3,7 @@
 // readings (GL3) are Unit 6 only and live here.
 // Pattern catalogues: content/ial-physics/analysis/patterns/{planning,measurements-and-instruments,uncertainties,graphs-and-results}-ii.md.
 import type { QuestionContent } from "@/features/content/template";
-import { calc, cap, errors, fmt, lettered, pickOne, plain, pr, qty, sf, sig, type Pattern } from "./common";
+import { An, calc, cap, errors, fmt, lettered, pickOne, plain, pr, qty, sf, sig, type Pattern } from "./common";
 import { ms1, ms2, ms3, ms4, on, pl1, pl2, un1, un3, type Plan, type U } from "./practical";
 
 const raw = (v: number, d: number) => v.toFixed(d);
@@ -26,7 +26,7 @@ export const ms1u6 = ms1([
     num: (u) => {
       const n = 20;
       const t = Number(raw(n * on(u.u2, 0.5, 1.4, 0.01) * (1 + 0.004 * (u.u1 - 0.5)), 2));
-      return calc("b", "(b)", `The time for ${n} oscillations is ${f(t, 2)} s. Calculate the period.`, { label: "Period:", answer: qty(t / n, ["s"], { sf: 3 }), errors: errors(t / n, ["s"], [[(2 * t) / n, `There are ${n} complete oscillations, not ${n / 2}.`]]) }, 1, [`B1 ${pr(t / n, 3)} s`], `T = ${f(t, 2)} ÷ ${n} = ${fmt(sig(t / n, 3))} s.`);
+      return calc("b", "(b)", `The time for ${n} oscillations is ${f(t, 2)} s. Calculate the period.`, { label: "Period:", answer: qty(t / n, ["s"], { sf: 3 }), errors: errors(t / n, ["s"], [[(2 * t) / n, `There are ${n} complete oscillations, not ${n / 2}.`]]) }, 1, [`B1 ${pr(t / n, 3)} s`], `T = ${f(t, 2)} ÷ ${n} = ${pr(t / n, 3)} s.`);
     }
   },
   {
@@ -53,7 +53,7 @@ export const ms1u6 = ms1([
       const counts = Math.round(on(u.u2, 400, 3000, 1) * mins / 2);
       const bg = on(u.u3, 15, 40, 1);
       const rate = counts / mins - bg;
-      return calc("b", "(b)", `The GM tube records ${counts} counts in ${mins} minutes. The background count rate is ${bg} counts per minute. Calculate the corrected count rate, in counts per minute.`, { label: "Count rate (counts per minute):", answer: plain(rate, 3), errors: pctErr(rate, [[counts / mins, "Subtract the background count rate."], [counts - bg, `Divide by the ${mins} minutes first.`]]) }, 2, ["M1 counts ÷ time", `A1 ${pr(rate, 3)} counts per minute`], `${counts} ÷ ${mins} = ${fmt(sig(counts / mins, 4))} per minute; − ${bg} = ${fmt(sig(rate, 3))} per minute.`);
+      return calc("b", "(b)", `The GM tube records ${counts} counts in ${mins} minutes. The background count rate is ${bg} counts per minute. Calculate the corrected count rate, in counts per minute.`, { label: "Count rate (counts per minute):", answer: plain(rate, 3), errors: pctErr(rate, [[counts / mins, "Subtract the background count rate."], [counts - bg, `Divide by the ${mins} minutes first.`]]) }, 2, ["M1 counts ÷ time", `A1 ${pr(rate, 3)} counts per minute`], `${counts} ÷ ${mins} = ${pr(counts / mins, 4)} per minute; − ${bg} = ${pr(rate, 3)} per minute.`);
     }
   },
   {
@@ -67,7 +67,7 @@ export const ms1u6 = ms1([
       const I = on(u.u2, 2, 4.5, 0.01);
       const t = on(u.u3, 300, 900, 10);
       const E = V * I * t;
-      return calc("b", "(b)", `The heater runs at ${f(V, 1)} V and ${f(I, 2)} A for ${t} s. Calculate the energy supplied.`, { label: "Energy:", answer: qty(E, ["J"], { sf: 3 }), errors: errors(E, ["J"], [[V * I, "Multiply by the time as well: E = VIt."]]) }, 1, [`B1 ${pr(E, 3)} J`], `E = VIt = ${f(V, 1)} × ${f(I, 2)} × ${t} = ${fmt(sig(E, 3))} J.`);
+      return calc("b", "(b)", `The heater runs at ${f(V, 1)} V and ${f(I, 2)} A for ${t} s. Calculate the energy supplied.`, { label: "Energy:", answer: qty(E, ["J"], { sf: 3 }), errors: errors(E, ["J"], [[V * I, "Multiply by the time as well: E = VIt."]]) }, 1, [`B1 ${pr(E, 3)} J`], `E = VIt = ${f(V, 1)} × ${f(I, 2)} × ${t} = ${pr(E, 3)} J.`);
     }
   },
   {
@@ -80,7 +80,7 @@ export const ms1u6 = ms1([
       const th = on(u.u1, 20, 90, 1);
       const p = on(u.u2, 95, 140, 1);
       const ratio = p / (th + 273);
-      return calc("b", "(b)", `At ${th} °C the pressure is ${p} kPa. Calculate pressure ÷ absolute temperature.`, { label: "p/T (kPa K⁻¹):", answer: plain(ratio, 3), errors: [{ match: plain(p / th, 3), feedback: "Use the absolute temperature: add 273." }] }, 2, ["M1 T = θ + 273", `A1 ${pr(ratio, 3)} kPa K⁻¹`], `T = ${th + 273} K; p/T = ${p} ÷ ${th + 273} = ${fmt(sig(ratio, 3))} kPa K⁻¹.`);
+      return calc("b", "(b)", `At ${th} °C the pressure is ${p} kPa. Calculate pressure ÷ absolute temperature.`, { label: "p/T (kPa K⁻¹):", answer: plain(ratio, 3), errors: [{ match: plain(p / th, 3), feedback: "Use the absolute temperature: add 273." }] }, 2, ["M1 T = θ + 273", `A1 ${pr(ratio, 3)} kPa K⁻¹`], `T = ${th + 273} K; p/T = ${p} ÷ ${th + 273} = ${pr(ratio, 3)} kPa K⁻¹.`);
     }
   }
 ]);
@@ -167,7 +167,7 @@ const PLANS: Plan[] = [
       const R = on(u.u1, 20, 100, 1);
       const t = on(u.u2, 10, 80, 0.5);
       const C = t / (R * 1000);
-      return calc("c", "(c)", `The p.d. falls to 37% of its starting value in ${f(t, 1)} s. The resistance is ${R} kΩ. Calculate the capacitance in μF.`, { label: "Capacitance:", answer: qty(C * 1e6, ["μF"], { sf: 2 }), errors: errors(C * 1e6, ["μF"], [[(t / R) * 1e6, "Change kΩ to Ω."]]) }, 2, ["M1 RC = time to 37%", `A1 ${pr(C * 1e6, 2)} μF`], `C = ${f(t, 1)} ÷ ${R * 1000} = ${sf(C, 3)} F = ${fmt(sig(C * 1e6, 3))} μF.`);
+      return calc("c", "(c)", `The p.d. falls to 37% of its starting value in ${f(t, 1)} s. The resistance is ${R} kΩ. Calculate the capacitance in μF.`, { label: "Capacitance:", answer: qty(C * 1e6, ["μF"], { sf: 2 }), errors: errors(C * 1e6, ["μF"], [[(t / R) * 1e6, "Change kΩ to Ω."]]) }, 2, ["M1 RC = time to 37%", `A1 ${pr(C * 1e6, 2)} μF`], `C = ${f(t, 1)} ÷ ${R * 1000} = ${sf(C, 3)} F = ${pr(C * 1e6, 3)} μF.`);
     }
   },
   {
@@ -180,7 +180,7 @@ const PLANS: Plan[] = [
       const m = on(u.u1, 100, 500, 10);
       const T = on(u.u2, 0.4, 1.2, 0.01);
       const k = (4 * Math.PI ** 2 * (m / 1000)) / T ** 2;
-      return calc("c", "(c)", `A ${m} g mass oscillates with a period of ${f(T, 2)} s. Calculate the stiffness of the spring.`, { label: "Stiffness:", answer: qty(k, ["N m⁻¹", "N/m"], { sf: 2 }), errors: errors(k, ["N m⁻¹", "N/m"], [[(4 * Math.PI ** 2 * m) / T ** 2, "Use the mass in kg."], [(4 * Math.PI ** 2 * (m / 1000)) / T, "Square the period."]]) }, 2, ["M1 T = 2π√(m/k)", `A1 ${pr(k, 2)} N m⁻¹`], `k = 4π²m/T² = 4π² × ${m / 1000} ÷ ${f(T, 2)}² = ${fmt(sig(k, 3))} N m⁻¹.`);
+      return calc("c", "(c)", `${An(m)} ${m} g mass oscillates with a period of ${f(T, 2)} s. Calculate the stiffness of the spring.`, { label: "Stiffness:", answer: qty(k, ["N m⁻¹", "N/m"], { sf: 2 }), errors: errors(k, ["N m⁻¹", "N/m"], [[(4 * Math.PI ** 2 * m) / T ** 2, "Use the mass in kg."], [(4 * Math.PI ** 2 * (m / 1000)) / T, "Square the period."]]) }, 2, ["M1 T = 2π√(m/k)", `A1 ${pr(k, 2)} N m⁻¹`], `k = 4π²m/T² = 4π² × ${m / 1000} ÷ ${f(T, 2)}² = ${pr(k, 3)} N m⁻¹.`);
     }
   },
   {
@@ -207,7 +207,7 @@ const PLANS: Plan[] = [
       const m = on(u.u2, 0.8, 1.2, 0.01);
       const dT = on(u.u3, 10, 40, 0.1);
       const c = E / (m * dT);
-      return calc("c", "(c)", `The joulemeter records ${fmt(E)} J. The ${f(m, 2)} kg block warms by ${f(dT, 1)} °C. Calculate the specific heat capacity.`, { label: "Specific heat capacity:", answer: qty(c, JKGK, { sf: 3 }), errors: errors(c, JKGK, [[E * m / dT, "c = E ÷ (mΔθ)."]]) }, 2, ["M1 ΔE = mcΔθ", `A1 ${pr(c, 3)} J kg⁻¹ K⁻¹`], `c = ${fmt(E)} ÷ (${f(m, 2)} × ${f(dT, 1)}) = ${fmt(sig(c, 3))} J kg⁻¹ K⁻¹.`);
+      return calc("c", "(c)", `The joulemeter records ${fmt(E)} J. The ${f(m, 2)} kg block warms by ${f(dT, 1)} °C. Calculate the specific heat capacity.`, { label: "Specific heat capacity:", answer: qty(c, JKGK, { sf: 3 }), errors: errors(c, JKGK, [[E * m / dT, "c = E ÷ (mΔθ)."]]) }, 2, ["M1 ΔE = mcΔθ", `A1 ${pr(c, 3)} J kg⁻¹ K⁻¹`], `c = ${fmt(E)} ÷ (${f(m, 2)} × ${f(dT, 1)}) = ${pr(c, 3)} J kg⁻¹ K⁻¹.`);
     }
   },
   {
@@ -223,7 +223,7 @@ const PLANS: Plan[] = [
       const p1 = Math.round(c * (t1 + 273));
       const p2 = Math.round(c * (t2 + 273));
       const zero = t1 - (p1 * (t2 - t1)) / (p2 - p1);
-      return calc("c", "(c)", `The pressure is ${p1} kPa at ${t1} °C and ${p2} kPa at ${t2} °C. Assuming pressure is proportional to absolute temperature, extend the straight line to zero pressure. At what temperature in °C does it reach zero?`, { label: "Temperature (°C):", answer: { ...plain(zero, 2), accuracy: { kind: "range", min: zero - Math.abs(zero) * 0.02, max: zero + Math.abs(zero) * 0.02 } }, errors: [] }, 3, ["M1 gradient = Δp/Δθ", "M1 θ at p = 0", `A1 ${pr(zero, 3)} °C`], `Gradient = (${p2} − ${p1}) ÷ ${t2 - t1} = ${fmt(sig((p2 - p1) / (t2 - t1), 3))} kPa °C⁻¹. Zero pressure at ${t1} − ${p1} ÷ gradient = ${fmt(sig(zero, 3))} °C (absolute zero is −273 °C).`);
+      return calc("c", "(c)", `The pressure is ${p1} kPa at ${t1} °C and ${p2} kPa at ${t2} °C. Assuming pressure is proportional to absolute temperature, extend the straight line to zero pressure. At what temperature in °C does it reach zero?`, { label: "Temperature (°C):", answer: { ...plain(zero, 2), accuracy: { kind: "range", min: zero - Math.abs(zero) * 0.02, max: zero + Math.abs(zero) * 0.02 } }, errors: [] }, 3, ["M1 gradient = Δp/Δθ", "M1 θ at p = 0", `A1 ${pr(zero, 3)} °C`], `Gradient = (${p2} − ${p1}) ÷ ${t2 - t1} = ${pr((p2 - p1) / (t2 - t1), 3)} kPa °C⁻¹. Zero pressure at ${t1} − ${p1} ÷ gradient = ${pr(zero, 3)} °C (absolute zero is −273 °C).`);
     }
   }
 ];
@@ -295,8 +295,8 @@ export const uc2: Pattern<U & { k: number }> = {
     const first = F.terms.findIndex((t) => t.power > 1);
     const pi = first >= 0 ? first : 0;
     const T0 = F.terms[pi];
-    const one = calc("a", "(a)", `Calculate the percentage uncertainty in the ${T0.q}.`, { label: "Percentage uncertainty (%):", answer: plain(pcts[pi], 2), errors: pctErr(pcts[pi], [[(T0.abs / 2 / vals[pi]) * 100, "The uncertainty is given: don't halve it."]]) }, 1, [`B1 ${pr(pcts[pi], 2)}%`], `${fmt(T0.abs)} ÷ ${f(vals[pi], T0.dp)} × 100 = ${fmt(sig(pcts[pi], 3))}%.`);
-    const sum = calc("b", "(b)", `Calculate the percentage uncertainty in the ${F.result}.`, { label: "Percentage uncertainty (%):", answer: plain(total, 2), errors: Math.abs(noPowers - total) > 0.06 * total ? [{ match: plain(noPowers, 2), feedback: "Multiply each percentage uncertainty by the power its quantity is raised to." }] : [] }, 3, ["M1 each percentage uncertainty", ...(F.terms.some((t) => t.power > 1) ? ["M1 multiplied by its power"] : ["M1 percentages added"]), `A1 ${pr(total, 2)}%`], `${F.terms.map((t, i) => `${t.sym}: ${fmt(sig(pcts[i], 3))}%${t.power > 1 ? ` × ${t.power}` : ""}`).join("; ")}. Total = ${fmt(sig(total, 3))}% (constants such as π and ½ add no uncertainty).`);
+    const one = calc("a", "(a)", `Calculate the percentage uncertainty in the ${T0.q}.`, { label: "Percentage uncertainty (%):", answer: plain(pcts[pi], 2), errors: pctErr(pcts[pi], [[(T0.abs / 2 / vals[pi]) * 100, "The uncertainty is given: don't halve it."]]) }, 1, [`B1 ${pr(pcts[pi], 2)}%`], `${fmt(T0.abs)} ÷ ${f(vals[pi], T0.dp)} × 100 = ${pr(pcts[pi], 3)}%.`);
+    const sum = calc("b", "(b)", `Calculate the percentage uncertainty in the ${F.result}.`, { label: "Percentage uncertainty (%):", answer: plain(total, 2), errors: Math.abs(noPowers - total) > 0.06 * total ? [{ match: plain(noPowers, 2), feedback: "Multiply each percentage uncertainty by the power its quantity is raised to." }] : [] }, 3, ["M1 each percentage uncertainty", ...(F.terms.some((t) => t.power > 1) ? ["M1 multiplied by its power"] : ["M1 percentages added"]), `A1 ${pr(total, 2)}%`], `${F.terms.map((t, i) => `${t.sym}: ${pr(pcts[i], 3)}%${t.power > 1 ? ` × ${t.power}` : ""}`).join("; ")}. Total = ${pr(total, 3)}% (constants such as π and ½ add no uncertainty).`);
     if (difficulty === "easy") return { stem, parts: lettered([one, sum]) };
     const why = pickOne("c", "(c)", `Why is the percentage uncertainty in ${T0.sym} multiplied by ${T0.power} in the total?`, `${T0.sym} is raised to the power ${T0.power} in the formula`, [[`${T0.sym} was measured ${T0.power} times`, "The number of readings doesn't multiply the uncertainty; the power in the formula does."], [`${T0.sym} has the largest absolute uncertainty`, "The factor comes from the power, whatever the size of the uncertainty."]], `Raising a quantity to a power n multiplies its percentage uncertainty by n.`);
     return { stem, parts: lettered(difficulty === "medium" ? [one, sum, why] : [sum, why, pickOne("c", "(c)", "Which measurement should be improved first to reduce the total uncertainty most?", `The ${F.terms.reduce((best, t, i) => (t.power * pcts[i] > F.terms[best].power * pcts[best] ? i : best), 0) === -1 ? "" : F.terms[F.terms.reduce((best, t, i) => (t.power * pcts[i] > F.terms[best].power * pcts[best] ? i : best), 0)].q}`, F.terms.filter((_, i) => i !== F.terms.reduce((best, t, j) => (t.power * pcts[j] > F.terms[best].power * pcts[best] ? j : best), 0)).map((t) => [`The ${t.q}`, "Its contribution (percentage × power) is smaller."] as [string, string]), "Improve the measurement with the largest contribution to the total (its percentage uncertainty times its power).")]) };
@@ -331,7 +331,7 @@ type LogLaw = {
 
 const LOG_LAWS: LogLaw[] = [
   {
-    setup: "The p.d. V across a capacitor discharging through a resistor is recorded at times t. Theory: V = V₀e^(−t/RC).",
+    setup: "The p.d. V across a capacitor discharging through a resistor is recorded at times t. Theory: V = \\(V_0 e^{-t/RC}\\).",
     kind: "exp", y: "ln V", x: "t", plot: "ln V against t",
     wrongPlots: [["V against t", "That is a curve: V falls exponentially."], ["ln V against ln t", "A log–log graph suits a power law, not an exponential."]],
     gradient: "Minus one over the time constant (−1/RC)", gsym: "−1/RC", wrongGradients: [["The time constant (RC)", "ln V = ln V₀ − t/RC: the gradient is −1/RC."], ["Minus the time constant (−RC)", "The gradient is −1/RC: its reciprocal is −RC."]],
@@ -342,7 +342,7 @@ const LOG_LAWS: LogLaw[] = [
     fromIntercept: { label: "starting p.d. V₀", units: ["V"], of: (c) => Math.exp(c), how: "The intercept is ln V₀." }
   },
   {
-    setup: "The corrected count rate A from a radioactive sample is measured at times t. Theory: A = A₀e^(−λt).",
+    setup: "The corrected count rate A from a radioactive sample is measured at times t. Theory: A = \\(A_0 e^{-\\lambda t}\\).",
     kind: "exp", y: "ln A", x: "t", plot: "ln A against t",
     wrongPlots: [["A against t", "That is an exponential curve."], ["log A against log t", "A log–log graph suits a power law."]],
     gradient: "Minus the decay constant (−λ)", gsym: "−λ", wrongGradients: [["The decay constant (λ)", "The count rate falls, so the gradient is negative: −λ."], ["The half-life", "The gradient is −λ; the half-life is ln 2 ÷ λ."]],
@@ -372,7 +372,7 @@ const LOG_LAWS: LogLaw[] = [
     reading: (u) => ({ given: `One reading is m = ${f(on(u, 0.1, 0.9, 0.01), 2)} kg.`, value: on(u, 0.1, 0.9, 0.01) }),
     line: (u, v) => { const n = on((u * 7) % 1, 0.46, 0.54, 0.01); const k = on(v, 0.6, 1.6, 0.01); const x1 = Number(raw(-1 + on(u, 0, 0.1, 0.01), 2)); const x2 = Number(raw(x1 + 0.9, 2)); return { pts: [[x1, Number(raw(Math.log10(k) + n * x1, 3))], [x2, Number(raw(Math.log10(k) + n * x2, 3))]], xLabel: "log (m / kg)", yLabel: "log (T / s)" }; },
     fromGradient: { label: "power n", units: [], of: (g) => g, how: "The gradient is n." },
-    fromIntercept: { label: "constant k (s kg^(−½))", units: [], of: (c) => 10 ** c, how: "The intercept is log k." }
+    fromIntercept: { label: "value of k when m is in kg and T is in s", units: [], of: (c) => 10 ** c, how: "The intercept is log k." }
   }
 ];
 
@@ -388,7 +388,7 @@ export const gl1: Pattern<U & { k: number }> = {
     const r = L.reading(p.u1);
     const lnv = L.kind === "exp" ? Math.log(r.value) : Math.log10(r.value);
     const word = L.kind === "exp" ? "ln" : "log";
-    const proc = calc("b", "(b)", `${r.given} Calculate the value to plot (${L.kind === "exp" ? L.y : L.kind === "power" && L.reading(p.u1).given.includes("d =") ? "log d" : "log m"}).`, { label: "Value to plot:", answer: plain(lnv, 3), errors: L.kind === "exp" ? [{ match: plain(Math.log10(r.value), 3), feedback: "Use the natural log (ln), not log₁₀." }] : [{ match: plain(Math.log(r.value), 3), feedback: "Use log₁₀ for this graph, as in the axis label." }] }, 1, [`B1 ${pr(lnv, 3)}`], `${word} ${fmt(r.value)} = ${fmt(sig(lnv, 3))}.`);
+    const proc = calc("b", "(b)", `${r.given} Calculate the value to plot (${L.kind === "exp" ? L.y : L.kind === "power" && L.reading(p.u1).given.includes("d =") ? "log d" : "log m"}).`, { label: "Value to plot:", answer: plain(lnv, 3), errors: L.kind === "exp" ? [{ match: plain(Math.log10(r.value), 3), feedback: "Use the natural log (ln), not log₁₀." }] : [{ match: plain(Math.log(r.value), 3), feedback: "Use log₁₀ for this graph, as in the axis label." }] }, 1, [`B1 ${pr(lnv, 3)}`], `${word} ${fmt(r.value)} = ${pr(lnv, 3)}.`);
     const grad = pickOne("c", "(c)", "What does the gradient of the graph equal?", L.gradient, L.wrongGradients, `${L.y} = ${L.intercept} ${L.kind === "exp" ? `+ (${L.gsym})t` : `+ n ${L.x}`}, so the gradient is ${L.gsym}.`);
     if (difficulty === "easy") return { stem: L.setup, parts: lettered([plot, proc]) };
     if (difficulty === "medium") return { stem: L.setup, parts: lettered([proc, grad]) };
@@ -415,10 +415,10 @@ export const gl2: Pattern<U & { k: number }> = {
     const g = (y2 - y1) / (x2 - x1);
     const c = y1 - g * x1;
     const stem = `${L.setup} A graph of ${L.plot} is a straight line through (${fmt(x1)}, ${f(y1, p.k === 3 ? 3 : 2)}) and (${fmt(x2)}, ${f(y2, p.k === 3 ? 3 : 2)}), with ${ln.xLabel} on the horizontal axis and ${ln.yLabel} on the vertical axis.`;
-    const gradPart = calc("a", "(a)", "Calculate the gradient of the line.", { label: "Gradient:", answer: plain(g, 3), errors: [{ match: plain(-g, 3), feedback: "Keep the sign: the line slopes downwards." }, { match: plain(1 / g, 3), feedback: "Gradient = change in y ÷ change in x." }].filter((e) => Math.abs(e.match.value - g) > 0.03 * Math.abs(g)) }, 2, ["M1 Δy/Δx", `A1 ${pr(g, 3)}`], `Gradient = (${fmt(y2)} − ${y1 < 0 ? `(${fmt(y1)})` : fmt(y1)}) ÷ (${fmt(x2)} − ${x1 < 0 ? `(${fmt(x1)})` : fmt(x1)}) = ${fmt(sig(g, 4))}.`);
+    const gradPart = calc("a", "(a)", "Calculate the gradient of the line.", { label: "Gradient:", answer: plain(g, 3), errors: [{ match: plain(-g, 3), feedback: "Keep the sign: the line slopes downwards." }, { match: plain(1 / g, 3), feedback: "Gradient = change in y ÷ change in x." }].filter((e) => Math.abs(e.match.value - g) > 0.03 * Math.abs(g)) }, 2, ["M1 Δy/Δx", `A1 ${pr(g, 3)}`], `Gradient = (${fmt(y2)} − ${y1 < 0 ? `(${fmt(y1)})` : fmt(y1)}) ÷ (${fmt(x2)} − ${x1 < 0 ? `(${fmt(x1)})` : fmt(x1)}) = ${pr(g, 4)}.`);
     const G = L.fromGradient;
     const gv = G.of(g);
-    const constG = calc("b", "(b)", `${G.how} Calculate the ${G.label}.`, { label: `${cap(G.label)}:`, answer: spec(gv, G.units, 3), errors: [{ match: spec(-gv, G.units, 3), feedback: "Watch the sign of the gradient." }, { match: spec(1 / gv, G.units, 3), feedback: "Rearrange the gradient expression carefully." }].filter((e) => Math.abs(e.match.value - gv) > 0.03 * Math.abs(gv)) }, 2, [`M1 ${G.how.replace("The gradient is ", "gradient = ").replace(".", "")}`, `A1 ${pr(gv, 3)}${G.units.length ? ` ${G.units[0]}` : ""}`], `${G.how} ${cap(G.label)} = ${fmt(sig(gv, 3))}${G.units.length ? ` ${G.units[0]}` : ""}.`);
+    const constG = calc("b", "(b)", `${G.how} Calculate the ${G.label}.`, { label: `${cap(G.label)}:`, answer: spec(gv, G.units, 3), errors: [{ match: spec(-gv, G.units, 3), feedback: "Watch the sign of the gradient." }, { match: spec(1 / gv, G.units, 3), feedback: "Rearrange the gradient expression carefully." }].filter((e) => Math.abs(e.match.value - gv) > 0.03 * Math.abs(gv)) }, 2, [`M1 ${G.how.replace("The gradient is ", "gradient = ").replace(".", "")}`, `A1 ${pr(gv, 3)}${G.units.length ? ` ${G.units[0]}` : ""}`], `${G.how} ${cap(G.label)} = ${pr(gv, 3)}${G.units.length ? ` ${G.units[0]}` : ""}.`);
     if (difficulty === "easy") return { stem, parts: lettered([gradPart]) };
     if (difficulty === "medium") return { stem, parts: lettered([gradPart, constG]) };
     const I = L.fromIntercept;
@@ -429,7 +429,7 @@ export const gl2: Pattern<U & { k: number }> = {
       parts: lettered([
         gradPart,
         constG,
-        calc("c", "(c)", `${I.how} Find the intercept from the line and calculate the ${I.label}.`, { label: `${cap(I.label.replace(/ \(.*\)$/, ""))}:`, answer: spec(iv, I.units, 2), errors: Math.abs(wrongAnti - iv) > 0.12 * iv ? [{ match: spec(wrongAnti, I.units, 2), feedback: L.kind === "exp" ? "The axis is ln, so raise e (not 10) to the power of the intercept." : "The axis is log₁₀, so raise 10 (not e) to the power of the intercept." }] : [] }, 2, ["M1 intercept from the line", `A1 ${pr(iv, 2)}${I.units.length ? ` ${I.units[0]}` : ""}`], `Intercept = ${fmt(sig(c, 3))}. ${cap(I.label.replace(/ \(.*\)$/, ""))} = \\(${L.kind === "exp" ? "e" : "10"}^{${fmt(sig(c, 3)).replace("−", "-")}}\\) = ${fmt(sig(iv, 3))}${I.units.length ? ` ${I.units[0]}` : ""}.`)
+        calc("c", "(c)", `${I.how} Find the intercept from the line and calculate the ${I.label}.`, { label: `${cap(I.label.replace(/ \(.*\)$/, ""))}:`, answer: spec(iv, I.units, 2), errors: Math.abs(wrongAnti - iv) > 0.12 * iv ? [{ match: spec(wrongAnti, I.units, 2), feedback: L.kind === "exp" ? "The axis is ln, so raise e (not 10) to the power of the intercept." : "The axis is log₁₀, so raise 10 (not e) to the power of the intercept." }] : [] }, 2, ["M1 intercept from the line", `A1 ${pr(iv, 2)}${I.units.length ? ` ${I.units[0]}` : ""}`], `Intercept = ${pr(c, 3)}. ${cap(I.label.replace(/ \(.*\)$/, ""))} = \\(${L.kind === "exp" ? "e" : "10"}^{${pr(c, 3).replace("−", "-")}}\\) = ${pr(iv, 3)}${I.units.length ? ` ${I.units[0]}` : ""}.`)
       ])
     };
   }
@@ -448,12 +448,13 @@ export const gl3: Pattern<GL3> = {
     const fq = 1 / T;
     const yg = [0.5, 1, 2, 5][Math.floor(p.u3 * 4)]; // V per division
     const h = on(p.u4, 1.2, 3.8, 0.2);
-    const source = ["an a.c. generator", "a coil with a magnet spinning inside it", "a signal generator"][p.k];
+    // Part (c) of the hard question turns the generator faster, so a signal generator is left out there.
+    const source = (difficulty === "hard" ? ["an a.c. generator", "a coil with a magnet spinning inside it"] : ["an a.c. generator", "a coil with a magnet spinning inside it", "a signal generator"])[p.k % (difficulty === "hard" ? 2 : 3)];
     const stem = `An oscilloscope displays the output of ${source}. The time base is ${fmt(tb)} ms div⁻¹ and the Y-gain is ${fmt(yg)} V div⁻¹. One complete cycle covers ${fmt(div)} divisions horizontally.`;
-    const per = calc("a", "(a)", "Calculate the period of the signal.", { label: "Period:", answer: qty(T, ["s"], { sf: 2 }), errors: errors(T, ["s"], [[tb * div, "Change ms to s."], [tb / div, "Multiply the divisions by the time base."]]) }, 2, ["M1 divisions × time base", `A1 ${sf(T, 2)} s`], `T = ${fmt(div)} × ${fmt(tb)} ms = ${fmt(sig(tb * div, 3))} ms = ${sf(T, 3)} s.`);
-    const freq = calc("b", "(b)", "Calculate the frequency.", { label: "Frequency:", answer: qty(fq, ["Hz"], { sf: 2 }), errors: errors(fq, ["Hz"], [[1000 * fq, "Use the period in seconds."]]) }, 1, [`B1 ${pr(fq, 2)} Hz`], `f = 1/T = ${fmt(sig(fq, 3))} Hz.`);
+    const per = calc("a", "(a)", "Calculate the period of the signal.", { label: "Period:", answer: qty(T, ["s"], { sf: 2 }), errors: errors(T, ["s"], [[tb * div, "Change ms to s."], [tb / div, "Multiply the divisions by the time base."]]) }, 2, ["M1 divisions × time base", `A1 ${sf(T, 2)} s`], `T = ${fmt(div)} × ${fmt(tb)} ms = ${pr(tb * div, 3)} ms = ${sf(T, 3)} s.`);
+    const freq = calc("b", "(b)", "Calculate the frequency.", { label: "Frequency:", answer: qty(fq, ["Hz"], { sf: 2 }), errors: errors(fq, ["Hz"], [[1000 * fq, "Use the period in seconds."]]) }, 1, [`B1 ${pr(fq, 2)} Hz`], `f = 1/T = ${pr(fq, 3)} Hz.`);
     if (difficulty === "easy") return { stem, parts: lettered([per, freq]) };
-    const pk = calc("c", "(c)", `The trace measures ${fmt(2 * h)} divisions from the bottom of a trough to the top of a crest. Calculate the peak voltage.`, { label: "Peak voltage:", answer: qty(h * yg, ["V"], { sf: 2 }), errors: errors(h * yg, ["V"], [[2 * h * yg, "Crest to trough is twice the peak: halve it."], [(2 * h) / yg, "Multiply the divisions by the Y-gain."]]) }, 2, ["M1 half of peak-to-peak", `A1 ${pr(h * yg, 2)} V`], `Peak = ½ × ${fmt(2 * h)} × ${fmt(yg)} = ${fmt(sig(h * yg, 3))} V.`);
+    const pk = calc("c", "(c)", `The trace measures ${fmt(2 * h)} divisions from the bottom of a trough to the top of a crest. Calculate the peak voltage.`, { label: "Peak voltage:", answer: qty(h * yg, ["V"], { sf: 2 }), errors: errors(h * yg, ["V"], [[2 * h * yg, "Crest to trough is twice the peak: halve it."], [(2 * h) / yg, "Multiply the divisions by the Y-gain."]]) }, 2, ["M1 half of peak-to-peak", `A1 ${pr(h * yg, 2)} V`], `Peak = ½ × ${fmt(2 * h)} × ${fmt(yg)} = ${pr(h * yg, 3)} V.`);
     if (difficulty === "medium") return { stem, parts: lettered([freq, pk]) };
     return {
       stem,
