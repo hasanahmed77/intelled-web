@@ -30,7 +30,7 @@ const WHY_PROV: Point[] = [
 ];
 const REDUCE: Point[] = [
   P("check", "Check a customer's credit record before selling on credit", [["credit check*|credit record*|credit rating*|credit history|reference*|credit reference*|creditworth*|credit worth*"], ["check*|investigate|research", "customer*|before"]], [["no check*|stop checking"]]),
-  P("limit", "Set a limit on the credit given to each customer", [["credit limit*|limit* on credit|limit* on the credit|limit the credit|limit the amount|limit credit|reduce the credit limit*|less credit"]], [["raise the credit limit|increase the credit limit|no limit|remove*"]]),
+  P("limit", "Set a limit on the credit given to each customer", [["credit limit*|limit* on credit|limit* on the credit|limit the credit|limit the amount|limit credit|reduce the credit limit*|less credit"]], [["raise the credit limit|increase the credit limit|higher credit limit|higher limit|larger credit limit|bigger credit limit|longer to pay|more time to pay|no limit|remove*"]]),
   P("chase", "Send statements and reminders to customers who are late", [["remind*|chase*|statement* of account|statement*|follow up|contact*|call* customers|letter*"]]),
   P("discount", "Offer a cash discount for early payment", [["discount*", "early|prompt*|cash|quick*|on time"]], [["trade discount*|bulk"]]),
   P("stop", "Stop selling on credit to customers who are late in paying", [["stop*|refuse*|no more", "credit|suppl*|sell*|sale*"], ["cash only|cash sales only|only sell for cash|pay in advance|payment in advance|deposit*"]])

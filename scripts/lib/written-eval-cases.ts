@@ -26,6 +26,7 @@ import { ACROSS as IAL_ACROSS, pairPoints as ialPairPoints, pPoints as ialPPoint
 import { CHARACTERISTICS as IAL_SERIES } from "../../content/ial-chemistry/lib/organic-intro";
 import { BRITTLE as IAL_BRITTLE, CONDUCT as IAL_CONDUCT } from "../../content/ial-chemistry/lib/ionic";
 import { METAL as IAL_METAL } from "../../content/ial-chemistry/lib/covalent";
+import { ACCOUNTING_CASES } from "./written-eval-cases-accounting";
 import { IAL_CHEMISTRY_CASES } from "./written-eval-cases-ial-chemistry";
 
 import { LIFT_GRAPH as IPH_LIFT, STOPWATCH as IPH_STOPWATCH } from "../../content/ial-physics/lib/kinematics";
@@ -315,7 +316,7 @@ CASES.push(
   { question: IAL.metal, points: pts(IAL_METAL), met: [], answer: "Metal atoms share pairs of electrons with each other in strong covalent bonds, and there are attractions between oppositely charged ions." }
 );
 
-CASES.push(...IAL_CHEMISTRY_CASES);
+CASES.push(...IAL_CHEMISTRY_CASES, ...ACCOUNTING_CASES);
 
 // IAL Physics (Unit 1)
 const IPH = {

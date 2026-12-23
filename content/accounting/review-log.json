@@ -432,5 +432,26 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, draft build of 10 worksheets per difficulty; read samples at 4 to 5 seeds per difficulty and every line of the text banks; every written point tried with flipped, swapped and vague answers (content/accounting/lib/written.test.ts). BR3. Items under Add or Less, so the direction is tested; hard starts overdrawn, from the bank statement, or from the student's own updated balance.",
     "reviewer": "claude",
     "at": "2026-12-23T02:14:27.437Z"
+  },
+  {
+    "templateId": "ac1-accounting-concepts-explain-the-concept",
+    "decision": "approved",
+    "reviewer": "claude",
+    "note": "Reviewed again after new eval cases: one written point in this template credited a wrong answer by the rules (comparing results with a different method each year; the same person doing both jobs; a higher credit limit). Each is refused now and has a test. Stress 300 seeds clean; nothing else changed.",
+    "at": "2026-12-23T02:21:01.349Z"
+  },
+  {
+    "templateId": "ac1-control-accounts-purpose",
+    "decision": "approved",
+    "reviewer": "claude",
+    "note": "Reviewed again after new eval cases: one written point in this template credited a wrong answer by the rules (comparing results with a different method each year; the same person doing both jobs; a higher credit limit). Each is refused now and has a test. Stress 300 seeds clean; nothing else changed.",
+    "at": "2026-12-23T02:21:02.349Z"
+  },
+  {
+    "templateId": "ac1-irrecoverable-debts-debt-or-provision",
+    "decision": "approved",
+    "reviewer": "claude",
+    "note": "Reviewed again after new eval cases: one written point in this template credited a wrong answer by the rules (comparing results with a different method each year; the same person doing both jobs; a higher credit limit). Each is refused now and has a test. Stress 300 seeds clean; nothing else changed.",
+    "at": "2026-12-23T02:21:03.349Z"
   }
 ]

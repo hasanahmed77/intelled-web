@@ -133,7 +133,7 @@ export const CA_USES: Point[] = [
 ];
 export const CA_FRAUD: Point[] = [
   P("other", "The control account is prepared by a different person from the one who keeps the ledger", [["different person|another person|someone else|somebody else|different people|different member*|different employee*|another employee*|another member*|separate person|not the same person|separation of dut*|segregation of dut*|two people|manager|supervisor|independent*"]], [["by the same person|by one person"]]),
-  P("compare", "The two totals are compared, so an entry that has been changed or left out would show up", [["compar*|agree*|not match*|same total|differ|difference*|should be equal|should match|match", "total*|balance*|ledger*|account*|list|figures"]], [["bank statement|trial balance|cash book"]])
+  P("compare", "The two totals are compared, so an entry that has been changed or left out would show up", [["compar*|agree*|not match*|same total|differ|difference*|should be equal|should match|match", "total*|balance*|ledger*|account*|list|figures"]], [["bank statement|trial balance|cash book|same person|same employee|also prepares|prepares both|prepare both"]])
 ];
 
 export const ca3 = ask((rng, d) => {

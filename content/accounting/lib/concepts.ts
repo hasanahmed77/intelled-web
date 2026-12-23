@@ -452,7 +452,7 @@ export const SITUATIONS: Situation[] = [
       P("compare", "Using the same method each year means the results of different years can be compared", [
         ["same|not chang*|every year|each year|year to year|year on year|consisten*", "compar*"],
         ["compar*", "year*|period*|result*|profit*|performance"]
-      ], [["cannot be compared|not be compared|can not be compared|harder to compare|difficult to compare", "same method|same depreciation|consisten*"]])
+      ], [["cannot be compared|not be compared|can not be compared|harder to compare|difficult to compare", "same method|same depreciation|consisten*"], ["different method*|changing the method*|change of method", "be compared|easier to compare|easy to compare"]])
     ],
     effect: P("effect", "Changing the method just to raise the profit would mislead the people who read the statements", [
       ["mislead*|manipulat*|distort*|not true and fair|unfair|biased|untrue|unreliable|not reliable"]

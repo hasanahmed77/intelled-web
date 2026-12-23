@@ -155,8 +155,8 @@ const CASES: Case[] = [
   {
     name: "keeping the same method",
     points: situation("changing the method of depreciation"),
-    right: [["So that the profits of different years can be compared.", ["compare"]], ["Changing would be misleading.", ["effect"]]],
-    wrong: ["Using the same method means years cannot be compared.", "Because it gives a higher profit.", "It is easier."]
+    right: [["So that the profits of different years can be compared.", ["compare"]], ["If a different method was used the results would not be easy to compare. Keeping to one means years can be compared.", ["compare"]], ["Changing would be misleading.", ["effect"]]],
+    wrong: ["Using the same method means years cannot be compared.", "Using a different method each year lets the results be compared.", "Because it gives a higher profit.", "It is easier."]
   },
   {
     name: "an $8 calculator",
@@ -304,7 +304,7 @@ const CASES: Case[] = [
     name: "reducing the risk",
     points: REDUCE,
     right: [["Carry out credit checks.", ["check"]], ["Set credit limits.", ["limit"]], ["Offer cash discounts for prompt payment.", ["discount"]], ["Send reminders.", ["chase"]], ["Refuse to supply more goods to late payers.", ["stop"]]],
-    wrong: ["Increase the credit limit.", "Give a trade discount for bulk orders.", "Write off the debt.", "Make a provision.", "Sell more goods.", "Give customers longer to pay.", "Remove credit limits."]
+    wrong: ["Increase the credit limit.", "Give a trade discount for bulk orders.", "Write off the debt.", "Make a provision.", "Sell more goods.", "Give customers longer to pay.", "Remove credit limits.", "Give customers longer to pay and a higher credit limit."]
   },
   {
     name: "why adjust for other receivables and payables",
@@ -334,7 +334,7 @@ const CASES: Case[] = [
     name: "control accounts and fraud",
     points: CA_FRAUD,
     right: [["It is prepared by a different person.", ["other"]], ["The balance is compared with the ledger total.", ["compare"]], ["Another employee prepares it and the totals are compared.", ["other", "compare"]]],
-    wrong: ["It is prepared by the same person as the ledger.", "It stops fraud.", "The employee can be trusted.", "It is compared with the bank statement.", "It shows the total owed."]
+    wrong: ["It is prepared by the same person as the ledger.", "It stops fraud.", "The employee can be trusted.", "It is compared with the bank statement.", "It shows the total owed.", "The employee who keeps the ledger also prepares the control account, so the totals agree."]
   },
   {
     name: "why reconcile the bank",
