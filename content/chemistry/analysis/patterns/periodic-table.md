@@ -76,4 +76,6 @@ Not found: May 2023 P1; May 2023 P1R; Nov 2023 P1; Nov 2023 P2; Nov 2024 P1; Nov
 
 `content/chemistry/templates/p<n>/periodic-table/` (shared logic in `content/chemistry/lib/periodic-table.ts`): PT1–PT3 on both papers.
 
+**Diagram questions (C-7, `release: 2`):** `table-outline` (papers 1 and 2).
+
 **Skipped:** nothing.

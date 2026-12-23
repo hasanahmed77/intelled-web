@@ -90,4 +90,6 @@ Not found: May 2024 P1R; May 2025 P1R; Jun 2026 P1R. Marks are the parts' marks;
 
 `content/chemistry/templates/p<n>/acids-and-alkalis/` (shared logic in `content/chemistry/lib/acids-and-alkalis.ts`): AA1–AA2 on both papers, AA3 on Paper 2.
 
-**Skipped:** reading a burette scale from a diagram (needs diagrams).
+**Diagram questions (C-7, `release: 2`):** `burette-readings` (paper 2).
+
+**Skipped:** nothing.

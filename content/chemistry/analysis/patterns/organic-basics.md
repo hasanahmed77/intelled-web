@@ -97,4 +97,6 @@ Not found: May 2024 P1R; Jun 2026 P2R. Marks are the parts' marks; a question ca
 
 `content/chemistry/templates/p<n>/organic-basics/` (shared logic in `content/chemistry/lib/organic-basics.ts`): OB1–OB3 on both papers.
 
+**Diagram questions (C-7, `release: 2`):** `displayed-formulae` (papers 1 and 2).
+
 **Skipped:** drawing displayed formulae (needs drawing, M-9); structural formulae are given and molecular and empirical formulae typed.

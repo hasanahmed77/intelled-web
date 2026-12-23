@@ -1083,5 +1083,313 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes on each paper; read samples at every difficulty; repeat units written as [ … ]n so they differ from the monomer; disposal and condensation points tested. PO2. True or false about disposal (B2) and why polymers are a landfill problem; medium: explain the landfill problem (not biodegradable, lasts for years) or two problems with burning (toxic gases, carbon dioxide); hard: both explanations and the landfill choice.",
     "reviewer": "claude",
     "at": "2026-12-22T09:08:13.380Z"
+  },
+  {
+    "templateId": "ch1-alkanes-and-alkenes-saturation-diagrams",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. An alkane beside an alkene: identify and bromine water (easy), saturated explained or the bromine product (medium), products and the test for both (hard). A swapped bromine-water result is refused.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:46:48.099Z"
+  },
+  {
+    "templateId": "ch1-atomic-structure-atom-diagrams",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Reads an atom's shells: protons, element or period (easy), mass number and neutrality (medium), ion formula and an isotope's electrons (hard). Counts agree with the electronic configurations 1-20.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:46:49.099Z"
+  },
+  {
+    "templateId": "ch1-covalent-bonding-dot-and-cross",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Dot-and-cross molecules: formula, shared pairs (easy), non-bonding pairs and bond type (medium), group of an unnamed element X and a low boiling point (hard). Every atom's electrons add up.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:46:50.099Z"
+  },
+  {
+    "templateId": "ch1-covalent-bonding-giant-structures",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Diamond, graphite, silicon dioxide and C60: identify (easy), name and count bonds of an inner atom (medium), melting point or conductivity from the structure (hard). At least 24 distinct questions at each difficulty.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:46:51.099Z"
+  },
+  {
+    "templateId": "ch1-crude-oil-and-fuels-fractionating-column",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Column with shuffled letters: outlet for a fraction (easy), uses and trends (medium), how it separates (hard). Colour and boiling-point trends agree with the specification.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:46:52.099Z"
+  },
+  {
+    "templateId": "ch1-energetics-thermometer-readings",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Start and end thermometers: reading and rise (easy), Q = mcT (medium), molar enthalpy change with its sign (hard). Tolerance is half a division carried through.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:46:53.099Z"
+  },
+  {
+    "templateId": "ch1-gases-in-the-atmosphere-oxygen-in-air",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Two syringes after cooling: total volume (easy), percentage of oxygen (medium), why it must cool (hard). Percentages are 20 to 21.4.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:46:54.099Z"
+  },
+  {
+    "templateId": "ch1-ionic-bonding-ion-diagrams",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Atoms before and ions after transfer: electrons lost or gained and ion formula (easy), charge and compound formula with the charges left off the drawing (medium), explaining the ion and the ratio (hard). Option ids say the charge in words, so they don't mark the answer.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:46:55.099Z"
+  },
+  {
+    "templateId": "ch1-mixtures-and-separation-chromatograms",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Chromatogram: dyes in X and the dye not in it (easy), Rf from the ruler within 0.02 (medium), distance for a new solvent front and the pencil line (hard). Spots are at least 1 cm apart.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:46:56.099Z"
+  },
+  {
+    "templateId": "ch1-mixtures-and-separation-separation-apparatus",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Four set-ups to match to jobs (easy, and the order for a solid and a dissolved salt at medium); lettered fractional distillation of ethanol and water (hard). No part gives away another part's answer.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:46:57.099Z"
+  },
+  {
+    "templateId": "ch1-organic-basics-displayed-formulae",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Displayed formulae: molecular formula, name or series (easy), isomer among four (medium), empirical formula and percentage by mass (hard). Every atom has its right number of bonds, checked by the renderer.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:46:58.099Z"
+  },
+  {
+    "templateId": "ch1-periodic-table-table-outline",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Lettered places on an outline of the table: groups and blocks (easy), configuration from group and period (medium), protons and bonding between two of the elements (hard). Letters are never element symbols of the answer.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:46:59.099Z"
+  },
+  {
+    "templateId": "ch1-polymers-repeat-units",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Monomer and repeat unit: formula and name (easy), choose the repeat unit (medium), monomer and the value of n from the relative molecular mass (hard). Brackets clear the side groups at phone width.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:00.099Z"
+  },
+  {
+    "templateId": "ch1-rates-of-reaction-gas-syringe",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Gas syringe read to a 5 cm3 division: volume and apparatus (easy), mean rate (medium), rate and collisions for surface area, concentration or temperature (hard). The description does not name the syringe.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:01.099Z"
+  },
+  {
+    "templateId": "ch1-rates-of-reaction-rate-comparison",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Three changed experiments beside S: fastest, less solid, slower (easy and medium), final volume and collisions (hard). Each letter is beside its own curve; line styles differ as well.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:02.099Z"
+  },
+  {
+    "templateId": "ch1-rates-of-reaction-rate-curve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Volume against time: read a value and the total (easy), mean rate (medium), rate from a drawn tangent within 6% and why it slows (hard). Values asked lie on grid lines or half squares.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:03.099Z"
+  },
+  {
+    "templateId": "ch1-reactivity-series-rusting-tubes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Three nails: which rusts and why the oil or drying agent is there (easy), which tube shows air or water is needed (medium), a coated nail explained (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:04.099Z"
+  },
+  {
+    "templateId": "ch1-states-of-matter-heating-curve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Heating curve in five lettered sections: melting or boiling point and section (easy), state at a temperature and purity (medium), liquid range and particles while melting (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:05.099Z"
+  },
+  {
+    "templateId": "ch1-states-of-matter-particle-diagrams",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Three states: identify and name the change (easy), state at a temperature and describe particles (medium), order on heating and melting in particles (hard). 'Touching in no pattern' is refused for a gas.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:06.099Z"
+  },
+  {
+    "templateId": "ch2-acids-and-alkalis-burette-readings",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Burette read to 0.05 cm3: readings and titre (easy), moles of acid (medium), concentration of the alkali for 1:1 and 1:2 equations (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:07.099Z"
+  },
+  {
+    "templateId": "ch2-alcohols-acids-and-esters-functional-groups",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Functional groups (easy), ester among acid and alcohol with the other product (medium), ester's parents, empirical formula and percentage of oxygen (hard). 12 distinct at hard, enough for its share of positions.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:08.099Z"
+  },
+  {
+    "templateId": "ch2-alkanes-and-alkenes-saturation-diagrams",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. An alkane beside an alkene: identify and bromine water (easy), saturated explained or the bromine product (medium), products and the test for both (hard). A swapped bromine-water result is refused.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:09.099Z"
+  },
+  {
+    "templateId": "ch2-atomic-structure-atom-diagrams",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Reads an atom's shells: protons, element or period (easy), mass number and neutrality (medium), ion formula and an isotope's electrons (hard). Counts agree with the electronic configurations 1-20.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:10.099Z"
+  },
+  {
+    "templateId": "ch2-covalent-bonding-dot-and-cross",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Dot-and-cross molecules: formula, shared pairs (easy), non-bonding pairs and bond type (medium), group of an unnamed element X and a low boiling point (hard). Every atom's electrons add up.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:11.099Z"
+  },
+  {
+    "templateId": "ch2-covalent-bonding-giant-structures",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Diamond, graphite, silicon dioxide and C60: identify (easy), name and count bonds of an inner atom (medium), melting point or conductivity from the structure (hard). At least 24 distinct questions at each difficulty.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:12.099Z"
+  },
+  {
+    "templateId": "ch2-crude-oil-and-fuels-fractionating-column",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Column with shuffled letters: outlet for a fraction (easy), uses and trends (medium), how it separates (hard). Colour and boiling-point trends agree with the specification.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:13.099Z"
+  },
+  {
+    "templateId": "ch2-electrolysis-electrolysis-cell",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Molten salts with the positive side swapped at random: electrode name and ion movement (easy), product and a half-equation (medium), half-equations and why it must melt (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:14.099Z"
+  },
+  {
+    "templateId": "ch2-energetics-energy-levels",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Energy levels: type of reaction (easy), bond breaking and making as arrows to a separate-atoms level and enthalpy change (medium), exothermic explained (hard). Drawn as levels, not a hump, so it isn't read as an activation energy.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:15.099Z"
+  },
+  {
+    "templateId": "ch2-energetics-thermometer-readings",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Start and end thermometers: reading and rise (easy), Q = mcT (medium), molar enthalpy change with its sign (hard). Tolerance is half a division carried through.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:16.099Z"
+  },
+  {
+    "templateId": "ch2-extraction-of-metals-alloy-diagrams",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Pure metal beside its alloy: identify (easy), why harder (medium), percentage of added atoms counted from the drawing (hard). Wording says filled and open circles because the page is dark.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:17.099Z"
+  },
+  {
+    "templateId": "ch2-gases-in-the-atmosphere-oxygen-in-air",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Two syringes after cooling: total volume (easy), percentage of oxygen (medium), why it must cool (hard). Percentages are 20 to 21.4.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:18.099Z"
+  },
+  {
+    "templateId": "ch2-ionic-bonding-ion-diagrams",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Atoms before and ions after transfer: electrons lost or gained and ion formula (easy), charge and compound formula with the charges left off the drawing (medium), explaining the ion and the ratio (hard). Option ids say the charge in words, so they don't mark the answer.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:19.099Z"
+  },
+  {
+    "templateId": "ch2-metallic-bonding-metal-lattice",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Lettered ion and electron in a lattice whose electrons match the ion charges: name and electrons given (easy), attraction and conductivity (medium), malleability (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:20.099Z"
+  },
+  {
+    "templateId": "ch2-mixtures-and-separation-chromatograms",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Chromatogram: dyes in X and the dye not in it (easy), Rf from the ruler within 0.02 (medium), distance for a new solvent front and the pencil line (hard). Spots are at least 1 cm apart.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:21.099Z"
+  },
+  {
+    "templateId": "ch2-mixtures-and-separation-particle-boxes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Element, compound and mixture boxes: identify (easy), count compound molecules (medium), atoms per molecule and separation by boiling point (hard). The description lists every particle so counting is left to the student.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:22.099Z"
+  },
+  {
+    "templateId": "ch2-organic-basics-displayed-formulae",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Displayed formulae: molecular formula, name or series (easy), isomer among four (medium), empirical formula and percentage by mass (hard). Every atom has its right number of bonds, checked by the renderer.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:23.099Z"
+  },
+  {
+    "templateId": "ch2-periodic-table-table-outline",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Lettered places on an outline of the table: groups and blocks (easy), configuration from group and period (medium), protons and bonding between two of the elements (hard). Letters are never element symbols of the answer.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:24.099Z"
+  },
+  {
+    "templateId": "ch2-polymers-repeat-units",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Monomer and repeat unit: formula and name (easy), choose the repeat unit (medium), monomer and the value of n from the relative molecular mass (hard). Brackets clear the side groups at phone width.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:25.099Z"
+  },
+  {
+    "templateId": "ch2-rates-of-reaction-rate-comparison",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Three changed experiments beside S: fastest, less solid, slower (easy and medium), final volume and collisions (hard). Each letter is beside its own curve; line styles differ as well.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:26.099Z"
+  },
+  {
+    "templateId": "ch2-rates-of-reaction-rate-curve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Volume against time: read a value and the total (easy), mean rate (medium), rate from a drawn tangent within 6% and why it slows (hard). Values asked lie on grid lines or half squares.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:27.099Z"
+  },
+  {
+    "templateId": "ch2-rates-of-reaction-reaction-profile",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Reaction profiles: activation energy and enthalpy change (easy), with and without a catalyst (medium), how the catalyst works (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:28.099Z"
+  },
+  {
+    "templateId": "ch2-reactivity-series-rusting-tubes",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Three nails: which rusts and why the oil or drying agent is there (easy), which tube shows air or water is needed (medium), a coated nail explained (hard).",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:29.099Z"
+  },
+  {
+    "templateId": "ch2-states-of-matter-particle-diagrams",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Three states: identify and name the change (easy), state at a temperature and describe particles (medium), order on heating and melting in particles (hard). 'Touching in no pattern' is refused for a gas.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:30.099Z"
+  },
+  {
+    "templateId": "ch2-states-of-matter-solubility-curve",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds with no problems, build passes with every topic; read at least 5 samples per difficulty from two seed ranges; drawings looked at at 300 and 448 px; the description says what is drawn, not the answer; written points tried with reversed, swapped and vague answers. Two solubility curves: read and compare (easy), crystals from 100 g of water (medium), scaled to another mass and saturation (hard). The two masses are at least 8 squares apart, so reading error can't decide the answer.",
+    "reviewer": "claude",
+    "at": "2026-12-22T18:47:31.099Z"
   }
 ]

@@ -83,3 +83,5 @@ Not found: May 2023 P2; Nov 2023 P1; May 2024 P2R; Nov 2024 P2; May 2025 P2; Jun
 ## Templates (2026-12-22)
 
 `content/chemistry/templates/p<n>/reactivity-series/` (shared logic in `content/chemistry/lib/reactivity-series.ts`): RS1–RS3 on both papers.
+
+**Diagram questions (C-7, `release: 2`):** `rusting-tubes` (papers 1 and 2).

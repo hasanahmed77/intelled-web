@@ -75,4 +75,6 @@ Not found: May 2023 P2; May 2023 P2R; Nov 2023 P1; May 2024 P1R; May 2024 P2; Ma
 
 `content/chemistry/templates/p<n>/polymers/` (shared logic in `content/chemistry/lib/polymers.ts`): PO1 and PO2 on both papers, PO3 on Paper 2.
 
+**Diagram questions (C-7, `release: 2`):** `repeat-units` (papers 1 and 2).
+
 **Skipped:** drawing repeat units (needs drawing, M-9); repeat units are chosen from options.

@@ -73,4 +73,6 @@ Not found: Nov 2023 P2; Nov 2024 P1; May 2025 P2R; Jun 2026 P1; Jun 2026 P2. Mar
 
 `content/chemistry/templates/p<n>/atomic-structure/` (shared logic in `content/chemistry/lib/atomic-structure.ts`): AS1 and AS2 on both papers.
 
+**Diagram questions (C-7, `release: 2`):** `atom-diagrams` (papers 1 and 2).
+
 **Skipped:** nothing.

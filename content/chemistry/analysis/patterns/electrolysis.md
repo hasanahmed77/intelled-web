@@ -71,4 +71,6 @@ Not found: May 2025 P2R. Marks are the parts' marks; a question can mix topics.
 
 `content/chemistry/templates/p2/electrolysis/` (shared logic in `content/chemistry/lib/electrolysis.ts`): EL1–EL3, Paper 2 only.
 
-**Skipped:** labelling the electrolysis apparatus diagram (needs diagrams).
+**Diagram questions (C-7, `release: 2`):** `electrolysis-cell` (paper 2).
+
+**Skipped:** writing labels on the apparatus (M-9); its parts are lettered and named instead.
