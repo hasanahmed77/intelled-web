@@ -35,7 +35,7 @@ const tier: Tier = {
   badge: null,
   highlighted: true,
   features: [
-    "Every set in Maths, Further Pure Maths, Physics, Chemistry, A Level Maths and A Level Chemistry, with more as they launch",
+    "Every set in Maths, Further Pure Maths, Physics, Chemistry, Accounting, and A Level Maths, Chemistry and Physics (Units 1 to 4), with more as they launch",
     "Guided mode picks your next set and moves you up",
     "Written answers marked point by point against the mark scheme",
   ],

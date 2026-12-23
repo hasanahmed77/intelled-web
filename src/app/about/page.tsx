@@ -71,11 +71,12 @@ export default function AboutPage() {
               <span className="text-white">Pearson Edexcel International GCSE Mathematics B</span> (4MB1) and{" "}
               <span className="text-white">Further Pure Mathematics</span> (4PM1),{" "}
               <span className="text-white">Physics</span> (4PH1), <span className="text-white">Chemistry</span> (4CH1),{" "}
+              <span className="text-white">Accounting</span> (4AC1),{" "}
               <span className="text-white">International A Level Mathematics</span> (P1 to P4, S1 and M1) and{" "}
               <span className="text-white">International A Level Chemistry</span> (Units 1 to 6): every topic.
             </p>
             <p>
-              A Level Physics and O Level Accounting are next.
+              <span className="text-white">International A Level Physics</span>: Units 1 to 4. Units 5 and 6 and A Level Accounting are next.
             </p>
             <p className="text-sm text-zinc-500">
               intellED is independent and is not affiliated with or endorsed by Pearson.

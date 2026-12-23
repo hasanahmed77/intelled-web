@@ -180,8 +180,8 @@ export default function HomePage() {
                 Ready today.
               </h2>
               <p className="mt-3 max-w-2xl text-sm text-zinc-300 sm:text-base">
-                Pearson Edexcel Mathematics B, Further Pure Mathematics, Physics, Chemistry, A Level Mathematics and A Level Chemistry.
-                Every topic, at three levels.
+                Pearson Edexcel Mathematics B, Further Pure Mathematics, Physics, Chemistry, Accounting, and A Level
+                Mathematics, Chemistry and Physics. Each topic at three levels.
               </p>
             </div>
 
@@ -231,7 +231,31 @@ export default function HomePage() {
               <p className="text-xs uppercase tracking-[0.16em] text-muted">A Level Chemistry · IAL</p>
               <p className="mt-2 text-base font-semibold">48 topics</p>
               <p className="mt-2 text-sm leading-6 text-zinc-300">
-                All six units. A Level Physics and O Level Accounting are next.
+                All six units, from atomic structure to organic synthesis.
+              </p>
+            </div>
+
+            <div className="card p-4">
+              <p className="text-xs uppercase tracking-[0.16em] text-muted">Accounting · 4AC1</p>
+              <p className="mt-2 text-base font-semibold">29 topics</p>
+              <p className="mt-2 text-sm leading-6 text-zinc-300">
+                Ledgers and journals to financial statements.
+              </p>
+            </div>
+
+            <div className="card p-4">
+              <p className="text-xs uppercase tracking-[0.16em] text-muted">A Level Physics · IAL</p>
+              <p className="mt-2 text-base font-semibold">26 topics</p>
+              <p className="mt-2 text-sm leading-6 text-zinc-300">
+                Units 1 to 4, from mechanics to particle physics.
+              </p>
+            </div>
+
+            <div className="card p-4">
+              <p className="text-xs uppercase tracking-[0.16em] text-muted">Coming next</p>
+              <p className="mt-2 text-base font-semibold">A Level Physics and Accounting</p>
+              <p className="mt-2 text-sm leading-6 text-zinc-300">
+                Physics Units 5 and 6, then A Level Accounting.
               </p>
             </div>
 
