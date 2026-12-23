@@ -4,7 +4,7 @@ export { sig, exactTo, qty, plain, unitBox, written, choice, CORRECT_ANSWER_NOTE
 export { slug, pickOne, explain, tickOne, matchUp, calc } from "../../physics/lib/parts";
 
 /** The text starts with an ordinary word: two or more letters, not an abbreviation or a function name (ln, log, sin…). */
-const ORDINARY = /^[A-Za-z][a-z]+(?![a-z.²³⁻₀-₉\/])/;
+const ORDINARY = /^(?:[Aa]n? (?=[a-z]{2})|[A-Za-z][a-z]+(?![a-z.²³⁻₀-₉\/]))/;
 const FUNCTIONS = /^(ln|log|sin|cos|tan|exp)\b/i;
 /** Capital first letter, unless the text starts with a symbol (h, t², ρ/A, ln V, p.d.): those keep their case. */
 export function cap(t: string): string {
@@ -115,3 +115,6 @@ export function tied(nouns: string[], direction: "up" | "down"): string {
 
 /** "a" or "an" for a word or a number as it is read aloud ("an 8 V supply", "an 11 Ω resistor"). */
 export const an = (word: string | number) => (/^[aeiou]|^8|^(11|18)(?![0-9])|^(11|18)[0-9]{3}(?![0-9])/i.test(String(word)) ? "an" : "a");
+
+/** The same, with a capital: "An 800 kg satellite". */
+export const An = (n: number | string) => (an(n) === "an" ? "An" : "A");

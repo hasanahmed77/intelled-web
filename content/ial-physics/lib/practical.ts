@@ -41,8 +41,8 @@ export function ms1(TECH: Technique[]): Pattern<U & { k: number; j: number }> {
     },
     build(p, difficulty): QuestionContent {
       const T = TECH[p.k];
-      const tech = pickOne("a", "(a)", "Which technique gives the most accurate measurement?", T.right, T.wrongs, `${T.right}: ${lowerFirst(T.why)}`);
-      const why = pickOne("b", "(b)", `The student decides to ${lowerFirst(T.right)}. Why does this improve the measurement?`, T.why, T.whyWrongs, T.why);
+      const tech = pickOne("a", "(a)", "Which technique gives the most accurate measurement?", T.right, T.wrongs, `${T.right}: ${lowerFirst(T.why)}.`);
+      const why = pickOne("b", "(b)", `The student decides to ${lowerFirst(T.right)}. Why does this improve the measurement?`, T.why, T.whyWrongs, `${T.why}.`);
       if (difficulty === "easy") return { stem: T.stem, parts: lettered([tech, T.num(p)]) };
       if (difficulty === "medium") return { stem: T.stem, parts: lettered([tech, why, T.num(p)]) };
       const T2 = TECH[(p.k + p.j) % TECH.length];
@@ -51,8 +51,8 @@ export function ms1(TECH: Technique[]): Pattern<U & { k: number; j: number }> {
         parts: lettered([
           { ...tech, stem: "For the first experiment, which technique gives the most accurate measurement?" },
           T.num(p),
-          { ...pickOne("c", "(c)", "For the second experiment, which technique gives the most accurate measurement?", T2.right, T2.wrongs, `${T2.right}: ${lowerFirst(T2.why)}`) },
-          pickOne("d", "(d)", `In the second experiment, the student decides to ${lowerFirst(T2.right)}. Why does this improve the measurement?`, T2.why, T2.whyWrongs, T2.why)
+          { ...pickOne("c", "(c)", "For the second experiment, which technique gives the most accurate measurement?", T2.right, T2.wrongs, `${T2.right}: ${lowerFirst(T2.why)}.`) },
+          pickOne("d", "(d)", `In the second experiment, the student decides to ${lowerFirst(T2.right)}. Why does this improve the measurement?`, T2.why, T2.whyWrongs, `${T2.why}.`)
         ])
       };
     }
@@ -72,7 +72,7 @@ export function ms2(INST: Instrument[]): Pattern<U & { k: number }> {
     },
     build(p, difficulty): QuestionContent {
       const I = INST[p.k];
-      const resolution = pickOne("a", "(a)", `What is the resolution of ${I.name}?`, I.res, INST.filter((x) => x.res !== I.res).slice(0, 3).map((x) => [x.res, `That is the resolution of ${x.name}.`] as [string, string]), `${cap(I.name)} reads to ${I.res}.`);
+      const resolution = pickOne("a", "(a)", `What is the resolution of ${I.name}?`, I.res, INST.filter((x) => x.res !== I.res).slice(0, 3).map((x) => [x.res, `That is the resolution of ${x.name}.`] as [string, string]), `${cap(I.name)} ${I.name.endsWith("calipers") ? "read" : "reads"} to ${I.res}.`);
       if (difficulty === "easy") {
         const a = on(p.u1, 1, 30, 0.1);
         const b = sig(a + on(p.u2, 20, 85, 0.1), 4);
@@ -297,19 +297,30 @@ export function un2(RED: Reduce[]): Pattern<U & { k: number }> {
 
 export type Accepted = { what: string; unit: string; candidates: Array<[string, number]>; sf: number };
 
+function un3Values(ACC: Accepted[], p: U & { k: number; c: number }) {
+  const A = ACC[p.k];
+  const real = A.candidates[p.c][1];
+  const off = (p.u1 < 0.5 ? -1 : 1) * on(p.u2, 1, 9, 0.5) / 100;
+  const got = Number(sig(real * (1 + off), A.sf).toPrecision(A.sf));
+  return { got, diff: (Math.abs(got - real) / real) * 100, unc: on(p.u3, 2, 12, 1) };
+}
+
 export function un3(ACC: Accepted[]): Pattern<U & { k: number; c: number }> {
   return {
     pick(rng) {
       const k = rng.int(0, ACC.length - 1);
       return { k, c: rng.int(0, ACC[k].candidates.length - 1), ...uu(rng) };
     },
+    accept(p) {
+      // The printed difference must be clearly on one side of the uncertainty, and not 0%.
+      const { diff, unc } = un3Values(ACC, p);
+      const shown = sig(diff, 2);
+      return shown >= 0.5 && Math.abs(shown - unc) >= 0.5;
+    },
     build(p, difficulty): QuestionContent {
       const A = ACC[p.k];
       const [name, real] = A.candidates[p.c];
-      const off = (p.u1 < 0.5 ? -1 : 1) * on(p.u2, 1, 9, 0.5) / 100;
-      const got = Number(sig(real * (1 + off), A.sf).toPrecision(A.sf));
-      const diff = (Math.abs(got - real) / real) * 100;
-      const unc = on(p.u3, 2, 12, 1);
+      const { got, diff, unc } = un3Values(ACC, p);
       const consistent = diff <= unc;
       const pd = calc("a", "(a)", `Calculate the percentage difference between the student's value and the accepted value for ${name}, ${fmt(real)} ${A.unit}.`, { label: "Percentage difference (%):", answer: pctSpec(diff), errors: perr(diff, [[(Math.abs(got - real) / got) * 100, "Divide by the accepted value."]]) }, 2, ["M1 difference ÷ accepted value × 100", `A1 ${pr(diff, 2)}%`], `|${fmt(got)} − ${fmt(real)}| ÷ ${fmt(real)} × 100 = ${fmt(sig(diff, 3))}%.`);
       const stem = `A student's experiment gives a value of ${fmt(got)} ${A.unit} for the ${A.what}.`;
@@ -347,7 +358,7 @@ export function pl1(PLANS: Plan[]): Pattern<U & { k: number }> {
       const P = PLANS[p.k];
       const stem = `A student plans an experiment to ${P.aim}.`;
       const instA = pickOne("a", "(a)", `Which instrument should be used to measure the ${P.a}?`, cap(P.aInst), P.wrongInst, `${cap(P.aInst)} for the ${P.a}; ${P.bInst} for the ${P.b}.`);
-      const method = pickOne("b", "(b)", "Which step makes the main measurement more accurate?", P.method, P.wrongMethod, P.method);
+      const method = pickOne("b", "(b)", "Which step makes the main measurement more accurate?", P.method, P.wrongMethod, `${P.method}.`);
       if (difficulty === "easy") return { stem, parts: lettered([instA, P.num(p)]) };
       if (difficulty === "medium") return { stem, parts: lettered([method, P.num(p)]) };
       return { stem, parts: lettered([instA, method, P.num(p), ...(P.extra ? [P.extra] : [])]) };

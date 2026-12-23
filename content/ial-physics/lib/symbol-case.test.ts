@@ -38,6 +38,10 @@ describe("cap and lowerFirst leave symbols alone", () => {
     expect(lowerFirst("The resistivity divided by the cross-sectional area, ρ/A")).toBe("the resistivity divided by the cross-sectional area, ρ/A");
     expect(lowerFirst("T² against l")).toBe("T² against l");
     expect(lowerFirst("GM tube")).toBe("GM tube");
+    expect(cap("a micrometer screw gauge")).toBe("A micrometer screw gauge");
+    expect(cap("a wave on a guitar string")).toBe("A wave on a guitar string");
+    expect(cap("a = (v² − u²)/2s")).toBe("a = (v² − u²)/2s");
+    expect(cap("sin C = 1/n")).toBe("sin C = 1/n");
   });
   it("finds a symbol whose case changed", () => {
     expect(caseSlips(["H against t²", "h against t", "h² against t"]).length).toBeGreaterThan(0);
