@@ -71,4 +71,6 @@ Not found: May 2023 P1; May 2023 P2R; May 2024 P1; May 2024 P1R; May 2024 P2; Ma
 
 `content/chemistry/templates/p<n>/gases-in-the-atmosphere/` (shared logic in `content/chemistry/lib/gases-in-the-atmosphere.ts`): GA1–GA3 on both papers.
 
-**Skipped:** drawing or labelling the gas-syringe apparatus (needs diagrams).
+**Diagram questions (C-7, `release: 2`):** `oxygen-in-air` (papers 1 and 2).
+
+**Skipped:** drawing the gas-syringe apparatus (M-9).

@@ -46,6 +46,9 @@ import { THINNER as IPH_THINNER } from "../../content/ial-physics/lib/resistivit
 import { NTC as IPH_NTC } from "../../content/ial-physics/lib/dividers";
 import { REDUCE as IPH_REDUCE } from "../../content/ial-physics/lib/practical";
 import { TERMINAL_CHECK as IPH_TERMINAL_CHECK } from "../../content/ial-physics/lib/practical1";
+import { LENZ as IPH_LENZ } from "../../content/ial-physics/lib/magnetism4";
+import { ALPHA as IPH_ALPHA, HIGH_E as IPH_HIGH_E } from "../../content/ial-physics/lib/nuclear4";
+import { MUONS as IPH_MUONS } from "../../content/ial-physics/lib/particles";
 /** An answer and the ids of the points an examiner would award it. */
 export type EvalCase = { question: string; points: WrittenPoint[]; answer: string; met: string[] };
 
@@ -499,4 +502,28 @@ CASES.push(
   { question: IPH1.hanging, points: pts(IPH_HANGING), met: [], answer: "The object turns until its centre of gravity is directly above the support." },
   { question: IPH2.pulse, points: pts(IPH_PULSE_ECHO), met: ["time"], answer: "You measure the time until the echo comes back and multiply the speed by the time." },
   { question: IPH2.pulse, points: pts(IPH_PULSE_ECHO), met: ["pulse", "time", "distance"], answer: "A short burst of ultrasound is sent into the steel and some reflects off the crack. Time how long until the echo returns, then the depth is speed times time divided by 2." }
+);
+
+// IAL Physics Unit 4 (theory): right, flipped (wrong direction or pole), swapped (a property given to the other noun) and vague answers
+const IPH4 = {
+  lenz: "A bar magnet is pushed, north pole first, into a coil connected to a sensitive ammeter. Explain why a current flows and why the coil pushes back on the magnet.",
+  alpha: "In Rutherford's experiment, alpha particles were fired at a thin gold foil. Describe the observations and explain what each one shows about the structure of the atom.",
+  highE: "Electrons with an energy of 0.7 GeV are scattered off nuclei to investigate the structure of nucleons. Explain why such high energies are needed to investigate the structure of nucleons.",
+  muons: "Muons are made high in the atmosphere and travel down at 0.98c. A muon at rest has a mean lifetime of 2.2 μs. Many more muons reach the ground than this distance suggests. Explain why."
+};
+CASES.push(
+  { question: IPH4.lenz, points: pts(IPH_LENZ), met: ["change", "oppose", "pole"], answer: "As the magnet moves in, the flux linking the coil changes so an emf is induced. The current opposes the change, so the near end becomes a north pole and repels the magnet." },
+  { question: IPH4.lenz, points: pts(IPH_LENZ), met: ["change"], answer: "The changing flux induces an e.m.f. The induced current helps the change, so the coil end becomes a south pole and attracts the magnet in." },
+  { question: IPH4.lenz, points: pts(IPH_LENZ), met: [], answer: "The near end of the coil becomes a south pole, which repels the north pole of the magnet." },
+  { question: IPH4.lenz, points: pts(IPH_LENZ), met: [], answer: "Electricity flows because of magnetism." },
+  { question: IPH4.alpha, points: pts(IPH_ALPHA), met: ["straight", "deflected", "back"], answer: "Most went straight through so the atom is mostly empty space. Some were deflected slightly so the nucleus is positively charged. A very few bounced back so the nucleus is tiny and dense." },
+  { question: IPH4.alpha, points: pts(IPH_ALPHA), met: [], answer: "Most were deflected so the atom is mostly empty space. Few passed straight through." },
+  { question: IPH4.alpha, points: pts(IPH_ALPHA), met: [], answer: "A few bounced back because they hit electrons. Most bounced back so the nucleus is large." },
+  { question: IPH4.highE, points: pts(IPH_HIGH_E), met: ["wavelength", "size"], answer: "High energy electrons have a short de Broglie wavelength, about the size of a nucleon, so they diffract and show its structure." },
+  { question: IPH4.highE, points: pts(IPH_HIGH_E), met: ["size"], answer: "High energy gives a longer wavelength so it is similar in size to the nucleus." },
+  { question: IPH4.highE, points: pts(IPH_HIGH_E), met: [], answer: "They need lots of energy to break the nucleus." },
+  { question: IPH4.muons, points: pts(IPH_MUONS), met: ["dilate", "further"], answer: "They travel near the speed of light so time dilation makes their lifetime longer in our frame, so more reach the ground." },
+  { question: IPH4.muons, points: pts(IPH_MUONS), met: [], answer: "Their half-life is shorter at high speed so fewer reach the surface." },
+  { question: IPH4.muons, points: pts(IPH_MUONS), met: ["further"], answer: "They move faster than light so they reach the ground." },
+  { question: IPH4.muons, points: pts(IPH_MUONS), met: ["dilate", "further"], answer: "Time passes more slowly for the muon so they live longer and travel further before decaying." }
 );

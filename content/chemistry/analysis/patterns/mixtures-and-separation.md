@@ -111,4 +111,6 @@ Not found: Nov 2025 P2; Jun 2026 P2. Marks are the parts' marks; a question can 
 
 `content/chemistry/templates/p<n>/mixtures-and-separation/` (shared logic in `content/chemistry/lib/mixtures-and-separation.ts`): MS1–MS3 on both papers. Chromatograms are given as distances.
 
-**Skipped:** reading a drawn chromatogram (needs a diagram).
+**Diagram questions (C-7, `release: 2`):** `chromatograms` (papers 1 and 2); `particle-boxes` (paper 2); `separation-apparatus` (paper 1).
+
+**Skipped:** nothing.

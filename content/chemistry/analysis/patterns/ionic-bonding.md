@@ -90,4 +90,6 @@ Not found: Nov 2024 P2; May 2025 P2R; Jun 2026 P2R. Marks are the parts' marks; 
 
 `content/chemistry/templates/p<n>/ionic-bonding/` (shared logic in `content/chemistry/lib/ionic-bonding.ts`): IB1–IB3 on both papers, on the `chem-formula` and `electron-config` answer types.
 
+**Diagram questions (C-7, `release: 2`):** `ion-diagrams` (papers 1 and 2).
+
 **Skipped:** drawing dot-and-cross diagrams (needs drawing, M-9); the ions' configurations and charges are asked instead.

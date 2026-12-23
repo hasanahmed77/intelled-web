@@ -84,3 +84,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 4F Nucleon and proton numbers, alpha scattering, thermionic emission, linacs and cyclotrons, r = p/BQ, detectors, why high energies are needed (111-117) | NA1, NA2, NA3, NA4 |
+
+## Templates (2026-12-23)
+
+- nucleon-and-proton-numbers (NA1), alpha-scattering (NA2), accelerators (NA3), probing-nucleons (NA4).

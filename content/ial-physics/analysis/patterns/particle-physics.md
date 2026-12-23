@@ -79,3 +79,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 4G E = c²Δm, MeV and GeV units, relativistic lifetimes, quarks and leptons, antiparticles, conservation laws and particle equations (118-124) | PP1, PP2, PP3, PP4 |
+
+## Templates (2026-12-23)
+
+- mass-energy (PP1), quarks-and-hadrons (PP2), conservation-laws (PP3), relativistic-lifetime (PP4).

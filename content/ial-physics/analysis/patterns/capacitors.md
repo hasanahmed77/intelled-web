@@ -51,3 +51,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 4D Capacitance, energy stored, charging and discharging, exponential decay and the time constant (100-104) | CA1, CA2 |
+
+## Templates (2026-12-23)
+
+- capacitance-and-energy (CA1), charging-and-discharging (CA2).

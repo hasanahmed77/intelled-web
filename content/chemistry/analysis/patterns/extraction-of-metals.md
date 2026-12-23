@@ -55,4 +55,6 @@ Not found: May 2023 P2; May 2024 P2; May 2024 P2R; May 2025 P2; Nov 2025 P2; Jun
 
 `content/chemistry/templates/p2/extraction-of-metals/` (shared logic in `content/chemistry/lib/extraction-of-metals.ts`): EX1–EX2, Paper 2 only.
 
+**Diagram questions (C-7, `release: 2`):** `alloy-diagrams` (paper 2).
+
 **Skipped:** drawing alloy structures (needs drawing, M-9).

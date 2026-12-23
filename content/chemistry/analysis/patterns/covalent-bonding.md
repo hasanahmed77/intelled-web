@@ -79,4 +79,6 @@ Not found: May 2023 P2; May 2023 P2R; May 2024 P2R; Nov 2024 P2; May 2025 P2; Ma
 
 `content/chemistry/templates/p<n>/covalent-bonding/` (shared logic in `content/chemistry/lib/covalent-bonding.ts`): CB1–CB3 on both papers.
 
+**Diagram questions (C-7, `release: 2`):** `dot-and-cross` (papers 1 and 2); `giant-structures` (papers 1 and 2).
+
 **Skipped:** drawing dot-and-cross diagrams (needs drawing, M-9); shared and non-bonding pairs are counted instead.

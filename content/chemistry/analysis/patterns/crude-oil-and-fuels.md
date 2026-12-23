@@ -91,3 +91,5 @@ Not found: Nov 2023 P2; May 2024 P2R; Nov 2025 P2; Jun 2026 P2. Marks are the pa
 ## Templates (2026-12-22)
 
 `content/chemistry/templates/p<n>/crude-oil-and-fuels/` (shared logic in `content/chemistry/lib/crude-oil-and-fuels.ts`): CO1–CO3 on both papers.
+
+**Diagram questions (C-7, `release: 2`):** `fractionating-column` (papers 1 and 2).

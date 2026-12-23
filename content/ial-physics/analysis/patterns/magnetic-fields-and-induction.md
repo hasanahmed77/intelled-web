@@ -65,3 +65,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 4E Flux density and flux linkage, forces on charges and currents, electromagnetic induction, Faraday's and Lenz's laws (105-110) | MI1, MI2, MI3 |
+
+## Templates (2026-12-23)
+
+- force-on-moving-charges (MI1), force-on-a-current (MI2), electromagnetic-induction (MI3).

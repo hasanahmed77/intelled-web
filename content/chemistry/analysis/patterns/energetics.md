@@ -87,4 +87,6 @@ Not found: May 2023 P2; Nov 2023 P1; Jun 2026 P1R. Marks are the parts' marks; a
 
 `content/chemistry/templates/p<n>/energetics/` (shared logic in `content/chemistry/lib/energetics.ts`): EN1 and EN2 on both papers, EN3 on Paper 2.
 
+**Diagram questions (C-7, `release: 2`):** `energy-levels` (paper 2); `thermometer-readings` (papers 1 and 2).
+
 **Skipped:** drawing energy level diagrams (M-9); the products' level is asked as a choice.
