@@ -83,8 +83,8 @@ function iePart(id: string, label: string, s: string, n: number): QuestionPart {
   };
 }
 const DEFINE: Point[] = [
-  { id: "mole", text: "It is the energy per mole for removing the outermost electron from each atom", accept: [["energy|enthalpy", "remov*|lose|loss|take away|taken", "electron*"], ["energy|enthalpy", "mole|mol"]] },
-  { id: "gas", text: "It starts from gaseous atoms, giving gaseous 1+ ions", accept: [["gas*|(g)"]] }
+  { id: "mole", text: "It is the energy per mole for removing the outermost electron from each atom", accept: [["energy|enthalpy", "remov*|lose|loss|take away|taken", "electron*"], ["energy|enthalpy", "mole|mol"]], reject: [["gain*|gained|accept*|add* an electron|add* one electron|added|electron affinity"]] },
+  { id: "gas", text: "It starts from gaseous atoms, giving gaseous 1+ ions", accept: [["gas*|(g)"]], reject: [["gain*|gained|accept*|add* an electron|add* one electron|added|electron affinity"]] }
 ];
 
 type IE1 = { m: number; d: number; s: number; v: number };
@@ -124,7 +124,7 @@ const SUCCESSIVE: Record<string, { group: number; ie: number[] }> = {
   Cl: { group: 7, ie: [1251, 2298, 3822, 5159, 6542, 9362, 11018, 33604] }
 };
 export const ACROSS: Point[] = [
-  { id: "charge", text: "The nuclear charge increases (more protons)", accept: [["nuclear charge|proton*|nucleus|charge", "increas*|more|greater|larger|bigger|higher"]] },
+  { id: "charge", text: "The nuclear charge increases (more protons)", accept: [["nuclear charge increas*|nuclear charge is increas*|charge increas*|increas* nuclear charge|increase in nuclear charge|greater nuclear charge|higher nuclear charge|larger nuclear charge|bigger nuclear charge|more nuclear charge|nuclear charge is greater|nuclear charge is higher|nuclear charge is larger|more protons|extra proton*|another proton|one more proton|proton number increas*|number of protons increas*|more positive nucleus|nucleus is more positive|more charge in the nucleus|charge on the nucleus increas*|atomic number increas*"]], reject: [["nuclear charge decreas*|fewer protons|less protons|nuclear charge is lower|nuclear charge is smaller|lower nuclear charge|smaller nuclear charge|less nuclear charge"]] },
   { id: "shield", text: "The shielding is similar because the electrons are in the same shell", accept: [["shield*|screen*|shell|energy level", "same|similar"]] },
   { id: "pull", text: "So the outer electron is closer and attracted more strongly", accept: [["attract*|pull*|held|hold", "strong*|more|greater|closer"], ["radius|atom*", "smaller|decreas*"]] }
 ];
@@ -138,7 +138,7 @@ const ANOMALY: Array<{ hi: string; lo: string; kind: "p" | "pair"; shell: number
   { hi: "P", lo: "S", kind: "pair", shell: 3 }, { hi: "N", lo: "O", kind: "pair", shell: 2 }
 ];
 export const pPoints = (n: number): Point[] => [
-  { id: "sub", text: `The outer electron removed is in a ${n}p sub-shell (orbital), not ${n}s`, accept: [[`${n}p|p sub-shell|p subshell|p sub shell|p orbital|p-orbital|p-subshell|p-sub-shell|p electron|p-electron`]] },
+  { id: "sub", text: `The outer electron removed is in a ${n}p sub-shell (orbital), not ${n}s`, accept: [[`${n}p|p sub-shell|p subshell|p sub shell|p orbital|p-orbital|p-subshell|p-sub-shell|p electron|p-electron`]], reject: [[`from the ${n}s|from a ${n}s|from ${n}s|in the ${n}s|in a ${n}s|${n}s is higher|${n}p is lower|${n}p sub-shell is lower|${n}p subshell is lower|${n}p orbital is lower|lower in energy than ${n}s`]] },
   { id: "energy", text: `The ${n}p electron is higher in energy (further from the nucleus and shielded by the ${n}s electrons)`, accept: [["higher energy|higher in energy|further from|farther from|more shield*|greater shield*|extra shield*|shielded by|screened by|shielding from the|shielding by the|partly shielded|partially shielded|partly screened"]] },
   { id: "easier", text: "So less energy is needed to remove it", accept: [["less energy|lower energy|easier|more easily|less ionisation energy|lower ionisation energy"]] }
 ];
@@ -147,7 +147,7 @@ const G5: Record<number, string> = { 2: "nitrogen", 3: "phosphorus" };
 export const pairPoints = (n: number): Point[] => [
   { id: "pair", text: `The electron removed is one of a pair in the same ${n}p orbital`, accept: [["pair*|paired|two electrons|spin pair*", "orbital|same|sub-shell|subshell|box"]], reject: [[`${G5[n]} has a pair|${G5[n]} has paired|${G5[n]} has two electrons in|${G5[n]} has a spin pair|${G5[n]} has an electron pair|${G5[n]} has a paired|${G5[n]} electron* * paired|${G5[n]} electron* are paired|${G5[n]} electron is paired|in ${G5[n]} two electrons|in ${G5[n]} the electrons are paired|in ${G5[n]} the electron is paired`]] },
   { id: "repel", text: "The paired electrons repel each other", accept: [["repel*|repulsion"]], reject: [[`${G5[n]} has a pair|${G5[n]} has paired|${G5[n]} has two electrons in|${G5[n]} has a spin pair|${G5[n]} has an electron pair|${G5[n]} has a paired|${G5[n]} electron* are paired|${G5[n]} electron is paired|in ${G5[n]} two electrons|in ${G5[n]} the electrons are paired`]] },
-  { id: "easier", text: "So less energy is needed to remove it", accept: [["less energy|lower energy|easier|more easily|less ionisation energy|lower ionisation energy"]] }
+  { id: "easier", text: "So less energy is needed to remove it", accept: [["less energy|lower energy|easier|more easily|less ionisation energy|lower ionisation energy"]], reject: [[`${G5[n]} has a pair|${G5[n]} has paired|${G5[n]} has two electrons in|${G5[n]} has a spin pair|${G5[n]} has an electron pair|${G5[n]} has a paired|${G5[n]} electron* are paired|${G5[n]} electron is paired|in ${G5[n]} two electrons|in ${G5[n]} the electrons are paired`]] }
 ];
 
 // First ionisation energies / kJ mol⁻¹ (H to Ca).
