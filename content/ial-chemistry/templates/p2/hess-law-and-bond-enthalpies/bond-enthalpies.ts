@@ -1,5 +1,6 @@
 // HL2: ΔH from mean bond enthalpies, an unknown bond enthalpy, why values differ. Shared logic: content/ial-chemistry/lib/energetics.ts.
 import { defineTemplate } from "@/features/content/template";
+import { minusSigns } from "../../../lib/common";
 import { hl2 } from "../../../lib/energetics";
 
 export default defineTemplate({
@@ -11,5 +12,5 @@ export default defineTemplate({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "HL2: ΔH from mean bond enthalpies, an unknown bond enthalpy, why values differ",
-  ...hl2
+  ...minusSigns(hl2)
 });

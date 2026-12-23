@@ -1,5 +1,6 @@
 // MA2: Ea from the gradient of ln k against 1/T, from two points or two rate constants, kinetic and thermodynamic stability. Shared logic: content/ial-chemistry/lib/mechanisms.ts.
 import { defineTemplate } from "@/features/content/template";
+import { minusSigns } from "../../../lib/common";
 import { ma2 } from "../../../lib/mechanisms";
 
 export default defineTemplate({
@@ -11,5 +12,5 @@ export default defineTemplate({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "MA2: Ea from the gradient of ln k against 1/T, from two points or two rate constants, kinetic and thermodynamic stability",
-  ...ma2
+  ...minusSigns(ma2)
 });

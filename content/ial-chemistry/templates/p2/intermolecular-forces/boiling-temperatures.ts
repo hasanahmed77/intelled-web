@@ -1,5 +1,6 @@
 // IF2: boiling temperatures: branching, trends down a series, hydrogen-bonding anomalies. Shared logic: content/ial-chemistry/lib/intermolecular.ts.
 import { defineTemplate } from "@/features/content/template";
+import { minusSigns } from "../../../lib/common";
 import { if2 } from "../../../lib/intermolecular";
 
 export default defineTemplate({
@@ -11,5 +12,5 @@ export default defineTemplate({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "IF2: boiling temperatures: branching, trends down a series, hydrogen-bonding anomalies",
-  ...if2
+  ...minusSigns(if2)
 });

@@ -1,44 +1,24 @@
 import { describe, expect, it } from "vitest";
 import { generateQuestion } from "@/features/content/template";
+import { readableStrings, textStyleProblem } from "@/features/content/text-style";
 import { loadTemplateFiles } from "../../../scripts/lib/load-content";
+import { realMinus } from "./common";
 
 /**
- * Numbers students read must be written for people: no "4.18e-4" from JavaScript, and powers of ten
- * as LaTeX (\(\times 10^{-4}\)) or Unicode superscripts (10⁻⁴), never a plain-text "10^−4".
+ * Text students read, with the shared check (src/features/content/text-style.ts): no e-notation,
+ * no plain-text 10^, no hyphen as a minus sign, no "..". Answers keep the significant figures asked for.
  */
-const E_NOTATION = /\d(?:\.\d+)?e[-+−]?\d/i;
-const CARET = /10\^(?!\{)/;
 const SEEDS = 12;
 
-/** Every human-readable string in a generated question: stems, labels, options, feedback, mark schemes, explanations. */
-function strings(value: unknown, out: string[] = [], key = ""): string[] {
-  if (typeof value === "string") {
-    if (!["id", "answer", "kind", "type"].includes(key)) out.push(value);
-  } else if (Array.isArray(value)) value.forEach((v) => strings(v, out, key));
-  else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) strings(v, out, k);
-  return out;
-}
-
-export function badNumbers(text: string): string | null {
-  const plain = text.replace(/\\\(.*?\\\)/g, (m) => m.replace(/10\^/g, "10"));
-  if (E_NOTATION.test(plain)) return `e-notation: ${plain.match(E_NOTATION)![0]}`;
-  if (CARET.test(plain)) return `plain-text power of ten: ${plain.slice(Math.max(0, plain.search(CARET) - 10), plain.search(CARET) + 8)}`;
-  return null;
-}
-
-describe("badNumbers", () => {
-  it("flags e-notation and caret powers, and allows LaTeX and superscripts", () => {
-    expect(badNumbers("4.180e-4 K")).toMatch(/e-notation/);
-    expect(badNumbers("gradient 3.9E5")).toMatch(/e-notation/);
-    expect(badNumbers("4.180 × 10^−4")).toMatch(/power of ten/);
-    expect(badNumbers("4.180 \\(\\times 10^{-4}\\) K⁻¹")).toBeNull();
-    expect(badNumbers("4.180 × 10⁻⁴ K⁻¹")).toBeNull();
-    expect(badNumbers("× \\(10^6\\) ppm")).toBeNull();
-    expect(badNumbers("2e⁻ are gained; Fe³⁺ + e⁻ → Fe²⁺")).toBeNull();
+describe("realMinus", () => {
+  it("prints a minus sign before numbers outside LaTeX only", () => {
+    expect(realMinus("ΔcH is -2021 kJ (-101 °C); = -10 800 K")).toBe("ΔcH is −2021 kJ (−101 °C); = −10 800 K");
+    expect(realMinus("2-methylpropane, propan-1-ol, \\(10^{-4}\\)")).toBe("2-methylpropane, propan-1-ol, \\(10^{-4}\\)");
+    expect(textStyleProblem(realMinus("M1 -122 = 30"))).toBeNull();
   });
 });
 
-describe("IAL Chemistry numbers are written for students", async () => {
+describe("IAL Chemistry text passes the shared style check", async () => {
   const { files } = await loadTemplateFiles("ial-chemistry");
   it.each(files.map((f) => [f.template.id, f.template] as const))("%s", (_, template) => {
     const problems: string[] = [];
@@ -46,8 +26,8 @@ describe("IAL Chemistry numbers are written for students", async () => {
       for (let seed = 1; seed <= SEEDS; seed++) {
         let q;
         try { q = generateQuestion(template, { seed, difficulty }); } catch { continue; }
-        for (const s of strings(q)) {
-          const bad = badNumbers(s);
+        for (const s of readableStrings(q)) {
+          const bad = textStyleProblem(s);
           if (bad) problems.push(`${difficulty} seed ${seed}: ${bad}`);
         }
       }

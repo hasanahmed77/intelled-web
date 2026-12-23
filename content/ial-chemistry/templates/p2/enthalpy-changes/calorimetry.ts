@@ -1,5 +1,6 @@
 // EC2: Q = mcΔT, ΔcH from a spirit burner, ΔH of neutralisation or displacement in a cup. Shared logic: content/ial-chemistry/lib/energetics.ts.
 import { defineTemplate } from "@/features/content/template";
+import { minusSigns } from "../../../lib/common";
 import { ec2 } from "../../../lib/energetics";
 
 export default defineTemplate({
@@ -11,5 +12,5 @@ export default defineTemplate({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "EC2: Q = mcΔT, ΔcH from a spirit burner, ΔH of neutralisation or displacement in a cup",
-  ...ec2
+  ...minusSigns(ec2)
 });

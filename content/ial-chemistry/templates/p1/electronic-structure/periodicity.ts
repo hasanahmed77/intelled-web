@@ -1,5 +1,6 @@
 // IE4: blocks, what orders the table, Period 3 melting temperatures by structure and bonding. Shared logic: content/ial-chemistry/lib/electronic.ts.
 import { defineTemplate } from "@/features/content/template";
+import { minusSigns } from "../../../lib/common";
 import { ie4 } from "../../../lib/electronic";
 
 export default defineTemplate({
@@ -11,5 +12,5 @@ export default defineTemplate({
   difficulties: ["easy", "medium", "hard"],
   status: "approved",
   modelledOn: "IE4: blocks, what orders the table, Period 3 melting temperatures by structure and bonding",
-  ...ie4
+  ...minusSigns(ie4)
 });

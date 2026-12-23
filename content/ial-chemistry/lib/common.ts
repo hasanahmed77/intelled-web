@@ -1,6 +1,6 @@
 // Shared helpers for IAL Chemistry (YCH11) templates. The general part builders (numbers,
 // written answers, choices, tick tables, calculations) are the Physics ones; IAL data lives here.
-import { fmt as physicsFmt } from "../../physics/lib/common";
+import { fmt as physicsFmt, type Pattern } from "../../physics/lib/common";
 export { fmt, sig, exactTo, qty, plain, unitBox, written, choice, CORRECT_ANSWER_NOTE, type Pattern, type Point, type Option } from "../../physics/lib/common";
 export { slug, cap, pickOne, explain, tickOne, matchUp, errors, calc } from "../../physics/lib/parts";
 
@@ -133,4 +133,21 @@ export function hashChoice(id: string, label: string, stem: string, right: strin
     return `k${h.toString(36)}`;
   };
   return { id, label, stem, boxes: [{ id: "c", label: "Answer:", answer: { type: "choice", answer: hid(right), options: [{ id: hid(right), text: right }, ...wrong.map(([t, feedback]) => ({ id: hid(t), text: t, feedback }))] } }], rule: { kind: "all", marks: 1 }, markScheme: [`B1 ${right}`], explanation };
+}
+
+/** Text keys students read; answer matching (accept, reject, values, ids) is never touched. */
+const READ_KEYS = new Set(["stem", "label", "text", "markScheme", "explanation", "feedback", "modelAnswer"]);
+/** A hyphen printed as a minus sign before a number ("-2021 kJ", "(-101 °C)", "= -10 800 K") becomes "−", outside LaTeX. */
+export function realMinus(text: string): string {
+  return text.split(/(\\\(.*?\\\))/).map((seg, i) => (i % 2 ? seg : seg.replace(/(^|[\s(=×÷+:;,])-(?=\d|\.\d)/g, "$1−"))).join("");
+}
+function minusIn(value: unknown, read: boolean): unknown {
+  if (typeof value === "string") return read ? realMinus(value) : value;
+  if (Array.isArray(value)) return value.map((v) => minusIn(v, read));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, minusIn(v, READ_KEYS.has(k) || (read && !["id", "answer", "accept", "reject", "value", "variables"].includes(k)))]));
+  return value;
+}
+/** A pattern whose printed numbers use a real minus sign; values and marking are unchanged. */
+export function minusSigns<P>(pattern: Pattern<P>): Pattern<P> {
+  return { ...pattern, build: (p, difficulty) => minusIn(pattern.build(p, difficulty), false) as ReturnType<Pattern<P>["build"]> };
 }
