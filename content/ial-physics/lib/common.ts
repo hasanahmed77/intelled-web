@@ -72,8 +72,12 @@ export function sf(n: number, digits = 3): string {
 
 /** A value to sf significant figures as printed, keeping trailing zeros ("3.0", "0.250"). */
 export function pr(n: number, sfig: number): string {
-  const s = Number(n).toPrecision(sfig);
-  if (s.includes("e")) return sf(Number(s), sfig);
+  let s = Number(n).toPrecision(sfig);
+  if (s.includes("e")) {
+    const v = Number(s);
+    if (Math.abs(v) >= 1e6 || Math.abs(v) < 1e-3) return sf(v, sfig);
+    s = String(v);
+  }
   // thousands spaced as in fmt ("12 000"), from five digits
   return minus(s.replace(/^(-?)(\d{5,})/, (_, sign: string, int: string) => sign + int.replace(/\B(?=(\d{3})+(?!\d))/g, " ")));
 }

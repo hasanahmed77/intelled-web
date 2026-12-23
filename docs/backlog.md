@@ -672,6 +672,15 @@ Production migration run (baseline marked as applied, new migrations pushed), co
     - Drawing (M-9): motion and SHM sketches, free-body diagrams, field lines, ray paths, H-R axes. Until then `choice` of sketches and `select` of forces. Plotting (M-18) for the Unit 3 and 6 graphs: processed values, gradients and constants are asked instead. Circuit drawing (M-19): `choice` of circuits.
     - Extended (*) questions: Pearson's indicative-content points are written points (1 mark each); the two linkage marks are not given, so these parts carry the indicative-content marks only.
     - Topics published locally (newest first):
+      - thermal-energy ✅ specific heat capacity, specific latent heat, internal energy (3 templates)
+      - ideal-gases ✅ gas equation, kinetic theory (2 templates)
+      - binding-energy-fission-fusion ✅ binding energy, fission and fusion (2 templates)
+      - radioactive-decay ✅ nature of radiation, nuclear equations, half-life and activity (3 templates)
+      - simple-harmonic-motion ✅ conditions and graphs, mass-spring and pendulum (2 templates)
+      - resonance-and-damping ✅ resonance, damping (2 templates)
+      - gravitational-fields ✅ gravitation and g, gravitational potential, orbits, comparing fields (4 templates)
+      - stars ✅ black body radiation, astronomical distances, H–R diagram (3 templates)
+      - cosmology ✅ redshift, Hubble's law and fate (2 templates)
       - momentum-and-collisions ✅ impulse and force, collisions in two dimensions, elastic and inelastic (3 templates)
       - circular-motion ✅ angular velocity, centripetal force (2 templates)
       - electric-fields ✅ Coulomb's law, uniform fields, field lines and potential (3 templates)

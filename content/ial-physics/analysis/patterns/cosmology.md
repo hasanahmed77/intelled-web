@@ -50,3 +50,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 5I Doppler effect, redshift, Hubble's law, the age and fate of the universe (169-171) | CO1, CO2 |
+
+## Templates (2026-12-23)
+
+- redshift (CO1), hubble-and-fate (CO2).

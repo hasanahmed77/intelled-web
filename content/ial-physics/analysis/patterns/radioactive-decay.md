@@ -63,3 +63,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 5D Background radiation, alpha, beta and gamma, nuclear equations, gamma absorption, random decay, half-life, activity and the decay constant (137-142) | RD1, RD2, RD3 |
+
+## Templates (2026-12-23)
+
+- nature-of-radiation (RD1), nuclear-equations (RD2), half-life-and-activity (RD3).

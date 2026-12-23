@@ -48,6 +48,9 @@ import { TERMINAL_CHECK as IPH_TERMINAL_CHECK } from "../../content/ial-physics/
 import { LENZ as IPH_LENZ } from "../../content/ial-physics/lib/magnetism4";
 import { ALPHA as IPH_ALPHA, HIGH_E as IPH_HIGH_E } from "../../content/ial-physics/lib/nuclear4";
 import { MUONS as IPH_MUONS } from "../../content/ial-physics/lib/particles";
+import { PRESSURE as IPH_PRESSURE } from "../../content/ial-physics/lib/thermal5";
+import { FUSION as IPH_FUSION } from "../../content/ial-physics/lib/nuclear5";
+import { RESONANCE as IPH_RESONANCE } from "../../content/ial-physics/lib/shm5";
 /** An answer and the ids of the points an examiner would award it. */
 export type EvalCase = { question: string; points: WrittenPoint[]; answer: string; met: string[] };
 
@@ -525,4 +528,26 @@ CASES.push(
   { question: IPH4.muons, points: pts(IPH_MUONS), met: [], answer: "Their half-life is shorter at high speed so fewer reach the surface." },
   { question: IPH4.muons, points: pts(IPH_MUONS), met: ["further"], answer: "They move faster than light so they reach the ground." },
   { question: IPH4.muons, points: pts(IPH_MUONS), met: ["dilate", "further"], answer: "Time passes more slowly for the muon so they live longer and travel further before decaying." }
+);
+
+// IAL Physics Unit 5 (thermal, nuclear, oscillations)
+const IPH5 = {
+  pressure: "A sealed container of gas is heated. Its volume does not change. Use kinetic theory to explain why the pressure of the gas increases.",
+  fusion: "Fusion happens in the cores of stars, but is very hard to achieve in a reactor on Earth. Explain why fusion needs both a very high temperature and a very high density.",
+  resonance: "A footbridge swayed dangerously when a large crowd walked across it in step. Explain why this happened."
+};
+CASES.push(
+  { question: IPH5.pressure, points: pts(IPH_PRESSURE), met: ["momentum", "speed", "rate"], answer: "When molecules hit the walls their momentum changes, so there is a force on the wall. When heated the molecules move faster, so they collide with the walls more often and with a bigger change in momentum, so pressure increases." },
+  { question: IPH5.pressure, points: pts(IPH_PRESSURE), met: ["momentum"], answer: "Molecules hit the walls and change momentum, exerting a force. When heated the molecules move slower so they hit the wall less often." },
+  { question: IPH5.pressure, points: pts(IPH_PRESSURE), met: [], answer: "The molecules expand when heated so they take up more room and push on the walls." },
+  { question: IPH5.pressure, points: pts(IPH_PRESSURE), met: ["rate"], answer: "Pressure is caused by molecules colliding with each other, and when heated they hit the walls more often." },
+  { question: IPH5.pressure, points: pts(IPH_PRESSURE), met: [], answer: "The gas gets hotter so the pressure goes up." },
+  { question: IPH5.fusion, points: pts(IPH_FUSION), met: ["repel", "hot", "dense"], answer: "Nuclei are positive so they repel. A very high temperature gives them enough kinetic energy to get close for the strong force. A high density means collisions happen often enough." },
+  { question: IPH5.fusion, points: pts(IPH_FUSION), met: [], answer: "Nuclei attract each other, so a low temperature is enough to make them fuse." },
+  { question: IPH5.fusion, points: pts(IPH_FUSION), met: ["dense"], answer: "The temperature must be low so the nuclei move slowly and can stick together, and the density must be high so collisions happen often." },
+  { question: IPH5.fusion, points: pts(IPH_FUSION), met: [], answer: "It needs a lot of energy." },
+  { question: IPH5.resonance, points: pts(IPH_RESONANCE), met: ["match", "energy", "damage"], answer: "The walking frequency matched the natural frequency of the bridge, so resonance happened and the amplitude became very large, which could damage it." },
+  { question: IPH5.resonance, points: pts(IPH_RESONANCE), met: [], answer: "The walking frequency was different from the natural frequency, so the amplitude decreased." },
+  { question: IPH5.resonance, points: pts(IPH_RESONANCE), met: [], answer: "The natural frequency of the bridge was higher than the frequency of walking so it moved." },
+  { question: IPH5.resonance, points: pts(IPH_RESONANCE), met: [], answer: "The bridge was weak." }
 );

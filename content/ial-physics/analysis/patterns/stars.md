@@ -72,3 +72,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 5H Black body radiation, Stefan-Boltzmann and Wien's laws, intensity and luminosity, parallax and standard candles, the Hertzsprung-Russell diagram and stellar life cycles (161-168) | ST1, ST2, ST3 |
+
+## Templates (2026-12-23)
+
+- black-body-radiation (ST1), astronomical-distances (ST2), hr-diagram (ST3).

@@ -52,3 +52,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 5E Conditions for SHM, displacement, velocity and acceleration equations and graphs, mass-spring and pendulum periods (143-147, 149) | SH1, SH2 |
+
+## Templates (2026-12-23)
+
+- conditions-and-graphs (SH1), mass-spring-and-pendulum (SH2).

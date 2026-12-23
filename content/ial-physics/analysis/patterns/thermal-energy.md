@@ -62,3 +62,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 5A ΔE = mcΔθ and ΔE = LΔm, thermistor calibration, internal energy, absolute zero (125-129) | TE1, TE2, TE3 |
+
+## Templates (2026-12-23)
+
+- specific-heat-capacity (TE1), specific-latent-heat (TE2), internal-energy (TE3).

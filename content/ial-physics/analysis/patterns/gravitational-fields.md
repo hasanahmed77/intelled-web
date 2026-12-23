@@ -77,3 +77,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 5G Field strength, Newton's law of gravitation, radial fields and potential, comparing with electric fields, orbits (154-160) | GF1, GF2, GF3, GF4 |
+
+## Templates (2026-12-23)
+
+- gravitation-and-g (GF1), gravitational-potential (GF2), orbits (GF3), comparing-fields (GF4).

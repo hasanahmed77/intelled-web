@@ -49,3 +49,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 5C Nuclear binding energy, atomic mass units, fission and fusion, conditions for fusion (133-136) | BE1, BE2 |
+
+## Templates (2026-12-23)
+
+- binding-energy (BE1), fission-and-fusion (BE2).

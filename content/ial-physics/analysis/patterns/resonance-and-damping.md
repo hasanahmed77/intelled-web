@@ -48,3 +48,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 5F Energy in oscillations, free and forced oscillations, resonance, damping (148, 150-153) | RS1, RS2 |
+
+## Templates (2026-12-23)
+
+- resonance (RS1), damping (RS2).

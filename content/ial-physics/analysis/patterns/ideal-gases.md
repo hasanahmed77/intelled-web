@@ -52,3 +52,7 @@ Not found: none; every sitting has a question on it.
 | Spec point | Patterns |
 |---|---|
 | 5B pV = NkT, the gas laws, average kinetic energy of molecules (130-132) | IG1, IG2 |
+
+## Templates (2026-12-23)
+
+- gas-equation (IG1), kinetic-theory (IG2).

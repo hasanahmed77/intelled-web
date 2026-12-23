@@ -558,5 +558,166 @@
     "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). PP4. Distance in one lifetime without relativity; time dilation (rejects 'faster than light' and a shorter lifetime); hard: γ and the dilated lifetime.",
     "reviewer": "claude",
     "at": "2026-12-23T02:48:06.315Z"
+  },
+  {
+    "templateId": "iph5-thermal-energy-internal-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). TE3. Internal energy as random kinetic plus potential; °C to K; absolute zero; hard: calibrating a thermistor thermometer and the NTC p.d.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:41.837Z"
+  },
+  {
+    "templateId": "iph5-thermal-energy-specific-heat-capacity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). TE1. ΔE = mcΔθ in grams and kelvin; mass from density for a heater; hard: coolant flow power and the temperature rise of another liquid.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:42.837Z"
+  },
+  {
+    "templateId": "iph5-thermal-energy-specific-latent-heat",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). TE2. Melting or boiling with the right L; warming ice then melting it; hard: heater in a funnel with a control, why the control, why L comes out high.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:43.837Z"
+  },
+  {
+    "templateId": "iph5-ideal-gases-gas-equation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). IG1. N = pV/kT with T in K; molecules from mass and molar mass, then pressure; hard: sealed can p/T and whether it bursts, Boyle's law graph.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:44.837Z"
+  },
+  {
+    "templateId": "iph5-ideal-gases-kinetic-theory",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). IG2. ½m⟨c²⟩ = 3/2 kT and doubling T; rms speeds of two gases at one temperature; hard: the three-point pressure explanation (direction tied to speed and rate).",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:45.837Z"
+  },
+  {
+    "templateId": "iph5-binding-energy-fission-fusion-binding-energy",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). BE1. u to kg and the meaning of mass defect; mass defect and binding energy per nucleon for six nuclides; hard: energy per fission or fusion, in J, per gram of fuel, and why energy is released.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:46.837Z"
+  },
+  {
+    "templateId": "iph5-binding-energy-fission-fusion-fission-and-fusion",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). BE2. Naming fission or fusion; iron at the peak; hard: why fusion needs high temperature and density (repulsion, kinetic energy, collision rate).",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:47.837Z"
+  },
+  {
+    "templateId": "iph5-radioactive-decay-half-life-and-activity",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). RD3. λ = ln 2/t½ in s⁻¹, percentage left after whole half-lives, A = λN; hard: age from the fraction of activity left with ln.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:48.837Z"
+  },
+  {
+    "templateId": "iph5-radioactive-decay-nature-of-radiation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). RD1. Most ionising, corrected count rate, choosing a source for a use (smoke alarm, paper, tracer, sterilising), hazard of alpha inside the body.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:49.837Z"
+  },
+  {
+    "templateId": "iph5-radioactive-decay-nuclear-equations",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). RD2. Daughter A and Z after alpha and beta-minus, n → p + e⁻ + ν̄; hard: alpha then two beta-minus gives an isotope of the parent.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:50.837Z"
+  },
+  {
+    "templateId": "iph5-simple-harmonic-motion-conditions-and-graphs",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). SH1. The minus sign in a = −ω²x, where v, a, Ek and force peak, a–x graph, defining SHM and the phase of v.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:51.837Z"
+  },
+  {
+    "templateId": "iph5-simple-harmonic-motion-mass-spring-and-pendulum",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). SH2. Pendulum or spring period and what doesn't change it; v_max = ωA and Ek; hard: unknown mass from frequency and adding a second mass.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:52.837Z"
+  },
+  {
+    "templateId": "iph5-resonance-and-damping-damping",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). RS2. Why oscillations die away, energy left when the amplitude falls (E ∝ A²); hard: dampers broaden and lower the peak, ductile materials absorb energy.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:53.837Z"
+  },
+  {
+    "templateId": "iph5-resonance-and-damping-resonance",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). RS1. Examples and definition of resonance, peak at the natural frequency; hard: explaining resonance in a bridge, chimney, machine or road bridge (match tied to the natural frequency).",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:54.837Z"
+  },
+  {
+    "templateId": "iph5-gravitational-fields-comparing-fields",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). GF4. Similarities and differences with electric fields, the force between two masses, gravity between protons.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:55.837Z"
+  },
+  {
+    "templateId": "iph5-gravitational-fields-gravitation-and-g",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). GF1. g = GM/r² for five bodies, weight of a lander, force at altitude (r from the centre); hard: g on a planet from mass and radius ratios, inverse square.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:56.837Z"
+  },
+  {
+    "templateId": "iph5-gravitational-fields-gravitational-potential",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). GF2. V = −GM/r and why negative, potential energy at the surface; ΔE between two heights; escape speed.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:57.837Z"
+  },
+  {
+    "templateId": "iph5-gravitational-fields-orbits",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). GF3. Orbital speed √(GM/r), period in minutes; hard: height from the period, weightlessness in orbit.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:58.837Z"
+  },
+  {
+    "templateId": "iph5-stars-astronomical-distances",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). ST2. Parallax distance in pc and its limit, distance from luminosity and intensity, standard candles.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:15:59.837Z"
+  },
+  {
+    "templateId": "iph5-stars-black-body-radiation",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). ST1. Wien's law peak wavelength and colour, luminosity from radius and temperature; hard: intensity at the Earth and radius from L and T.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:16:00.837Z"
+  },
+  {
+    "templateId": "iph5-stars-hr-diagram",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). ST3. Regions of the H–R diagram, the reversed temperature axis, cluster turn-off and age, the path of a Sun-like star.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:16:01.837Z"
+  },
+  {
+    "templateId": "iph5-cosmology-hubble-and-fate",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). CO2. v = H₀d in km s⁻¹, H₀ in s⁻¹ and the age 1/H₀ in years; hard: density above critical and why the fate is uncertain (dark matter).",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:16:02.837Z"
+  },
+  {
+    "templateId": "iph5-cosmology-redshift",
+    "decision": "approved",
+    "note": "Reviewed against docs/content-review.md: content:check 0/0, stress 300 seeds per difficulty with no problems, content:build fills 10 worksheets per difficulty; read samples at every difficulty and recalculated the answers; written points tried with right, flipped, swapped and vague answers (direction tied to its noun). CO1. z from four spectral lines, receding galaxies, v = zc; hard: radar speed camera Δf = 2vf/c and its sign.",
+    "reviewer": "claude",
+    "at": "2026-12-23T03:16:03.837Z"
   }
 ]
