@@ -46,5 +46,5 @@ describe("IAL Physics uses a and an correctly before numbers", async () => {
         for (const t of readableStrings(q)) if (WRONG_A.test(t) || WRONG_AN.test(t) || WRONG_A_WORD.test(t.replace(/\\\(.*?\\\)/g, ""))) problems.push(`${difficulty} ${seed}: ${t.slice(0, 100)}`);
       }
     expect([...new Set(problems)].slice(0, 4)).toEqual([]);
-  });
+  }, 30_000); // builds many questions; slow on CI with coverage
 });
