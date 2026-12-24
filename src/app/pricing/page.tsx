@@ -36,6 +36,7 @@ const tier: Tier = {
   badge: null,
   highlighted: true,
   features: [
+    "33,000 questions across 120 topics",
     "Mathematics B, Further Pure Mathematics and A Level Mathematics, all included",
     "Guided mode picks your next set and moves you up",
     "Marks for your working, with a note on every mistake",

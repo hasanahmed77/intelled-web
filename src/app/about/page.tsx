@@ -70,7 +70,7 @@ export default function AboutPage() {
             <p>
               <span className="text-white">Pearson Edexcel International GCSE Mathematics B</span> (4MB1),{" "}
               <span className="text-white">Further Pure Mathematics</span> (4PM1) and{" "}
-              <span className="text-white">International A Level Mathematics</span> (P1 to P4, S1 and M1): every topic.
+              <span className="text-white">International A Level Mathematics</span> (P1 to P4, S1 and M1): every topic, with 33,000 questions in all.
             </p>
             <p className="text-sm text-zinc-500">
               intellED is independent and is not affiliated with or endorsed by Pearson.

@@ -6,6 +6,7 @@ import { StartPracticeLink } from "@/features/practice/components/start-practice
 
 const points = [
   "Pearson Edexcel IGCSE & A Level",
+  "33,000 questions",
   "Mathematics B",
   "Further Pure Mathematics",
   "A Level Mathematics"
@@ -179,8 +180,8 @@ export default function HomePage() {
                 Ready today.
               </h2>
               <p className="mt-3 max-w-2xl text-sm text-zinc-300 sm:text-base">
-                Pearson Edexcel Mathematics B, Further Pure Mathematics and International A Level Mathematics. Each topic at
-                three levels.
+                Pearson Edexcel Mathematics B, Further Pure Mathematics and International A Level Mathematics. 33,000
+                questions across 120 topics, each at three levels.
               </p>
             </div>
 
