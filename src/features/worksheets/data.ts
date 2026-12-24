@@ -4,6 +4,7 @@ import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import type { Difficulty } from "@/features/content/template";
 import type { KeyedQuestion } from "@/features/worksheets/marking";
+import { HIDDEN_SUBJECTS, isHiddenSubject } from "@/features/worksheets/hidden-subjects";
 import { guidedPath, type PathAttempt, type PathWorksheet } from "@/features/worksheets/progression";
 import type {
   Attempt,
@@ -38,6 +39,9 @@ type WorksheetRow = {
   marks: number;
 };
 
+/** PostgREST list of the hidden subjects, for `.not("…", "in", …)`. */
+const HIDDEN = `(${HIDDEN_SUBJECTS.join(",")})`;
+
 const WORKSHEET_COLUMNS = "id, subject_id, paper, topic_id, difficulty, number, marks";
 
 const toSummary = (row: WorksheetRow): WorksheetSummary => ({
@@ -58,17 +62,17 @@ function fail(what: string, error: { message: string } | null): never {
 export const CATALOGUE_TAG = "practice-catalogue";
 
 /**
- * Subjects → papers → topics that have at least one active worksheet.
+ * Shown subjects → papers → topics that have at least one active worksheet.
  * The same for everyone (public RLS), so it's cached across requests for 5 minutes.
  */
 export const fetchCatalogue = unstable_cache(async (): Promise<CatalogueSubject[]> => {
   const supabase = createSupabasePublicServerClient();
   const [subjects, papers, topics, worksheets] = await Promise.all([
-    supabase.from("practice_subjects").select("id, name, qualification, code, sort_order").order("sort_order"),
+    supabase.from("practice_subjects").select("id, name, qualification, code, sort_order").not("id", "in", HIDDEN).order("sort_order"),
     supabase.from("practice_papers").select("subject_id, paper, name, questions_per_worksheet").order("paper"),
     supabase.from("practice_topics").select("subject_id, id, label, section, sort_order").order("sort_order"),
     // one row per worksheet is small (30 per topic and paper); count in code. More than 1000 rows: read in pages
-    readAll((from, to) => supabase.from("practice_worksheets").select("subject_id, paper, topic_id").eq("active", true).order("id").range(from, to))
+    readAll((from, to) => supabase.from("practice_worksheets").select("subject_id, paper, topic_id").eq("active", true).not("subject_id", "in", HIDDEN).order("id").range(from, to))
   ]);
   if (subjects.error) fail("subjects", subjects.error);
   if (papers.error) fail("papers", papers.error);
@@ -101,10 +105,11 @@ export const fetchCatalogue = unstable_cache(async (): Promise<CatalogueSubject[
         .filter((p) => p.topics.length > 0)
     }))
     .filter((s) => s.papers.length > 0);
-}, ["practice-catalogue"], { revalidate: 300, tags: [CATALOGUE_TAG] });
+}, ["practice-catalogue-v2"], { revalidate: 300, tags: [CATALOGUE_TAG] });
 
 /** Active worksheets for one topic on one paper, by difficulty then number. */
 export async function fetchTopicWorksheets(subjectId: string, paper: number, topicId: string): Promise<WorksheetSummary[]> {
+  if (isHiddenSubject(subjectId)) return [];
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from("practice_worksheets")
@@ -149,7 +154,7 @@ export async function fetchProgress(userId: string, worksheetIds: string[]): Pro
   return progress;
 }
 
-/** A worksheet with its questions (student-visible content only), or null. */
+/** A worksheet with its questions (student-visible content only), or null (also when its subject is hidden). */
 export const fetchWorksheet = cache(async (worksheetId: string): Promise<Worksheet | null> => {
   const supabase = await createSupabaseServerClient();
   const { data: row, error } = await supabase
@@ -159,7 +164,7 @@ export const fetchWorksheet = cache(async (worksheetId: string): Promise<Workshe
     .eq("active", true)
     .maybeSingle();
   if (error) fail("worksheet", error);
-  if (!row) return null;
+  if (!row || isHiddenSubject(row.subject_id)) return null;
 
   const [questions, paper] = await Promise.all([
     supabase
@@ -296,7 +301,7 @@ export async function fetchTopicStandings(userId: string): Promise<Record<string
   const supabase = await createSupabaseServerClient();
   const [worksheets, attempts] = await Promise.all([
     readAll((from, to) =>
-      supabase.from("practice_worksheets").select("id, subject_id, paper, topic_id, difficulty, number").eq("active", true).order("id").range(from, to)
+      supabase.from("practice_worksheets").select("id, subject_id, paper, topic_id, difficulty, number").eq("active", true).not("subject_id", "in", HIDDEN).order("id").range(from, to)
     ),
     readAll((from, to) =>
       supabase.from("practice_attempts").select("worksheet_id, awarded, available, submitted_at").eq("user_id", userId).order("id").range(from, to)

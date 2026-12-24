@@ -13,7 +13,7 @@ export type BillingPlanId =
 export type BillingPlan = {
   id: BillingPlanId;
   name: string;
-  interval: "free" | "monthly" | "yearly";
+  interval: "free" | "monthly" | "yearly" | "once";
   price_bdt: number;
   duration_days: number;
   free_static_problem_sets_lifetime_limit: number | null;

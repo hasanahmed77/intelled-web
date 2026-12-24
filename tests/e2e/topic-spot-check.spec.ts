@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { isHiddenSubject } from "@/features/worksheets/hidden-subjects";
 import { adminClient, getTestUserId, resetSubmitLimit, signIn } from "./helpers";
 
 /**
@@ -28,7 +29,10 @@ test("published topics: a guided worksheet renders and marks", async ({ page }) 
   const { data: papers } = await admin.from("practice_papers").select("subject_id, paper, questions_per_worksheet");
   const topics = [...new Set((worksheets ?? []).map((w) => `${w.subject_id}/${w.paper}/${w.topic_id}`))]
     .filter((t) => !only || t === only)
+    // hidden subjects have no pages to check
+    .filter((t) => !isHiddenSubject(t.split("/")[0]))
     .sort();
+  test.skip(Boolean(only && isHiddenSubject(only.split("/")[0])), `${only} is hidden (hidden-subjects.ts)`);
   expect(topics.length, only ? `${only} isn't published locally` : "no published topics").toBeGreaterThan(0);
 
   // start each topic from no attempts, so guided practice serves Easy set 1

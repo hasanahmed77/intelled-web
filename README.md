@@ -86,7 +86,7 @@ XP and 9 levels, badges, weekly challenges, daily streaks (time zone from `NEXT_
 
 ### Billing
 - Everyone starts on **Free**: 5 curated sets for the lifetime of the account.
-- Paid plans (monthly, BDT): Essential, Focus, Scholar. The AI-only and hybrid plans still exist in the database but are hidden from `/pricing`; billing gets simplified later (backlog E14). Plans are seeded in `supabase/migrations/*_billing.sql`.
+- Full access: ৳199, paid once, no end date. Older plans stay in the database but are retired.
 - Payment was a manual bKash flow: the user sends money and submits a request, and an admin approves it. **It is currently disabled**; set `ENABLE_MANUAL_BILLING=true` to turn it back on.
 - A dummy "subscribe instantly" flow exists for testing. It works outside production, or in production with `ALLOW_DUMMY_BILLING=true`.
 

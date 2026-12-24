@@ -7,10 +7,10 @@ import { submitManualPaymentRequestAction } from "@/features/billing/manual-acti
 import { CopyButton } from "@/features/billing/components/copy-button";
 import { requireUser } from "@/features/auth/server";
 import { isManualBillingEnabled } from "@/features/billing/config";
-import { listActivePlans } from "@/features/billing/data";
+import { getCurrentSubscription, listActivePlans } from "@/features/billing/data";
 import { fetchPendingManualPayment } from "@/features/billing/manual-payments";
 import { paymentQr } from "@/features/billing/payment-qr";
-import { PLANS_ON_SALE } from "@/features/billing/plan-access";
+import { hasPaidPlan, PLANS_ON_SALE } from "@/features/billing/plan-access";
 import { priceForStudent } from "@/features/billing/promoters";
 import { REFERRAL_COOKIE } from "@/features/billing/referral-code";
 
@@ -80,7 +80,7 @@ export default async function ManualBillingPage({ searchParams }: { searchParams
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent text-2xl text-black">✓</div>
           <h1 className="text-3xl font-semibold">Payment received</h1>
           <p className="text-zinc-400">
-            We&rsquo;re checking it and will switch on {plan.name}, usually within a few hours. We&rsquo;ll email you as soon as
+            We&rsquo;re checking it and will switch on full access, usually within a few hours. We&rsquo;ll email you as soon as
             it&rsquo;s done.
           </p>
           <p className="text-sm text-zinc-500">
@@ -95,6 +95,21 @@ export default async function ManualBillingPage({ searchParams }: { searchParams
           </p>
           <Link href="/practice" className="button button-dark-accent mt-2 inline-flex">
             Back to practice
+          </Link>
+        </div>
+      </ViewportSection>
+    );
+  }
+
+  // paid once: a student who has it never pays again
+  if (hasPaidPlan((await getCurrentSubscription(user.id)).subscription)) {
+    return (
+      <ViewportSection center>
+        <div className="w-full max-w-md space-y-3 text-center" data-testid="already-paid">
+          <h1 className="text-3xl font-semibold">You have full access</h1>
+          <p className="text-zinc-400">Every set and the guided path are yours. There&rsquo;s nothing more to pay.</p>
+          <Link href="/practice" className="button button-dark-accent mt-4 inline-flex">
+            Keep practising
           </Link>
         </div>
       </ViewportSection>
@@ -120,10 +135,10 @@ export default async function ManualBillingPage({ searchParams }: { searchParams
           </h1>
           {price.discountBdt > 0 ? (
             <p className="text-sm text-accent" data-testid="code-applied">
-              Code {price.code}: ৳{price.discountBdt} off your first payment
+              Code {price.code}: ৳{price.discountBdt} off
             </p>
           ) : null}
-          <p className="text-zinc-400">{plan.duration_days} days of every set and the guided path. Nothing renews automatically.</p>
+          <p className="text-zinc-400">Pay once. Every maths set and the guided path, with no monthly fee.</p>
         </header>
 
         {params.error ? (
@@ -211,7 +226,7 @@ export default async function ManualBillingPage({ searchParams }: { searchParams
           </ol>
 
           <FormPendingBarButton label="Submit payment" />
-          <p className="text-center text-xs text-zinc-500">We check every payment by hand and email you once your plan is on.</p>
+          <p className="text-center text-xs text-zinc-500">We check every payment by hand and email you once full access is on.</p>
         </form>
       </div>
     </ViewportSection>

@@ -27,7 +27,7 @@ export function ChooseSets({
         <p className="card flex flex-wrap items-center justify-between gap-3 p-4 text-sm text-muted" data-testid="free-plan-note">
           <span>{PAID_SETS_TEXT}</span>
           <Link href="/pricing" className="text-accent underline">
-            See plans
+            See pricing
           </Link>
         </p>
       )}
@@ -62,7 +62,7 @@ export function ChooseSets({
                 const p = progress[w.id];
                 const best = p ? percent(p.best) : null;
                 const title = locked
-                  ? `Set ${w.number}: part of the paid plans`
+                  ? `Set ${w.number}: comes with full access`
                   : p
                     ? `Set ${w.number}: best ${p.best.awarded}/${p.best.available}, latest ${p.latest.awarded}/${p.latest.available}${p.attempts > 1 ? `, ${p.attempts} tries` : ""}`
                     : `Set ${w.number}: ${w.marks} marks, not started`;

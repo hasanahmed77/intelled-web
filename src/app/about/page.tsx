@@ -34,7 +34,7 @@ export default function AboutPage() {
             all the way.
           </h1>
           <p className="max-w-2xl text-lg leading-8 text-zinc-300">
-            intellED helps O and A Level students master every topic of their syllabus. Guided practice, rigorous
+            intellED helps O and A Level students master every topic of maths. Guided practice, rigorous
             problem sets and instant marking, in one place, whenever you are ready to work.
           </p>
         </header>
@@ -68,16 +68,9 @@ export default function AboutPage() {
           <h2 className="text-2xl font-semibold">Available today</h2>
           <div className="space-y-4 text-[15px] leading-7 text-zinc-300">
             <p>
-              <span className="text-white">Pearson Edexcel International GCSE Mathematics B</span> (4MB1) and{" "}
-              <span className="text-white">Further Pure Mathematics</span> (4PM1),{" "}
-              <span className="text-white">Physics</span> (4PH1), <span className="text-white">Chemistry</span> (4CH1),{" "}
-              <span className="text-white">Accounting</span> (4AC1),{" "}
-              <span className="text-white">International A Level Mathematics</span> (P1 to P4, S1 and M1),{" "}
-              <span className="text-white">International A Level Chemistry</span> (Units 1 to 6) and{" "}
-              <span className="text-white">International A Level Physics</span> (Units 1 to 6): every topic.
-            </p>
-            <p>
-              A Level Accounting is next.
+              <span className="text-white">Pearson Edexcel International GCSE Mathematics B</span> (4MB1),{" "}
+              <span className="text-white">Further Pure Mathematics</span> (4PM1) and{" "}
+              <span className="text-white">International A Level Mathematics</span> (P1 to P4, S1 and M1): every topic.
             </p>
             <p className="text-sm text-zinc-500">
               intellED is independent and is not affiliated with or endorsed by Pearson.

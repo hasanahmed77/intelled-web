@@ -21,7 +21,7 @@ export function SubscriptionTab({ props }: { props: ProfileDashboardProps }) {
           <div>
             <p className="text-xs text-muted">Period ends</p>
             <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-medium">
-              {props.periodEnd ? new Date(props.periodEnd).toLocaleDateString() : "N/A"}
+              {props.periodEnd ? new Date(props.periodEnd).toLocaleDateString() : props.planId === "free" ? "N/A" : "Never. Paid once."}
               {remainingDaysLabel ? (
                 <span className="text-xs font-normal italic text-muted">({remainingDaysLabel})</span>
               ) : null}

@@ -7,13 +7,14 @@ import {
   listActivePlans,
 } from "@/features/billing/data";
 import { canPractisePaidSets } from "@/features/billing/access";
+import { paymentQr } from "@/features/billing/payment-qr";
 import type { BillingPlanId } from "@/features/billing/types";
 
 type Tier = {
   id: Exclude<BillingPlanId, "free">;
   name: string;
-  family: "Curated";
-  cadence: "/ month";
+  family: string;
+  cadence: string;
   primaryAllowance: string;
   secondaryAllowance: string;
   description: string;
@@ -22,22 +23,22 @@ type Tier = {
   features: string[];
 };
 
-/** The one paid plan on sale (owner decision 2026-12-15); its price comes from billing_plans. */
+/** The one paid plan on sale, paid once (owner decision 2026-12-25); its price comes from billing_plans. */
 const tier: Tier = {
   id: "curated_essential",
-  name: "Essential",
-  family: "Curated",
-  cadence: "/ month",
+  name: "Full access",
+  family: "One payment",
+  cadence: "paid once",
   primaryAllowance:
-    "Easy, Medium and Hard sets in every topic of every subject",
+    "Easy, Medium and Hard sets in every maths topic",
   secondaryAllowance: "Guided mode from Easy to Hard, with instant marking",
-  description: "Everything intellED has, in one plan.",
+  description: "Pay once and keep it. No monthly fee.",
   badge: null,
   highlighted: true,
   features: [
-    "Every set in Maths, Further Pure Maths, Physics, Chemistry, Accounting, and A Level Maths, Chemistry and Physics, with more as they launch",
+    "Mathematics B, Further Pure Mathematics and A Level Mathematics, all included",
     "Guided mode picks your next set and moves you up",
-    "Written answers marked point by point against the mark scheme",
+    "Marks for your working, with a note on every mistake",
   ],
 };
 
@@ -49,7 +50,7 @@ const FREE_FEATURES = [
 
 const PLAN_DISPLAY_NAME: Partial<Record<BillingPlanId, string>> = {
   free: "FREE",
-  curated_essential: "ESSENTIAL",
+  curated_essential: "FULL ACCESS",
   curated_focus: "FOCUS",
   curated_scholar: "SCHOLAR",
   ai_spark: "AI SPARK",
@@ -89,6 +90,8 @@ export default async function PricingPage() {
 
   const paid = user ? await canPractisePaidSets(user) : false;
   const plan = planById.get(tier.id);
+  // the QR is offered only when there is one for this exact price
+  const hasQr = Boolean(plan && paymentQr(plan.price_bdt));
   const isCurrent = currentPlanId === tier.id;
 
   return (
@@ -96,10 +99,10 @@ export default async function PricingPage() {
       <div className="w-full space-y-12">
         <div className="space-y-4 text-center">
           <h1 className="text-4xl font-semibold">
-            Choose the practice plan that fits how you learn.
+            All of maths. One payment.
           </h1>
           <p className="mx-auto max-w-3xl text-muted">
-            Easy sets are free in every topic. Upgrade for Medium and Hard sets
+            Easy sets are free in every topic. Pay once for Medium and Hard sets
             and Guided mode.
           </p>
         </div>
@@ -118,7 +121,7 @@ export default async function PricingPage() {
             </p>
             {paid ? null : (
               <p className="mt-1 text-sm text-muted">
-                Medium and Hard sets and Guided mode come with a paid plan.
+                Medium and Hard sets and Guided mode come with full access.
               </p>
             )}
           </div>
@@ -134,8 +137,7 @@ export default async function PricingPage() {
               <p className="mt-2 text-muted">Start practising straight away.</p>
             </div>
             <p className="text-3xl font-semibold">
-              ৳0{" "}
-              <span className="text-base font-normal text-muted">/ month</span>
+              ৳0
             </p>
             <ul className="space-y-2 text-sm text-muted">
               {FREE_FEATURES.map((feature) => (
@@ -200,10 +202,10 @@ export default async function PricingPage() {
                       href={`/billing/manual?planId=${tier.id}`}
                       className="button button-primary w-full"
                     >
-                      Pay with Bangla QR
+                      {hasQr ? "Pay with Bangla QR" : "Pay with bKash"}
                     </Link>
                     <p className="text-center text-xs text-muted">
-                      Use bKash or your bank app. Your plan starts once we approve the payment.
+                      {hasQr ? "Use bKash or your bank app. " : ""}Full access starts once we approve the payment.
                     </p>
                   </div>
                 )

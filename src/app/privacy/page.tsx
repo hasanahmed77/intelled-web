@@ -44,7 +44,7 @@ export default function PrivacyPage() {
             <ul>
               <li>To sign you in and keep your account secure.</li>
               <li>To mark your answers, show your results and guide you to the right level.</li>
-              <li>To give paid features to students on a paid plan and to check payments.</li>
+              <li>To give paid features to students with full access and to check payments.</li>
               <li>To send emails you need, such as password resets and payment confirmations.</li>
               <li>To keep the service fast and safe, and to answer you when you contact us.</li>
             </ul>

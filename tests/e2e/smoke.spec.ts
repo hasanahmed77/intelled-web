@@ -70,6 +70,18 @@ test.describe("practice", () => {
     await expect(page.locator('a[href="/practice/topics/maths-b/1/vectors"]')).toBeVisible();
   });
 
+  test("only maths is shown; a hidden subject's pages aren't there", async ({ page }) => {
+    await signIn(page);
+    await expect(page.getByTestId("subject-tab-physics")).toHaveCount(0);
+    const { data } = await adminClient().from("practice_worksheets").select("id, paper, topic_id").eq("subject_id", "physics").eq("active", true).limit(1);
+    test.skip(!data?.length, "no Physics published locally");
+    for (const path of [`/practice/worksheets/${data![0].id}`, `/practice/topics/physics/${data![0].paper}/${data![0].topic_id}`]) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1, name: 'Page not found' }), path).toBeVisible();
+      await expect(page.getByRole("button", { name: "Submit for marking" })).toHaveCount(0);
+    }
+  });
+
   test("student-facing pages don't mention AI", async ({ page }) => {
     // /privacy and /terms are legal text the owner updates separately.
     const mentionsAI = /\bAI\b/;

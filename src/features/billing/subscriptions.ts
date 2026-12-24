@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createSupabaseAdminClient } from "@/shared/supabase/admin";
+import { planEnd } from "@/features/billing/plan-access";
 import type { BillingPlanId } from "@/features/billing/types";
 import { FALLBACK_SUBSCRIPTION, FALLBACK_USAGE } from "@/features/billing/fallbacks";
 import {
@@ -67,8 +68,7 @@ export async function activateDummySubscription(
   const periodStart = shouldExtend
     ? current.subscription.period_start ?? now.toISOString()
     : now.toISOString();
-  const periodEndDate = shouldExtend ? new Date(currentPeriodEnd as Date) : new Date(now);
-  periodEndDate.setUTCDate(periodEndDate.getUTCDate() + plan.duration_days);
+  const periodEnd = planEnd(plan, shouldExtend ? (currentPeriodEnd as Date) : now);
 
   const orderId = buildOrderId("DUMMY");
   const paymentResult = await supabase.from("payment_transactions").insert({
@@ -94,7 +94,7 @@ export async function activateDummySubscription(
       plan_id: plan.id,
       status: "active",
       period_start: periodStart,
-      period_end: periodEndDate.toISOString(),
+      period_end: periodEnd,
       cancel_at_period_end: false,
       auto_renew: true,
       provider: "dummy"
@@ -127,7 +127,7 @@ export async function activateDummySubscription(
     ok: true,
     plan: plan.id,
     period_start: periodStart,
-    period_end: periodEndDate.toISOString()
+    period_end: periodEnd
   };
 }
 
@@ -165,8 +165,7 @@ export async function activateManualSubscription(
   const periodStart = shouldExtend
     ? current.subscription.period_start ?? now.toISOString()
     : now.toISOString();
-  const periodEndDate = shouldExtend ? new Date(currentPeriodEnd as Date) : new Date(now);
-  periodEndDate.setUTCDate(periodEndDate.getUTCDate() + plan.duration_days);
+  const periodEnd = planEnd(plan, shouldExtend ? (currentPeriodEnd as Date) : now);
 
   const orderId = buildOrderId("BKASH");
   const paymentResult = await supabase.from("payment_transactions").insert({
@@ -192,7 +191,7 @@ export async function activateManualSubscription(
       plan_id: plan.id,
       status: "active",
       period_start: periodStart,
-      period_end: periodEndDate.toISOString(),
+      period_end: periodEnd,
       cancel_at_period_end: false,
       auto_renew: false,
       provider: "bkash_manual"
@@ -227,7 +226,7 @@ export async function activateManualSubscription(
     plan: plan.id,
     planName: plan.name,
     period_start: periodStart,
-    period_end: periodEndDate.toISOString()
+    period_end: periodEnd
   };
 }
 

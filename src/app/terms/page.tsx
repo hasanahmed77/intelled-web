@@ -9,7 +9,7 @@ export default function TermsPage() {
     <LegalPage
       tag="Terms"
       title="Terms of Service"
-      updated="15 December 2026"
+      updated="25 December 2026"
       summary={
         <p>
           These terms cover your use of intellED. By creating an account or using the site, you agree to them.
@@ -21,7 +21,7 @@ export default function TermsPage() {
           body: (
             <p>
               intellED is an exam practice service. It gives you problem sets for Pearson Edexcel International GCSE
-              subjects, marks your answers against our mark schemes and guides you from one level to the next. intellED
+              and International A Level mathematics, marks your answers against our mark schemes and guides you from one level to the next. intellED
               is independent and is not affiliated with or endorsed by Pearson.
             </p>
           )
@@ -41,22 +41,21 @@ export default function TermsPage() {
           body: (
             <>
               <ul>
-                <li>Easy sets are free. Medium and Hard sets and the guided path need a paid plan.</li>
+                <li>Easy sets are free. Medium and Hard sets and the guided path need full access, which you pay for once.</li>
                 <li>
-                  Prices are shown in Bangladeshi taka on the <Link href="/pricing" className="text-white underline decoration-zinc-600 underline-offset-4 hover:text-accent">pricing page</Link>. A paid plan
-                  lasts 30 days from the day your payment is approved; pay again before it ends and the next 30 days
-                  are added on.
+                  Prices are shown in Bangladeshi taka on the <Link href="/pricing" className="text-white underline decoration-zinc-600 underline-offset-4 hover:text-accent">pricing page</Link>. Full access
+                  starts when your payment is approved and has no end date: it lasts for as long as we run intellED.
                 </li>
                 <li>
-                  You pay with bKash or a bank app and send us the transaction ID. We check each payment by hand and switch on your
-                  plan once it is confirmed. Nothing renews automatically: you choose whether to pay again.
+                  You pay with bKash or a bank app and send us the transaction ID. We check each payment by hand and switch on
+                  full access once it is confirmed. There is no monthly fee and nothing renews.
                 </li>
                 <li>
-                  If we cannot confirm a payment, we will tell you and refund any amount we received. Once your 30 days
-                  have started, they are not refundable, except where the law requires a refund.
+                  If we cannot confirm a payment, we will tell you and refund any amount we received. Once full access
+                  is on, the payment is not refundable, except where the law requires a refund.
                 </li>
-                <li>A promoter&rsquo;s code takes money off your first payment only, once per student.</li>
-                <li>We may change prices; a change never affects days you have already paid for.</li>
+                <li>A promoter&rsquo;s code takes money off the price, once per student.</li>
+                <li>We may change prices; a change never affects access you have already paid for.</li>
               </ul>
             </>
           )
@@ -104,8 +103,8 @@ export default function TermsPage() {
             <p>
               We aim to keep intellED running smoothly, but it may sometimes be unavailable or contain mistakes. We
               may add, change or remove subjects and features over time. To the extent the law allows, we are not
-              liable for indirect losses from using intellED, and our total liability is limited to what you paid us
-              in the last three months.
+              liable for indirect losses from using intellED, and our total liability is limited to what you have
+              paid us.
             </p>
           )
         },

@@ -24,7 +24,7 @@ export const listActivePlans = unstable_cache(
 
     return ((data ?? []) as BillingPlan[]).length > 0 ? ((data ?? []) as BillingPlan[]) : FALLBACK_PLANS;
   },
-  // the key changed with the one-plan pricing (2026-12-15) so no older cached list is served
-  ["billing-plans-v2"],
+  // the key changed with the one-time price (2026-12-25) so no older cached list is served
+  ["billing-plans-v3"],
   { revalidate: 3600, tags: ["billing-plans"] }
 );

@@ -25,7 +25,7 @@ export default async function AdminPromotersPage({ searchParams }: { searchParam
           <p className="text-sm uppercase tracking-[0.24em] text-accent">Admin</p>
           <h1 className="text-4xl font-semibold">Promoters</h1>
           <p className="max-w-3xl text-muted">
-            A code takes money off a student&rsquo;s first payment. The promoter earns their share when you approve a payment.{" "}
+            A code takes money off a student&rsquo;s payment. The promoter earns their share when you approve a payment.{" "}
             <Link href="/admin/payments" className="text-accent hover:underline">
               Review payments
             </Link>
@@ -61,7 +61,7 @@ export default async function AdminPromotersPage({ searchParams }: { searchParam
               <input name="payoutNumber" type="tel" maxLength={20} className={field} />
             </label>
           </div>
-          <p className="text-sm text-muted">৳50 off the student&rsquo;s first payment, and 20% for the promoter on their first 6 payments.</p>
+          <p className="text-sm text-muted">৳50 off for the student, and 20% of what they pay for the promoter. Each student pays once.</p>
           <FormPendingBarButton label="Add promoter" className="button button-primary" />
         </form>
 
@@ -85,7 +85,7 @@ export default async function AdminPromotersPage({ searchParams }: { searchParam
                         <CopyButton value={link} label="Copy link" />
                       </div>
                       <p className="text-sm text-muted">
-                        ৳{p.discount_bdt} off · {p.commission_percent}% for {p.max_payments} payments
+                        ৳{p.discount_bdt} off · {p.commission_percent}% per student
                         {p.payout_number ? ` · bKash ${p.payout_number}` : ""}
                       </p>
                     </div>

@@ -20,7 +20,7 @@ export default async function WorksheetPage({ params }: { params: Promise<{ work
         <WorksheetHeader worksheet={worksheet} subjectName={worksheet.subjectName} paperName={worksheet.paperName} topicLabel={worksheet.topicLabel} />
         <PaidLock
           testId="worksheet-locked"
-          title={`${DIFFICULTY_LABEL[worksheet.difficulty]} sets are part of the paid plans`}
+          title={`${DIFFICULTY_LABEL[worksheet.difficulty]} sets come with full access`}
           body={PAID_SETS_TEXT}
           backHref={`${topicPath(worksheet.subjectId, worksheet.paper, worksheet.topicId)}?mode=choose`}
           backLabel="Practise Easy sets"

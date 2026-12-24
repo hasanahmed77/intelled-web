@@ -1067,6 +1067,7 @@ Every spec point now has questions on both papers (`content:status`: none uncove
 
 ## Decisions
 
+- 2026-12-25 · Maths only for now: every other subject is hidden, not deleted (`hidden-subjects.ts`). Full access is ৳199 paid once instead of ৳299 a month. A Level Chemistry leans too heavily on multiple choice (about half of its parts; real papers about a quarter of the marks) and needs rewriting before it's shown again.
 - 2026-12-07 · Template approval delegated to Claude (owner: "you approve them"). Claude reviews each template against `docs/content-review.md`, fixes problems, approves only templates that pass, and logs reasons in the review log. The owner can still reject at `/admin/review`.
 - 2026-12-05 · Work on `main`; no separate staging. Production is the staging environment until there are users (owner: "we have no users anyway"). The `restructure` branch was merged into `main`.
 

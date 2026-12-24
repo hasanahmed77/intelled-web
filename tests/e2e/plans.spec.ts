@@ -1,15 +1,16 @@
 import { expect, test } from "@playwright/test";
 import { ADMIN_USER, FREE_USER, adminClient, signIn } from "./helpers";
 
-// One paid plan (2026-12-15) and the admin fence.
+// Full access, paid once (2026-12-25), and the admin fence.
 
-test("pricing shows Free and one paid plan, Essential at 299", async ({ page }) => {
+test("pricing shows Free and full access at 199, paid once", async ({ page }) => {
   await page.goto("/pricing");
   await expect(page.getByTestId("plan-free")).toBeVisible();
   const paid = page.getByTestId("plan-paid");
   await expect(paid).toHaveCount(1);
-  await expect(paid).toContainText("Essential");
-  await expect(paid).toContainText("৳299");
+  await expect(paid).toContainText("Full access");
+  await expect(paid).toContainText("৳199 paid once");
+  await expect(page.locator("main")).not.toContainText("/ month");
   await expect(page.locator("main")).not.toContainText("Scholar");
   await expect(page.locator("main")).not.toContainText("Focus");
 });
@@ -32,9 +33,10 @@ test("visitors and students are turned away from admin pages; admins get in", as
 test("a student pays with bKash and the request reaches the admin queue", async ({ page }) => {
   const transactionId = `E2E${Date.now()}`;
   await signIn(page, "/billing/manual", FREE_USER);
-  await expect(page.locator("main")).toContainText("৳299");
+  await expect(page.getByTestId("checkout-price")).toHaveText("৳199");
   await expect(page.getByTestId("bkash-number")).toHaveText("01700000000");
-  await expect(page.getByTestId("payment-qr")).toHaveAttribute("src", /bkash-qr-299/);
+  // no QR has this amount locked inside yet, so none may be shown
+  await expect(page.getByTestId("payment-qr")).toHaveCount(0);
 
   await page.locator('input[name="payerNumber"]').fill("01811111111");
   await page.locator('input[name="transactionId"]').fill(transactionId);
@@ -73,14 +75,13 @@ test("a promoter's link takes ৳50 off, and approving the payment earns them 20
     await expect.poll(async () => (await page.context().cookies()).find((c) => c.name === "ref")?.value).toBe(code);
     await signIn(page, "/billing/manual", FREE_USER);
     await expect(page.getByTestId("code-applied")).toContainText(`${code}: ৳50 off`);
-    await expect(page.getByTestId("checkout-price")).toContainText("৳249");
-    // the amount is locked inside each QR, so it must be the ৳249 one
-    await expect(page.getByTestId("payment-qr")).toHaveAttribute("src", /bkash-qr-249/);
+    await expect(page.getByTestId("checkout-price")).toContainText("৳149");
+    await expect(page.getByTestId("payment-qr")).toHaveCount(0);
 
     await page.locator('input[name="payerNumber"]').fill("01822222222");
     await page.locator('input[name="transactionId"]').fill(transactionId);
     await page.getByRole("button", { name: "Submit payment" }).click();
-    await expect(page.getByTestId("payment-submitted")).toContainText("৳249");
+    await expect(page.getByTestId("payment-submitted")).toContainText("৳149");
 
     await page.context().clearCookies();
     await signIn(page, "/admin/payments", ADMIN_USER);
@@ -90,17 +91,17 @@ test("a promoter's link takes ৳50 off, and approving the payment earns them 20
     await expect(page).toHaveURL(/status=approved/);
 
     await page.goto("/admin/promoters");
-    await expect(card).toContainText("You owe৳50");
+    await expect(card).toContainText("You owe৳30");
     await card.getByRole("button", { name: "Record payment" }).click();
     await expect(card).toContainText("You owe৳0");
 
-    // a second payment is full price, and typing the code says why
+    // paid once: full access has no end date, and there's nothing left to pay
     await page.context().clearCookies();
     await signIn(page, "/billing/manual", FREE_USER);
-    await expect(page.getByTestId("checkout-price")).toHaveText("৳299");
-    await page.locator("#code").fill(code);
-    await page.getByRole("button", { name: "Apply" }).click();
-    await expect(page.getByRole("alert").filter({ hasText: "first payment" })).toBeVisible();
+    await expect(page.getByTestId("already-paid")).toBeVisible();
+    await expect(page.locator('input[name="transactionId"]')).toHaveCount(0);
+    await page.goto("/profile?tab=subscription");
+    await expect(page.locator("main")).toContainText("Never. Paid once.");
   } finally {
     // leave the database as it was, and the student on Free
     const { data: promoter } = await db.from("promoters").select("id").eq("code", code).maybeSingle();

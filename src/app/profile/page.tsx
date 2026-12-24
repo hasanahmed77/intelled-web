@@ -16,7 +16,7 @@ const VALID_TABS = ["overview", "progress", "badges", "sets", "subscription"] as
 const PAGE_SIZE = 10;
 const PLAN_DISPLAY_NAME: Partial<Record<BillingPlanId, string>> = {
   free: "FREE",
-  curated_essential: "ESSENTIAL",
+  curated_essential: "FULL ACCESS",
   curated_focus: "FOCUS",
   curated_scholar: "SCHOLAR",
   ai_spark: "AI SPARK",

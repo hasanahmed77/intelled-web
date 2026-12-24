@@ -6,10 +6,9 @@ import { StartPracticeLink } from "@/features/practice/components/start-practice
 
 const points = [
   "Pearson Edexcel IGCSE & A Level",
-  "Mathematics",
+  "Mathematics B",
   "Further Pure Mathematics",
-  "Physics",
-  "Chemistry"
+  "A Level Mathematics"
 ];
 
 export default function HomePage() {
@@ -79,7 +78,7 @@ export default function HomePage() {
             <div className="animate-hero-rise-late mt-7 flex flex-wrap justify-center gap-3">
               <StartPracticeLink />
               <Link className="button button-dark-accent" href="/pricing">
-                See plans
+                See pricing
               </Link>
             </div>
           </div>
@@ -175,13 +174,13 @@ export default function HomePage() {
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-accent">Available now</p>
               <h2 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
-                IGCSE and A Level.
+                All of maths.
                 <br />
                 Ready today.
               </h2>
               <p className="mt-3 max-w-2xl text-sm text-zinc-300 sm:text-base">
-                Pearson Edexcel Mathematics B, Further Pure Mathematics, Physics, Chemistry, Accounting, and A Level
-                Mathematics, Chemistry and Physics. Each topic at three levels.
+                Pearson Edexcel Mathematics B, Further Pure Mathematics and International A Level Mathematics. Each topic at
+                three levels.
               </p>
             </div>
 
@@ -204,14 +203,6 @@ export default function HomePage() {
             </div>
 
             <div className="card p-4">
-              <p className="text-xs uppercase tracking-[0.16em] text-muted">Physics · 4PH1</p>
-              <p className="mt-2 text-base font-semibold">28 topics</p>
-              <p className="mt-2 text-sm leading-6 text-zinc-300">
-                Motion and forces to stars and the universe.
-              </p>
-            </div>
-
-            <div className="card p-4">
               <p className="text-xs uppercase tracking-[0.16em] text-muted">A Level Mathematics · IAL</p>
               <p className="mt-2 text-base font-semibold">58 topics</p>
               <p className="mt-2 text-sm leading-6 text-zinc-300">
@@ -220,50 +211,10 @@ export default function HomePage() {
             </div>
 
             <div className="card p-4">
-              <p className="text-xs uppercase tracking-[0.16em] text-muted">Chemistry · 4CH1</p>
-              <p className="mt-2 text-base font-semibold">28 topics</p>
-              <p className="mt-2 text-sm leading-6 text-zinc-300">
-                Atoms and moles to organic chemistry.
-              </p>
-            </div>
-
-            <div className="card p-4">
-              <p className="text-xs uppercase tracking-[0.16em] text-muted">A Level Chemistry · IAL</p>
-              <p className="mt-2 text-base font-semibold">48 topics</p>
-              <p className="mt-2 text-sm leading-6 text-zinc-300">
-                All six units, from atomic structure to organic synthesis.
-              </p>
-            </div>
-
-            <div className="card p-4">
-              <p className="text-xs uppercase tracking-[0.16em] text-muted">Accounting · 4AC1</p>
-              <p className="mt-2 text-base font-semibold">29 topics</p>
-              <p className="mt-2 text-sm leading-6 text-zinc-300">
-                Ledgers and journals to financial statements.
-              </p>
-            </div>
-
-            <div className="card p-4">
-              <p className="text-xs uppercase tracking-[0.16em] text-muted">A Level Physics · IAL</p>
-              <p className="mt-2 text-base font-semibold">39 topics</p>
-              <p className="mt-2 text-sm leading-6 text-zinc-300">
-                All six units, from mechanics to space.
-              </p>
-            </div>
-
-            <div className="card p-4">
-              <p className="text-xs uppercase tracking-[0.16em] text-muted">Coming next</p>
-              <p className="mt-2 text-base font-semibold">A Level Accounting</p>
-              <p className="mt-2 text-sm leading-6 text-zinc-300">
-                Units 1 and 2: costing, company accounts and more.
-              </p>
-            </div>
-
-            <div className="card p-4">
               <p className="text-xs uppercase tracking-[0.16em] text-muted">Free to start</p>
               <p className="mt-2 text-base font-semibold">Every Easy set, free.</p>
               <p className="mt-2 text-sm leading-6 text-zinc-300">
-                Medium, Hard and the guided path come with Essential.
+                Medium, Hard and the guided path come with one payment. No monthly fee.
               </p>
             </div>
           </div>
@@ -271,7 +222,7 @@ export default function HomePage() {
           <div className="mt-5 flex flex-wrap gap-3">
             <StartPracticeLink />
             <Link className="button button-dark-accent" href="/pricing">
-              See plans
+              See pricing
             </Link>
           </div>
         </div>

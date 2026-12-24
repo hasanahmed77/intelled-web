@@ -52,7 +52,7 @@ export async function priceForStudent(input: {
   ]);
   if (promoter.error || paid.error) throw new Error((promoter.error ?? paid.error)?.message);
   if (!promoter.data) return full("We don't know that code, or it has ended.");
-  if ((paid.count ?? 0) > 0) return full("Codes are only for your first payment.");
+  if ((paid.count ?? 0) > 0) return full("Codes only work on a first payment.");
 
   const priceBdt = discountedPrice(input.priceBdt, promoter.data.discount_bdt);
   return { priceBdt, discountBdt: input.priceBdt - priceBdt, promoterId: promoter.data.id, code, problem: null };

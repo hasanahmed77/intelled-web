@@ -22,8 +22,8 @@ export default async function PracticePage({ searchParams }: { searchParams: Sea
         <h1 className="text-3xl font-semibold">Practice</h1>
         <p className="text-muted">
           {paid
-            ? "Pick a subject, then a topic and paper. Guided practice starts you on Easy and moves you up as you improve; or choose any set yourself."
-            : "Pick a subject, then a topic and paper. Easy sets are free in every topic; Medium and Hard sets and Guided mode come with a paid plan."}
+            ? "Pick a course, then a topic and paper. Guided practice starts you on Easy and moves you up as you improve; or choose any set yourself."
+            : "Pick a course, then a topic and paper. Easy sets are free in every topic; Medium and Hard sets and Guided mode come with full access."}
         </p>
       </div>
       <Catalogue subjects={subjects} standings={standings} showLevels={paid} initialSubject={initialSubject} sections={sectionTitles()} paperLabels={paperLabels()} />

@@ -2,7 +2,8 @@ import "server-only";
 
 import { createSupabaseAdminClient } from "@/shared/supabase/admin";
 import type { BillingPlan, BillingPlanId } from "@/features/billing/types";
-import { activateManualSubscription, listActivePlans } from "@/features/billing/data";
+import { activateManualSubscription, getCurrentSubscription, listActivePlans } from "@/features/billing/data";
+import { hasPaidPlan } from "@/features/billing/plan-access";
 import { priceForStudent } from "@/features/billing/promoters";
 import {
   notifyAdminOfManualPayment,
@@ -131,6 +132,11 @@ export async function submitManualPaymentRequest(input: {
   // (the partial unique index manual_payment_requests_one_pending_per_user also holds this under a race)
   if (await fetchPendingManualPayment(input.userId)) {
     throw new Error(PENDING_MESSAGE);
+  }
+
+  // paid once: nobody should pay for it twice
+  if (hasPaidPlan((await getCurrentSubscription(input.userId)).subscription)) {
+    throw new Error("You already have full access. There's nothing more to pay.");
   }
 
   // the price is worked out again here; the page's figure only has to agree with it

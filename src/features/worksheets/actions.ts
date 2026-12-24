@@ -54,7 +54,7 @@ export async function submitWorksheetAction(worksheetId: string, rawResponses: u
   // Easy is free; Medium and Hard (and the guided path's badges) need a paid plan
   const paid = await canPractisePaidSets(user);
   if (!isFreeDifficulty(worksheet.difficulty) && !paid) {
-    return { ok: false, error: "Medium and Hard sets are part of the paid plans. See the plans page to upgrade." };
+    return { ok: false, error: "Medium and Hard sets come with full access. See the pricing page." };
   }
 
   const questionIds = worksheet.questions.map((q) => q.id);

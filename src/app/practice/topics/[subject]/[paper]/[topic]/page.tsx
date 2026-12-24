@@ -51,7 +51,7 @@ export default async function TopicPage({ params, searchParams }: { params: Para
           ) : (
             <PaidLock
               testId="guided-locked"
-              title="Guided mode is part of the paid plans"
+              title="Guided mode comes with full access"
               body={`Guided mode picks your next set and moves you from Easy to Hard as you improve. ${PAID_SETS_TEXT}`}
               backHref={`${topicPath(subject, paper, topic)}?mode=choose`}
               backLabel="Practise Easy sets"
